@@ -4,7 +4,6 @@
   "references": [
     "VRC.SDK3A",
     "VRC.SDKBase",
-    "UniTask",
     "nadena.dev.modular-avatar.core",
     "io.github.ykysnk.utils",
     "nadena.dev.ndmf.runtime",

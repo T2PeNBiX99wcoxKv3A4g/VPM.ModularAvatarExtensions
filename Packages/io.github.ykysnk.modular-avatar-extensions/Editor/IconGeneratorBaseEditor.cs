@@ -25,7 +25,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             button.clicked += () =>
             {
                 if (target == null || target is not ModularAvatarExtensionsIconGeneratorBase iconGeneratorBase) return;
-                iconGeneratorBase.ForceGenerateIcon().Forget();
+                IconGeneratorEditorLogic.ForceGenerate(iconGeneratorBase).Forget();
             };
 
             var presetField = tree.Q<ObjectField>("preset");
@@ -42,7 +42,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 if (oldPresetGuid == newPresetGuid) return;
                 PlayerPrefs.SetString("ModularAvatarExtensionsIconGeneratorPresetGUID", newPresetGuid);
                 presetField.value = preset;
-                iconGeneratorBase.Preset = preset;
             });
 
             var iconTextureField = tree.Q<ObjectField>("iconTexture");

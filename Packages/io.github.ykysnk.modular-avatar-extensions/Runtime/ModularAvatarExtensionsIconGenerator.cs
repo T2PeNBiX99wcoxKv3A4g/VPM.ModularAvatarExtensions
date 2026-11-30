@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Cysharp.Threading.Tasks;
+using io.github.ykysnk.utils.Extensions;
 using nadena.dev.modular_avatar.core;
 using nadena.dev.ndmf.runtime;
 using UnityEngine;
@@ -14,16 +14,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         [SerializeField] private ModularAvatarObjectToggle? modularAvatarObjectToggle;
         [SerializeField] private ModularAvatarShapeChanger? modularAvatarShapeChanger;
 
-        protected override async UniTask Check()
+        protected internal override void OnBeforeEditorCheck()
         {
-            if (modularAvatarObjectToggle != null)
-            {
-                var objectsHash2 = ListHash(modularAvatarObjectToggle.Objects.Select(to =>
-                    RuntimeUtil.AvatarRootPath(to.Object.Get(this))));
-                if (objectsHash2 != objectsHash) OnChange();
-            }
+            if (modularAvatarObjectToggle == null) return;
 
-            await base.Check();
+            var objectsHash2 = ListHash(modularAvatarObjectToggle.Objects.Select(to =>
+                RuntimeUtil.AvatarRootPath(to.Object.Get(this))));
+            if (objectsHash2 != objectsHash) OnChange();
         }
 
         protected override void OnChange()
@@ -33,7 +30,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             base.OnChange();
         }
 
-        protected override List<GameObject> GetAllObjects()
+        protected internal override List<GameObject> GetAllObjects()
         {
             if (modularAvatarMenuItem == null) return new();
             if (modularAvatarMenuItem.PortableControl.Type != PortableControlType.SubMenu)
@@ -48,7 +45,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 .SelectMany(toggle => toggle.Objects.Select(to => to.Object.Get(this)).Where(go => go != null)).ToList();
         }
 
-        protected override List<ShapeKeyData> GetAllShapeKeyDatas()
+        protected internal override List<ShapeKeyData> GetAllShapeKeyDatas()
         {
             if (modularAvatarShapeChanger == null) return new();
             return modularAvatarShapeChanger.Shapes.Where(x => x.Object.Get(this) != null)

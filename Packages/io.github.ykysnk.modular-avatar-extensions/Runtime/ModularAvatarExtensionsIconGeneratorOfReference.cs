@@ -12,10 +12,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     {
         [SerializeField] private List<AvatarObjectReference> avatarObjectReferences = new();
 
-        protected override List<GameObject> GetAllObjects() =>
+        protected internal override List<GameObject> GetAllObjects() =>
             avatarObjectReferences.ConvertAll(ao => ao.Get(this)).Where(go => go != null).ToList();
 
-        protected override List<ShapeKeyData> GetAllShapeKeyDatas()
+        protected internal override List<ShapeKeyData> GetAllShapeKeyDatas()
         {
             if (!TryGetComponent<ExtraDataWithShapeKey>(out var iconGeneratorOfReferenceWithShapeKey))
                 return new();
