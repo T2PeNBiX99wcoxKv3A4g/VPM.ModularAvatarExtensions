@@ -7,6 +7,7 @@ using System.Reflection;
 using d4rkpl4y3r.AvatarOptimizer.Extensions;
 using HarmonyLib;
 using io.github.ykysnk.utils.Editor.Patches;
+using io.github.ykysnk.utils.NonUdon;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -17,7 +18,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Patches
         private const string CacheGetAllExcludedTransformsName = "cache_GetAllExcludedTransforms";
 
         private static readonly MethodInfo GetAllExcludedTransformsMethod =
-            AccessTools.Method(typeof(d4rkAvatarOptimizer), nameof(d4rkAvatarOptimizer.GetAllExcludedTransforms));
+            ReflectionWrapper.GetMethod(typeof(d4rkAvatarOptimizer),
+                nameof(d4rkAvatarOptimizer.GetAllExcludedTransforms));
 
         protected override void Execute(Harmony harmony)
         {

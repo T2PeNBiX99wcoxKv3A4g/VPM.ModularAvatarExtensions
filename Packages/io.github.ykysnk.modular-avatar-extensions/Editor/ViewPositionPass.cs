@@ -29,7 +29,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 return;
             }
 
-            var getViewPosition = avatarDescriptor.ViewPosition;
+            var avatarDescriptorTransform = avatarDescriptor.transform;
+            var getViewPosition = avatarDescriptorTransform.TransformPoint(avatarDescriptor.ViewPosition);
 
             foreach (var viewPosition in viewPositions)
                 using (ErrorReport.WithContextObject(viewPosition))

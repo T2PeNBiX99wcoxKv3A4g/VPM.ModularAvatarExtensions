@@ -41,6 +41,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         private bool _forceShouldGenerateIcon;
         private bool _shouldGenerateIcon;
+#if UNITY_EDITOR
+        private const float MinCheckInterval = 2f;
+        private const float MaxCheckInterval = 10f;
+
+        // One editor tick for every generator, so N components do not each own a 2 second loop. Idle generators
+        // back off towards MaxCheckInterval and snap back on the next inspector change.
+        private static readonly HashSet<ModularAvatarExtensionsIconGeneratorBase> CheckQueue = new();
+        private static bool _tickerRunning;
+        private double _nextCheckTime;
+        private float _checkInterval = MinCheckInterval;
+        private bool _needsRefresh = true;
+        private string _lastIconNameWithLastTime = "";
+#endif
 
         public Texture2D? IconTexture => iconTexture;
 
@@ -56,14 +69,71 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             this == null ? null : GetComponents<ModularAvatarExtensionsIconGeneratorBase>().First();
 
 #if UNITY_EDITOR
-        private async UniTask CheckLoop()
+        private static void Queue(ModularAvatarExtensionsIconGeneratorBase generator)
         {
-            while (enabled && gameObject.activeSelf)
+            CheckQueue.Add(generator);
+            if (_tickerRunning) return;
+            _tickerRunning = true;
+            EditorApplication.update += Tick;
+        }
+
+        private static void Tick()
+        {
+            if (CheckQueue.Count == 0)
             {
-                if (gameObject.IsSceneObject() && !Utils.IsPlaying)
-                    await Check();
-                await UniTask.Delay(2000, cancellationToken: _checkTokenSource?.Token ?? CancellationToken.None);
+                _tickerRunning = false;
+                EditorApplication.update -= Tick;
+                return;
             }
+
+            // Compiling or importing makes every answer of this tick stale, and the work would only be repeated.
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
+                EditorApplication.isPlayingOrWillChangePlaymode)
+                return;
+
+            foreach (var generator in CheckQueue.ToArray())
+            {
+                if (generator == null || !generator.enabled || !generator.gameObject.activeSelf ||
+                    !generator.gameObject.IsSceneObject())
+                {
+                    CheckQueue.Remove(generator);
+                    continue;
+                }
+
+                generator.TickCheck();
+            }
+        }
+
+        private void TickCheck()
+        {
+            if (EditorApplication.timeSinceStartup < _nextCheckTime) return;
+            if (!gameObject.IsSceneObject() || Utils.IsPlaying) return;
+
+            _nextCheckTime = EditorApplication.timeSinceStartup + _checkInterval;
+            _checkInterval = Mathf.Min(_checkInterval + 1f, MaxCheckInterval);
+
+            if (_needsRefresh)
+            {
+                _needsRefresh = false;
+                RefreshCache();
+            }
+
+            Check().Forget();
+        }
+
+        private void ResetCheckInterval()
+        {
+            _checkInterval = MinCheckInterval;
+            _nextCheckTime = 0;
+        }
+
+        /// <summary>Creates the icon folder through the asset database, so the first icon can be written right away.</summary>
+        private static void EnsureFolder()
+        {
+            if (AssetDatabase.IsValidFolder(FolderPath)) return;
+            var parent = Path.GetDirectoryName(FolderPath)?.Replace('\\', '/');
+            if (string.IsNullOrEmpty(parent) || !AssetDatabase.IsValidFolder(parent)) return;
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(FolderPath));
         }
 #endif
 
@@ -75,6 +145,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 _shouldGenerateIcon = false;
                 _forceShouldGenerateIcon = false;
                 await GenerateIcon();
+                ResetCheckInterval();
             }
             else
                 _shouldGenerateIcon = ShouldGenerateIcon();
@@ -92,10 +163,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             Undo.RecordObject(modularAvatarMenuItem, "Change Icon");
             modularAvatarMenuItem.PortableControl.Icon = iconTexture;
             EditorUtility.SetDirty(modularAvatarMenuItem);
+            ResetCheckInterval();
 #endif
         }
 
         protected override void OnChange()
+        {
+#if UNITY_EDITOR
+            // OnValidate runs on every inspector edit and during imports, so only flag the work here and let the
+            // shared tick hash the meshes and touch the asset database once.
+            _needsRefresh = true;
+            ResetCheckInterval();
+            Queue(this);
+#endif
+        }
+
+        /// <summary>Rebuilds the cached object and shape key lists used by the icon hash.</summary>
+        protected void RefreshCache()
         {
 #if UNITY_EDITOR
             modularAvatarMenuItem = GetComponent<ModularAvatarMenuItem>();
@@ -105,8 +189,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             objects = GetAllObjectsFromAllGenerator().Distinct().OrderBy(x => x.name).ToList();
             objectsHash = ListHash(objects.Select(RuntimeUtil.AvatarRootPath));
             shapeKeyDatas = GetAllShapeKeyDatasFromAllGenerator().Distinct().OrderBy(x => x.ShapeKeyName).ToList();
-            iconTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Path.Combine(FolderPath, $"{iconName}.png"));
-            iconImporter = AssetImporter.GetAtPath(Path.Combine(FolderPath, $"{iconName}.png")) as TextureImporter;
+            var pngPath = $"{FolderPath}/{iconName}.png";
+            iconTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(pngPath);
+            iconImporter = AssetImporter.GetAtPath(pngPath) as TextureImporter;
+            _lastIconNameWithLastTime =
+                ModularAvatarExtensionsIcon.Load($"{FolderPath}/{iconName}.asset")?.iconNameWithLastTime ?? "";
             _shouldGenerateIcon = ShouldGenerateIcon();
 #endif
         }
@@ -114,15 +201,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected bool ShouldGenerateIcon()
         {
 #if UNITY_EDITOR
-            if (objects == null) return false;
+            // The checks below hash every mesh and read the material timestamps, so they have to come last: only the
+            // first generator of a menu item can generate an icon, and nothing outside a scene can.
+            if (objects == null || !IsFirst || !gameObject.IsSceneObject())
+                return false;
+
             var meshDatas = objects.Select(obj => new MeshData(obj)).ToArray();
             var newIconName = GetIconName(meshDatas);
             var newIconNameWithLastTime = GetIconNameWithLastTime(meshDatas);
-            var newIconPath = Path.Combine(FolderPath, newIconName);
-            var asset = ModularAvatarExtensionsIcon.GetOrCreate($"{newIconPath}.asset");
-            return (iconName != newIconName || asset.iconNameWithLastTime != newIconNameWithLastTime ||
-                    meshDatas.Length > 0 && iconTexture == null) &&
-                   gameObject.IsSceneObject() && IsFirst;
+            return (iconName != newIconName || _lastIconNameWithLastTime != newIconNameWithLastTime ||
+                    meshDatas.Length > 0 && iconTexture == null);
 #else
             return false;
 #endif
@@ -137,7 +225,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public async UniTask ForceGenerateIcon()
         {
             if (!IsFirst) return;
-            OnChange();
+            RefreshCache();
             _forceShouldGenerateIcon = true;
             await Check();
         }
@@ -203,7 +291,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected async UniTask GenerateIcon()
         {
 #if UNITY_EDITOR
-            if (!AssetDatabase.IsValidFolder(FolderPath)) Directory.CreateDirectory(FolderPath);
+            EnsureFolder();
             if (objects == null) return;
 
             var progressId = Progress.Start(
@@ -222,7 +310,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                     .ToArray();
                 var newIconName = GetIconName(meshDatas);
                 var newIconNameWithLastTime = GetIconNameWithLastTime(meshDatas);
-                var newIconPath = Path.Combine(FolderPath, newIconName);
+                var newIconPath = $"{FolderPath}/{newIconName}";
                 Progress.Report(progressId, 0, $"Generating: {newIconName}");
                 var bytes = SaveMeshAsPng(meshDatas, shapeKeyValues, scaleWidth, scaleHeight);
                 if (bytes != null) await File.WriteAllBytesAsync($"{newIconPath}.png", bytes);
@@ -237,6 +325,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 iconName = newIconName;
                 asset.iconNameWithLastTime = newIconNameWithLastTime;
                 asset.Save();
+                _lastIconNameWithLastTime = newIconNameWithLastTime;
                 AssetDatabase.ImportAsset($"{newIconPath}.png", ImportAssetOptions.ForceUpdate);
                 iconTexture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{newIconPath}.png");
                 iconImporter = AssetImporter.GetAtPath($"{newIconPath}.png") as TextureImporter;
@@ -363,6 +452,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var trimTex = tex.TrimTransparentGPU();
             var scaleTex = trimTex.ScaleGPU(scaleWidth, scaleHeight);
             var bytes = scaleTex.EncodeToPNG();
+            // The trim and scale helpers may hand back the texture they were given, and Unity treats an already
+            // destroyed texture as null, so the same instance is not destroyed twice.
+            foreach (var texture in new[]
+                     {
+                         scaleTex, trimTex, tex
+                     })
+                if (texture) DestroyImmediate(texture);
             return bytes;
 #else
             return null;
@@ -380,17 +476,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             GetComponents<ModularAvatarExtensionsIconGeneratorBase>().SelectMany(x => x.GetAllShapeKeyDatas());
 
 #if UNITY_EDITOR
-        private CancellationTokenSource? _checkTokenSource;
+        private void OnEnable() => Queue(this);
 
-        private void OnEnable()
-        {
-            _checkTokenSource = new();
-            CheckLoop().Forget();
-        }
+        private void OnDisable() => CheckQueue.Remove(this);
 
-        private void OnDisable() => _checkTokenSource?.Cancel();
-
-        protected override void OnDestroy() => _checkTokenSource?.Cancel();
+        protected override void OnDestroy() => CheckQueue.Remove(this);
 #endif
 
 #if UNITY_EDITOR
@@ -399,7 +489,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var guid = PlayerPrefs.GetString("ModularAvatarExtensionsIconGeneratorPresetGUID", "");
             var preset = AssetDatabase.LoadAssetAtPath<Preset>(AssetDatabase.GUIDToAssetPath(guid));
             if (preset == null) return;
-            if (!AssetDatabase.IsValidFolder(FolderPath)) Directory.CreateDirectory(FolderPath);
+            EnsureFolder();
             var paths = Directory.GetFiles(FolderPath, "*.png");
             var total = paths.Length;
             var cts = CancellationTokenSource.CreateLinkedTokenSource(token);

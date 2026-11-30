@@ -43,10 +43,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     {
                         if (!gameObject)
                         {
-                            // TODO: Localization
-                            LogSimple(
-                                $"GameObject ({fullNameSaver.GetValueOrDefault(components.First(), "Unknown Path")}) is a null in param only object pass!",
-                                severity: ErrorSeverity.NonFatal);
+                            LogNonFatal("error.param_only_object_pass.game_object_is_null",
+                                fullNameSaver.GetValueOrDefault(components.First(), "Unknown Path"));
                             continue;
                         }
 
@@ -56,10 +54,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
                         if (allParams.Length < 1)
                         {
-                            // TODO: Localization
-                            LogSimple(
-                                $"GameObject ({gameObject.FullName()}) has no param datas in param only object pass!",
-                                severity: ErrorSeverity.NonFatal);
+                            LogNonFatal("error.param_only_object_pass.no_param_data", gameObject.FullName());
                             continue;
                         }
 

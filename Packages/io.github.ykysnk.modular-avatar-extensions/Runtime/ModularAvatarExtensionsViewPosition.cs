@@ -20,12 +20,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         {
             if (!gameObject.IsSceneObject() || Utils.IsPlaying) return;
             if (avatarDescriptor == null) return;
+            var viewPosition = avatarDescriptor.transform.TransformPoint(avatarDescriptor.ViewPosition);
             var oldPosition = transform.position;
             var newPosition = oldPosition;
 
-            if (isLock.x) newPosition.x = avatarDescriptor.ViewPosition.x;
-            if (isLock.y) newPosition.y = avatarDescriptor.ViewPosition.y;
-            if (isLock.z) newPosition.z = avatarDescriptor.ViewPosition.z;
+            if (isLock.x) newPosition.x = viewPosition.x;
+            if (isLock.y) newPosition.y = viewPosition.y;
+            if (isLock.z) newPosition.z = viewPosition.z;
 
             if (oldPosition == newPosition) return;
             transform.position = newPosition;

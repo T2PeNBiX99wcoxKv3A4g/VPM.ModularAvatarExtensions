@@ -63,6 +63,11 @@ Assets/PackageMakerWindowData.asset*
 .idea
 .vscode
 
+# Unity generated folders and files
+/UIElementsSchema/
+/UserSettings/
+jp.lilxyzw.editortoolbox.UnitypackageImporter.asset
+
 Assets/*
 UserSettings/*
 !Assets/Test*

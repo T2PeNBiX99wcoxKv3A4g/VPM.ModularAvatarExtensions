@@ -24,6 +24,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 #endif
         }
 
+        /// <summary>Loads the icon data without creating it; null when it does not exist (or outside the editor).</summary>
+        public static ModularAvatarExtensionsIcon? Load(string path)
+        {
+#if UNITY_EDITOR
+            return AssetDatabase.LoadAssetAtPath<ModularAvatarExtensionsIcon>(path);
+#else
+            return null;
+#endif
+        }
+
 #if UNITY_EDITOR
         public void Save() => EditorUtility.SetDirty(this);
 #else

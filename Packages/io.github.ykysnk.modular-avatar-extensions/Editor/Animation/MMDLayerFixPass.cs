@@ -68,9 +68,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
             if (found < 1)
             {
-                // TODO: Localization
                 using (ErrorReport.WithContextObject(layerFix))
-                    LogSimple("MA MMD layer and merge blend tree layer are not found!", severity: ErrorSeverity.NonFatal);
+                    LogNonFatal("error.mmd_layer_fix_pass.layers_not_found");
                 return;
             }
 

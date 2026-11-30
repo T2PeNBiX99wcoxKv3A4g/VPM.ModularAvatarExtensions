@@ -19,8 +19,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     {
                         if (data.GameObject == null)
                         {
-                            // TODO: Localization
-                            LogSimple($"Game Object ({data.Path}) is gone", severity: ErrorSeverity.NonFatal);
+                            LogNonFatal("error.param_only_object_delay_disable_pass.game_object_gone", data.Path);
                             continue;
                         }
 

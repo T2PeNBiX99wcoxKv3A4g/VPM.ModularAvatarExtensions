@@ -18,321 +18,565 @@ MonoBehaviour:
   - key: label.language
     translate: Language
     tooltip: Change your target language in the editor.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.constraint_disabler.constraint
     translate: Constraint
     tooltip: Constraint Component
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.constraint_disabler.is_active
     translate: Is Active
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.constraint_disabler.constraint_error
     translate: The target component is not constraint component
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.constraint_disabler.info
-    translate: "The constraint component will be disabled before the build, and enabled
-      during the build process.\r"
+    translate: "The constraint component will be disabled before the build, and enabled during the build process.\r"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.editor_only.info
-    translate: This object will be marked as Editor-only, and all bone proxies and
-      constraints will be removed. If you want this object to be removed during the
-      build, change its tag to 'EditorOnly'.
+    translate: "This object will be marked as Editor-only, and all bone proxies and constraints will be removed. If you want this object to be removed during the build, change its tag to 'EditorOnly'."
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.new_name.new_name
     translate: New Name
     tooltip: The new name of this object
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.new_name.change_on_inspector
     translate: Change On Inspector
     tooltip: Change name in inspector
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.phys_bone_root_transform_path.ignore_transforms
     translate: Ignore Transforms
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.phys_bone_root_transform_path.colliders
     translate: Colliders
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.root_transform
     translate: Root Transform
-    tooltip: 
+    tooltip: Root Transform
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.contact_receiver.component
     translate: Contact Receiver
-    tooltip: 
+    tooltip: Contact Receiver
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.contact_sender.component
     translate: Contact Sender
-    tooltip: 
+    tooltip: Contact Sender
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.phys_bone_collider.component
     translate: Phys Bone Collider
-    tooltip: 
+    tooltip: Phys Bone Collider
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.phys_bone.component
     translate: Phys Bone
-    tooltip: 
+    tooltip: Phys Bone
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.is_early
+    translate: Is Early
+    tooltip: Apply the change before Modular Avatar runs, in the Generating phase.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.preview
+    translate: Preview
+    tooltip: Apply the change in the editor as well.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.turn_off_in_build.info
     translate: This object will be disabled in the avatar build process.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.turn_on_in_build.info
     translate: This object will be enabled in the avatar build process.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.view_position.info
     translate: Please add an avatar descriptor to the avatar root.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.view_position.info2
     translate: This object will follow the view position.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.view_position.is_lock
     translate: Lock
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.lock_position
     translate: Position
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.lock_rotation
     translate: Rotation
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.lock_scale
     translate: Scale
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.is_lock_position
     translate: Lock Position
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.is_lock_rotation
     translate: Lock Rotation
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.is_lock_scale
     translate: Lock Scale
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.warning
-    translate: '''Transform Lock'' only work inside editor, if you want to bind position
-      to avatar bone, please use ''Bone Proxy''.'
+    translate: "'Transform Lock' only work inside editor, if you want to bind position to avatar bone, please use 'Bone Proxy'."
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.reference
     translate: Target
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.position_offset
     translate: Position Offset
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.rotation_offset
     translate: Rotation Offset
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.is_lock_position
     translate: Lock Position
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.is_lock_rotation
     translate: Lock Rotation
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.warning
-    translate: '''Transform Lock'' only work inside editor, if you want to bind position
-      to avatar bone, please use ''Bone Proxy''.'
+    translate: "'Transform Lock' only work inside editor, if you want to bind position to avatar bone, please use 'Bone Proxy'."
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.activate_button
     translate: Activate
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.zero_button
     translate: Zero
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.activate_button
     translate: Activate
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.zero_button
     translate: Zero
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.is_lock
     translate: Lock
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_lock.is_lock
     translate: Lock
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.world_scale.info
     translate: The scale of this object will match the world scale.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.scale_offset
     translate: Scale Offset
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.is_lock_scale
     translate: Lock Scale
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.world_scale.editor_only
     translate: Editor Only
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root_of_reference.reference
+    translate: Target
+    tooltip: The object whose parent is moved to the avatar root.
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root_of_reference.info
+    translate: Please set the object that should be moved to the avatar root.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root_of_reference.info2
+    translate: "This object will be moved to the avatar root: '{0}'"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.constraint_not_found
     translate: Constraint Not Found
     tooltip: 
-  - key: error.constraint_disabler_pass.constraint_not_found:description
-    translate: Can't find constraint of '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.constraint_disabler_pass.constraint_not_found:description"
+    translate: "Can't find constraint of '{0}'"
     tooltip: 
-  - key: error.constraint_disabler_pass.constraint_not_found:hint
-    translate: Check the constraint path in '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.constraint_disabler_pass.constraint_not_found:hint"
+    translate: "Check the constraint path in '{0}'"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.unknown_constraint_type
     translate: Unknown Constraint Type
     tooltip: 
-  - key: error.constraint_disabler_pass.unknown_constraint_type:description
-    translate: 'The target component is not constraint component: {0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.constraint_disabler_pass.unknown_constraint_type:description"
+    translate: "The target component is not constraint component: {0}"
     tooltip: 
-  - key: error.constraint_disabler_pass.unknown_constraint_type:hint
-    translate: Check the constraint path in '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.constraint_disabler_pass.unknown_constraint_type:hint"
+    translate: "Check the constraint path in '{0}'"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.move_to_root_of_reference_pass.invalid_reference_path
     translate: Invalid Reference Path
     tooltip: 
-  - key: error.move_to_root_of_reference_pass.invalid_reference_path:description
-    translate: Reference path of '{0}' is invalid.
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.move_to_root_of_reference_pass.invalid_reference_path:description"
+    translate: "Reference path of '{0}' is invalid."
     tooltip: 
-  - key: error.move_to_root_of_reference_pass.invalid_reference_path:hint
-    translate: Check the root transform path in '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
+    translate: "Check the root transform path in '{0}'"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.reference_path_not_found
     translate: Reference Path Not Found
     tooltip: 
-  - key: error.reference_path_not_found:description
-    translate: Can't find anything using path '{0}', in '{1}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.reference_path_not_found:description"
+    translate: "Can't find anything using path '{0}', in '{1}'"
     tooltip: 
-  - key: error.reference_path_not_found:hint
-    translate: Check the root transform path in '{1}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.reference_path_not_found:hint"
+    translate: "Check the root transform path in '{1}'"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.new_name_pass.new_name_is_empty
     translate: The new name has not been set.
     tooltip: 
-  - key: error.new_name_pass.new_name_is_empty:description
-    translate: New name can't be null or empty '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.new_name_pass.new_name_is_empty:description"
+    translate: "New name can't be null or empty '{0}'"
     tooltip: 
-  - key: error.new_name_pass.new_name_is_empty:hint
-    translate: Check the new name in '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.new_name_pass.new_name_is_empty:hint"
+    translate: "Check the new name in '{0}'"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.view_position_pass.avatar_descriptor_not_found
     translate: Avatar Descriptor Not Found
     tooltip: 
-  - key: error.view_position_pass.avatar_descriptor_not_found:description
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.view_position_pass.avatar_descriptor_not_found:description"
     translate: Avatar descriptor is not found
     tooltip: 
-  - key: error.view_position_pass.avatar_descriptor_not_found:hint
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.view_position_pass.avatar_descriptor_not_found:hint"
     translate: Please add any avatar descriptor in avatar root
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.world_scale_pass.world_prefab_not_found
     translate: World Prefab Not Found
     tooltip: 
-  - key: error.world_scale_pass.world_prefab_not_found:description
-    translate: '''World.prefab'' is not found!'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.world_scale_pass.world_prefab_not_found:description"
+    translate: "'World.prefab' is not found!"
     tooltip: 
-  - key: error.world_scale_pass.world_prefab_not_found:hint
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.world_scale_pass.world_prefab_not_found:hint"
     translate: This should not happen. Please reinstall the package.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.root_transform_not_found
     translate: Root Transform Not Found
     tooltip: 
-  - key: error.root_transform_path_pass.root_transform_not_found:description
-    translate: Can't find {0} in '{1}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.root_transform_path_pass.root_transform_not_found:description"
+    translate: "Can't find {0} in '{1}'"
     tooltip: 
-  - key: error.root_transform_path_pass.root_transform_not_found:hint
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.root_transform_path_pass.root_transform_not_found:hint"
     translate: Check the {0} path of {1}
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.invalid_reference_path
     translate: Invalid Reference Path
     tooltip: 
-  - key: error.root_transform_path_pass.invalid_reference_path:description
-    translate: Reference path of '{0}' is invalid, will be skip in the build.
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.root_transform_path_pass.invalid_reference_path:description"
+    translate: "Reference path of '{0}' is invalid, will be skip in the build."
     tooltip: 
-  - key: error.root_transform_path_pass.invalid_reference_path:hint
-    translate: Check the root transform path in '{0}'
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.root_transform_path_pass.invalid_reference_path:hint"
+    translate: "Check the root transform path in '{0}'"
     tooltip: 
-  - key: info.test_pass.test
-    translate: Test Log
-    tooltip: 
-  - key: info.test_pass.test:description
-    translate: This is test log, {0}
-    tooltip: 
-  - key: info.test_pass.test:hint
-    translate: This just a test log, doing nothing {0}
-    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.d4rk_avatar_optimizer_exclude.info
     translate: This object will be excluded from d4rk Avatar Optimizer.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.bone_proxy_found
-    translate: "Bone Proxy component detected. The target will follow the Bone Proxy\u2019s
-      target."
+    translate: "Bone Proxy component detected. The target will follow the Bone Proxy\u2019s target."
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.position_decimals
     translate: "Position Decimal Places\r"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.rotation_decimals
     translate: Rotation Decimal Places
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.scale_decimals
     translate: Scale Decimal Places
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.icon_texture
     translate: Icon
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.preset
     translate: Preset
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.generate_icon
     translate: Generate icon
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.scale_width
     translate: Width
     tooltip: The result width after scale
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.scale_height
     translate: Height
     tooltip: The result height after scale
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.object_toggle_not_found
-    translate: The "MA Object Toggle" is not found!
+    translate: "The \"MA Object Toggle\" is not found!"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.menu_item_not_found
-    translate: The "MA Menu Item" is not found!
+    translate: "The \"MA Menu Item\" is not found!"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.avatar_object_references
     translate: Object References
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator_target.icon_generator
     translate: Icon Generator
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.param_data.param_value
     translate: Target Value
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.param_only_object.reverse
     translate: Inverse condition
     tooltip: 
-  - key: label.param_only_object.high_priority
-    translate: High Priority
-    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.material_change_data.material
     translate: Set material to
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.material_change_data.material_index_item
-    translate: 'Element {0}: {1}'
+    translate: "Element {0}: {1}"
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.material_change_data.material_selected_value
     translate: Element {0}
     tooltip: 
-  - key: label.icon_generator_base_report_window.report
-    translate: Icon used path report
-    tooltip: 
-  - key: label.icon_generator_base_report_window.icon_name
-    translate: Icon Name
-    tooltip: 
-  - key: label.icon_generator_base_report_window.full_name
-    translate: Full Name
-    tooltip: 
-  - key: label.icon_generator_base_report_window.full_path
-    translate: Asset Path
-    tooltip: 
-  - key: label.object_reference_data.shape_key_values
-    translate: Shape Keys
-    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator_of_reference.add_reference_extra_data
     translate: Add Reference Extra Data...
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.shape_key_value_reference.reference
     translate: Reference
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.move_to_root.new_path
     translate: Path change to
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon_generator.non_first
     translate: This component is not the first component, icon generation is disabled.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.component_not_found
     translate: The required component is not found!
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.icon.help
     translate: This file is used to store the icon hash values.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.only_ui_toolkit
     translate: Unable to display override info in IMGUI.
     tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.layers_not_found
+    translate: MMD Layers Not Found
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.mmd_layer_fix_pass.layers_not_found:description"
+    translate: The Modular Avatar MMD control layer and the merge blend tree layer are not found.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.mmd_layer_fix_pass.layers_not_found:hint"
+    translate: "Make sure Modular Avatar's MMD support is set up on this avatar."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.game_object_is_null
+    translate: Game Object Is Missing
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.param_only_object_pass.game_object_is_null:description"
+    translate: Game object ({0}) is null in the param-only object pass.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.param_only_object_pass.game_object_is_null:hint"
+    translate: Check the param-only object components on this avatar.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.no_param_data
+    translate: No Parameters
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.param_only_object_pass.no_param_data:description"
+    translate: Game object ({0}) has no parameter data.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.param_only_object_pass.no_param_data:hint"
+    translate: Add at least one parameter to the param-only object component.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_delay_disable_pass.game_object_gone
+    translate: Game Object Is Gone
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.param_only_object_delay_disable_pass.game_object_gone:description"
+    translate: Game object ({0}) no longer exists, so its active state cannot be restored.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: "error.param_only_object_delay_disable_pass.game_object_gone:hint"
+    translate: Check whether another build step removed this object.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip

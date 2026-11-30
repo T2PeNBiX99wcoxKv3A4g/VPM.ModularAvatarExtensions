@@ -23,13 +23,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             GlobalLocalization.OnLocalizationReload += OnLocalizationReload;
         }
 
-        public static Localizer? L { get; private set; }
+        public static Localizer L { get; private set; } = CreateLocalizer();
 
-        private static void OnLocalizationReload()
-        {
-            L = new(SupportedLanguages[0],
-                () => SupportedLanguages.Select(lang => (lang, LanguageLookup(lang))).ToList());
-        }
+        private static void OnLocalizationReload() => L = CreateLocalizer();
+
+        private static Localizer CreateLocalizer() => new(SupportedLanguages[0],
+            () => SupportedLanguages.Select(lang => (lang, LanguageLookup(lang))).ToList());
 
         private static Func<string, string> LanguageLookup(string lang)
         {
