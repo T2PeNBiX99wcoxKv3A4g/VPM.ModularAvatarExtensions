@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en-US\n"
+
+msgid "label.language"
+msgstr "Language"
+
+msgid "label.language:tooltip"
+msgstr "Change your target language in the editor."
+
+msgid "label.constraint_disabler.constraint"
+msgstr "Constraint"
+
+msgid "label.constraint_disabler.constraint:tooltip"
+msgstr "Constraint Component"
+
+msgid "label.constraint_disabler.is_active"
+msgstr "Is Active"
+
+msgid "label.constraint_disabler.constraint_error"
+msgstr "The target component is not a constraint component"
+
+msgid "label.constraint_disabler.info"
+msgstr "The constraint will be disabled before the build and enabled again during it."
+
+msgid "label.editor_only.info"
+msgstr "This object will be marked as Editor-only, and all bone proxies and constraints will be removed. If you want this object to be removed during the build, change its tag to 'EditorOnly'."
+
+msgid "label.new_name.new_name"
+msgstr "New Name"
+
+msgid "label.new_name.new_name:tooltip"
+msgstr "The new name of this object"
+
+msgid "label.new_name.change_on_inspector"
+msgstr "Change in Inspector"
+
+msgid "label.new_name.change_on_inspector:tooltip"
+msgstr "Change name in inspector"
+
+msgid "label.phys_bone_root_transform_path.ignore_transforms"
+msgstr "Ignored Transforms"
+
+msgid "label.phys_bone_root_transform_path.colliders"
+msgstr "Colliders"
+
+msgid "label.root_transform_path_base.root_transform"
+msgstr "Root Transform"
+
+msgid "label.root_transform_path_base.root_transform:tooltip"
+msgstr "Root Transform"
+
+msgid "label.root_transform_path_base.contact_receiver.component"
+msgstr "Contact Receiver"
+
+msgid "label.root_transform_path_base.contact_receiver.component:tooltip"
+msgstr "Contact Receiver"
+
+msgid "label.root_transform_path_base.contact_sender.component"
+msgstr "Contact Sender"
+
+msgid "label.root_transform_path_base.contact_sender.component:tooltip"
+msgstr "Contact Sender"
+
+msgid "label.root_transform_path_base.phys_bone_collider.component"
+msgstr "Phys Bone Collider"
+
+msgid "label.root_transform_path_base.phys_bone_collider.component:tooltip"
+msgstr "Phys Bone Collider"
+
+msgid "label.root_transform_path_base.phys_bone.component"
+msgstr "Phys Bone"
+
+msgid "label.root_transform_path_base.phys_bone.component:tooltip"
+msgstr "Phys Bone"
+
+msgid "label.is_early"
+msgstr "Is Early"
+
+msgid "label.is_early:tooltip"
+msgstr "Apply the change before Modular Avatar runs, in the Generating phase."
+
+msgid "label.preview"
+msgstr "Preview"
+
+msgid "label.preview:tooltip"
+msgstr "Apply the change in the editor as well."
+
+msgid "label.turn_off_in_build.info"
+msgstr "This object will be disabled in the avatar build process."
+
+msgid "label.turn_on_in_build.info"
+msgstr "This object will be enabled in the avatar build process."
+
+msgid "label.view_position.info"
+msgstr "Add an avatar descriptor to the avatar root."
+
+msgid "label.view_position.info2"
+msgstr "This object will follow the view position."
+
+msgid "label.view_position.is_lock"
+msgstr "Lock"
+
+msgid "label.transform_lock.lock_position"
+msgstr "Position"
+
+msgid "label.transform_lock.lock_rotation"
+msgstr "Rotation"
+
+msgid "label.transform_lock.lock_scale"
+msgstr "Scale"
+
+msgid "label.transform_lock.is_lock_position"
+msgstr "Lock Position"
+
+msgid "label.transform_lock.is_lock_rotation"
+msgstr "Lock Rotation"
+
+msgid "label.transform_lock.is_lock_scale"
+msgstr "Lock Scale"
+
+msgid "label.transform_lock.warning"
+msgstr "'Transform Lock' only works in the editor. To bind a position to an avatar bone, use 'Bone Proxy' instead."
+
+msgid "label.transform_follower.reference"
+msgstr "Target"
+
+msgid "label.transform_follower.position_offset"
+msgstr "Position Offset"
+
+msgid "label.transform_follower.rotation_offset"
+msgstr "Rotation Offset"
+
+msgid "label.transform_follower.is_lock_position"
+msgstr "Lock Position"
+
+msgid "label.transform_follower.is_lock_rotation"
+msgstr "Lock Rotation"
+
+msgid "label.transform_follower.warning"
+msgstr "'Transform Follower' only works in the editor. To bind a position to an avatar bone, use 'Bone Proxy' instead."
+
+msgid "label.transform_follower.activate_button"
+msgstr "Activate"
+
+msgid "label.transform_follower.zero_button"
+msgstr "Zero"
+
+msgid "label.transform_lock.activate_button"
+msgstr "Activate"
+
+msgid "label.transform_lock.zero_button"
+msgstr "Zero"
+
+msgid "label.transform_follower.is_lock"
+msgstr "Lock"
+
+msgid "label.transform_lock.is_lock"
+msgstr "Lock"
+
+msgid "label.world_scale.info"
+msgstr "The scale of this object follows the world scale."
+
+msgid "label.transform_follower.scale_offset"
+msgstr "Scale Offset"
+
+msgid "label.transform_follower.is_lock_scale"
+msgstr "Lock Scale"
+
+msgid "label.world_scale.editor_only"
+msgstr "Editor Only"
+
+msgid "label.move_to_root_of_reference.reference"
+msgstr "Target"
+
+msgid "label.move_to_root_of_reference.reference:tooltip"
+msgstr "The object whose parent is moved to the avatar root."
+
+msgid "label.move_to_root_of_reference.info"
+msgstr "Choose the object that should be moved to the avatar root."
+
+msgid "label.move_to_root_of_reference.info2"
+msgstr "This object will be moved to the avatar root: '{0}'"
+
+msgid "error.constraint_disabler_pass.constraint_not_found"
+msgstr "Constraint Not Found"
+
+msgid "error.constraint_disabler_pass.constraint_not_found:description"
+msgstr "Can't find the constraint on '{0}'."
+
+msgid "error.constraint_disabler_pass.constraint_not_found:hint"
+msgstr "Check the constraint component on '{0}'."
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type"
+msgstr "Unknown Constraint Type"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type:description"
+msgstr "The target component is not a constraint component: {0}"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type:hint"
+msgstr "Check the constraint component on '{0}'."
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path"
+msgstr "Invalid Reference Path"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path:description"
+msgstr "Reference path of '{0}' is invalid."
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
+msgstr "Check the root transform path of '{0}'."
+
+msgid "error.reference_path_not_found"
+msgstr "Reference Path Not Found"
+
+msgid "error.reference_path_not_found:description"
+msgstr "Can't find anything at path '{0}' under '{1}'."
+
+msgid "error.reference_path_not_found:hint"
+msgstr "Check the root transform path of '{1}'."
+
+msgid "error.new_name_pass.new_name_is_empty"
+msgstr "The new name has not been set."
+
+msgid "error.new_name_pass.new_name_is_empty:description"
+msgstr "The new name of '{0}' is empty."
+
+msgid "error.new_name_pass.new_name_is_empty:hint"
+msgstr "Set a new name on '{0}'."
+
+msgid "error.view_position_pass.avatar_descriptor_not_found"
+msgstr "Avatar Descriptor Not Found"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found:description"
+msgstr "No avatar descriptor was found."
+
+msgid "error.view_position_pass.avatar_descriptor_not_found:hint"
+msgstr "Add an avatar descriptor to the avatar root."
+
+msgid "error.world_scale_pass.world_prefab_not_found"
+msgstr "World Prefab Not Found"
+
+msgid "error.world_scale_pass.world_prefab_not_found:description"
+msgstr "'World.prefab' was not found."
+
+msgid "error.world_scale_pass.world_prefab_not_found:hint"
+msgstr "This should not happen. Reinstall the package."
+
+msgid "error.root_transform_path_pass.root_transform_not_found"
+msgstr "Root Transform Not Found"
+
+msgid "error.root_transform_path_pass.root_transform_not_found:description"
+msgstr "Can't find {0} in '{1}'"
+
+msgid "error.root_transform_path_pass.root_transform_not_found:hint"
+msgstr "Check the {0} path of '{1}'."
+
+msgid "error.root_transform_path_pass.invalid_reference_path"
+msgstr "Invalid Reference Path"
+
+msgid "error.root_transform_path_pass.invalid_reference_path:description"
+msgstr "Reference path of '{0}' is invalid and will be skipped in the build."
+
+msgid "error.root_transform_path_pass.invalid_reference_path:hint"
+msgstr "Check the root transform path of '{0}'."
+
+msgid "label.d4rk_avatar_optimizer_exclude.info"
+msgstr "This object will be excluded from d4rk Avatar Optimizer."
+
+msgid "label.transform_follower.bone_proxy_found"
+msgstr "Bone Proxy component detected. The target will follow the Bone Proxy’s target."
+
+msgid "label.transform_follower.position_decimals"
+msgstr "Position Decimal Places"
+
+msgid "label.transform_follower.rotation_decimals"
+msgstr "Rotation Decimal Places"
+
+msgid "label.transform_follower.scale_decimals"
+msgstr "Scale Decimal Places"
+
+msgid "label.icon_generator.icon_texture"
+msgstr "Icon"
+
+msgid "label.icon_generator.preset"
+msgstr "Preset"
+
+msgid "label.icon_generator.generate_icon"
+msgstr "Generate Icon"
+
+msgid "label.icon_generator.scale_width"
+msgstr "Width"
+
+msgid "label.icon_generator.scale_width:tooltip"
+msgstr "Width of the generated icon after scaling."
+
+msgid "label.icon_generator.scale_height"
+msgstr "Height"
+
+msgid "label.icon_generator.scale_height:tooltip"
+msgstr "Height of the generated icon after scaling."
+
+msgid "label.icon_generator.object_toggle_not_found"
+msgstr "The \"MA Object Toggle\" component was not found."
+
+msgid "label.icon_generator.menu_item_not_found"
+msgstr "The \"MA Menu Item\" component was not found."
+
+msgid "label.icon_generator.avatar_object_references"
+msgstr "Object References"
+
+msgid "label.icon_generator_target.icon_generator"
+msgstr "Icon Generator"
+
+msgid "label.param_data.param_value"
+msgstr "Target Value"
+
+msgid "label.param_only_object.reverse"
+msgstr "Invert Condition"
+
+msgid "label.material_change_data.material"
+msgstr "Set Material To"
+
+msgid "label.material_change_data.material_index_item"
+msgstr "Element {0}: {1}"
+
+msgid "label.material_change_data.material_selected_value"
+msgstr "Element {0}"
+
+msgid "label.icon_generator_of_reference.add_reference_extra_data"
+msgstr "Add Reference Extra Data..."
+
+msgid "label.shape_key_value_reference.reference"
+msgstr "Reference"
+
+msgid "label.move_to_root.new_path"
+msgstr "New Path"
+
+msgid "label.icon_generator.non_first"
+msgstr "This component is not the first component, icon generation is disabled."
+
+msgid "label.root_transform_path_base.component_not_found"
+msgstr "The required component was not found."
+
+msgid "label.icon.help"
+msgstr "This file stores the icon hash values."
+
+msgid "label.only_ui_toolkit"
+msgstr "Unable to display override info in IMGUI."
+
+msgid "error.mmd_layer_fix_pass.layers_not_found"
+msgstr "MMD Layers Not Found"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found:description"
+msgstr "The Modular Avatar MMD control layer and the merge blend tree layer are not found."
+
+msgid "error.mmd_layer_fix_pass.layers_not_found:hint"
+msgstr "Make sure Modular Avatar's MMD support is set up on this avatar."
+
+msgid "error.param_only_object_pass.game_object_is_null"
+msgstr "Game Object Is Missing"
+
+msgid "error.param_only_object_pass.game_object_is_null:description"
+msgstr "Game object ({0}) is null in the param-only object pass."
+
+msgid "error.param_only_object_pass.game_object_is_null:hint"
+msgstr "Check the param-only object components on this avatar."
+
+msgid "error.param_only_object_pass.no_param_data"
+msgstr "No Parameters"
+
+msgid "error.param_only_object_pass.no_param_data:description"
+msgstr "Game object ({0}) has no parameter data."
+
+msgid "error.param_only_object_pass.no_param_data:hint"
+msgstr "Add at least one parameter to the param-only object component."
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone"
+msgstr "Game Object Is Gone"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone:description"
+msgstr "Game object ({0}) no longer exists, so its active state cannot be restored."
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone:hint"
+msgstr "Check whether another build step removed this object."
+

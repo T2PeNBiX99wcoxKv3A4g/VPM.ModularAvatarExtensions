@@ -31,17 +31,20 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.constraint_disabler.constraint_error
-    translate: The target component is not constraint component
+    translate: The target component is not a constraint component
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.constraint_disabler.info
-    translate: "The constraint component will be disabled before the build, and enabled during the build process.\r"
+    translate: The constraint will be disabled before the build and enabled again
+      during it.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.editor_only.info
-    translate: "This object will be marked as Editor-only, and all bone proxies and constraints will be removed. If you want this object to be removed during the build, change its tag to 'EditorOnly'."
+    translate: This object will be marked as Editor-only, and all bone proxies and
+      constraints will be removed. If you want this object to be removed during the
+      build, change its tag to 'EditorOnly'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -51,12 +54,12 @@ MonoBehaviour:
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.new_name.change_on_inspector
-    translate: Change On Inspector
+    translate: Change in Inspector
     tooltip: Change name in inspector
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.phys_bone_root_transform_path.ignore_transforms
-    translate: Ignore Transforms
+    translate: Ignored Transforms
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -111,7 +114,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.view_position.info
-    translate: Please add an avatar descriptor to the avatar root.
+    translate: Add an avatar descriptor to the avatar root.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -156,7 +159,8 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.transform_lock.warning
-    translate: "'Transform Lock' only work inside editor, if you want to bind position to avatar bone, please use 'Bone Proxy'."
+    translate: '''Transform Lock'' only works in the editor. To bind a position to
+      an avatar bone, use ''Bone Proxy'' instead.'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -186,7 +190,8 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.transform_follower.warning
-    translate: "'Transform Lock' only work inside editor, if you want to bind position to avatar bone, please use 'Bone Proxy'."
+    translate: '''Transform Follower'' only works in the editor. To bind a position
+      to an avatar bone, use ''Bone Proxy'' instead.'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -221,7 +226,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.world_scale.info
-    translate: The scale of this object will match the world scale.
+    translate: The scale of this object follows the world scale.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -246,12 +251,12 @@ MonoBehaviour:
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.move_to_root_of_reference.info
-    translate: Please set the object that should be moved to the avatar root.
+    translate: Choose the object that should be moved to the avatar root.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.move_to_root_of_reference.info2
-    translate: "This object will be moved to the avatar root: '{0}'"
+    translate: 'This object will be moved to the avatar root: ''{0}'''
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -260,13 +265,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.constraint_disabler_pass.constraint_not_found:description"
-    translate: "Can't find constraint of '{0}'"
+  - key: error.constraint_disabler_pass.constraint_not_found:description
+    translate: Can't find the constraint on '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.constraint_disabler_pass.constraint_not_found:hint"
-    translate: "Check the constraint path in '{0}'"
+  - key: error.constraint_disabler_pass.constraint_not_found:hint
+    translate: Check the constraint component on '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -275,13 +280,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.constraint_disabler_pass.unknown_constraint_type:description"
-    translate: "The target component is not constraint component: {0}"
+  - key: error.constraint_disabler_pass.unknown_constraint_type:description
+    translate: 'The target component is not a constraint component: {0}'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.constraint_disabler_pass.unknown_constraint_type:hint"
-    translate: "Check the constraint path in '{0}'"
+  - key: error.constraint_disabler_pass.unknown_constraint_type:hint
+    translate: Check the constraint component on '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -290,13 +295,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.move_to_root_of_reference_pass.invalid_reference_path:description"
-    translate: "Reference path of '{0}' is invalid."
+  - key: error.move_to_root_of_reference_pass.invalid_reference_path:description
+    translate: Reference path of '{0}' is invalid.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
-    translate: "Check the root transform path in '{0}'"
+  - key: error.move_to_root_of_reference_pass.invalid_reference_path:hint
+    translate: Check the root transform path of '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -305,13 +310,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.reference_path_not_found:description"
-    translate: "Can't find anything using path '{0}', in '{1}'"
+  - key: error.reference_path_not_found:description
+    translate: Can't find anything at path '{0}' under '{1}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.reference_path_not_found:hint"
-    translate: "Check the root transform path in '{1}'"
+  - key: error.reference_path_not_found:hint
+    translate: Check the root transform path of '{1}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -320,13 +325,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.new_name_pass.new_name_is_empty:description"
-    translate: "New name can't be null or empty '{0}'"
+  - key: error.new_name_pass.new_name_is_empty:description
+    translate: The new name of '{0}' is empty.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.new_name_pass.new_name_is_empty:hint"
-    translate: "Check the new name in '{0}'"
+  - key: error.new_name_pass.new_name_is_empty:hint
+    translate: Set a new name on '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -335,13 +340,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.view_position_pass.avatar_descriptor_not_found:description"
-    translate: Avatar descriptor is not found
+  - key: error.view_position_pass.avatar_descriptor_not_found:description
+    translate: No avatar descriptor was found.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.view_position_pass.avatar_descriptor_not_found:hint"
-    translate: Please add any avatar descriptor in avatar root
+  - key: error.view_position_pass.avatar_descriptor_not_found:hint
+    translate: Add an avatar descriptor to the avatar root.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -350,13 +355,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.world_scale_pass.world_prefab_not_found:description"
-    translate: "'World.prefab' is not found!"
+  - key: error.world_scale_pass.world_prefab_not_found:description
+    translate: '''World.prefab'' was not found.'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.world_scale_pass.world_prefab_not_found:hint"
-    translate: This should not happen. Please reinstall the package.
+  - key: error.world_scale_pass.world_prefab_not_found:hint
+    translate: This should not happen. Reinstall the package.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -365,13 +370,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.root_transform_path_pass.root_transform_not_found:description"
-    translate: "Can't find {0} in '{1}'"
+  - key: error.root_transform_path_pass.root_transform_not_found:description
+    translate: Can't find {0} in '{1}'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.root_transform_path_pass.root_transform_not_found:hint"
-    translate: Check the {0} path of {1}
+  - key: error.root_transform_path_pass.root_transform_not_found:hint
+    translate: Check the {0} path of '{1}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -380,13 +385,13 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.root_transform_path_pass.invalid_reference_path:description"
-    translate: "Reference path of '{0}' is invalid, will be skip in the build."
+  - key: error.root_transform_path_pass.invalid_reference_path:description
+    translate: Reference path of '{0}' is invalid and will be skipped in the build.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.root_transform_path_pass.invalid_reference_path:hint"
-    translate: "Check the root transform path in '{0}'"
+  - key: error.root_transform_path_pass.invalid_reference_path:hint
+    translate: Check the root transform path of '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -396,12 +401,13 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.transform_follower.bone_proxy_found
-    translate: "Bone Proxy component detected. The target will follow the Bone Proxy\u2019s target."
+    translate: "Bone Proxy component detected. The target will follow the Bone Proxy\u2019s
+      target."
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.transform_follower.position_decimals
-    translate: "Position Decimal Places\r"
+    translate: Position Decimal Places
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -426,27 +432,27 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.icon_generator.generate_icon
-    translate: Generate icon
+    translate: Generate Icon
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.icon_generator.scale_width
     translate: Width
-    tooltip: The result width after scale
+    tooltip: Width of the generated icon after scaling.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.icon_generator.scale_height
     translate: Height
-    tooltip: The result height after scale
+    tooltip: Height of the generated icon after scaling.
     useTooltip: 1
     tooltipSuffix: :tooltip
   - key: label.icon_generator.object_toggle_not_found
-    translate: "The \"MA Object Toggle\" is not found!"
+    translate: The "MA Object Toggle" component was not found.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.icon_generator.menu_item_not_found
-    translate: "The \"MA Menu Item\" is not found!"
+    translate: The "MA Menu Item" component was not found.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -466,17 +472,17 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.param_only_object.reverse
-    translate: Inverse condition
+    translate: Invert Condition
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.material_change_data.material
-    translate: Set material to
+    translate: Set Material To
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.material_change_data.material_index_item
-    translate: "Element {0}: {1}"
+    translate: 'Element {0}: {1}'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -496,7 +502,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.move_to_root.new_path
-    translate: Path change to
+    translate: New Path
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -506,12 +512,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.root_transform_path_base.component_not_found
-    translate: The required component is not found!
+    translate: The required component was not found.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.icon.help
-    translate: This file is used to store the icon hash values.
+    translate: This file stores the icon hash values.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -525,13 +531,14 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.mmd_layer_fix_pass.layers_not_found:description"
-    translate: The Modular Avatar MMD control layer and the merge blend tree layer are not found.
+  - key: error.mmd_layer_fix_pass.layers_not_found:description
+    translate: The Modular Avatar MMD control layer and the merge blend tree layer
+      are not found.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.mmd_layer_fix_pass.layers_not_found:hint"
-    translate: "Make sure Modular Avatar's MMD support is set up on this avatar."
+  - key: error.mmd_layer_fix_pass.layers_not_found:hint
+    translate: Make sure Modular Avatar's MMD support is set up on this avatar.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -540,12 +547,12 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.param_only_object_pass.game_object_is_null:description"
+  - key: error.param_only_object_pass.game_object_is_null:description
     translate: Game object ({0}) is null in the param-only object pass.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.param_only_object_pass.game_object_is_null:hint"
+  - key: error.param_only_object_pass.game_object_is_null:hint
     translate: Check the param-only object components on this avatar.
     tooltip: 
     useTooltip: 0
@@ -555,12 +562,12 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.param_only_object_pass.no_param_data:description"
+  - key: error.param_only_object_pass.no_param_data:description
     translate: Game object ({0}) has no parameter data.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.param_only_object_pass.no_param_data:hint"
+  - key: error.param_only_object_pass.no_param_data:hint
     translate: Add at least one parameter to the param-only object component.
     tooltip: 
     useTooltip: 0
@@ -570,13 +577,16 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.param_only_object_delay_disable_pass.game_object_gone:description"
-    translate: Game object ({0}) no longer exists, so its active state cannot be restored.
+  - key: error.param_only_object_delay_disable_pass.game_object_gone:description
+    translate: Game object ({0}) no longer exists, so its active state cannot be
+      restored.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: "error.param_only_object_delay_disable_pass.game_object_gone:hint"
+  - key: error.param_only_object_delay_disable_pass.game_object_gone:hint
     translate: Check whether another build step removed this object.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
+  poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

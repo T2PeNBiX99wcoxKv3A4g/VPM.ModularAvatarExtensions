@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja-JP\n"
+
+msgid "label.language"
+msgstr "言語"
+
+msgid "label.language:tooltip"
+msgstr "エディターでターゲット言語を変更します。"
+
+msgid "label.constraint_disabler.constraint"
+msgstr "コンストレイント"
+
+msgid "label.constraint_disabler.constraint:tooltip"
+msgstr "制約コンポーネント"
+
+msgid "label.constraint_disabler.is_active"
+msgstr "アクティブ"
+
+msgid "label.constraint_disabler.constraint_error"
+msgstr "対象のコンポーネントはコンストレイントではありません。"
+
+msgid "label.constraint_disabler.info"
+msgstr "コンストレイントはビルド前に無効化され、ビルド中に再度有効化されます。"
+
+msgid "label.editor_only.info"
+msgstr "このオブジェクトはエディター専用として扱われ、すべての MA Bone Proxy とコンストレイントが削除されます。ビルド時にこのオブジェクトも削除したい場合は、タグを「EditorOnly」に変更してください。"
+
+msgid "label.new_name.new_name"
+msgstr "新しい名前"
+
+msgid "label.new_name.new_name:tooltip"
+msgstr "このオブジェクトの新しい名前"
+
+msgid "label.new_name.change_on_inspector"
+msgstr "インスペクターで変更"
+
+msgid "label.new_name.change_on_inspector:tooltip"
+msgstr "インスペクタで名前を変更する"
+
+msgid "label.phys_bone_root_transform_path.ignore_transforms"
+msgstr "無視する Transform"
+
+msgid "label.phys_bone_root_transform_path.colliders"
+msgstr "コライダー"
+
+msgid "label.root_transform_path_base.root_transform"
+msgstr "ルート・トランスフォーム"
+
+msgid "label.root_transform_path_base.root_transform:tooltip"
+msgstr "Root Transform (ルート・トランスフォーム)"
+
+msgid "label.root_transform_path_base.contact_receiver.component"
+msgstr "コンタクト・レシーバー"
+
+msgid "label.root_transform_path_base.contact_receiver.component:tooltip"
+msgstr "Contact Receiver (コンタクト・レシーバー)"
+
+msgid "label.root_transform_path_base.contact_sender.component"
+msgstr "コンタクト・センダー"
+
+msgid "label.root_transform_path_base.contact_sender.component:tooltip"
+msgstr "Contact Sender (コンタクト・センダー)"
+
+msgid "label.root_transform_path_base.phys_bone_collider.component"
+msgstr "フィズボーン・コライダー"
+
+msgid "label.root_transform_path_base.phys_bone_collider.component:tooltip"
+msgstr "Phys Bone Collider (フィズボーン・コライダー)"
+
+msgid "label.root_transform_path_base.phys_bone.component"
+msgstr "フィズボーン"
+
+msgid "label.root_transform_path_base.phys_bone.component:tooltip"
+msgstr "Phys Bone (フィズボーン)"
+
+msgid "label.is_early"
+msgstr "早期実行"
+
+msgid "label.is_early:tooltip"
+msgstr "Modular Avatar の処理より前に、Generating フェーズで適用します。"
+
+msgid "label.preview"
+msgstr "プレビュー"
+
+msgid "label.preview:tooltip"
+msgstr "エディター上でも変更を反映します。"
+
+msgid "label.turn_off_in_build.info"
+msgstr "このオブジェクトはアバターのビルド時に無効化されます。"
+
+msgid "label.turn_on_in_build.info"
+msgstr "このオブジェクトはアバターのビルド時に有効化されます。"
+
+msgid "label.view_position.info"
+msgstr "アバタールートにアバター・ディスクリプターを追加してください。"
+
+msgid "label.view_position.info2"
+msgstr "このオブジェクトは視点位置に追従します。"
+
+msgid "label.view_position.is_lock"
+msgstr "ロック"
+
+msgid "label.transform_lock.lock_position"
+msgstr "位置"
+
+msgid "label.transform_lock.lock_rotation"
+msgstr "回転"
+
+msgid "label.transform_lock.lock_scale"
+msgstr "スケール"
+
+msgid "label.transform_lock.is_lock_position"
+msgstr "位置ロック"
+
+msgid "label.transform_lock.is_lock_rotation"
+msgstr "回転ロック"
+
+msgid "label.transform_lock.is_lock_scale"
+msgstr "スケールロック"
+
+msgid "label.transform_lock.warning"
+msgstr "「Transform Lock」はエディター内でのみ機能します。位置をアバターボーンにバインドする場合は「MA Bone Proxy」を使用してください。"
+
+msgid "label.transform_follower.reference"
+msgstr "ターゲット"
+
+msgid "label.transform_follower.position_offset"
+msgstr "位置オフセット"
+
+msgid "label.transform_follower.rotation_offset"
+msgstr "回転オフセット"
+
+msgid "label.transform_follower.is_lock_position"
+msgstr "位置ロック"
+
+msgid "label.transform_follower.is_lock_rotation"
+msgstr "回転ロック"
+
+msgid "label.transform_follower.warning"
+msgstr "「Transform Follower」はエディター内でのみ機能します。位置をアバターボーンにバインドする場合は「MA Bone Proxy」を使用してください。"
+
+msgid "label.transform_follower.activate_button"
+msgstr "有効化"
+
+msgid "label.transform_follower.zero_button"
+msgstr "ゼロ"
+
+msgid "label.transform_lock.activate_button"
+msgstr "有効化"
+
+msgid "label.transform_lock.zero_button"
+msgstr "ゼロ"
+
+msgid "label.transform_follower.is_lock"
+msgstr "ロック"
+
+msgid "label.transform_lock.is_lock"
+msgstr "ロック"
+
+msgid "label.world_scale.info"
+msgstr "このオブジェクトのスケールはワールドのスケールに合わせます。"
+
+msgid "label.transform_follower.scale_offset"
+msgstr "スケールオフセット"
+
+msgid "label.transform_follower.is_lock_scale"
+msgstr "スケールロック"
+
+msgid "label.world_scale.editor_only"
+msgstr "エディター専用"
+
+msgid "label.move_to_root_of_reference.reference"
+msgstr "対象"
+
+msgid "label.move_to_root_of_reference.reference:tooltip"
+msgstr "親をアバタールートへ移動する対象オブジェクト。"
+
+msgid "label.move_to_root_of_reference.info"
+msgstr "アバタールートへ移動するオブジェクトを選択してください。"
+
+msgid "label.move_to_root_of_reference.info2"
+msgstr "このオブジェクトはアバタールートへ移動されます: '{0}'"
+
+msgid "error.constraint_disabler_pass.constraint_not_found"
+msgstr "コンストレイントが見つかりません"
+
+msgid "error.constraint_disabler_pass.constraint_not_found:description"
+msgstr "『{0}』のコンストレイントが見つかりません。"
+
+msgid "error.constraint_disabler_pass.constraint_not_found:hint"
+msgstr "『{0}』のコンストレイントを確認してください。"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type"
+msgstr "不明なコンストレイント"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type:description"
+msgstr "対象のコンポーネントはコンストレイントではありません: {0}"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type:hint"
+msgstr "『{0}』のコンストレイントを確認してください。"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path"
+msgstr "無効な参照パス"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path:description"
+msgstr "『{0}』 の参照パスが無効です。"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
+msgstr "『{0}』のルートトランスフォームのパスを確認してください。"
+
+msgid "error.reference_path_not_found"
+msgstr "参照パスが見つかりません"
+
+msgid "error.reference_path_not_found:description"
+msgstr "『{1}』内でパス『{0}』に一致するものが見つかりません。"
+
+msgid "error.reference_path_not_found:hint"
+msgstr "『{1}』のルートトランスフォームのパスを確認してください。"
+
+msgid "error.new_name_pass.new_name_is_empty"
+msgstr "新しい名前が設定されていません。"
+
+msgid "error.new_name_pass.new_name_is_empty:description"
+msgstr "『{0}』の新しい名前が空です。"
+
+msgid "error.new_name_pass.new_name_is_empty:hint"
+msgstr "『{0}』の新しい名前を設定してください。"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found"
+msgstr "アバター・ディスクリプターが見つかりません"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found:description"
+msgstr "アバター・ディスクリプターが見つかりません。"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found:hint"
+msgstr "アバタールートにアバター・ディスクリプターを追加してください。"
+
+msgid "error.world_scale_pass.world_prefab_not_found"
+msgstr "World Prefab が見つかりません"
+
+msgid "error.world_scale_pass.world_prefab_not_found:description"
+msgstr "『World.prefab』が見つかりませんでした。"
+
+msgid "error.world_scale_pass.world_prefab_not_found:hint"
+msgstr "想定外のエラーです。パッケージを再インストールしてください。"
+
+msgid "error.root_transform_path_pass.root_transform_not_found"
+msgstr "ルートトランスフォームが見つかりません"
+
+msgid "error.root_transform_path_pass.root_transform_not_found:description"
+msgstr "『{1}』内で {0} が見つかりません"
+
+msgid "error.root_transform_path_pass.root_transform_not_found:hint"
+msgstr "『{1}』の {0} のパスを確認してください。"
+
+msgid "error.root_transform_path_pass.invalid_reference_path"
+msgstr "無効な参照パス"
+
+msgid "error.root_transform_path_pass.invalid_reference_path:description"
+msgstr "『{0}』の参照パスが無効です。ビルド時にスキップされます。"
+
+msgid "error.root_transform_path_pass.invalid_reference_path:hint"
+msgstr "『{0}』のルートトランスフォームのパスを確認してください。"
+
+msgid "label.d4rk_avatar_optimizer_exclude.info"
+msgstr "このオブジェクトは d4rk Avatar Optimizer から除外されます。"
+
+msgid "label.transform_follower.bone_proxy_found"
+msgstr "MA Bone Proxy が見つかりました。ターゲットは MA Bone Proxy のターゲットに追従します。"
+
+msgid "label.transform_follower.position_decimals"
+msgstr "位置の小数桁数"
+
+msgid "label.transform_follower.rotation_decimals"
+msgstr "回転の小数桁数"
+
+msgid "label.transform_follower.scale_decimals"
+msgstr "スケールの小数桁数"
+
+msgid "label.icon_generator.icon_texture"
+msgstr "アイコン"
+
+msgid "label.icon_generator.preset"
+msgstr "プリセット"
+
+msgid "label.icon_generator.generate_icon"
+msgstr "アイコンを生成"
+
+msgid "label.icon_generator.scale_width"
+msgstr "幅"
+
+msgid "label.icon_generator.scale_width:tooltip"
+msgstr "スケーリング後のアイコンの幅"
+
+msgid "label.icon_generator.scale_height"
+msgstr "高さ"
+
+msgid "label.icon_generator.scale_height:tooltip"
+msgstr "スケーリング後のアイコンの高さ"
+
+msgid "label.icon_generator.object_toggle_not_found"
+msgstr "「MA Object Toggle」コンポーネントが見つかりません。"
+
+msgid "label.icon_generator.menu_item_not_found"
+msgstr "「MA Menu Item」コンポーネントが見つかりません。"
+
+msgid "label.icon_generator.avatar_object_references"
+msgstr "オブジェクト参照"
+
+msgid "label.icon_generator_target.icon_generator"
+msgstr "アイコンジェネレーター"
+
+msgid "label.param_data.param_value"
+msgstr "目標値"
+
+msgid "label.param_only_object.reverse"
+msgstr "条件を反転"
+
+msgid "label.material_change_data.material"
+msgstr "変更先のマテリアル"
+
+msgid "label.material_change_data.material_index_item"
+msgstr "エレメント {0}: {1}"
+
+msgid "label.material_change_data.material_selected_value"
+msgstr "エレメント {0}"
+
+msgid "label.icon_generator_of_reference.add_reference_extra_data"
+msgstr "参照追加データを追加..."
+
+msgid "label.shape_key_value_reference.reference"
+msgstr "参照"
+
+msgid "label.move_to_root.new_path"
+msgstr "変更後のパス"
+
+msgid "label.icon_generator.non_first"
+msgstr "このコンポーネントは最初のコンポーネントではありません。アイコン生成は無効化されています。"
+
+msgid "label.root_transform_path_base.component_not_found"
+msgstr "必要なコンポーネントが見つかりません。"
+
+msgid "label.icon.help"
+msgstr "このファイルはアイコンのハッシュ値を保存するためのものです。"
+
+msgid "label.only_ui_toolkit"
+msgstr "IMGUI ではオーバーライド情報を表示できません。"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found"
+msgstr "MMD レイヤーが見つかりません"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found:description"
+msgstr "Modular Avatar の MMD 制御レイヤーとマージブレンドツリーレイヤーが見つかりませんでした。"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found:hint"
+msgstr "このアバターで Modular Avatar の MMD サポートが設定されているか確認してください。"
+
+msgid "error.param_only_object_pass.game_object_is_null"
+msgstr "ゲームオブジェクトが見つかりません"
+
+msgid "error.param_only_object_pass.game_object_is_null:description"
+msgstr "パラメーター専用オブジェクトの処理中にゲームオブジェクト ({0}) が null になりました。"
+
+msgid "error.param_only_object_pass.game_object_is_null:hint"
+msgstr "このアバターのパラメーター専用オブジェクトコンポーネントを確認してください。"
+
+msgid "error.param_only_object_pass.no_param_data"
+msgstr "パラメーターがありません"
+
+msgid "error.param_only_object_pass.no_param_data:description"
+msgstr "ゲームオブジェクト ({0}) にパラメーターデータがありません。"
+
+msgid "error.param_only_object_pass.no_param_data:hint"
+msgstr "パラメーター専用オブジェクトコンポーネントに 1 つ以上のパラメーターを追加してください。"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone"
+msgstr "ゲームオブジェクトが消えました"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone:description"
+msgstr "ゲームオブジェクト ({0}) が存在しなくなったため、アクティブ状態を復元できません。"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone:hint"
+msgstr "他のビルド工程がこのオブジェクトを削除していないか確認してください。"
+
