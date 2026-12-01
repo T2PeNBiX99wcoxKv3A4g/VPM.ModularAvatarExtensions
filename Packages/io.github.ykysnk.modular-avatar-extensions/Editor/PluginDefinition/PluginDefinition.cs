@@ -45,7 +45,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
                 s.Run(IconGeneratorPass.Instance);
             });
 
-#if MAEX_VRCSDK3_BASE
+#if MAEX_VRCSDK3_AVATARS
             seq = InPhase(BuildPhase.Transforming);
             seq.BeforePlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext),
@@ -64,14 +64,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
-#if MAEX_VRCSDK3_BASE
+#if MAEX_VRCSDK3_AVATARS
                 s.Run(ParamOnlyObjectDelayDisablePass.Instance);
 #endif
                 s.Run(TurnOffInBuildDelayPass.Instance);
                 s.Run(TurnOnInBuildDelayPass.Instance);
             });
 
-#if MAEX_VRCSDK3_BASE
+#if MAEX_VRCSDK3_AVATARS
             seq = InPhase(BuildPhase.Optimizing);
             seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext),

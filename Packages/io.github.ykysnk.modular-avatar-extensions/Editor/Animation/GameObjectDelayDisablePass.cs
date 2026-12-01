@@ -1,3 +1,4 @@
+#if MAEX_VRCSDK3_AVATARS
 using System.Linq;
 using nadena.dev.ndmf;
 using nadena.dev.ndmf.animator;
@@ -113,3 +114,4 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
         }
     }
 }
+#endif

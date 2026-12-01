@@ -1,4 +1,4 @@
-#if MAEX_VRCSDK3_BASE
+#if MAEX_VRCSDK3_AVATARS
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
