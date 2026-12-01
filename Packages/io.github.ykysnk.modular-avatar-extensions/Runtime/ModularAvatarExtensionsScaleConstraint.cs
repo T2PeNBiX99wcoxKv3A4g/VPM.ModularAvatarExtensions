@@ -29,7 +29,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 ? Vector3.Scale(average, scaleOffset)
                 : scaleAtRest;
 
-            ApplyScale(Vector3.Lerp(scaleAtRest, value, weight), affectsScale, scaleDecimals);
+            ApplyScale(Vector3.LerpUnclamped(scaleAtRest, value, weight), affectsScale, scaleDecimals);
         }
 
         protected override void RebakeOffsets()

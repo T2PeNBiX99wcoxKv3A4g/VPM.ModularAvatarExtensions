@@ -32,7 +32,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             value *= Quaternion.Euler(rotationOffset);
 
-            ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), value, weight), affectsRotation,
+            ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest), value, weight), affectsRotation,
                 rotationDecimals);
         }
 

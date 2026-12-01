@@ -3,6 +3,8 @@
         <uie:PropertyField label="label.constraint.source" binding-path="source" name="source"/>
         <ui:Slider label="label.constraint.source_weight" binding-path="weight" low-value="0" high-value="1"
                    show-input-field="true" name="weight"/>
+        <ui:FloatField label="label.constraint.source_weight" binding-path="weight" name="weightFree"
+                       style="display: none"/>
         <uie:Vector3Field label="label.constraint.source_position_offset" binding-path="positionOffset"
                           name="positionOffset"/>
         <uie:Vector3Field label="label.constraint.source_rotation_offset" binding-path="rotationOffset"

@@ -27,7 +27,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var sources = ResolveSources();
             var value = TryAveragePosition(sources, out var average) ? average : positionAtRest;
 
-            ApplyPosition(Vector3.Lerp(positionAtRest, value + positionOffset, weight), affectsPosition,
+            ApplyPosition(Vector3.LerpUnclamped(positionAtRest, value + positionOffset, weight), affectsPosition,
                 positionDecimals);
         }
 

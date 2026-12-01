@@ -37,13 +37,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             if (TryAveragePosition(sources, source => source.Transform.TransformPoint(source.Source.positionOffset),
                     out var position))
-                ApplyPosition(Vector3.Lerp(positionAtRest, position, weight), affectsPosition, positionDecimals);
+                ApplyPosition(Vector3.LerpUnclamped(positionAtRest, position, weight), affectsPosition,
+                    positionDecimals);
 
             if (TryAverageRotation(
                     sources, source => source.Transform.rotation * Quaternion.Euler(source.Source.rotationOffset),
                     out var rotation))
-                ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), rotation, weight), affectsRotation,
-                    rotationDecimals);
+                ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest), rotation, weight),
+                    affectsRotation, rotationDecimals);
         }
 
         public override void ZeroConstraint()

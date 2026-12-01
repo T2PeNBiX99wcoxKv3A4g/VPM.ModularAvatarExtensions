@@ -33,8 +33,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (locked) return;
             if (!TryBaseRotation(out var value)) return;
 
-            ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), value * Quaternion.Euler(rotationOffset),
-                weight), BooleanVector3.True, rotationDecimals);
+            ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest),
+                value * Quaternion.Euler(rotationOffset), weight), BooleanVector3.True, rotationDecimals);
         }
 
         /// <summary>The rotation that looks at the sources, before the offset and the weight are applied.</summary>

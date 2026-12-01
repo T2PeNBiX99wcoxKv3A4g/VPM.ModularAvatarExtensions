@@ -20,15 +20,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// <summary>Whether the constraint is solved at all.</summary>
         public bool isActive = true;
 
-        /// <summary>Overall weight of the constraint, 0 to 1.</summary>
-        [Range(0f, 1f)] public float weight = 1f;
+        /// <summary>
+        ///     Overall weight of the constraint. It is not clamped to 0..1: Free Edit lets any value be typed in, so the
+        ///     editor preview blends with it instead of silently capping it.
+        /// </summary>
+        public float weight = 1f;
 
         /// <summary>Stops the constraint from changing the value, keeping what it currently holds.</summary>
         public bool locked;
 
         /// <summary>
-        ///     Leaves the transform alone so it can be dragged by hand. Turning it off again keeps the object where it was
-        ///     put when <see cref="rebakeOffsetsWhenUnfrozen" /> is on.
+        ///     Lets the weight be typed as any value instead of being limited to 0..1. The inspector swaps the weight
+        ///     slider for a plain number field while it is on; the solver blends with whatever value is there.
         /// </summary>
         public bool freeEdit;
 
@@ -50,8 +53,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// <summary>Objects the constrained value is taken from.</summary>
         public List<ConstraintSource> sources = new();
 
-        private bool _wasFreeEdit;
-
         /// <summary>
         ///     Solves the constraint while the avatar is edited. Only the values that actually change are written: a
         ///     write that stores the value already there marks the object, and a prefab instance on top of it, as
@@ -60,19 +61,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected virtual void Update()
         {
             if (!isActive || !gameObject.IsSceneObject()) return;
-
-            if (freeEdit)
-            {
-                _wasFreeEdit = true;
-                return;
-            }
-
-            if (_wasFreeEdit)
-            {
-                _wasFreeEdit = false;
-                if (rebakeOffsetsWhenUnfrozen) RebakeOffsets();
-            }
-
             Solve();
         }
 

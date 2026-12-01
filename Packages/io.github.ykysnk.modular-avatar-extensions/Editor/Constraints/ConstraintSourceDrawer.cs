@@ -23,7 +23,24 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             MaexStyles.Apply(tree);
             tree.UILocalize(false);
             tree.Bind(property.serializedObject);
+
+            // The constraint's Free Edit unlocks every weight, the source weights included, so this row follows the
+            // flag of the component the source belongs to.
+            SetWeightRow(tree, property);
+            tree.schedule.Execute(() => SetWeightRow(tree, property)).Every(100);
+
             return tree;
+        }
+
+        private static void SetWeightRow(VisualElement tree, SerializedProperty property)
+        {
+            var serializedObject = property.serializedObject;
+            var free = serializedObject != null && serializedObject.FindProperty("freeEdit") is { boolValue: true };
+
+            var slider = tree.Q<VisualElement>("weight");
+            var field = tree.Q<VisualElement>("weightFree");
+            if (slider != null) slider.style.display = free ? DisplayStyle.None : DisplayStyle.Flex;
+            if (field != null) field.style.display = free ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }
 }

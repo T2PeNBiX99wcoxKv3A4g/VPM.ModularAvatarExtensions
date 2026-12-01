@@ -8,6 +8,8 @@
         <ui:VisualElement class="maex-grow">
             <ui:Slider label="label.constraint.weight" binding-path="weight" low-value="0" high-value="1"
                        show-input-field="true" name="weight"/>
+            <ui:FloatField label="label.constraint.weight" binding-path="weight" name="weightFree"
+                           style="display: none"/>
         </ui:VisualElement>
         <ui:Toggle label="label.constraint.free_edit" binding-path="freeEdit" name="freeEdit"
                    class="maex-inline-toggle"/>

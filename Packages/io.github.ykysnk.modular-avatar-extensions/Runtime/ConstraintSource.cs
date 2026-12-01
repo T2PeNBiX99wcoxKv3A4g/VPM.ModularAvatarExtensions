@@ -14,8 +14,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// <summary>Object to read from. Resolved after the other build steps moved the hierarchy around.</summary>
         public AvatarObjectReference? source;
 
-        /// <summary>How much this source contributes, 0 to 1.</summary>
-        [Range(0f, 1f)] public float weight = 1;
+        /// <summary>How much this source contributes. Not clamped to 0..1 when the constraint is in free edit.</summary>
+        public float weight = 1;
 
         /// <summary>Offset from the source, read by parent constraints only.</summary>
         public Vector3 positionOffset;

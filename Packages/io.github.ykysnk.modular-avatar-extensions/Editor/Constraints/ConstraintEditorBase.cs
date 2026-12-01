@@ -30,7 +30,26 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 () => Run("Activate Constraint", wrapper => wrapper.ActivateConstraint(), tree);
             tree.Q<Button>("zero").clicked += () => Run("Zero Constraint", wrapper => wrapper.ZeroConstraint(), tree);
 
+            // Free Edit can also be toggled from another inspector of the same component (or by undo), so the weight
+            // row is kept in sync on a timer instead of only when the toggle is clicked.
+            SetWeightRow(tree);
+            tree.schedule.Execute(() => SetWeightRow(tree)).Every(100);
+
             return tree;
+        }
+
+        /// <summary>
+        ///     Free Edit unlocks the weight, so the slider (which only covers 0 to 1) gives way to a plain number field
+        ///     that takes any value, the way the VRChat constraint inspector does it.
+        /// </summary>
+        private void SetWeightRow(VisualElement tree)
+        {
+            var free = serializedObject != null && serializedObject.FindProperty("freeEdit") is { boolValue: true };
+
+            var slider = tree.Q<VisualElement>("weight");
+            var field = tree.Q<VisualElement>("weightFree");
+            if (slider != null) slider.style.display = free ? DisplayStyle.None : DisplayStyle.Flex;
+            if (field != null) field.style.display = free ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void Run(string undoName, Action<ModularAvatarExtensionsConstraintBase> action, VisualElement tree)
