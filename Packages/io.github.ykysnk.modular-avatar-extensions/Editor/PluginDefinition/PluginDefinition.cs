@@ -46,10 +46,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             });
 
 #if MAEX_VRCSDK3_AVATARS
-            // One pass for everything the param-only objects need: it writes the FX layer that toggles them and leaves
-            // them active. It runs after Modular Avatar so a toggle of theirs cannot leave a target inactive.
+            // One pass for everything the param-only objects need: it leaves the targets active and writes the FX layer
+            // that hides them again. It has to run before Modular Avatar, so the active states Modular Avatar analyses
+            // for its own toggles are the ones this pass leaves behind.
             seq = InPhase(BuildPhase.Transforming);
-            seq.AfterPlugin(ModularAvatarQualifiedName);
+            seq.BeforePlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext),
                 s =>
                 {
