@@ -8,7 +8,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
     [PublicAPI]
     internal static class InternalLocalizationExtensions
     {
-        internal static LocalizationHelper Helper = new("io.github.ykysnk.modular-avatar-extensions");
+        internal static LocalizationHelper Helper = LocalizationHelper.For(typeof(InternalLocalizationExtensions));
 
         internal static string S(this string key) => Helper.S(key);
         internal static string Sf(this string key, params object?[] args) => Helper.Sf(key, args);

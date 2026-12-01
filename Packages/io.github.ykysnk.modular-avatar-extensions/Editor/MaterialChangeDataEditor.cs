@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
 using UnityEditor;
@@ -60,17 +61,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             materialIndex.formatSelectedValueCallback =
                 pair => "label.material_change_data.material_selected_value".Sf(pair.Key);
 
-            // The registration lives in a static list and holds this row, so it has to be dropped with the row.
-            var registration =
-                InternalLocalizationExtensions.Helper.UpdateRegister("label.material_change_data.material_index_item",
-                    (label, tooltip) =>
-                    {
-                        materialIndex.formatListItemCallback = pair =>
-                            "label.material_change_data.material_index_item".Sf(pair.Key, pair.Value);
-                        materialIndex.formatSelectedValueCallback =
-                            pair => "label.material_change_data.material_selected_value".Sf(pair.Key);
-                    });
-            tree.RegisterCallback<DetachFromPanelEvent>(_ => registration.Dispose());
+            // Binding applies the current text and keeps it in sync; the registration goes away with the row element.
+            UpdateHelper.Bind("label.material_change_data.material_index_item", (label, tooltip) =>
+            {
+                materialIndex.formatListItemCallback = pair =>
+                    "label.material_change_data.material_index_item".Sf(pair.Key, pair.Value);
+                materialIndex.formatSelectedValueCallback =
+                    pair => "label.material_change_data.material_selected_value".Sf(pair.Key);
+            }, tree);
 
             materialIndex.RegisterValueChangedCallback(x =>
             {
