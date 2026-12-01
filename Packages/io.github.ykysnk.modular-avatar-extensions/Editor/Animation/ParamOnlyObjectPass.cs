@@ -16,7 +16,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
     [RunsOnPlatforms(WellKnownPlatforms.VRChatAvatar30)]
     internal class ParamOnlyObjectPass : MaexPass<ParamOnlyObjectPass>
     {
-        /// <summary>Constant parameter that keeps every direct blend tree child at full weight.</summary>
+        /// <summary>
+        ///     Constant parameter that keeps every direct blend tree child at full weight. Modular Avatar declares it in
+        ///     every build with a default of 1 (its own MergeBlendTreePass.ALWAYS_ONE), so we use that one rather than a
+        ///     parameter of our own.
+        /// </summary>
         private const string AlwaysOne = "__ModularAvatarInternal/One";
 
         private const string LayerName = "Modular Avatar EX: Param Only";
@@ -95,16 +99,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
             if (fx == null) return;
 
-            // Declare the parameters this layer blends on, with the defaults the layer expects: a direct blend tree child
-            // only contributes when its parameter is 1, so the constant has to default to 1 and never to VRChat's 0.
-            if (!fx.Parameters.ContainsKey(AlwaysOne))
-                fx.SetParameter(AlwaysOne, new()
-                {
-                    name = AlwaysOne,
-                    type = AnimatorControllerParameterType.Float,
-                    defaultFloat = 1
-                });
-
+            // Only the conditions need declaring; AlwaysOne is Modular Avatar's own parameter and is declared with a
+            // default of 1 in every build (MergeBlendTreePass adds it unconditionally, even with no merge blend tree on
+            // the avatar), so declaring it here would only add a second, unreachable value.
             foreach (var paramName in paramNames.Where(paramName => !fx.Parameters.ContainsKey(paramName)))
                 fx.SetParameter(paramName, new()
                 {
