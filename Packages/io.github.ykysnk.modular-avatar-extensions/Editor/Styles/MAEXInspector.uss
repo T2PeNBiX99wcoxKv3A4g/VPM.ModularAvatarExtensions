@@ -176,9 +176,10 @@
 
 /* The chip is the row's content box, so the gap under it stays outside the visible chip. It has to sit on
    the container rather than on the row itself: a background on the row would also paint the gap. Only the
-   animated reorder mode wraps a row in this container, and every list here uses reorder-mode="Animated". */
+   animated reorder mode wraps a row in this container, and every list here uses reorder-mode="Animated".
+   The left padding is where the drag handle sits, so the chip runs the full width of the row. */
 .maex-list .unity-list-view__reorderable-item > .unity-list-view__reorderable-item__container {
-    padding: 3px 1px;
+    padding: 3px 1px 3px 18px;
     border-radius: 4px;
     background-color: rgba(127, 127, 127, 0.06);
 }
@@ -210,9 +211,19 @@
     background-color: rgba(0, 160, 233, 0.22);
 }
 
+/* The grip is drawn inside the row instead of taking a column of its own, so the chip (and the rows with
+   it) line up with the frame. It is faint until the row is hovered, where it becomes the drag target. */
 .maex-list .unity-list-view__reorderable-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
     width: 10px;
     opacity: 0.35;
+}
+
+.maex-list .unity-list-view__reorderable-item:hover .unity-list-view__reorderable-handle {
+    opacity: 0.75;
 }
 
 .maex-list .unity-list-view__footer {
@@ -304,6 +315,22 @@
 
 .maex-property {
     padding: 2px 0;
+}
+
+/* An entry inside a list reads as one block: the chip provides the spacing above it, so the lines are
+   spaced from each other instead of adding more padding around them. */
+.maex-list .maex-property {
+    padding: 0 0 2px 0;
+}
+
+.maex-list .maex-property > .maex-row {
+    margin-top: 3px;
+}
+
+/* Inspector fields carry a negative right margin, so a column that holds a field would end a couple of
+   pixels further right than the same column on a line that holds a plain element. */
+.maex-list .maex-row > .unity-base-field {
+    margin-right: 0;
 }
 
 /* Inline property drawers keep their labels next to the value. */
