@@ -402,3 +402,84 @@ msgstr "ビルド時に Modular Avatar の MMD 制御レイヤーとマージブ
 msgid "label.mmd_layer_fix.requirement"
 msgstr "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。"
 
+msgid "label.constraint.is_active"
+msgstr "有効"
+
+msgid "label.constraint.weight"
+msgstr "重み"
+
+msgid "label.constraint.locked"
+msgstr "ロック"
+
+msgid "label.constraint.position_at_rest"
+msgstr "待機時の位置"
+
+msgid "label.constraint.position_offset"
+msgstr "位置オフセット"
+
+msgid "label.constraint.affects_position"
+msgstr "位置に影響"
+
+msgid "label.constraint.rotation_at_rest"
+msgstr "待機時の回転"
+
+msgid "label.constraint.rotation_offset"
+msgstr "回転オフセット"
+
+msgid "label.constraint.affects_rotation"
+msgstr "回転に影響"
+
+msgid "label.constraint.scale_at_rest"
+msgstr "待機時のスケール"
+
+msgid "label.constraint.scale_offset"
+msgstr "スケールオフセット"
+
+msgid "label.constraint.affects_scale"
+msgstr "スケールに影響"
+
+msgid "label.constraint.roll"
+msgstr "ロール"
+
+msgid "label.constraint.use_up_transform"
+msgstr "上方向トランスフォームを使う"
+
+msgid "label.constraint.world_up_transform"
+msgstr "ワールド上方向トランスフォーム"
+
+msgid "label.constraint.sources"
+msgstr "ソース"
+
+msgid "label.constraint.section_vrchat"
+msgstr "VRChat 専用"
+
+msgid "label.constraint.solve_in_local_space"
+msgstr "ローカル空間で解く"
+
+msgid "label.constraint.freeze_to_world"
+msgstr "ワールドに固定"
+
+msgid "label.constraint.rebake_offsets_when_unfrozen"
+msgstr "固定解除時にオフセットを再計算"
+
+msgid "label.constraint.smoothing_factor"
+msgstr "スムージング係数"
+
+msgid "label.constraint.target_transform"
+msgstr "対象トランスフォーム"
+
+msgid "label.constraint.source"
+msgstr "ソース"
+
+msgid "label.constraint.source_weight"
+msgstr "重み"
+
+msgid "label.constraint.source_position_offset"
+msgstr "位置オフセット"
+
+msgid "label.constraint.source_rotation_offset"
+msgstr "回転オフセット"
+
+msgid "label.constraint.info"
+msgstr "ビルド時に VRChat の Constraint に変換されます（VRChat SDK が入っていない場合は Unity の Constraint）。"
+

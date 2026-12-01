@@ -1,0 +1,294 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
+using io.github.ykysnk.utils.NonUdon;
+using nadena.dev.ndmf;
+using UnityEngine;
+using Object = UnityEngine.Object;
+#if MAEX_VRCSDK3_BASE
+using VRC.Dynamics;
+using VRC.SDK3.Dynamics.Constraint.Components;
+#else
+using UnityEngine.Animations;
+#endif
+
+namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
+{
+    /// <summary>
+    ///     Turns every constraint wrapper of this package into a real constraint component: the VRChat one when the
+    ///     VRChat SDK is installed, the Unity one otherwise. Runs after Modular Avatar, so a reference to an object it
+    ///     moved or merged resolves to the object that ends up in the build.
+    /// </summary>
+    internal class ConstraintConvertPass : MaexPass<ConstraintConvertPass>
+    {
+        public override string QualifiedName => "io.github.ykysnk.ModularAvatarExtensions.Constraint";
+        public override string DisplayName => "Modular Avatar Extensions Constraint";
+
+        protected override void Execute(BuildContext ctx)
+        {
+            var wrappers = ctx.AvatarRootObject.GetComponentsInChildren<ModularAvatarExtensionsConstraintBase>(true);
+
+            foreach (var wrapper in wrappers)
+                using (ErrorReport.WithContextObject(wrapper))
+                    try
+                    {
+                        if (!wrapper) continue;
+                        Convert(wrapper);
+                    }
+                    catch (Exception e)
+                    {
+                        ErrorReport.ReportException(e);
+                    }
+        }
+
+        private static void Convert(ModularAvatarExtensionsConstraintBase wrapper)
+        {
+            var sources = wrapper.sources
+                .Where(source => source != null)
+                .Select(source => new ResolvedSource(source.source?.Get(wrapper)?.transform, source.weight,
+                    source.positionOffset, source.rotationOffset))
+                .Where(source => source.Transform != null)
+                .ToArray();
+
+            if (sources.Length != wrapper.sources.Count)
+                LogSimple("A constraint source is missing",
+                    $"{wrapper.name}: a source has no target, so it was skipped.");
+
+            AddTarget(wrapper, sources);
+            Object.DestroyImmediate(wrapper);
+        }
+
+#if MAEX_VRCSDK3_BASE
+        private static void AddTarget(ModularAvatarExtensionsConstraintBase wrapper, ResolvedSource[] sources)
+        {
+            switch (wrapper)
+            {
+                case ModularAvatarExtensionsPositionConstraint position:
+                {
+                    var target = wrapper.gameObject.AddComponent<VRCPositionConstraint>();
+                    CopyCommon(target, wrapper, sources, false);
+                    target.PositionAtRest = position.positionAtRest;
+                    target.PositionOffset = position.positionOffset;
+                    target.AffectsPositionX = position.affectsPosition.x;
+                    target.AffectsPositionY = position.affectsPosition.y;
+                    target.AffectsPositionZ = position.affectsPosition.z;
+                    break;
+                }
+                case ModularAvatarExtensionsRotationConstraint rotation:
+                {
+                    var target = wrapper.gameObject.AddComponent<VRCRotationConstraint>();
+                    CopyCommon(target, wrapper, sources, false);
+                    target.RotationAtRest = rotation.rotationAtRest;
+                    target.RotationOffset = rotation.rotationOffset;
+                    target.AffectsRotationX = rotation.affectsRotation.x;
+                    target.AffectsRotationY = rotation.affectsRotation.y;
+                    target.AffectsRotationZ = rotation.affectsRotation.z;
+                    break;
+                }
+                case ModularAvatarExtensionsScaleConstraint scale:
+                {
+                    var target = wrapper.gameObject.AddComponent<VRCScaleConstraint>();
+                    CopyCommon(target, wrapper, sources, false);
+                    target.ScaleAtRest = scale.scaleAtRest;
+                    target.ScaleOffset = scale.scaleOffset;
+                    target.AffectsScaleX = scale.affectsScale.x;
+                    target.AffectsScaleY = scale.affectsScale.y;
+                    target.AffectsScaleZ = scale.affectsScale.z;
+                    break;
+                }
+                case ModularAvatarExtensionsParentConstraint parent:
+                {
+                    var target = wrapper.gameObject.AddComponent<VRCParentConstraint>();
+                    // A VRChat parent constraint keeps its offsets per source, which is where the wrapper keeps them.
+                    CopyCommon(target, wrapper, sources, true);
+                    target.PositionAtRest = parent.positionAtRest;
+                    target.AffectsPositionX = parent.affectsPosition.x;
+                    target.AffectsPositionY = parent.affectsPosition.y;
+                    target.AffectsPositionZ = parent.affectsPosition.z;
+                    target.RotationAtRest = parent.rotationAtRest;
+                    target.AffectsRotationX = parent.affectsRotation.x;
+                    target.AffectsRotationY = parent.affectsRotation.y;
+                    target.AffectsRotationZ = parent.affectsRotation.z;
+                    break;
+                }
+                case ModularAvatarExtensionsLookAtConstraint lookAt:
+                {
+                    var target = wrapper.gameObject.AddComponent<VRCLookAtConstraint>();
+                    CopyCommon(target, wrapper, sources, false);
+                    target.RotationAtRest = lookAt.rotationAtRest;
+                    target.RotationOffset = lookAt.rotationOffset;
+                    target.Roll = lookAt.roll;
+                    target.UseUpTransform = lookAt.useUpTransform;
+                    var upTransform = lookAt.upTransform?.Get(lookAt);
+                    if (upTransform != null) target.WorldUpTransform = upTransform.transform;
+                    break;
+                }
+            }
+        }
+
+        private static void CopyCommon(VRCConstraintBase target, ModularAvatarExtensionsConstraintBase wrapper,
+            ResolvedSource[] sources, bool parentOffsets)
+        {
+            target.IsActive = wrapper.isActive;
+            target.GlobalWeight = wrapper.weight;
+            target.Locked = wrapper.locked;
+            target.SolveInLocalSpace = wrapper.solveInLocalSpace;
+            target.FreezeToWorld = wrapper.freezeToWorld;
+            target.RebakeOffsetsWhenUnfrozen = wrapper.rebakeOffsetsWhenUnfrozen;
+            target.SmoothingFactor = wrapper.smoothingFactor;
+
+            var targetTransform = wrapper.targetTransform?.Get(wrapper);
+            if (targetTransform != null) target.TargetTransform = targetTransform.transform;
+
+            target.Sources = new VRCConstraintSourceKeyableList(sources.Select(source => new VRCConstraintSource
+            {
+                SourceTransform = source.Transform,
+                Weight = source.Weight,
+                ParentPositionOffset = parentOffsets ? source.PositionOffset : Vector3.zero,
+                ParentRotationOffset = parentOffsets ? source.RotationOffset : Vector3.zero
+            }).ToList());
+        }
+#else
+        private static void AddTarget(ModularAvatarExtensionsConstraintBase wrapper, ResolvedSource[] sources)
+        {
+            switch (wrapper)
+            {
+                case ModularAvatarExtensionsPositionConstraint position:
+                {
+                    var target = wrapper.gameObject.AddComponent<PositionConstraint>();
+                    CopyCommon(target, wrapper, sources);
+                    target.translationAtRest = position.positionAtRest;
+                    target.translationOffset = position.positionOffset;
+                    target.translationAxis = ToAxis(position.affectsPosition);
+                    break;
+                }
+                case ModularAvatarExtensionsRotationConstraint rotation:
+                {
+                    var target = wrapper.gameObject.AddComponent<RotationConstraint>();
+                    CopyCommon(target, wrapper, sources);
+                    target.rotationAtRest = rotation.rotationAtRest;
+                    target.rotationOffset = rotation.rotationOffset;
+                    target.rotationAxis = ToAxis(rotation.affectsRotation);
+                    break;
+                }
+                case ModularAvatarExtensionsScaleConstraint scale:
+                {
+                    var target = wrapper.gameObject.AddComponent<ScaleConstraint>();
+                    CopyCommon(target, wrapper, sources);
+                    target.scaleAtRest = scale.scaleAtRest;
+                    target.scaleOffset = scale.scaleOffset;
+                    target.scalingAxis = ToAxis(scale.affectsScale);
+                    break;
+                }
+                case ModularAvatarExtensionsParentConstraint parent:
+                {
+                    var target = wrapper.gameObject.AddComponent<ParentConstraint>();
+                    CopyCommon(target, wrapper, sources);
+                    target.translationAtRest = parent.positionAtRest;
+                    target.rotationAtRest = parent.rotationAtRest;
+                    target.translationAxis = ToAxis(parent.affectsPosition);
+                    target.rotationAxis = ToAxis(parent.affectsRotation);
+                    target.translationOffsets = sources.Select(source => source.PositionOffset).ToArray();
+                    target.rotationOffsets = sources.Select(source => source.RotationOffset).ToArray();
+                    break;
+                }
+                case ModularAvatarExtensionsLookAtConstraint lookAt:
+                {
+                    var target = wrapper.gameObject.AddComponent<LookAtConstraint>();
+                    CopyCommon(target, wrapper, sources);
+                    target.rotationAtRest = lookAt.rotationAtRest;
+                    target.rotationOffset = lookAt.rotationOffset;
+                    target.roll = lookAt.roll;
+                    target.useUpObject = lookAt.useUpTransform;
+                    var upTransform = lookAt.upTransform?.Get(lookAt);
+                    if (upTransform != null) target.worldUpObject = upTransform.transform;
+                    break;
+                }
+            }
+        }
+
+        private static void CopyCommon(Behaviour target, ModularAvatarExtensionsConstraintBase wrapper,
+            ResolvedSource[] sources)
+        {
+            switch (target)
+            {
+                case PositionConstraint position:
+                    position.weight = wrapper.weight;
+                    position.constraintActive = wrapper.isActive;
+                    position.locked = wrapper.locked;
+                    break;
+                case RotationConstraint rotation:
+                    rotation.weight = wrapper.weight;
+                    rotation.constraintActive = wrapper.isActive;
+                    rotation.locked = wrapper.locked;
+                    break;
+                case ScaleConstraint scale:
+                    scale.weight = wrapper.weight;
+                    scale.constraintActive = wrapper.isActive;
+                    scale.locked = wrapper.locked;
+                    break;
+                case ParentConstraint parent:
+                    parent.weight = wrapper.weight;
+                    parent.constraintActive = wrapper.isActive;
+                    parent.locked = wrapper.locked;
+                    break;
+                case LookAtConstraint lookAt:
+                    lookAt.weight = wrapper.weight;
+                    lookAt.constraintActive = wrapper.isActive;
+                    lookAt.locked = wrapper.locked;
+                    break;
+            }
+
+            SetSources(target, sources);
+        }
+
+        private static void SetSources(Behaviour target, IEnumerable<ResolvedSource> sources)
+        {
+            var constraintSources = sources.Select(source => new ConstraintSource
+            {
+                sourceTransform = source.Transform,
+                weight = source.Weight
+            }).ToList();
+
+            switch (target)
+            {
+                case PositionConstraint position:
+                    position.SetSources(constraintSources);
+                    break;
+                case RotationConstraint rotation:
+                    rotation.SetSources(constraintSources);
+                    break;
+                case ScaleConstraint scale:
+                    scale.SetSources(constraintSources);
+                    break;
+                case ParentConstraint parent:
+                    parent.SetSources(constraintSources);
+                    break;
+                case LookAtConstraint lookAt:
+                    lookAt.SetSources(constraintSources);
+                    break;
+            }
+        }
+
+        private static Axis ToAxis(BooleanVector3 affects) =>
+            (Axis)((affects.x ? (int)Axis.X : 0) | (affects.y ? (int)Axis.Y : 0) | (affects.z ? (int)Axis.Z : 0));
+#endif
+
+        private readonly struct ResolvedSource
+        {
+            internal readonly Transform Transform;
+            internal readonly float Weight;
+            internal readonly Vector3 PositionOffset;
+            internal readonly Vector3 RotationOffset;
+
+            internal ResolvedSource(Transform transform, float weight, Vector3 positionOffset, Vector3 rotationOffset)
+            {
+                Transform = transform;
+                Weight = weight;
+                PositionOffset = positionOffset;
+                RotationOffset = rotationOffset;
+            }
+        }
+    }
+}

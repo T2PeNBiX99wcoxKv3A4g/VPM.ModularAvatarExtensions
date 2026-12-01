@@ -1,4 +1,5 @@
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Animation;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.ReactiveObjects;
 using nadena.dev.ndmf;
@@ -63,6 +64,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
+                s.Run(ConstraintConvertPass.Instance);
                 s.Run(TurnOffInBuildDelayPass.Instance);
                 s.Run(TurnOnInBuildDelayPass.Instance);
             });

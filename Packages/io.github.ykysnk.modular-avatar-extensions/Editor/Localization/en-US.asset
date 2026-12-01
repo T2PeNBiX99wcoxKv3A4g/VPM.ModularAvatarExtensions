@@ -615,5 +615,141 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.constraint.is_active
+    translate: Is Active
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.weight
+    translate: Weight
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.locked
+    translate: Locked
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.position_at_rest
+    translate: Position At Rest
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.position_offset
+    translate: Position Offset
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.affects_position
+    translate: Affects Position
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rotation_at_rest
+    translate: Rotation At Rest
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rotation_offset
+    translate: Rotation Offset
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.affects_rotation
+    translate: Affects Rotation
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.scale_at_rest
+    translate: Scale At Rest
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.scale_offset
+    translate: Scale Offset
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.affects_scale
+    translate: Affects Scale
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.roll
+    translate: Roll
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.use_up_transform
+    translate: Use Up Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.world_up_transform
+    translate: World Up Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.sources
+    translate: Sources
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.section_vrchat
+    translate: VRChat Only
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.solve_in_local_space
+    translate: Solve In Local Space
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.freeze_to_world
+    translate: Freeze To World
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rebake_offsets_when_unfrozen
+    translate: Rebake Offsets When Unfrozen
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.smoothing_factor
+    translate: Smoothing Factor
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.target_transform
+    translate: Target Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source
+    translate: Source
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source_weight
+    translate: Weight
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source_position_offset
+    translate: Position Offset
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source_rotation_offset
+    translate: Rotation Offset
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.info
+    translate: 'Converted when the avatar is built: into a VRChat constraint, or
+      into a Unity constraint when the VRChat SDK is not installed.'
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

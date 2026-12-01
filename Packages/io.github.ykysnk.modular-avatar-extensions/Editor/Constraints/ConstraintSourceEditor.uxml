@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-property">
+        <uie:PropertyField label="label.constraint.source" binding-path="source" name="source"/>
+        <ui:Slider label="label.constraint.source_weight" binding-path="weight" low-value="0" high-value="1"
+                   show-input-field="true" name="weight"/>
+        <uie:Vector3Field label="label.constraint.source_position_offset" binding-path="positionOffset"
+                          name="positionOffset"/>
+        <uie:Vector3Field label="label.constraint.source_rotation_offset" binding-path="rotationOffset"
+                          name="rotationOffset"/>
+    </ui:VisualElement>
+</ui:UXML>

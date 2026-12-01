@@ -402,3 +402,84 @@ msgstr "During the build, the Modular Avatar MMD Control layer and the Merge Ble
 msgid "label.mmd_layer_fix.requirement"
 msgstr "Only applies when Modular Avatar creates the MMD layers for this avatar."
 
+msgid "label.constraint.is_active"
+msgstr "Is Active"
+
+msgid "label.constraint.weight"
+msgstr "Weight"
+
+msgid "label.constraint.locked"
+msgstr "Locked"
+
+msgid "label.constraint.position_at_rest"
+msgstr "Position At Rest"
+
+msgid "label.constraint.position_offset"
+msgstr "Position Offset"
+
+msgid "label.constraint.affects_position"
+msgstr "Affects Position"
+
+msgid "label.constraint.rotation_at_rest"
+msgstr "Rotation At Rest"
+
+msgid "label.constraint.rotation_offset"
+msgstr "Rotation Offset"
+
+msgid "label.constraint.affects_rotation"
+msgstr "Affects Rotation"
+
+msgid "label.constraint.scale_at_rest"
+msgstr "Scale At Rest"
+
+msgid "label.constraint.scale_offset"
+msgstr "Scale Offset"
+
+msgid "label.constraint.affects_scale"
+msgstr "Affects Scale"
+
+msgid "label.constraint.roll"
+msgstr "Roll"
+
+msgid "label.constraint.use_up_transform"
+msgstr "Use Up Transform"
+
+msgid "label.constraint.world_up_transform"
+msgstr "World Up Transform"
+
+msgid "label.constraint.sources"
+msgstr "Sources"
+
+msgid "label.constraint.section_vrchat"
+msgstr "VRChat Only"
+
+msgid "label.constraint.solve_in_local_space"
+msgstr "Solve In Local Space"
+
+msgid "label.constraint.freeze_to_world"
+msgstr "Freeze To World"
+
+msgid "label.constraint.rebake_offsets_when_unfrozen"
+msgstr "Rebake Offsets When Unfrozen"
+
+msgid "label.constraint.smoothing_factor"
+msgstr "Smoothing Factor"
+
+msgid "label.constraint.target_transform"
+msgstr "Target Transform"
+
+msgid "label.constraint.source"
+msgstr "Source"
+
+msgid "label.constraint.source_weight"
+msgstr "Weight"
+
+msgid "label.constraint.source_position_offset"
+msgstr "Position Offset"
+
+msgid "label.constraint.source_rotation_offset"
+msgstr "Rotation Offset"
+
+msgid "label.constraint.info"
+msgstr "Converted when the avatar is built: into a VRChat constraint, or into a Unity constraint when the VRChat SDK is not installed."
+
