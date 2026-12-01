@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.utils.Editor;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
@@ -22,7 +23,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             var tree = uxml.CloneTree();
             MaexStyles.Apply(tree);
-            InternalLocalizationExtensions.Helper.UILocalize(tree, false);
+            tree.UILocalize(false);
             tree.Bind(property.serializedObject);
 
             var shapeKeyName = new TextField

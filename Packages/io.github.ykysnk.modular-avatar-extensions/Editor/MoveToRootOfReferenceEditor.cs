@@ -1,3 +1,4 @@
+using io.github.ykysnk.Localization.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;

@@ -1,4 +1,5 @@
 #if MAEX_VRCSDK3_BASE
+using io.github.ykysnk.Localization.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;

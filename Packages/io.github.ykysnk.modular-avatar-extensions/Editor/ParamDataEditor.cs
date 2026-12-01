@@ -1,5 +1,6 @@
 #if MAEX_VRCSDK3_BASE
 using System;
+using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -20,7 +21,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             var tree = uxml.CloneTree();
             MaexStyles.Apply(tree);
-            InternalLocalizationExtensions.Helper.UILocalize(tree, false);
+            tree.UILocalize(false);
             tree.Bind(property.serializedObject);
 
             var paramField = new FloatField

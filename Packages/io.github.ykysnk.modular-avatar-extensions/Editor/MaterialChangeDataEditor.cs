@@ -23,7 +23,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             var tree = uxml.CloneTree();
             MaexStyles.Apply(tree);
-            InternalLocalizationExtensions.Helper.UILocalize(tree, false);
+            tree.UILocalize(false);
             tree.Bind(property.serializedObject);
 
             var previewMaterial = tree.Q<ObjectField>("previewMaterial");

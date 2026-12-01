@@ -1,3 +1,4 @@
+using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
 using JetBrains.Annotations;
@@ -17,7 +18,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             OnInnerInspectorGUI();
             GUI.enabled = true;
             EditorGUILayout.Separator();
-            InternalLocalizationExtensions.Helper.SelectLanguageGUI();
+            LocalizationHelper.For(typeof(MaexEditor)).SelectLanguageGUI();
 
             if (!SessionState.GetBool("MAEX_DebugMode", false)) return;
             EditorGUILayout.Separator();
@@ -53,7 +54,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             root.Bind(serializedObject);
             // The helper appends its language picker to the element it localizes, so the frame gets the picker.
-            InternalLocalizationExtensions.Helper.UILocalize(frame);
+            frame.UILocalize();
             MaexStyles.StyleLanguagePicker(root);
             MaexStyles.RefreshListsOnAttach(root);
 

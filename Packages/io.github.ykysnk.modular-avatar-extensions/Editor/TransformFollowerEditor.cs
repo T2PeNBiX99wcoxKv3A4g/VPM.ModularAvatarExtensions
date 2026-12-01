@@ -1,4 +1,5 @@
 using System.Linq;
+using io.github.ykysnk.Localization.Editor;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;

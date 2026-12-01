@@ -34,7 +34,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         {
             try
             {
-                return InternalLocalizationExtensions.Helper.GetLanguageLocalization(lang).GetValueOrDefault;
+                return LocalizationHelper.For(typeof(Localization)).GetLanguageLocalization(lang).GetValueOrDefault;
             }
             catch (Exception e)
             {
