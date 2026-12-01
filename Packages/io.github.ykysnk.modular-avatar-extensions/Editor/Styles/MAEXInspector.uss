@@ -146,30 +146,52 @@
     background-color: transparent;
 }
 
+/* A virtualized list caches a row's height as its layout height minus its top padding and ignores margins
+   entirely. Vertical spacing on the row itself therefore makes the cached heights add up to less than the
+   rows actually occupy, and the bottom of the last row ends up clipped. Keep the row free of vertical
+   margins and top padding, and let the spacing live inside it. */
 .maex-list .unity-list-view__reorderable-item {
-    margin: 2px 0;
-    padding: 2px 4px;
+    margin: 0;
+    padding: 0 4px 4px 4px;
     border-width: 0;
+    background-color: transparent;
+    background-image: none;
+}
+
+/* The chip is the row's content box, so the gap under it stays outside the visible chip. It has to sit on
+   the container rather than on the row itself: a background on the row would also paint the gap. Only the
+   animated reorder mode wraps a row in this container, and every list here uses reorder-mode="Animated". */
+.maex-list .unity-list-view__reorderable-item > .unity-list-view__reorderable-item__container {
+    padding: 3px 1px;
     border-radius: 4px;
     background-color: rgba(127, 127, 127, 0.06);
 }
 
 /* Alternating rows would read as a different block; every row shares one chip colour. */
-.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--alternative-background {
+.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--alternative-background > .unity-list-view__reorderable-item__container {
     background-color: rgba(127, 127, 127, 0.06);
 }
 
-/* The theme draws the selection on a different box than the row; use the row's own chip instead. */
-.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--selected,
-.maex-list .unity-list-view__reorderable-item.unity-list-view__item--selected {
-    background-color: rgba(0, 160, 233, 0.22);
+.maex-list .unity-list-view__reorderable-item:hover {
+    background-color: transparent;
     background-image: none;
-    border-width: 0;
-    border-radius: 4px;
 }
 
-.maex-list .unity-list-view__reorderable-item:hover {
+.maex-list .unity-list-view__reorderable-item:hover > .unity-list-view__reorderable-item__container {
     background-color: rgba(0, 160, 233, 0.1);
+}
+
+/* The theme draws the selection on a box of its own; keep the row flat and highlight its chip instead. */
+.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--selected,
+.maex-list .unity-list-view__reorderable-item.unity-list-view__item--selected {
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+}
+
+.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--selected > .unity-list-view__reorderable-item__container,
+.maex-list .unity-list-view__reorderable-item.unity-list-view__item--selected > .unity-list-view__reorderable-item__container {
+    background-color: rgba(0, 160, 233, 0.22);
 }
 
 .maex-list .unity-list-view__reorderable-handle {
