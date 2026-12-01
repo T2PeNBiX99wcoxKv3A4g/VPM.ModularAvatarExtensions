@@ -29,6 +29,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             MaexStyles.Apply(tree);
             tree.UILocalize(false);
 
+            // Only a parent constraint reads an offset from its sources: VRChat keeps the two fields on every source
+            // (VRCConstraintSource is shared by all constraint types) but only its parent constraint uses them, and
+            // Unity's ConstraintSource has no offset at all outside ParentConstraint.
+            SetOffsetRows(tree, property);
+
             tree.RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 // One tick later: the inspector and the list bind the tree when it is attached, and binding before them
@@ -72,6 +77,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             var field = tree.Q<VisualElement>("weightFree");
             if (slider != null) slider.style.display = free ? DisplayStyle.None : DisplayStyle.Flex;
             if (field != null) field.style.display = free ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>Shows the per source offsets for parent constraints only; every other type ignores them.</summary>
+        private static void SetOffsetRows(VisualElement tree, SerializedProperty property)
+        {
+            var parent = property.serializedObject != null &&
+                         property.serializedObject.targetObject is ModularAvatarExtensionsParentConstraint;
+            var display = parent ? DisplayStyle.Flex : DisplayStyle.None;
+
+            foreach (var name in new[] { "positionOffset", "rotationOffset" })
+            {
+                var element = tree.Q<VisualElement>(name);
+                if (element != null) element.style.display = display;
+            }
         }
     }
 }
