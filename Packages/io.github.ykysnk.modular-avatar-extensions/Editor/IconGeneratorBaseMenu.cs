@@ -32,7 +32,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
         private static async UniTask MenuCleanUnusedIconsAsync()
         {
-            var root = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
+            const string root = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
 
             if (!AssetDatabase.IsValidFolder(root))
             {
@@ -70,7 +70,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
         private static async UniTask MenuCleanEmptyIconsAsync()
         {
-            var root = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
+            const string root = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
 
             if (!AssetDatabase.IsValidFolder(root))
             {
