@@ -600,5 +600,22 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.section.behaviour
+    translate: "\u52D5\u4F5C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.info
+    translate: "\u30D3\u30EB\u30C9\u6642\u306B Modular Avatar \u306E MMD \u5236\u5FA1\u30EC\u30A4\u30E4\u30FC\u3068\u30DE\u30FC\u30B8\u30D6\u30EC\u30F3\u30C9\u30C4\u30EA\u30FC\u30EC\u30A4\u30E4\u30FC\u3092\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9
+      2 \u3068 3 \u306B\u79FB\u52D5\u3057\u307E\u3059\u3002\u30EC\u30A4\u30E4\u30FC\u304C\u8DB3\u308A\u306A\u3044\u5834\u5408\u306F\u30C0\u30DF\u30FC\u30EC\u30A4\u30E4\u30FC\u3067\u57CB\u3081\u3066\u3001\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\u3092\u7DAD\u6301\u3057\u307E\u3059\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.requirement
+    translate: "\u3053\u306E\u30A2\u30D0\u30BF\u30FC\u3067 Modular Avatar \u306E
+      MMD \u30EC\u30A4\u30E4\u30FC\u304C\u751F\u6210\u3055\u308C\u308B\u5834\u5408\u306B\u306E\u307F\u52B9\u679C\u304C\u3042\u308A\u307E\u3059\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

@@ -393,3 +393,12 @@ msgstr "Settings"
 msgid "label.section.references"
 msgstr "References"
 
+msgid "label.section.behaviour"
+msgstr "Behaviour"
+
+msgid "label.mmd_layer_fix.info"
+msgstr "During the build, the Modular Avatar MMD Control layer and the Merge Blend Tree layer are moved to layer index 2 and 3. Missing layers are filled with dummy layers so the indices stay stable."
+
+msgid "label.mmd_layer_fix.requirement"
+msgstr "Only applies when Modular Avatar creates the MMD layers for this avatar."
+

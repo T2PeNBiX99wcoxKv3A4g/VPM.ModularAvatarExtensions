@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.behaviour" class="maex-section__title"/>
+        <ui:HelpBox class="maex-help" message-type="Info" text="label.mmd_layer_fix.info"/>
+    </ui:VisualElement>
+    <ui:Label text="label.mmd_layer_fix.requirement" class="maex-hint"/>
+</ui:UXML>

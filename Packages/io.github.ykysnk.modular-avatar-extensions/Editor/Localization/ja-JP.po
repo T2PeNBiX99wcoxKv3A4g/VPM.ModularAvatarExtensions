@@ -393,3 +393,12 @@ msgstr "設定"
 msgid "label.section.references"
 msgstr "参照"
 
+msgid "label.section.behaviour"
+msgstr "動作"
+
+msgid "label.mmd_layer_fix.info"
+msgstr "ビルド時に Modular Avatar の MMD 制御レイヤーとマージブレンドツリーレイヤーをインデックス 2 と 3 に移動します。レイヤーが足りない場合はダミーレイヤーで埋めて、インデックスを維持します。"
+
+msgid "label.mmd_layer_fix.requirement"
+msgstr "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。"
+

@@ -39,6 +39,9 @@
 
 .maex-grow {
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
 }
 
 .maex-actions {
@@ -68,6 +71,14 @@
     margin-top: 2px;
     margin-bottom: 8px;
     white-space: normal;
+}
+
+.maex-hint {
+    font-size: 10px;
+    color: rgba(127, 127, 127, 0.95);
+    white-space: normal;
+    margin-top: 2px;
+    margin-bottom: 8px;
 }
 
 .maex-readonly .unity-base-field__input {

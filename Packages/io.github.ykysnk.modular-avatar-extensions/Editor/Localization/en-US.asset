@@ -598,5 +598,22 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.section.behaviour
+    translate: Behaviour
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.info
+    translate: During the build, the Modular Avatar MMD Control layer and the Merge
+      Blend Tree layer are moved to layer index 2 and 3. Missing layers are filled
+      with dummy layers so the indices stay stable.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.requirement
+    translate: Only applies when Modular Avatar creates the MMD layers for this avatar.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

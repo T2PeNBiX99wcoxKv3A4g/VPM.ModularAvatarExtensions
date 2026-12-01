@@ -127,5 +127,8 @@
   "error.param_only_object_delay_disable_pass.game_object_gone:description": "ゲームオブジェクト ({0}) が存在しなくなったため、アクティブ状態を復元できません。",
   "error.param_only_object_delay_disable_pass.game_object_gone:hint": "他のビルド工程がこのオブジェクトを削除していないか確認してください。",
   "label.section.settings": "設定",
-  "label.section.references": "参照"
+  "label.section.references": "参照",
+  "label.section.behaviour": "動作",
+  "label.mmd_layer_fix.info": "ビルド時に Modular Avatar の MMD 制御レイヤーとマージブレンドツリーレイヤーをインデックス 2 と 3 に移動します。レイヤーが足りない場合はダミーレイヤーで埋めて、インデックスを維持します。",
+  "label.mmd_layer_fix.requirement": "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。"
 }
