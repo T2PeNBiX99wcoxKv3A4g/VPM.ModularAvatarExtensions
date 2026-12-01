@@ -123,7 +123,23 @@
     opacity: 0.85;
 }
 
-/* Lists: no frame. Rows read as soft chips and the footer floats at the right. */
+/* The box every list sits in. It is a few pixels larger than the list, which both frames the rows and gives the
+   dropped objects somewhere to land without covering the list. */
+.maex-list-frame {
+    margin-bottom: 8px;
+    padding: 4px;
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: rgba(127, 127, 127, 0.35);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.maex-list-frame--drag-over {
+    border-color: rgba(0, 160, 233, 0.9);
+    background-color: rgba(0, 160, 233, 0.12);
+}
+
+/* Lists: no frame of their own. The list frame wraps them and draws the box, so it can be the drop zone. */
 .maex-list {
     margin-top: 2px;
     border-width: 0;
@@ -267,17 +283,16 @@
     border-color: rgba(0, 160, 233, 0.85);
 }
 
+/* A list section is the frame of the list it holds, so it only adds the header above it. */
 .maex-list-section {
     margin-bottom: 8px;
-    padding: 6px 8px 7px 8px;
-    border-radius: 4px;
-    background-color: rgba(127, 127, 127, 0.05);
 }
 
 .maex-list-section__header {
     flex-direction: row;
     align-items: center;
     margin-bottom: 3px;
+    padding: 0 2px;
 }
 
 .maex-list-section__title {

@@ -1,3 +1,4 @@
+using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
 using JetBrains.Annotations;
 using UnityEditor;
@@ -43,6 +44,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             root.Add(accent);
             root.Add(tree);
             MaexStyles.StyleHelpBoxes(root);
+            MaexListFrames.Apply(root, serializedObject);
 
             root.Bind(serializedObject);
             InternalLocalizationExtensions.Helper.UILocalize(root);
