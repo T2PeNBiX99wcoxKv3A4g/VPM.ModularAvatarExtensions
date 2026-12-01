@@ -72,5 +72,35 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             StyleHelpBoxes(element);
             return element;
         }
+
+        /// <summary>
+        ///     Flattens the popup the localization helper appends to an inspector. Its own styling wins over the
+        ///     stylesheet, and the picker rebuilds the popup when it is attached, so this runs again on every layout.
+        /// </summary>
+        internal static void StyleLanguagePicker(VisualElement root)
+        {
+            var picker = root.Q(className: "language-picker");
+            if (picker == null) return;
+
+            picker.RegisterCallback<GeometryChangedEvent>(_ => FlattenPicker(picker));
+            FlattenPicker(picker);
+        }
+
+        private static void FlattenPicker(VisualElement picker)
+        {
+            foreach (var input in picker.Query<VisualElement>(className: "unity-base-field__input").ToList())
+            {
+                input.style.borderTopWidth = 0;
+                input.style.borderBottomWidth = 0;
+                input.style.borderLeftWidth = 0;
+                input.style.borderRightWidth = 0;
+                input.style.borderTopLeftRadius = 3;
+                input.style.borderTopRightRadius = 3;
+                input.style.borderBottomLeftRadius = 3;
+                input.style.borderBottomRightRadius = 3;
+                input.style.backgroundColor = new Color(0, 0, 0, 0.12f);
+                input.style.backgroundImage = new StyleBackground();
+            }
+        }
     }
 }

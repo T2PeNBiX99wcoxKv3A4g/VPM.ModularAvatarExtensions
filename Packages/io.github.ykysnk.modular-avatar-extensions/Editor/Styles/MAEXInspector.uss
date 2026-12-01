@@ -123,17 +123,9 @@
     opacity: 0.85;
 }
 
+/* Lists: no frame. Rows read as soft chips and the footer floats at the right. */
 .maex-list {
     margin-top: 2px;
-    border-radius: 4px;
-    border-width: 1px;
-    border-color: rgba(127, 127, 127, 0.22);
-    background-color: rgba(127, 127, 127, 0.03);
-}
-
-/* A list already lives in its own rounded block, so it does not need a second frame. */
-.maex-list-section .maex-list {
-    margin-top: 0;
     border-width: 0;
     background-color: transparent;
 }
@@ -144,33 +136,34 @@
 }
 
 .maex-list .unity-list-view__header {
-    padding: 3px 6px;
-    border-bottom-width: 1px;
-    border-bottom-color: rgba(127, 127, 127, 0.15);
-    background-color: rgba(127, 127, 127, 0.04);
+    padding: 3px 4px;
+    border-width: 0;
+    background-color: transparent;
 }
 
 .maex-list .unity-list-view__reorderable-item {
-    border-bottom-width: 1px;
-    border-bottom-color: rgba(127, 127, 127, 0.12);
+    margin: 2px 0;
+    padding: 2px 4px;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: rgba(127, 127, 127, 0.06);
 }
 
 .maex-list .unity-list-view__reorderable-item:hover {
-    background-color: rgba(0, 160, 233, 0.08);
+    background-color: rgba(0, 160, 233, 0.1);
 }
 
 .maex-list .unity-list-view__reorderable-handle {
-    width: 12px;
-    opacity: 0.55;
+    width: 10px;
+    opacity: 0.35;
 }
 
 .maex-list .unity-list-view__footer {
     flex-direction: row;
     justify-content: flex-end;
-    padding: 2px 4px;
-    border-top-width: 1px;
-    border-top-color: rgba(127, 127, 127, 0.2);
-    background-color: rgba(127, 127, 127, 0.05);
+    padding: 2px 0;
+    border-width: 0;
+    background-color: transparent;
 }
 
 .maex-list .unity-list-view__footer .unity-button {
@@ -181,7 +174,56 @@
     margin-left: 2px;
     margin-right: 0;
     padding: 0;
+    border-width: 0;
     border-radius: 3px;
+    background-color: rgba(127, 127, 127, 0.12);
+}
+
+.maex-list .unity-list-view__footer .unity-button:hover {
+    background-color: rgba(0, 160, 233, 0.25);
+}
+
+/* Filled, borderless inputs: the inspector stops looking like a stack of dark outlines. */
+.maex-inspector .unity-base-field__input.unity-text-field__input,
+.maex-inspector .unity-base-field__input.unity-enum-field__input,
+.maex-inspector .unity-base-field__input.unity-object-field__input,
+.maex-inspector .unity-base-field.unity-popup-field > .unity-base-field__input.unity-popup-field__input,
+.maex-property .unity-base-field__input.unity-text-field__input,
+.maex-property .unity-base-field__input.unity-enum-field__input,
+.maex-property .unity-base-field__input.unity-object-field__input,
+.maex-property .unity-base-field.unity-popup-field > .unity-base-field__input.unity-popup-field__input {
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.12);
+    background-image: none;
+}
+
+.maex-inspector .unity-enum-field__arrow,
+.maex-inspector .unity-object-field__selector,
+.maex-inspector .unity-base-popup-field__arrow,
+.maex-property .unity-enum-field__arrow,
+.maex-property .unity-object-field__selector,
+.maex-property .unity-base-popup-field__arrow {
+    border-width: 0;
+    background-color: transparent;
+}
+
+.maex-inspector .unity-base-field__input.unity-text-field__input:hover,
+.maex-inspector .unity-base-field__input.unity-enum-field__input:hover,
+.maex-inspector .unity-base-field__input.unity-object-field__input:hover,
+.maex-inspector .unity-base-field__input.unity-popup-field__input:hover,
+.maex-property .unity-base-field__input.unity-text-field__input:hover,
+.maex-property .unity-base-field__input.unity-enum-field__input:hover,
+.maex-property .unity-base-field__input.unity-object-field__input:hover,
+.maex-property .unity-base-field__input.unity-popup-field__input:hover {
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.maex-inspector .unity-base-field__input.unity-text-field__input:focus,
+.maex-property .unity-base-field__input.unity-text-field__input:focus {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-width: 1px;
+    border-color: rgba(0, 160, 233, 0.85);
 }
 
 .maex-list-section {
