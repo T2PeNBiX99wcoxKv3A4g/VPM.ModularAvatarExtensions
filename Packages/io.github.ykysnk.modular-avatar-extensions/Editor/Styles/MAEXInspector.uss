@@ -149,6 +149,11 @@
     background-color: rgba(127, 127, 127, 0.06);
 }
 
+/* Alternating rows would read as a different block; every row shares one chip colour. */
+.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--alternative-background {
+    background-color: rgba(127, 127, 127, 0.06);
+}
+
 .maex-list .unity-list-view__reorderable-item:hover {
     background-color: rgba(0, 160, 233, 0.1);
 }
@@ -194,7 +199,7 @@
 .maex-property .unity-base-field.unity-popup-field > .unity-base-field__input.unity-popup-field__input {
     border-width: 0;
     border-radius: 3px;
-    background-color: rgba(0, 0, 0, 0.12);
+    background-color: rgba(0, 0, 0, 0.32);
     background-image: none;
 }
 
@@ -216,12 +221,12 @@
 .maex-property .unity-base-field__input.unity-enum-field__input:hover,
 .maex-property .unity-base-field__input.unity-object-field__input:hover,
 .maex-property .unity-base-field__input.unity-popup-field__input:hover {
-    background-color: rgba(0, 0, 0, 0.18);
+    background-color: rgba(0, 0, 0, 0.4);
 }
 
 .maex-inspector .unity-base-field__input.unity-text-field__input:focus,
 .maex-property .unity-base-field__input.unity-text-field__input:focus {
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.45);
     border-width: 1px;
     border-color: rgba(0, 160, 233, 0.85);
 }
