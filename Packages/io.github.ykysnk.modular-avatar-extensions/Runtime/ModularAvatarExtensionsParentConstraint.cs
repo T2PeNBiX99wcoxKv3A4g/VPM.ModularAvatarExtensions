@@ -63,7 +63,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             if (TryAveragePosition(sources, SourcePoint, out var position))
             {
-                var delta = transform.position - position;
+                var delta = Target.position - position;
                 foreach (var source in sources)
                     source.Source.positionOffset += Quaternion.Inverse(source.Transform.rotation) * delta;
             }
@@ -72,7 +72,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                     sources, source => source.Transform.rotation * Quaternion.Euler(source.Source.rotationOffset),
                     out var rotation))
             {
-                var delta = transform.rotation * Quaternion.Inverse(rotation);
+                var delta = Target.rotation * Quaternion.Inverse(rotation);
                 foreach (var source in sources)
                 {
                     var local = Quaternion.Inverse(source.Transform.rotation) * delta * source.Transform.rotation;

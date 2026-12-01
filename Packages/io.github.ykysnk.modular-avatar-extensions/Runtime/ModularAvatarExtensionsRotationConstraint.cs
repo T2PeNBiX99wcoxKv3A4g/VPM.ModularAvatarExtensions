@@ -37,7 +37,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void RebakeOffsets()
         {
             if (!TryAverageRotation(ResolveSources(), source => source.Transform.rotation, out var average)) return;
-            rotationOffset = (Quaternion.Inverse(average) * transform.rotation).eulerAngles.DeltaAngle();
+            rotationOffset = (Quaternion.Inverse(average) * Target.rotation).eulerAngles.DeltaAngle();
         }
 
         public override void ZeroConstraint() => rotationOffset = Vector3.zero;

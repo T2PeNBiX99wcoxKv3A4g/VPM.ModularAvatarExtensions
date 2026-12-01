@@ -39,25 +39,42 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// </summary>
         public bool freeEdit;
 
-        /// <summary>Solve in the local space of the object instead of world space. VRChat only.</summary>
+        /// <summary>
+        ///     Solve in local space instead of world space. VRChat only, and the preview still solves in world space:
+        ///     VRChat blends the sources' local position and writes the local position of the object, which a preview of
+        ///     an avatar standing in its own space has no meaningful counterpart for.
+        /// </summary>
         public bool solveInLocalSpace;
 
-        /// <summary>Ignore the parent's movement while the constraint runs. VRChat only.</summary>
+        /// <summary>
+        ///     Ignore the sources and keep the world pose, so the object does not follow anything until this is turned
+        ///     off. VRChat only, and the preview holds the pose the same way.
+        /// </summary>
         public bool freezeToWorld;
 
-        /// <summary>Recompute the offsets once the constraint is unfrozen again. VRChat only.</summary>
+        /// <summary>
+        ///     Bake the offsets while unfreezing, so the object stays where it froze instead of jumping back to where
+        ///     the sources put it. VRChat only; the preview does the same when <see cref="freezeToWorld" /> is cleared.
+        /// </summary>
         public bool rebakeOffsetsWhenUnfrozen;
 
-        /// <summary>How much the constraint smooths between frames. VRChat only, and not bounded to 1.</summary>
+        /// <summary>
+        ///     How long the constraint takes to move to its target instead of snapping there. VRChat only, and not
+        ///     bounded to 1. The preview shows the pose it settles on, not the frames it spends getting there.
+        /// </summary>
         public float smoothingFactor;
 
-        /// <summary>Object the constraint is solved for. Empty means the object it sits on. VRChat only.</summary>
+        /// <summary>
+        ///     Object the constraint drives. Empty means the object it sits on. VRChat only, and the preview drives the
+        ///     same object.
+        /// </summary>
         public AvatarObjectReference? targetTransform;
 
         /// <summary>Objects the constrained value is taken from.</summary>
         public List<ConstraintSource> sources = new();
 
         private bool _hasSolved;
+        private bool _wasFrozen;
         private Vector3 _solvedPosition;
         private Quaternion _solvedRotation;
         private Vector3 _solvedScale;
@@ -71,6 +88,21 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         {
             if (!isActive || !gameObject.IsSceneObject()) return;
 
+            // Frozen, the constraint ignores its sources and keeps the world pose, which is what the VRChat one does.
+            if (freezeToWorld)
+            {
+                _wasFrozen = true;
+                _hasSolved = false;
+                return;
+            }
+
+            // Unfreezing can bake the offsets first, so the object stays where it was instead of jumping back.
+            if (_wasFrozen)
+            {
+                _wasFrozen = false;
+                if (rebakeOffsetsWhenUnfrozen) ActivateConstraint();
+            }
+
             // Unlocked, the offsets belong to the object: a move made in the editor is kept by baking it into them,
             // the way the Unity and the VRChat constraint do it. Locked, the offsets stay and the solve wins. Offsets
             // are only ever baked while editing; in play mode they are fixed and the solve keeps the object.
@@ -78,9 +110,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             Solve();
 
-            _solvedPosition = transform.position;
-            _solvedRotation = transform.rotation;
-            _solvedScale = transform.lossyScale;
+            var target = Target;
+            _solvedPosition = target.position;
+            _solvedRotation = target.rotation;
+            _solvedScale = target.lossyScale;
             _hasSolved = true;
         }
 
@@ -88,10 +121,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         ///     Whether the object was moved by something else since the last solve. The thresholds sit above the noise of
         ///     reading a world transform back after writing it, so a solve that writes the same value never counts.
         /// </summary>
-        private bool WasMovedSinceLastSolve() =>
-            (transform.position - _solvedPosition).sqrMagnitude > 1e-8f ||
-            Quaternion.Angle(transform.rotation, _solvedRotation) > 1e-3f ||
-            (transform.lossyScale - _solvedScale).sqrMagnitude > 1e-8f;
+        private bool WasMovedSinceLastSolve()
+        {
+            var target = Target;
+
+            return (target.position - _solvedPosition).sqrMagnitude > 1e-8f ||
+                   Quaternion.Angle(target.rotation, _solvedRotation) > 1e-3f ||
+                   (target.lossyScale - _solvedScale).sqrMagnitude > 1e-8f;
+        }
+
+        /// <summary>
+        ///     Transform the constraint drives. Empty <see cref="targetTransform" /> means the object this component sits
+        ///     on, which is also what VRChat does with an empty target.
+        /// </summary>
+        protected Transform Target => targetTransform?.Get(this)?.transform ?? transform;
 
         protected abstract void Solve();
 
@@ -256,7 +299,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected void ApplyPosition(Vector3 value, BooleanVector3 affects, int decimals)
         {
-            var current = transform.position.Round(decimals);
+            var driven = Target;
+            var current = driven.position.Round(decimals);
             var target = current;
 
             if (affects.x) target.x = value.x;
@@ -266,12 +310,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             target = target.Round(decimals);
             if (target.Equals(current)) return;
 
-            transform.position = target;
+            driven.position = target;
         }
 
         protected void ApplyRotation(Quaternion value, BooleanVector3 affects, int decimals)
         {
-            var current = transform.eulerAngles;
+            var driven = Target;
+            var current = driven.eulerAngles;
             var target = current;
             var euler = value.eulerAngles;
 
@@ -288,12 +333,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 Mathf.Abs(Mathf.DeltaAngle(current.y, target.y)) <= tolerance &&
                 Mathf.Abs(Mathf.DeltaAngle(current.z, target.z)) <= tolerance) return;
 
-            transform.eulerAngles = target;
+            driven.eulerAngles = target;
         }
 
         protected void ApplyScale(Vector3 value, BooleanVector3 affects, int decimals)
         {
-            var current = transform.lossyScale.Round(decimals);
+            var driven = Target;
+            var current = driven.lossyScale.Round(decimals);
             var target = current;
 
             if (affects.x) target.x = value.x;
@@ -303,7 +349,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             target = target.Round(decimals);
             if (target.Equals(current)) return;
 
-            transform.SetLossyScale(target);
+            driven.SetLossyScale(target);
         }
 
         /// <summary>World up direction towards an object, or <paramref name="fallback" /> when there is no usable one.</summary>
@@ -312,7 +358,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var up = reference?.Get(this);
             if (up == null) return fallback;
 
-            var direction = up.transform.position - transform.position;
+            var direction = up.transform.position - Target.position;
             return direction.sqrMagnitude < 1e-8f ? fallback : direction.normalized;
         }
     }

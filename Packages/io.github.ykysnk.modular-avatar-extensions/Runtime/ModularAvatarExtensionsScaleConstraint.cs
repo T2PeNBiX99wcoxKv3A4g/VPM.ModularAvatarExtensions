@@ -33,7 +33,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void RebakeOffsets()
         {
             if (!TryAverageScale(ResolveSources(), out var average)) return;
-            scaleOffset = transform.lossyScale.Divide(average);
+            scaleOffset = Target.lossyScale.Divide(average);
         }
 
         public override void ZeroConstraint() => scaleOffset = Vector3.one;
