@@ -23,8 +23,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
-            if (locked) return;
-
             var sources = ResolveSources();
             var value = TryAverageRotation(sources, source => source.Transform.rotation, out var average)
                 ? average

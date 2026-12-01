@@ -22,8 +22,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
-            if (locked) return;
-
             var sources = ResolveSources();
             var value = TryAveragePosition(sources, out var average) ? average : positionAtRest;
 

@@ -26,7 +26,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// </summary>
         public float weight = 1f;
 
-        /// <summary>Stops the constraint from changing the value, keeping what it currently holds.</summary>
+        /// <summary>
+        ///     Keeps the offsets as they are, so the constraint goes on driving the object even when it is moved. While
+        ///     this is off the offsets follow the object, which is what the Unity and the VRChat constraint do: moving
+        ///     the object in the editor keeps it where it was put instead of letting the next solve pull it back.
+        /// </summary>
         public bool locked;
 
         /// <summary>
@@ -53,6 +57,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// <summary>Objects the constrained value is taken from.</summary>
         public List<ConstraintSource> sources = new();
 
+        private bool _hasSolved;
+        private Vector3 _solvedPosition;
+        private Quaternion _solvedRotation;
+        private Vector3 _solvedScale;
+
         /// <summary>
         ///     Solves the constraint while the avatar is edited. Only the values that actually change are written: a
         ///     write that stores the value already there marks the object, and a prefab instance on top of it, as
@@ -61,8 +70,28 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected virtual void Update()
         {
             if (!isActive || !gameObject.IsSceneObject()) return;
+
+            // Unlocked, the offsets belong to the object: a move made in the editor is kept by baking it into them,
+            // the way the Unity and the VRChat constraint do it. Locked, the offsets stay and the solve wins. Offsets
+            // are only ever baked while editing; in play mode they are fixed and the solve keeps the object.
+            if (!locked && !Application.isPlaying && _hasSolved && WasMovedSinceLastSolve()) ActivateConstraint();
+
             Solve();
+
+            _solvedPosition = transform.position;
+            _solvedRotation = transform.rotation;
+            _solvedScale = transform.lossyScale;
+            _hasSolved = true;
         }
+
+        /// <summary>
+        ///     Whether the object was moved by something else since the last solve. The thresholds sit above the noise of
+        ///     reading a world transform back after writing it, so a solve that writes the same value never counts.
+        /// </summary>
+        private bool WasMovedSinceLastSolve() =>
+            (transform.position - _solvedPosition).sqrMagnitude > 1e-8f ||
+            Quaternion.Angle(transform.rotation, _solvedRotation) > 1e-3f ||
+            (transform.lossyScale - _solvedScale).sqrMagnitude > 1e-8f;
 
         protected abstract void Solve();
 
@@ -128,46 +157,101 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             return total > 0f;
         }
 
+        /// <summary>
+        ///     Weighted average of the source rotations, as a normalized lerp. The Unity and the VRChat constraint both
+        ///     blend the quaternions that way, so a slerp here would drift away from what the built avatar does.
+        /// </summary>
         protected static bool TryAverageRotation(IReadOnlyList<ResolvedSource> sources,
             Func<ResolvedSource, Quaternion> select, out Quaternion value)
         {
             var total = 0f;
-            var average = Quaternion.identity;
+            var sum = Vector4.zero;
+            var reference = Quaternion.identity;
             var any = false;
 
             for (var i = 0; i < sources.Count; i++)
             {
                 var rotation = select(sources[i]);
                 var weight = sources[i].Weight;
+
                 if (!any)
                 {
-                    average = rotation;
-                    total = weight;
+                    reference = rotation;
                     any = true;
-                    continue;
+                }
+                // q and -q are the same rotation. Taking the one on the same side as the first source keeps the blend
+                // on the short way around, which is what a normalized lerp needs.
+                else if (Quaternion.Dot(reference, rotation) < 0f)
+                {
+                    rotation = new Quaternion(-rotation.x, -rotation.y, -rotation.z, -rotation.w);
                 }
 
+                sum += new Vector4(rotation.x, rotation.y, rotation.z, rotation.w) * weight;
                 total += weight;
-                average = Quaternion.Slerp(average, rotation, weight / total);
             }
 
-            value = average;
-            return any;
+            if (!any)
+            {
+                value = Quaternion.identity;
+                return false;
+            }
+
+            if (total <= 0f)
+            {
+                value = reference;
+                return true;
+            }
+
+            var blended = sum / total;
+            var magnitude = blended.magnitude;
+
+            value = magnitude < 1e-6f
+                ? reference
+                : new Quaternion(blended.x / magnitude, blended.y / magnitude, blended.z / magnitude,
+                    blended.w / magnitude);
+
+            return true;
         }
 
+        /// <summary>
+        ///     Weighted average of the source scales, as a geometric mean. The VRChat scale constraint multiplies the
+        ///     source scales, and a MAEX constraint becomes one of those on build, so the preview has to blend the same
+        ///     way or it would predict a different avatar. A zero or negative scale has no logarithm, so a source like
+        ///     that falls back to the plain weighted average.
+        /// </summary>
         protected static bool TryAverageScale(IReadOnlyList<ResolvedSource> sources, out Vector3 value)
         {
             var total = 0f;
+            var logSum = Vector3.zero;
             var sum = Vector3.zero;
+            var geometric = true;
 
             for (var i = 0; i < sources.Count; i++)
             {
-                sum += sources[i].Transform.lossyScale * sources[i].Weight;
-                total += sources[i].Weight;
+                var scale = sources[i].Transform.lossyScale;
+                var weight = sources[i].Weight;
+
+                if (scale.x <= 0f || scale.y <= 0f || scale.z <= 0f) geometric = false;
+
+                logSum += new Vector3(
+                    Mathf.Log(Mathf.Max(scale.x, 1e-9f)),
+                    Mathf.Log(Mathf.Max(scale.y, 1e-9f)),
+                    Mathf.Log(Mathf.Max(scale.z, 1e-9f))) * weight;
+                sum += scale * weight;
+                total += weight;
             }
 
-            value = total > 0f ? sum / total : Vector3.one;
-            return total > 0f;
+            if (total <= 0f)
+            {
+                value = Vector3.one;
+                return false;
+            }
+
+            value = geometric
+                ? new Vector3(Mathf.Exp(logSum.x / total), Mathf.Exp(logSum.y / total), Mathf.Exp(logSum.z / total))
+                : sum / total;
+
+            return true;
         }
 
         protected void ApplyPosition(Vector3 value, BooleanVector3 affects, int decimals)

@@ -23,8 +23,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
-            if (locked) return;
-
             var value = TryAverageScale(ResolveSources(), out var average)
                 ? Vector3.Scale(average, scaleOffset)
                 : scaleAtRest;

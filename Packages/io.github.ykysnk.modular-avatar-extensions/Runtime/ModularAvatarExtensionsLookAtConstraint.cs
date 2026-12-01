@@ -30,7 +30,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
-            if (locked) return;
             if (!TryBaseRotation(out var value)) return;
 
             ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest),
@@ -47,7 +46,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (direction.sqrMagnitude < 1e-8f) return false;
 
             var up = useUpTransform ? UpDirection(Vector3.up, upTransform) : Vector3.up;
-            value = Quaternion.LookRotation(direction, up) * Quaternion.Euler(0f, 0f, roll);
+            // Roll is measured the way the Unity and the VRChat constraint measure it, which is the other way round
+            // from a positive rotation around the object's forward axis.
+            value = Quaternion.LookRotation(direction, up) * Quaternion.Euler(0f, 0f, -roll);
             return true;
         }
 

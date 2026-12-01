@@ -39,7 +39,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
-            if (locked) return;
             if (!TryLookRotation(out var value)) return;
 
             ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest),
