@@ -74,6 +74,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         }
 
         /// <summary>
+        ///     Re-measures the lists once the tree is attached. A virtualized list caches the height it measured for each
+        ///     row, and rows measured before the stylesheet applied keep that stale height (the selection then covers a
+        ///     different box than the row chip).
+        /// </summary>
+        internal static void RefreshListsOnAttach(VisualElement root)
+        {
+            root.RegisterCallback<AttachToPanelEvent>(_ => root.schedule.Execute(() =>
+            {
+                foreach (var list in root.Query<ListView>().ToList())
+                    list.RefreshItems();
+            }));
+        }
+
+        /// <summary>
         ///     Flattens the popup the localization helper appends to an inspector. Its own styling wins over the
         ///     stylesheet, and the picker rebuilds the popup when it is attached, so this runs again on every layout.
         /// </summary>

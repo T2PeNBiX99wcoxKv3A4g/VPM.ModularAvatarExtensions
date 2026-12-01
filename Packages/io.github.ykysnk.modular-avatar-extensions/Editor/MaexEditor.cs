@@ -47,6 +47,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             root.Bind(serializedObject);
             InternalLocalizationExtensions.Helper.UILocalize(root);
             MaexStyles.StyleLanguagePicker(root);
+            MaexStyles.RefreshListsOnAttach(root);
 
             if (!SessionState.GetBool("MAEX_DebugMode", false)) return root;
 

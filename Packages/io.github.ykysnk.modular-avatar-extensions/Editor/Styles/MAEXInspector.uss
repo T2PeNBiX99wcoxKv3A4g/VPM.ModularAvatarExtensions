@@ -154,6 +154,15 @@
     background-color: rgba(127, 127, 127, 0.06);
 }
 
+/* The theme draws the selection on a different box than the row; use the row's own chip instead. */
+.maex-list .unity-list-view__reorderable-item.unity-collection-view__item--selected,
+.maex-list .unity-list-view__reorderable-item.unity-list-view__item--selected {
+    background-color: rgba(0, 160, 233, 0.22);
+    background-image: none;
+    border-width: 0;
+    border-radius: 4px;
+}
+
 .maex-list .unity-list-view__reorderable-item:hover {
     background-color: rgba(0, 160, 233, 0.1);
 }
