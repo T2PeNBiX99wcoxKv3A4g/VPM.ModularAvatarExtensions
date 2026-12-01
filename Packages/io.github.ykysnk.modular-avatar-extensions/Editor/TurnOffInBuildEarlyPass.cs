@@ -16,7 +16,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var turnOffInBuilds = avatar.GetComponentsInChildren<ModularAvatarExtensionsTurnOffInBuild>(true)
                 .Where(c => c && c.IsEarly).ToArray();
 
-            LogC($"Find {turnOffInBuilds.Length} turn off in build inside \"{avatar.FullName()}\"");
+            LogC($"Find {turnOffInBuilds.Length} turn off in build");
 
             foreach (var turnOffInBuild in turnOffInBuilds)
                 using (ErrorReport.WithContextObject(turnOffInBuild))
@@ -25,12 +25,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         var obj = turnOffInBuild.gameObject;
                         if (!obj.activeSelf)
                         {
-                            LogC($"Game Object \"{obj.FullName()}\" already is inactive");
+                            LogC("Game Object already is inactive");
                             continue;
                         }
 
                         obj.SetActive(false);
-                        LogC($"Game Object \"{obj.FullName()}\" is now inactive");
+                        LogC("Game Object is now inactive");
                     }
                     catch (Exception e)
                     {

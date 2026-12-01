@@ -266,12 +266,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.constraint_not_found:description
-    translate: Can't find the constraint on '{0}'.
+    translate: The constraint component could not be found.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.constraint_not_found:hint
-    translate: Check the constraint component on '{0}'.
+    translate: Check the constraint component assigned to this object.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -281,12 +281,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.unknown_constraint_type:description
-    translate: 'The target component is not a constraint component: {0}'
+    translate: The target component is not a constraint component.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.unknown_constraint_type:hint
-    translate: Check the constraint component on '{0}'.
+    translate: Check the constraint component assigned to this object.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -296,12 +296,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.move_to_root_of_reference_pass.invalid_reference_path:description
-    translate: Reference path of '{0}' is invalid.
+    translate: The reference path is invalid.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.move_to_root_of_reference_pass.invalid_reference_path:hint
-    translate: Check the root transform path of '{0}'.
+    translate: Check the root transform path.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -311,12 +311,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.reference_path_not_found:description
-    translate: Can't find anything at path '{0}' under '{1}'.
+    translate: Can't find anything at path '{0}'.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.reference_path_not_found:hint
-    translate: Check the root transform path of '{1}'.
+    translate: Check the root transform path.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -326,12 +326,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.new_name_pass.new_name_is_empty:description
-    translate: The new name of '{0}' is empty.
+    translate: The new name is empty.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.new_name_pass.new_name_is_empty:hint
-    translate: Set a new name on '{0}'.
+    translate: Set a new name.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -371,12 +371,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.root_transform_not_found:description
-    translate: Can't find {0} in '{1}'
+    translate: Can't find a {0} component.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.root_transform_not_found:hint
-    translate: Check the {0} path of '{1}'.
+    translate: Check the {0} path.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -386,12 +386,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.invalid_reference_path:description
-    translate: Reference path of '{0}' is invalid and will be skipped in the build.
+    translate: The reference path is invalid and will be skipped in the build.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.invalid_reference_path:hint
-    translate: Check the root transform path of '{0}'.
+    translate: Check the root transform path.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -563,7 +563,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.param_only_object_pass.no_param_data:description
-    translate: Game object ({0}) has no parameter data.
+    translate: The game object has no parameter data.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip

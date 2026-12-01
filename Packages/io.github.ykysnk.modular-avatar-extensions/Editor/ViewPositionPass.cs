@@ -19,7 +19,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var viewPositions = avatar.GetComponentsInChildren<ModularAvatarExtensionsViewPosition>(true).Where(c => c)
                 .ToArray();
 
-            LogC($"Find {viewPositions.Length} view positions inside \"{avatar.FullName()}\"");
+            LogC($"Find {viewPositions.Length} view positions");
 
             if (viewPositions.Length < 1) return;
             if (!ctx.AvatarRootObject.TryGetComponent<VRC_AvatarDescriptor>(out var avatarDescriptor))
@@ -37,7 +37,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     try
                     {
                         viewPosition.transform.position = getViewPosition;
-                        LogC($"Set position of {viewPosition.FullName()} to {getViewPosition}");
+                        LogC($"Set position to {getViewPosition}");
                     }
                     catch (Exception e)
                     {

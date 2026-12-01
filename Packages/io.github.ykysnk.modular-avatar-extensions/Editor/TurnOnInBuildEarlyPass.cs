@@ -16,7 +16,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var turnOnInBuilds = avatar.GetComponentsInChildren<ModularAvatarExtensionsTurnOnInBuild>(true)
                 .Where(c => c && c.IsEarly).ToArray();
 
-            LogC($"Find {turnOnInBuilds.Length} turn on in build inside \"{avatar.FullName()}\"");
+            LogC($"Find {turnOnInBuilds.Length} turn on in build");
 
             foreach (var turnOnInBuild in turnOnInBuilds)
                 using (ErrorReport.WithContextObject(turnOnInBuild))
@@ -25,12 +25,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         var obj = turnOnInBuild.gameObject;
                         if (obj.activeSelf)
                         {
-                            LogC($"Game Object \"{obj.FullName()}\" already is active");
+                            LogC("Game Object already is active");
                             continue;
                         }
 
                         obj.SetActive(true);
-                        LogC($"Game Object \"{obj.FullName()}\" is now active");
+                        LogC("Game Object is now active");
                     }
                     catch (Exception e)
                     {

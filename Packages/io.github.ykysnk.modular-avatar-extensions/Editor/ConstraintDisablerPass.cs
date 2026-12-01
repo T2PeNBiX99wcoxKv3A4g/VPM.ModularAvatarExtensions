@@ -21,7 +21,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var constraintDisables = avatar.GetComponentsInChildren<ModularAvatarExtensionsConstraintDisabler>(true)
                 .Where(c => c).ToArray();
 
-            LogC($"Find {constraintDisables.Length} constraint disabler inside \"{avatar.FullName()}\"");
+            LogC($"Find {constraintDisables.Length} constraint disabler");
 
             foreach (var constraintDisabler in constraintDisables)
                 using (ErrorReport.WithContextObject(constraintDisabler))
@@ -30,9 +30,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         var constraint = constraintDisabler.constraint;
                         if (constraint == null)
                         {
-                            // TODO: Remove full name
-                            LogError("error.constraint_disabler_pass.constraint_not_found",
-                                constraintDisabler.FullName());
+                            LogError("error.constraint_disabler_pass.constraint_not_found");
                             continue;
                         }
 
@@ -49,9 +47,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                                     constraintProxy.constraintActive = true;
                                 break;
                             default:
-                                // TODO: Remove full name
-                                LogError("error.constraint_disabler_pass.unknown_constraint_type",
-                                    constraintDisabler.FullName());
+                                LogError("error.constraint_disabler_pass.unknown_constraint_type");
                                 break;
                         }
                     }

@@ -18,7 +18,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 avatar.GetComponentsInChildren<ModularAvatarExtensionsChangeMaterialInBuild>(true).Where(c => c)
                     .ToArray();
 
-            LogC($"Find {changeMaterialInBuilds.Length} change material in build inside \"{avatar.FullName()}\"");
+            LogC($"Find {changeMaterialInBuilds.Length} change material in build");
 
             foreach (var changeMaterialInBuild in changeMaterialInBuilds)
                 using (ErrorReport.WithContextObject(changeMaterialInBuild))

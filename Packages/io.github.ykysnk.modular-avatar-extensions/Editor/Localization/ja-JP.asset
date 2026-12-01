@@ -266,12 +266,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.constraint_not_found:description
-    translate: "\u300E{0}\u300F\u306E\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002"
+    translate: "\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.constraint_not_found:hint
-    translate: "\u300E{0}\u300F\u306E\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "\u3053\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306B\u8A2D\u5B9A\u3055\u308C\u305F\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -281,13 +281,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.unknown_constraint_type:description
-    translate: "\u5BFE\u8C61\u306E\u30B3\u30F3\u30DD\u30FC\u30CD\u30F3\u30C8\u306F\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u3067\u306F\u3042\u308A\u307E\u305B\u3093:
-      {0}"
+    translate: "\u5BFE\u8C61\u306E\u30B3\u30F3\u30DD\u30FC\u30CD\u30F3\u30C8\u306F\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u3067\u306F\u3042\u308A\u307E\u305B\u3093\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.constraint_disabler_pass.unknown_constraint_type:hint
-    translate: "\u300E{0}\u300F\u306E\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "\u3053\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306B\u8A2D\u5B9A\u3055\u308C\u305F\u30B3\u30F3\u30B9\u30C8\u30EC\u30A4\u30F3\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -297,12 +296,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.move_to_root_of_reference_pass.invalid_reference_path:description
-    translate: "\u300E{0}\u300F \u306E\u53C2\u7167\u30D1\u30B9\u304C\u7121\u52B9\u3067\u3059\u3002"
+    translate: "\u53C2\u7167\u30D1\u30B9\u304C\u7121\u52B9\u3067\u3059\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.move_to_root_of_reference_pass.invalid_reference_path:hint
-    translate: "\u300E{0}\u300F\u306E\u30EB\u30FC\u30C8\u30C8\u30E9\u30F3\u30B9\u30D5\u30A9\u30FC\u30E0\u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "\u30EB\u30FC\u30C8\u30C8\u30E9\u30F3\u30B9\u30D5\u30A9\u30FC\u30E0\u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -312,12 +311,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.reference_path_not_found:description
-    translate: "\u300E{1}\u300F\u5185\u3067\u30D1\u30B9\u300E{0}\u300F\u306B\u4E00\u81F4\u3059\u308B\u3082\u306E\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002"
+    translate: "\u30D1\u30B9\u300E{0}\u300F\u306B\u4E00\u81F4\u3059\u308B\u3082\u306E\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.reference_path_not_found:hint
-    translate: "\u300E{1}\u300F\u306E\u30EB\u30FC\u30C8\u30C8\u30E9\u30F3\u30B9\u30D5\u30A9\u30FC\u30E0\u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "\u30EB\u30FC\u30C8\u30C8\u30E9\u30F3\u30B9\u30D5\u30A9\u30FC\u30E0\u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -327,12 +326,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.new_name_pass.new_name_is_empty:description
-    translate: "\u300E{0}\u300F\u306E\u65B0\u3057\u3044\u540D\u524D\u304C\u7A7A\u3067\u3059\u3002"
+    translate: "\u65B0\u3057\u3044\u540D\u524D\u304C\u7A7A\u3067\u3059\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.new_name_pass.new_name_is_empty:hint
-    translate: "\u300E{0}\u300F\u306E\u65B0\u3057\u3044\u540D\u524D\u3092\u8A2D\u5B9A\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "\u65B0\u3057\u3044\u540D\u524D\u3092\u8A2D\u5B9A\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -372,12 +371,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.root_transform_not_found:description
-    translate: "\u300E{1}\u300F\u5185\u3067 {0} \u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093"
+    translate: "{0} \u30B3\u30F3\u30DD\u30FC\u30CD\u30F3\u30C8\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.root_transform_not_found:hint
-    translate: "\u300E{1}\u300F\u306E {0} \u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "{0} \u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -387,12 +386,12 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.invalid_reference_path:description
-    translate: "\u300E{0}\u300F\u306E\u53C2\u7167\u30D1\u30B9\u304C\u7121\u52B9\u3067\u3059\u3002\u30D3\u30EB\u30C9\u6642\u306B\u30B9\u30AD\u30C3\u30D7\u3055\u308C\u307E\u3059\u3002"
+    translate: "\u53C2\u7167\u30D1\u30B9\u304C\u7121\u52B9\u306E\u305F\u3081\u3001\u30D3\u30EB\u30C9\u6642\u306B\u30B9\u30AD\u30C3\u30D7\u3055\u308C\u307E\u3059\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.root_transform_path_pass.invalid_reference_path:hint
-    translate: "\u300E{0}\u300F\u306E\u30EB\u30FC\u30C8\u30C8\u30E9\u30F3\u30B9\u30D5\u30A9\u30FC\u30E0\u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    translate: "\u30EB\u30FC\u30C8\u30C8\u30E9\u30F3\u30B9\u30D5\u30A9\u30FC\u30E0\u306E\u30D1\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -566,7 +565,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.param_only_object_pass.no_param_data:description
-    translate: "\u30B2\u30FC\u30E0\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8 ({0}) \u306B\u30D1\u30E9\u30E1\u30FC\u30BF\u30FC\u30C7\u30FC\u30BF\u304C\u3042\u308A\u307E\u305B\u3093\u3002"
+    translate: "\u30B2\u30FC\u30E0\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306B\u30D1\u30E9\u30E1\u30FC\u30BF\u30FC\u30C7\u30FC\u30BF\u304C\u3042\u308A\u307E\u305B\u3093\u3002"
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip

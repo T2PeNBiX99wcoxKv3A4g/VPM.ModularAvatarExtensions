@@ -25,7 +25,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             {
                 var components = avatar.GetComponentsInChildren(type, true).Where(c => c).ToArray();
 
-                LogC($"Find {components.Length} {type.Name} inside \"{avatar.FullName()}\"");
+                LogC($"Find {components.Length} {type.Name}");
 
                 var typeDefinition = type.BaseType?.GetGenericArguments();
 
@@ -52,9 +52,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                             if (setComponent == null)
                             {
-                                // TODO: Remove full name
-                                LogError("error.root_transform_path_pass.root_transform_not_found", findType.Name,
-                                    component.FullName());
+                                LogError("error.root_transform_path_pass.root_transform_not_found", findType.Name);
                                 continue;
                             }
 
@@ -63,18 +61,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                             if (string.IsNullOrEmpty(referencePath))
                             {
-                                // TODO: Remove full name
                                 if (!rootTransformPathBase.IsValid())
-                                    LogError("error.root_transform_path_pass.invalid_reference_path",
-                                        component.FullName());
+                                    LogError("error.root_transform_path_pass.invalid_reference_path");
                                 continue;
                             }
 
                             var rootTransform = ctx.AvatarRootTransform.Find(referencePath);
                             if (rootTransform == null)
                             {
-                                // TODO: Remove full name
-                                LogError("error.reference_path_not_found", referencePath, component.FullName());
+                                LogError("error.reference_path_not_found", referencePath);
                                 continue;
                             }
 

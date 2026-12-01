@@ -16,7 +16,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var autoChangeNames =
                 avatar.GetComponentsInChildren<ModularAvatarExtensionsNewName>(true).Where(c => c).ToArray();
 
-            LogC($"Find {autoChangeNames.Length} new name inside \"{avatar.FullName()}\"");
+            LogC($"Find {autoChangeNames.Length} new name");
 
             foreach (var comp in autoChangeNames)
                 using (ErrorReport.WithContextObject(comp))
@@ -27,12 +27,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                         if (string.IsNullOrEmpty(newName))
                         {
-                            // TODO: Remove full name
-                            LogError("error.new_name_pass.new_name_is_empty", obj.FullName());
+                            LogError("error.new_name_pass.new_name_is_empty");
                             continue;
                         }
 
-                        LogC($"Old name: \"{obj.name}\" New name: \"{newName}\" Path: \"{obj.FullName()}\"");
+                        LogC($"Old name: \"{obj.name}\" New name: \"{newName}\"");
                         obj.name = newName;
                     }
                     catch (Exception e)

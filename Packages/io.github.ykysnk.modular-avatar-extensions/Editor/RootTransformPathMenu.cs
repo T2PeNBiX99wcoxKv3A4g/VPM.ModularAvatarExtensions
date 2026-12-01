@@ -54,7 +54,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     if (rootTransform == null)
                     {
                         Utils.LogWarning(nameof(RootTransformPathMenu),
-                            $"Root Transform is null, skip this component. ({component.FullName()})");
+                            "Root Transform is null, skip this component.");
                         continue;
                     }
 

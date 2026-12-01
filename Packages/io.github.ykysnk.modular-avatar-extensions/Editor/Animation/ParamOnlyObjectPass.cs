@@ -29,7 +29,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                 .Where(c => c).Select(x => x.gameObject).Distinct().ToDictionary(x => x,
                     x => x.GetComponents<ModularAvatarExtensionsParamOnlyObjectBase>());
 
-            LogC($"Find {paramOnlyObjectBases.Count} is param only object inside \"{avatar.FullName()}\"");
+            LogC($"Find {paramOnlyObjectBases.Count} param only objects");
 
             if (paramOnlyObjectBases.Count < 1) return;
 
@@ -54,7 +54,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
                         if (allParams.Length < 1)
                         {
-                            LogNonFatal("error.param_only_object_pass.no_param_data", gameObject.FullName());
+                            LogNonFatal("error.param_only_object_pass.no_param_data");
                             continue;
                         }
 

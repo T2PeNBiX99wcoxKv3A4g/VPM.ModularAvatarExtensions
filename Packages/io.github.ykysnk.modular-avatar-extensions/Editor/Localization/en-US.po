@@ -190,46 +190,46 @@ msgid "error.constraint_disabler_pass.constraint_not_found"
 msgstr "Constraint Not Found"
 
 msgid "error.constraint_disabler_pass.constraint_not_found:description"
-msgstr "Can't find the constraint on '{0}'."
+msgstr "The constraint component could not be found."
 
 msgid "error.constraint_disabler_pass.constraint_not_found:hint"
-msgstr "Check the constraint component on '{0}'."
+msgstr "Check the constraint component assigned to this object."
 
 msgid "error.constraint_disabler_pass.unknown_constraint_type"
 msgstr "Unknown Constraint Type"
 
 msgid "error.constraint_disabler_pass.unknown_constraint_type:description"
-msgstr "The target component is not a constraint component: {0}"
+msgstr "The target component is not a constraint component."
 
 msgid "error.constraint_disabler_pass.unknown_constraint_type:hint"
-msgstr "Check the constraint component on '{0}'."
+msgstr "Check the constraint component assigned to this object."
 
 msgid "error.move_to_root_of_reference_pass.invalid_reference_path"
 msgstr "Invalid Reference Path"
 
 msgid "error.move_to_root_of_reference_pass.invalid_reference_path:description"
-msgstr "Reference path of '{0}' is invalid."
+msgstr "The reference path is invalid."
 
 msgid "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
-msgstr "Check the root transform path of '{0}'."
+msgstr "Check the root transform path."
 
 msgid "error.reference_path_not_found"
 msgstr "Reference Path Not Found"
 
 msgid "error.reference_path_not_found:description"
-msgstr "Can't find anything at path '{0}' under '{1}'."
+msgstr "Can't find anything at path '{0}'."
 
 msgid "error.reference_path_not_found:hint"
-msgstr "Check the root transform path of '{1}'."
+msgstr "Check the root transform path."
 
 msgid "error.new_name_pass.new_name_is_empty"
 msgstr "The new name has not been set."
 
 msgid "error.new_name_pass.new_name_is_empty:description"
-msgstr "The new name of '{0}' is empty."
+msgstr "The new name is empty."
 
 msgid "error.new_name_pass.new_name_is_empty:hint"
-msgstr "Set a new name on '{0}'."
+msgstr "Set a new name."
 
 msgid "error.view_position_pass.avatar_descriptor_not_found"
 msgstr "Avatar Descriptor Not Found"
@@ -253,19 +253,19 @@ msgid "error.root_transform_path_pass.root_transform_not_found"
 msgstr "Root Transform Not Found"
 
 msgid "error.root_transform_path_pass.root_transform_not_found:description"
-msgstr "Can't find {0} in '{1}'"
+msgstr "Can't find a {0} component."
 
 msgid "error.root_transform_path_pass.root_transform_not_found:hint"
-msgstr "Check the {0} path of '{1}'."
+msgstr "Check the {0} path."
 
 msgid "error.root_transform_path_pass.invalid_reference_path"
 msgstr "Invalid Reference Path"
 
 msgid "error.root_transform_path_pass.invalid_reference_path:description"
-msgstr "Reference path of '{0}' is invalid and will be skipped in the build."
+msgstr "The reference path is invalid and will be skipped in the build."
 
 msgid "error.root_transform_path_pass.invalid_reference_path:hint"
-msgstr "Check the root transform path of '{0}'."
+msgstr "Check the root transform path."
 
 msgid "label.d4rk_avatar_optimizer_exclude.info"
 msgstr "This object will be excluded from d4rk Avatar Optimizer."
@@ -373,7 +373,7 @@ msgid "error.param_only_object_pass.no_param_data"
 msgstr "No Parameters"
 
 msgid "error.param_only_object_pass.no_param_data:description"
-msgstr "Game object ({0}) has no parameter data."
+msgstr "The game object has no parameter data."
 
 msgid "error.param_only_object_pass.no_param_data:hint"
 msgstr "Add at least one parameter to the param-only object component."

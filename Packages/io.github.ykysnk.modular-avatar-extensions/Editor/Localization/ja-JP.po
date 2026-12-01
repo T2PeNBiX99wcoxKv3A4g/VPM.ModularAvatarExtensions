@@ -190,46 +190,46 @@ msgid "error.constraint_disabler_pass.constraint_not_found"
 msgstr "コンストレイントが見つかりません"
 
 msgid "error.constraint_disabler_pass.constraint_not_found:description"
-msgstr "『{0}』のコンストレイントが見つかりません。"
+msgstr "コンストレイントが見つかりませんでした。"
 
 msgid "error.constraint_disabler_pass.constraint_not_found:hint"
-msgstr "『{0}』のコンストレイントを確認してください。"
+msgstr "このオブジェクトに設定されたコンストレイントを確認してください。"
 
 msgid "error.constraint_disabler_pass.unknown_constraint_type"
 msgstr "不明なコンストレイント"
 
 msgid "error.constraint_disabler_pass.unknown_constraint_type:description"
-msgstr "対象のコンポーネントはコンストレイントではありません: {0}"
+msgstr "対象のコンポーネントはコンストレイントではありません。"
 
 msgid "error.constraint_disabler_pass.unknown_constraint_type:hint"
-msgstr "『{0}』のコンストレイントを確認してください。"
+msgstr "このオブジェクトに設定されたコンストレイントを確認してください。"
 
 msgid "error.move_to_root_of_reference_pass.invalid_reference_path"
 msgstr "無効な参照パス"
 
 msgid "error.move_to_root_of_reference_pass.invalid_reference_path:description"
-msgstr "『{0}』 の参照パスが無効です。"
+msgstr "参照パスが無効です。"
 
 msgid "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
-msgstr "『{0}』のルートトランスフォームのパスを確認してください。"
+msgstr "ルートトランスフォームのパスを確認してください。"
 
 msgid "error.reference_path_not_found"
 msgstr "参照パスが見つかりません"
 
 msgid "error.reference_path_not_found:description"
-msgstr "『{1}』内でパス『{0}』に一致するものが見つかりません。"
+msgstr "パス『{0}』に一致するものが見つかりません。"
 
 msgid "error.reference_path_not_found:hint"
-msgstr "『{1}』のルートトランスフォームのパスを確認してください。"
+msgstr "ルートトランスフォームのパスを確認してください。"
 
 msgid "error.new_name_pass.new_name_is_empty"
 msgstr "新しい名前が設定されていません。"
 
 msgid "error.new_name_pass.new_name_is_empty:description"
-msgstr "『{0}』の新しい名前が空です。"
+msgstr "新しい名前が空です。"
 
 msgid "error.new_name_pass.new_name_is_empty:hint"
-msgstr "『{0}』の新しい名前を設定してください。"
+msgstr "新しい名前を設定してください。"
 
 msgid "error.view_position_pass.avatar_descriptor_not_found"
 msgstr "アバター・ディスクリプターが見つかりません"
@@ -253,19 +253,19 @@ msgid "error.root_transform_path_pass.root_transform_not_found"
 msgstr "ルートトランスフォームが見つかりません"
 
 msgid "error.root_transform_path_pass.root_transform_not_found:description"
-msgstr "『{1}』内で {0} が見つかりません"
+msgstr "{0} コンポーネントが見つかりません。"
 
 msgid "error.root_transform_path_pass.root_transform_not_found:hint"
-msgstr "『{1}』の {0} のパスを確認してください。"
+msgstr "{0} のパスを確認してください。"
 
 msgid "error.root_transform_path_pass.invalid_reference_path"
 msgstr "無効な参照パス"
 
 msgid "error.root_transform_path_pass.invalid_reference_path:description"
-msgstr "『{0}』の参照パスが無効です。ビルド時にスキップされます。"
+msgstr "参照パスが無効のため、ビルド時にスキップされます。"
 
 msgid "error.root_transform_path_pass.invalid_reference_path:hint"
-msgstr "『{0}』のルートトランスフォームのパスを確認してください。"
+msgstr "ルートトランスフォームのパスを確認してください。"
 
 msgid "label.d4rk_avatar_optimizer_exclude.info"
 msgstr "このオブジェクトは d4rk Avatar Optimizer から除外されます。"
@@ -373,7 +373,7 @@ msgid "error.param_only_object_pass.no_param_data"
 msgstr "パラメーターがありません"
 
 msgid "error.param_only_object_pass.no_param_data:description"
-msgstr "ゲームオブジェクト ({0}) にパラメーターデータがありません。"
+msgstr "ゲームオブジェクトにパラメーターデータがありません。"
 
 msgid "error.param_only_object_pass.no_param_data:hint"
 msgstr "パラメーター専用オブジェクトコンポーネントに 1 つ以上のパラメーターを追加してください。"

@@ -23,7 +23,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var editorOnlyList =
                 avatar.GetComponentsInChildren<ModularAvatarExtensionsEditorOnly>(true).Where(c => c).ToArray();
 
-            LogC($"Find {editorOnlyList.Length} editor only inside \"{avatar.FullName()}\"");
+            LogC($"Find {editorOnlyList.Length} editor only");
 
             foreach (var editorOnly in editorOnlyList)
                 using (ErrorReport.WithContextObject(editorOnly))
@@ -42,7 +42,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                             Object.DestroyImmediate(component);
                         }
 
-                        LogC($"Remove 'BoneProxy' and 'Constraint' components in \"{editorOnly.FullName()}\"");
+                        LogC("Remove 'BoneProxy' and 'Constraint' components");
                     }
                     catch (Exception e)
                     {

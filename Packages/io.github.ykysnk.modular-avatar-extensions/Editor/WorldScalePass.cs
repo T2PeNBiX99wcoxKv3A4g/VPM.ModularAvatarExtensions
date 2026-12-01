@@ -26,7 +26,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 .Where(c => c && !c.editorOnly)
                 .ToArray();
 
-            LogC($"Find {worldScales.Length} world scales inside \"{avatar.FullName()}\"");
+            LogC($"Find {worldScales.Length} world scales");
 
             var worldPrefabPath = AssetDatabase.GUIDToAssetPath(GuidList.WorldPrefabPrefab);
 
@@ -61,7 +61,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         constraint.locked = true;
                         constraint.constraintActive = true;
 #endif
-                        LogC($"Add world scale constraint to {obj.FullName()}");
+                        LogC("Add world scale constraint");
                     }
                     catch (Exception e)
                     {

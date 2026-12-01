@@ -16,7 +16,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var autoMoveToRoots = avatar.GetComponentsInChildren<ModularAvatarExtensionsMoveToRoot>(true).Where(c => c)
                 .ToArray();
 
-            LogC($"Find {autoMoveToRoots.Length} move to root inside \"{avatar.FullName()}\"");
+            LogC($"Find {autoMoveToRoots.Length} move to root");
 
             foreach (var moveToRoot in autoMoveToRoots)
                 using (ErrorReport.WithContextObject(moveToRoot))
@@ -25,12 +25,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         var obj = moveToRoot.gameObject;
                         if (obj.transform.parent == ctx.AvatarRootTransform)
                         {
-                            LogC($"Already in root \"{obj.FullName()}\"");
+                            LogC("Already at the avatar root");
                             continue;
                         }
 
                         obj.transform.SetParent(ctx.AvatarRootTransform);
-                        LogC($"New Path: \"{obj.FullName()}\"");
+                        LogC("Moved to the avatar root");
                     }
                     catch (Exception e)
                     {
@@ -42,7 +42,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 avatar.GetComponentsInChildren<ModularAvatarExtensionsMoveToRootOfReference>(true).Where(c => c)
                     .ToArray();
 
-            LogC($"Find {autoMoveToRootOfTransforms.Length} move to root inside \"{avatar.FullName()}\"");
+            LogC($"Find {autoMoveToRootOfTransforms.Length} move to root of reference");
 
             foreach (var moveToRootOfTransform in autoMoveToRootOfTransforms)
                 using (ErrorReport.WithContextObject(moveToRootOfTransform))
@@ -52,9 +52,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                         if (string.IsNullOrEmpty(referencePath))
                         {
-                            // TODO: Remove full name
-                            LogError("error.move_to_root_of_reference_pass.invalid_reference_path",
-                                moveToRootOfTransform?.FullName());
+                            LogError("error.move_to_root_of_reference_pass.invalid_reference_path");
                             continue;
                         }
 
@@ -62,13 +60,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                         if (found == null)
                         {
-                            // TODO: Remove full name
-                            LogError("error.reference_path_not_found", referencePath, moveToRootOfTransform?.FullName());
+                            LogError("error.reference_path_not_found", referencePath);
                             continue;
                         }
 
                         found.transform.SetParent(ctx.AvatarRootTransform);
-                        LogC($"New Path: \"{found.FullName()}\"");
+                        LogC("Moved the referenced object to the avatar root");
                     }
                     catch (Exception e)
                     {
