@@ -11,6 +11,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
     internal static class IconGeneratorBaseMenu
     {
+        private static readonly Regex IconNamePattern = new("^[0-9a-f]{40}$", RegexOptions.Compiled);
+
         [MenuItem("Tools/Modular Avatar EX/Apply Preset To All Icons", false, Util.ToolsMenuItemPriority)]
         private static void MenuApplyPresetToAllIcons(MenuCommand menuCommand) =>
             IconGeneratorEditorLogic.ApplyPresetToAll();
@@ -55,6 +57,59 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             EditorUtils.DisplayDialog(Util.SystemName,
                 $"Delete {candidates.Length} generated icon(s) that no scene or prefab references?",
                 "Delete", "Cancel", () => DeleteIcons(root, candidates));
+        }
+
+        [MenuItem("Tools/Modular Avatar EX/Clean Empty Icons", false, Util.ToolsMenuItemPriority)]
+        private static void MenuCleanEmptyIcons()
+        {
+            var root = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
+
+            if (!AssetDatabase.IsValidFolder(root))
+            {
+                EditorUtils.DisplayDialog(Util.SystemName, "There is no generated icon folder yet.");
+                return;
+            }
+
+            var candidates = Directory.GetFiles(root, "*.png").Select(Path.GetFileNameWithoutExtension)
+                .Concat(Directory.GetFiles(root, "*.asset").Select(Path.GetFileNameWithoutExtension))
+                .Where(name => IsEmptyIcon(root, name))
+                .Distinct()
+                .OrderBy(name => name)
+                .ToArray();
+
+            if (candidates.Length == 0)
+            {
+                EditorUtils.DisplayDialog(Util.SystemName, "There is no empty icon to clean.");
+                return;
+            }
+
+            EditorUtils.DisplayDialog(Util.SystemName,
+                $"Delete {candidates.Length} empty icon(s)?\n" +
+                "An empty icon is a file with no usable name (an empty hash) or an icon that draws nothing.",
+                "Delete", "Cancel", () => DeleteIcons(root, candidates));
+        }
+
+        /// <summary>
+        ///     Whether a generated icon file is junk: its name is not the hash the generator writes (an empty hash leaves
+        ///     files named just <c>.png</c>), its image is completely transparent, or only half of the pair is left.
+        /// </summary>
+        private static bool IsEmptyIcon(string root, string name)
+        {
+            if (string.IsNullOrEmpty(name) || !IconNamePattern.IsMatch(name)) return true;
+
+            var png = $"{root}/{name}.png";
+            if (!File.Exists(png)) return true;
+
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!texture.LoadImage(File.ReadAllBytes(png))) return false;
+                return !texture.GetPixels32().Any(pixel => pixel.a > 0);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
         }
 
         private static void DeleteIcons(string root, IEnumerable<string> candidates)

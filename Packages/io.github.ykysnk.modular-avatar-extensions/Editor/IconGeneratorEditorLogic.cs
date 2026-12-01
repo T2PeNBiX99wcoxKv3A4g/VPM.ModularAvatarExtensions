@@ -227,7 +227,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (generator.objects == null || !generator.IsFirst || !generator.gameObject.IsSceneObject())
                 return false;
 
+            // A generator with nothing to draw would only write an icon named after an empty hash.
+            if (!generator.objects.Any(obj => obj)) return false;
+
             var meshDatas = generator.objects.Select(obj => new MeshData(obj)).ToArray();
+            if (!meshDatas.Any(meshData => meshData.Mesh != null)) return false;
+
             var newIconName = GetIconName(generator, meshDatas);
             var newIconNameWithLastTime = GetIconNameWithLastTime(generator, meshDatas);
             return generator.iconName != newIconName ||
@@ -316,6 +321,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         {
             EnsureFolder();
             if (generator.objects == null) return;
+
+            // Nothing to draw means nothing worth writing: the name would be a hash of an empty input.
+            if (generator.objects.All(obj => !obj)) return;
+            if (generator.objects.Select(obj => new MeshData(obj)).All(meshData => meshData.Mesh == null)) return;
 
             var folder = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
             var progressId = Progress.Start(
