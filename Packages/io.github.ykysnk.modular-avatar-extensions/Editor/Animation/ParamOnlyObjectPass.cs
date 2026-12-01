@@ -1,12 +1,12 @@
 #if MAEX_VRCSDK3_AVATARS
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
 using io.github.ykysnk.utils.Extensions;
 using nadena.dev.ndmf;
 using nadena.dev.ndmf.animator;
-using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
@@ -18,6 +18,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
     {
         /// <summary>Constant parameter that keeps every direct blend tree child at full weight.</summary>
         private const string AlwaysOne = "__ModularAvatarInternal/One";
+
+        private const string LayerName = "Modular Avatar EX: Param Only";
 
         public override string QualifiedName => "io.github.ykysnk.ModularAvatarExtensions.ParamOnlyObject";
         public override string DisplayName => "Modular Avatar Extensions Param-Only Object";
@@ -76,7 +78,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     }
 
             // The animation can only hide an object, so every target has to be active in the built avatar. This runs
-            // after Modular Avatar so a toggle of theirs cannot leave one of them inactive.
+            // before Modular Avatar so the states Modular Avatar reads for its own toggles are the ones left here.
             foreach (var (gameObject, _) in targets)
                 using (ErrorReport.WithContextObject(gameObject))
                     try
@@ -93,141 +95,118 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
             if (fx == null) return;
 
-            // The "do nothing" side of every blend tree below: an empty clip. While a condition holds, this layer has to
-            // contribute nothing at all, so the layers under it keep driving the object. Modular Avatar builds the same
-            // shape for its delayed object disables (an empty "NullMotion" clip inside a Direct blend tree of a state
-            // with WriteDefaultValues on), so do not give this clip a curve.
-            var nullMotion = new AnimationClip
-            {
-                name = "_"
-            };
+            // Declare the parameters this layer blends on, with the defaults the layer expects: a direct blend tree child
+            // only contributes when its parameter is 1, so the constant has to default to 1 and never to VRChat's 0.
+            if (!fx.Parameters.ContainsKey(AlwaysOne))
+                fx.SetParameter(AlwaysOne, new()
+                {
+                    name = AlwaysOne,
+                    type = AnimatorControllerParameterType.Float,
+                    defaultFloat = 1
+                });
 
-            var blendTree = new BlendTree
-            {
-                blendType = BlendTreeType.Direct,
-                useAutomaticThresholds = false,
-                children = targets
-                    .Where(target => target.gameObject && target.data.ParamDatas.Any())
-                    .SelectMany(target =>
-                    {
-                        using (ErrorReport.WithContextObject(target.gameObject))
-                            try
-                            {
-                                return GenerateChild(asc, nullMotion, target.gameObject, target.data);
-                            }
-                            catch (Exception e)
-                            {
-                                ErrorReport.ReportException(e);
-                                throw;
-                            }
-                    })
-                    .ToArray()
-            };
-
-            var layer = fx.AddLayer(new(999999), "Modular Avatar EX: Param Only");
-            var state = layer.StateMachine!.AddState("Param Only");
-            layer.StateMachine.DefaultState = state;
-
-            state.WriteDefaultValues = true;
-            state.Motion = asc.ControllerContext.Clone(blendTree);
-
-            foreach (var paramName in paramNames.Where(paramName => !fx.Parameters.TryGetValue(paramName, out _)))
-                fx.Parameters = fx.Parameters.Add(paramName, new()
+            foreach (var paramName in paramNames.Where(paramName => !fx.Parameters.ContainsKey(paramName)))
+                fx.SetParameter(paramName, new()
                 {
                     name = paramName,
                     type = AnimatorControllerParameterType.Float,
                     defaultFloat = 0
                 });
+
+            // The "do nothing" side of every blend tree below: one empty clip, shared by all of them. While a condition
+            // holds, this layer has to contribute nothing at all, so the layers under it keep driving the object, and
+            // that only works as long as this clip animates nothing. Modular Avatar builds its own AlwaysOnClip the same
+            // way, and its object disables use an empty "NullMotion" clip for the same reason.
+            var noOp = VirtualClip.Create("No Op");
+
+            var root = VirtualBlendTree.Create(LayerName);
+            root.BlendType = BlendTreeType.Direct;
+            root.NormalizedBlendValues = false;
+            root.UseAutomaticThresholds = false;
+            root.Children = targets
+                .Where(target => target.gameObject && target.data.ParamDatas.Any())
+                .SelectMany(target =>
+                {
+                    using (ErrorReport.WithContextObject(target.gameObject))
+                        try
+                        {
+                            return GenerateChild(asc, noOp, target.gameObject, target.data);
+                        }
+                        catch (Exception e)
+                        {
+                            ErrorReport.ReportException(e);
+                            throw;
+                        }
+                })
+                .ToImmutableList();
+
+            var layer = fx.AddLayer(new LayerPriority(999999), LayerName);
+            layer.BlendingMode = AnimatorLayerBlendingMode.Override;
+            layer.DefaultWeight = 1;
+
+            var state = layer.StateMachine!.AddState("Param Only", root);
+            layer.StateMachine.DefaultState = state;
+            state.WriteDefaultValues = true;
         }
 
-        private static void Toggling(AnimatorServicesContext asc, AnimationClip clip, GameObject[] gameObjects,
+        private static void Toggling(AnimatorServicesContext asc, VirtualClip clip, GameObject gameObject,
             bool active)
         {
             var curve = new AnimationCurve();
             curve.AddKey(0, active ? 1 : 0);
 
-            foreach (var activeBinding in gameObjects
-                         .Select(gameObject => asc.ObjectPathRemapper.GetVirtualPathForObject(gameObject)).Select(path =>
-                             EditorCurveBinding.FloatCurve(path, typeof(GameObject), "m_IsActive")))
-                AnimationUtility.SetEditorCurve(clip, activeBinding, curve);
+            clip.SetFloatCurve(asc.ObjectPathRemapper.GetVirtualPathForObject(gameObject), typeof(GameObject),
+                "m_IsActive", curve);
         }
 
-        private static void Toggling(AnimatorServicesContext asc, AnimationClip clip, GameObject gameObject,
-            bool active) => Toggling(asc, clip, new[]
-        {
-            gameObject
-        }, active);
-
-        private static ChildMotion[] GenerateChild(AnimatorServicesContext asc, Motion nullMotion, GameObject gameObject,
-            ParamPassData data)
+        private static IEnumerable<VirtualBlendTree.VirtualChildMotion> GenerateChild(AnimatorServicesContext asc,
+            VirtualMotion noOp, GameObject gameObject, ParamPassData data)
         {
             if (!gameObject)
                 throw new ArgumentNullException(nameof(gameObject));
 
             // The object is active in the built avatar, so every case animates "hide" and the target value only decides
             // which side of the threshold hides it. That is what makes the inverted component actually invert.
-            var clip = new AnimationClip
+            var hideClip = VirtualClip.Create("Disable");
+            Toggling(asc, hideClip, gameObject, false);
+
+            return data.ParamDatas.Select(paramData =>
             {
-                name = "Disable"
-            };
-
-            Toggling(asc, clip, gameObject, false);
-
-            return data.ParamDatas.Select(paramData => paramData.ParamValue > 0
-                ? new ChildMotion
-                {
-                    motion = new BlendTree
-                    {
-                        name = $"{gameObject.name} - {paramData.ParamName} - {paramData.ParamValue}",
-                        blendType = BlendTreeType.Simple1D,
-                        useAutomaticThresholds = false,
-                        blendParameter = paramData.ParamName,
-                        children = new[]
+                var tree = VirtualBlendTree.Create($"{gameObject.name} - {paramData.ParamName} - {paramData.ParamValue}");
+                tree.BlendType = BlendTreeType.Simple1D;
+                tree.UseAutomaticThresholds = false;
+                tree.BlendParameter = paramData.ParamName;
+                tree.Children = paramData.ParamValue > 0
+                    ? ImmutableList.Create(
+                        new VirtualBlendTree.VirtualChildMotion
                         {
-                            new ChildMotion
-                            {
-                                motion = clip,
-                                timeScale = 1,
-                                threshold = 0
-                            },
-                            new ChildMotion
-                            {
-                                motion = nullMotion,
-                                timeScale = 1,
-                                threshold = paramData.ParamValue
-                            }
-                        }
-                    },
-                    directBlendParameter = AlwaysOne,
-                    timeScale = 1
-                }
-                : new()
-                {
-                    motion = new BlendTree
-                    {
-                        name = $"{gameObject.name} - {paramData.ParamName} - {paramData.ParamValue}",
-                        blendType = BlendTreeType.Simple1D,
-                        useAutomaticThresholds = false,
-                        blendParameter = paramData.ParamName,
-                        children = new[]
+                            Motion = hideClip,
+                            Threshold = 0
+                        },
+                        new VirtualBlendTree.VirtualChildMotion
                         {
-                            new ChildMotion
-                            {
-                                motion = nullMotion,
-                                timeScale = 1,
-                                threshold = paramData.ParamValue
-                            },
-                            new ChildMotion
-                            {
-                                motion = clip,
-                                timeScale = 1,
-                                threshold = 1
-                            }
-                        }
-                    },
-                    directBlendParameter = AlwaysOne,
-                    timeScale = 1
-                }).ToArray();
+                            Motion = noOp,
+                            Threshold = paramData.ParamValue
+                        })
+                    : ImmutableList.Create(
+                        new VirtualBlendTree.VirtualChildMotion
+                        {
+                            Motion = noOp,
+                            Threshold = paramData.ParamValue
+                        },
+                        new VirtualBlendTree.VirtualChildMotion
+                        {
+                            Motion = hideClip,
+                            Threshold = 1
+                        });
+
+                return new VirtualBlendTree.VirtualChildMotion
+                {
+                    Motion = tree,
+                    DirectBlendParameter = AlwaysOne,
+                    TimeScale = 1
+                };
+            });
         }
     }
 }
