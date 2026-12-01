@@ -1,4 +1,5 @@
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor;
 using io.github.ykysnk.utils.Extensions;
@@ -10,13 +11,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
     internal static class RootTransformPathMenu
     {
         [MenuItem("GameObject/Modular Avatar EX/Add Root Transform Path", false, Util.GameObjectMenuPriority)]
-        private static void Menu(MenuCommand menuCommand)
-        {
-            var obj = menuCommand.context as GameObject;
+        private static void Menu(MenuCommand menuCommand) => MenuAsync(menuCommand.context as GameObject).Forget();
 
+        /// <summary>
+        ///     Adds one component per matching base type component, a frame apart, so that running this over a large
+        ///     hierarchy keeps the editor responsive instead of blocking it for the whole walk.
+        /// </summary>
+        private static async UniTask MenuAsync(GameObject? obj)
+        {
             if (obj == null)
             {
-                EditorUtils.DisplayDialog("Error", "Game Object is null");
+                await EditorUtils.DisplayDialogAsync("Error", "Game Object is null");
                 return;
             }
 
@@ -29,6 +34,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             foreach (var type in types)
             {
+                // The user can delete or undo the target while this runs, and every frame gives them the chance.
+                if (obj == null) return;
+
                 var typeDefinition = type.BaseType?.GetGenericArguments();
 
                 if (typeDefinition == null || typeDefinition.Length < 1) continue;
@@ -47,6 +55,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     Undo.RecordObject(component, $"{component.FullName()} change");
 
                     var addComponent = Undo.AddComponent(component.gameObject, type);
+
+                    await UniTask.Yield();
+                    if (obj == null) return;
 
                     if (addComponent is not IRootTransformPathBase rootTransformPathBase) continue;
 

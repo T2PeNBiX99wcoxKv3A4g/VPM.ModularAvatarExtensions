@@ -256,9 +256,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             ResetInterval(state);
         }
 
-        internal static void ForceGenerateAllInScene() =>
-            ForceGenerateAllInSceneAsync(CancellationToken.None).Forget();
-
         internal static async UniTask ForceGenerateAllInSceneAsync() =>
             await ForceGenerateAllInSceneAsync(CancellationToken.None);
 
@@ -590,8 +587,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (string.IsNullOrEmpty(parent) || !AssetDatabase.IsValidFolder(parent)) return;
             AssetDatabase.CreateFolder(parent, Path.GetFileName(folder));
         }
-
-        internal static void ApplyPresetToAll() => ApplyPresetToAllAsync(CancellationToken.None).Forget();
 
         internal static async UniTask ApplyPresetToAllAsync() => await ApplyPresetToAllAsync(CancellationToken.None);
 
