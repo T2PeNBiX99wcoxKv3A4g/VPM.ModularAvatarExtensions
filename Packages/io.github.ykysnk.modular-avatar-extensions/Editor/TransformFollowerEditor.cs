@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -66,6 +67,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             // The Bone Proxy can be added or removed while the inspector stays open.
             tree.schedule.Execute(() => SetBoneProxyInfo(tree)).Every(100);
             SetBoneProxyInfo(tree);
+
+            MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
+
             return tree;
         }
 

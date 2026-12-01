@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -49,6 +50,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 transformLock => transformLock.ActivateConstraint(), tree);
             tree.Q<Button>("zero").clicked += () => ApplyFromButton("Zero Transform Lock",
                 transformLock => transformLock.ZeroConstraint(), tree);
+
+            MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
 
             return tree;
         }

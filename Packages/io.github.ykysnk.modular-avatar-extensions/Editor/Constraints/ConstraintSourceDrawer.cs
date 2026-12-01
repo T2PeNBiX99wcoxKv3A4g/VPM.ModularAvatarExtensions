@@ -24,8 +24,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             tree.UILocalize(false);
             tree.Bind(property.serializedObject);
 
-            // The constraint's Free Edit unlocks every weight, the source weights included, so this row follows the
-            // flag of the component the source belongs to.
+            // Each weight has its own Free Edit, so this row only follows the flag of its own source.
             SetWeightRow(tree, property);
             tree.schedule.Execute(() => SetWeightRow(tree, property)).Every(100);
 
@@ -34,8 +33,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
         private static void SetWeightRow(VisualElement tree, SerializedProperty property)
         {
-            var serializedObject = property.serializedObject;
-            var free = serializedObject != null && serializedObject.FindProperty("freeEdit") is { boolValue: true };
+            var free = property.serializedObject != null &&
+                       property.FindPropertyRelative(nameof(ConstraintSource.freeEdit)) is { boolValue: true };
 
             var slider = tree.Q<VisualElement>("weight");
             var field = tree.Q<VisualElement>("weightFree");

@@ -88,6 +88,24 @@
     margin-left: 6px;
 }
 
+/* Checkbox before its text, the way the VRChat constraint inspector draws its Free Edit boxes. Flex order is not
+   available in USS, so the field is laid out right to left instead. */
+.maex-toggle-first {
+    flex-direction: row-reverse;
+}
+
+.maex-toggle-first > .unity-base-field__label {
+    margin-left: 4px;
+    margin-right: 0;
+    min-width: 0;
+    flex-basis: auto;
+}
+
+.maex-toggle-first > .unity-toggle__input {
+    margin-left: 0;
+    margin-right: 0;
+}
+
 .maex-section > .unity-base-field {
     margin-bottom: 2px;
 }

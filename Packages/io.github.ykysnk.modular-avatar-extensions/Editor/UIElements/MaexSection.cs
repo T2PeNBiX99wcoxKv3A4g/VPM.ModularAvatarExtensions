@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
@@ -43,8 +44,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             hierarchy.Add(header);
             hierarchy.Add(_content);
 
-            expanded = true;
+            SetExpanded(false);
         }
+
+        /// <summary>Raised when the user opens or closes the section, not when the state is restored.</summary>
+        public Action<bool>? expandedChanged;
 
         public override VisualElement contentContainer => _content;
 
@@ -60,10 +64,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             get => _expanded;
             set
             {
-                _expanded = value;
-                _content.style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
-                _chevron.text = value ? ExpandedChevron : CollapsedChevron;
+                if (_expanded == value) return;
+                SetExpanded(value);
+                expandedChanged?.Invoke(value);
             }
+        }
+
+        /// <summary>Sets the state without raising <see cref="expandedChanged" />, for restoring a saved state.</summary>
+        public void SetExpandedWithoutNotify(bool value) => SetExpanded(value);
+
+        private void SetExpanded(bool value)
+        {
+            _expanded = value;
+            _content.style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
+            _chevron.text = value ? ExpandedChevron : CollapsedChevron;
         }
 
         public new class UxmlFactory : UxmlFactory<MaexSection, UxmlTraits>
@@ -77,7 +91,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             private readonly UxmlBoolAttributeDescription _expanded = new()
             {
                 name = "expanded",
-                defaultValue = true
+                defaultValue = false
             };
 
             public override IEnumerable<UxmlChildElementDescription> uxmlChildElementsDescription
@@ -91,7 +105,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
                 var section = (MaexSection)ve;
                 section.text = _text.GetValueFromBag(bag, cc);
-                section.expanded = _expanded.GetValueFromBag(bag, cc);
+                section.SetExpandedWithoutNotify(_expanded.GetValueFromBag(bag, cc));
             }
         }
     }

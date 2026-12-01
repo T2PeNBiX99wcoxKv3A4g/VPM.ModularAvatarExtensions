@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -34,6 +35,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             // row is kept in sync on a timer instead of only when the toggle is clicked.
             SetWeightRow(tree);
             tree.schedule.Execute(() => SetWeightRow(tree)).Every(100);
+
+            MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
 
             return tree;
         }

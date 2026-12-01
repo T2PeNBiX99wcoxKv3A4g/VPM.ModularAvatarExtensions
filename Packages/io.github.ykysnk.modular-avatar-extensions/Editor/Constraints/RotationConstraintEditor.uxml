@@ -12,7 +12,7 @@
                            style="display: none"/>
         </ui:VisualElement>
         <ui:Toggle label="label.constraint.free_edit" binding-path="freeEdit" name="freeEdit"
-                   class="maex-inline-toggle"/>
+                   class="maex-inline-toggle maex-toggle-first"/>
     </ui:VisualElement>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.constraint.section_settings" name="settings">

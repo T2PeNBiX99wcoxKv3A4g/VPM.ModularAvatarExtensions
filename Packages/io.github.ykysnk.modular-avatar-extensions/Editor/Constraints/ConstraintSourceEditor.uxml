@@ -1,10 +1,16 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-property">
         <uie:PropertyField label="label.constraint.source" binding-path="source" name="source"/>
-        <ui:Slider label="label.constraint.source_weight" binding-path="weight" low-value="0" high-value="1"
-                   show-input-field="true" name="weight"/>
-        <ui:FloatField label="label.constraint.source_weight" binding-path="weight" name="weightFree"
-                       style="display: none"/>
+        <ui:VisualElement class="maex-row">
+            <ui:VisualElement class="maex-grow">
+                <ui:Slider label="label.constraint.source_weight" binding-path="weight" low-value="0" high-value="1"
+                           show-input-field="true" name="weight"/>
+                <ui:FloatField label="label.constraint.source_weight" binding-path="weight" name="weightFree"
+                               style="display: none"/>
+            </ui:VisualElement>
+            <ui:Toggle label="label.constraint.free_edit" binding-path="freeEdit" name="freeEdit"
+                       class="maex-inline-toggle maex-toggle-first"/>
+        </ui:VisualElement>
         <uie:Vector3Field label="label.constraint.source_position_offset" binding-path="positionOffset"
                           name="positionOffset"/>
         <uie:Vector3Field label="label.constraint.source_rotation_offset" binding-path="rotationOffset"
