@@ -1,33 +1,45 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <ui:Foldout class="maex-foldout" text="label.section.settings" value="true" name="settings">
-        <ui:Toggle label="label.constraint.is_active" binding-path="isActive" name="isActive"/>
-        <ui:Slider label="label.constraint.weight" binding-path="weight" low-value="0" high-value="1"
-                   show-input-field="true" name="weight"/>
+    <ui:VisualElement class="maex-actions maex-actions--top">
+        <ui:Button class="maex-button--primary" text="label.constraint.activate_button" name="activate"/>
+        <ui:Button text="label.constraint.zero_button" name="zero"/>
+    </ui:VisualElement>
+    <ui:Toggle label="label.constraint.is_active" binding-path="isActive" name="isActive"/>
+    <ui:VisualElement class="maex-row">
+        <ui:VisualElement class="maex-grow">
+            <ui:Slider label="label.constraint.weight" binding-path="weight" low-value="0" high-value="1"
+                       show-input-field="true" name="weight"/>
+        </ui:VisualElement>
+        <ui:Toggle label="label.constraint.free_edit" binding-path="freeEdit" name="freeEdit"
+                   class="maex-inline-toggle"/>
+    </ui:VisualElement>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.constraint.section_settings" name="settings">
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
-        <ui:Toggle label="label.constraint.free_edit" binding-path="freeEdit" name="freeEdit"/>
         <uie:Vector3Field label="label.constraint.scale_at_rest" binding-path="scaleAtRest" name="scaleAtRest"/>
         <uie:Vector3Field label="label.constraint.scale_offset" binding-path="scaleOffset" name="scaleOffset"/>
-        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field label="label.constraint.affects_scale"
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field label="label.constraint.freeze_scale_axes"
                                                                      binding-path="affectsScale" name="affectsScale"/>
         <ui:SliderInt label="label.constraint.scale_decimals" binding-path="scaleDecimals" low-value="0"
                       high-value="6" show-input-field="true" name="scaleDecimals"/>
-    </ui:Foldout>
-    <ui:Foldout class="maex-foldout" text="label.constraint.sources" value="true" name="sourcesSection">
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.constraint.sources" name="sourcesSection">
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight" binding-path="sources"
                      reorderable="true" reorder-mode="Animated" show-add-remove-footer="true" selection-type="Multiple"
                      show-alternating-row-backgrounds="ContentOnly" show-border="true" name="sources"
                      show-bound-collection-size="false"/>
-    </ui:Foldout>
-    <ui:Foldout class="maex-foldout" text="label.constraint.section_vrchat" value="true" name="vrchatSection">
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.constraint.section_advanced" name="advanced">
+        <uie:PropertyField label="label.constraint.target_transform" binding-path="targetTransform"
+                           name="targetTransform"/>
+        <ui:FloatField label="label.constraint.smoothing_factor" binding-path="smoothingFactor"
+                       name="smoothingFactor"/>
         <ui:Toggle label="label.constraint.solve_in_local_space" binding-path="solveInLocalSpace"
                    name="solveInLocalSpace"/>
         <ui:Toggle label="label.constraint.freeze_to_world" binding-path="freezeToWorld" name="freezeToWorld"/>
         <ui:Toggle label="label.constraint.rebake_offsets_when_unfrozen" binding-path="rebakeOffsetsWhenUnfrozen"
                    name="rebakeOffsetsWhenUnfrozen"/>
-        <ui:FloatField label="label.constraint.smoothing_factor" binding-path="smoothingFactor"
-                       name="smoothingFactor"/>
-        <uie:PropertyField label="label.constraint.target_transform" binding-path="targetTransform"
-                           name="targetTransform"/>
-    </ui:Foldout>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
 </ui:UXML>

@@ -41,5 +41,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (!TryAverageRotation(ResolveSources(), source => source.Transform.rotation, out var average)) return;
             rotationOffset = (Quaternion.Inverse(average) * transform.rotation).eulerAngles.DeltaAngle();
         }
+
+        public override void ZeroConstraint() => rotationOffset = Vector3.zero;
     }
 }

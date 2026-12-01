@@ -1,4 +1,7 @@
+using System;
+using System.Linq;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
@@ -19,7 +22,29 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
         protected override VisualElement CreateInnerInspectorGUI()
         {
             var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(AssetDatabase.GUIDToAssetPath(UxmlGuid));
-            return uxml == null ? CreateUxmlImportErrorUI() : uxml.CloneTree();
+            if (uxml == null) return CreateUxmlImportErrorUI();
+
+            var tree = uxml.CloneTree();
+
+            tree.Q<Button>("activate").clicked +=
+                () => Run("Activate Constraint", wrapper => wrapper.ActivateConstraint(), tree);
+            tree.Q<Button>("zero").clicked += () => Run("Zero Constraint", wrapper => wrapper.ZeroConstraint(), tree);
+
+            return tree;
+        }
+
+        private void Run(string undoName, Action<ModularAvatarExtensionsConstraintBase> action, VisualElement tree)
+        {
+            foreach (var wrapper in targets.OfType<ModularAvatarExtensionsConstraintBase>())
+            {
+                Undo.RecordObject(wrapper, undoName);
+                action(wrapper);
+                EditorUtility.SetDirty(wrapper);
+            }
+
+            // The buttons write the fields on the component, so the serialized copy behind the bound fields is stale.
+            serializedObject.Update();
+            tree.Bind(serializedObject);
         }
     }
 }

@@ -1,3 +1,4 @@
+using io.github.ykysnk.utils.Extensions;
 using io.github.ykysnk.utils.NonUdon;
 using nadena.dev.modular_avatar.core;
 using UnityEngine;
@@ -39,10 +40,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void Solve()
         {
             if (locked) return;
-            if (!TryAveragePosition(ResolveSources(), out var point)) return;
+            if (!TryLookRotation(out var value)) return;
+
+            ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), value * Quaternion.Euler(rotationOffset),
+                weight), affectsRotation, rotationDecimals);
+        }
+
+        /// <summary>The rotation that points <see cref="aimAxis" /> at the sources, before the offset and the weight.</summary>
+        private bool TryLookRotation(out Quaternion value)
+        {
+            value = Quaternion.identity;
+            if (!TryAveragePosition(ResolveSources(), out var point)) return false;
 
             var direction = point - transform.position;
-            if (direction.sqrMagnitude < 1e-8f) return;
+            if (direction.sqrMagnitude < 1e-8f) return false;
 
             var up = worldUp switch
             {
@@ -55,18 +66,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 _ => upAxis.sqrMagnitude < 1e-8f ? Vector3.up : upAxis.normalized
             };
 
-            var value = Quaternion.LookRotation(direction, up);
+            value = Quaternion.LookRotation(direction, up);
 
             // LookRotation points the object's forward axis at the sources; rotate the aim axis onto forward so the
             // configured axis is the one that ends up pointing there.
             if (aimAxis.sqrMagnitude > 1e-8f)
                 value *= Quaternion.FromToRotation(aimAxis.normalized, Vector3.forward);
 
-            value *= Quaternion.Euler(rotationOffset);
-
-            ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), value, weight), affectsRotation,
-                rotationDecimals);
+            return true;
         }
+
+        public override void ActivateConstraint()
+        {
+            if (!TryLookRotation(out var value)) return;
+            rotationOffset = (Quaternion.Inverse(value) * transform.rotation).eulerAngles.DeltaAngle();
+        }
+
+        public override void ZeroConstraint() => rotationOffset = Vector3.zero;
 
         /// <summary>Up axis taken from the up object's own rotation rather than from its position.</summary>
         private Vector3 ObjectRotationUp()

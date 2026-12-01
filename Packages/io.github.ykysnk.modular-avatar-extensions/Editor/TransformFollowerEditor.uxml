@@ -1,10 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <ui:Foldout class="maex-foldout" text="label.section.references" value="true" name="references">
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.section.references" name="references">
         <uie:PropertyField name="reference" binding-path="reference" label="label.transform_follower.reference"/>
         <ui:HelpBox class="maex-help" name="boneProxyInfo" message-type="Info"
                     text="label.transform_follower.bone_proxy_found"/>
-    </ui:Foldout>
-    <ui:Foldout class="maex-foldout" text="label.section.settings" value="true" name="settings">
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.section.settings" name="settings">
         <ui:Toggle label="label.transform_follower.is_lock" binding-path="isLock" name="isLock"/>
         <uie:Vector3Field label="label.transform_follower.position_offset" binding-path="positionOffset"
                           name="positionOffset"/>
@@ -27,6 +29,6 @@
             <ui:Button class="maex-button--primary" text="label.transform_follower.activate_button" name="activate"/>
             <ui:Button text="label.transform_follower.zero_button" name="zero"/>
         </ui:VisualElement>
-    </ui:Foldout>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Warning" text="label.transform_follower.warning"/>
 </ui:UXML>

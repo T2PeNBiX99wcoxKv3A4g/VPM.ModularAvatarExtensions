@@ -45,5 +45,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), rotation, weight), affectsRotation,
                     rotationDecimals);
         }
+
+        public override void ZeroConstraint()
+        {
+            foreach (var source in sources)
+            {
+                if (source == null) continue;
+                source.positionOffset = Vector3.zero;
+                source.rotationOffset = Vector3.zero;
+            }
+        }
     }
 }

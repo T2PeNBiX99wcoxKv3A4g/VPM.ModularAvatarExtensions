@@ -83,6 +83,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         {
         }
 
+        /// <summary>Bakes the offsets so the constraint keeps the transform the object has right now.</summary>
+        public virtual void ActivateConstraint() => RebakeOffsets();
+
+        /// <summary>Resets the offsets to the values that leave what the sources give unchanged.</summary>
+        public virtual void ZeroConstraint()
+        {
+        }
+
         protected readonly struct ResolvedSource
         {
             internal readonly Transform Transform;

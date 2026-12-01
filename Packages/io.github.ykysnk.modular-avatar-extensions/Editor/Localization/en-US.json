@@ -165,5 +165,12 @@
   "label.constraint.aim_axis": "Aim Axis",
   "label.constraint.up_axis": "Up Axis",
   "label.constraint.world_up": "World Up",
-  "label.constraint.world_up_vector": "World Up Vector"
+  "label.constraint.world_up_vector": "World Up Vector",
+  "label.constraint.section_settings": "Constraint Settings",
+  "label.constraint.section_advanced": "Advanced Settings",
+  "label.constraint.activate_button": "Activate",
+  "label.constraint.zero_button": "Zero",
+  "label.constraint.freeze_position_axes": "Freeze Position Axes",
+  "label.constraint.freeze_rotation_axes": "Freeze Rotation Axes",
+  "label.constraint.freeze_scale_axes": "Freeze Scale Axes"
 }

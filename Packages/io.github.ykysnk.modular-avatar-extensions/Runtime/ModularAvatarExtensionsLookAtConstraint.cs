@@ -1,3 +1,4 @@
+using io.github.ykysnk.utils.Extensions;
 using io.github.ykysnk.utils.NonUdon;
 using nadena.dev.modular_avatar.core;
 using UnityEngine;
@@ -30,17 +31,36 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void Solve()
         {
             if (locked) return;
-            if (!TryAveragePosition(ResolveSources(), out var point)) return;
+            if (!TryBaseRotation(out var value)) return;
+
+            ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), value * Quaternion.Euler(rotationOffset),
+                weight), BooleanVector3.True, rotationDecimals);
+        }
+
+        /// <summary>The rotation that looks at the sources, before the offset and the weight are applied.</summary>
+        private bool TryBaseRotation(out Quaternion value)
+        {
+            value = Quaternion.identity;
+            if (!TryAveragePosition(ResolveSources(), out var point)) return false;
 
             var direction = point - transform.position;
-            if (direction.sqrMagnitude < 1e-8f) return;
+            if (direction.sqrMagnitude < 1e-8f) return false;
 
             var up = useUpTransform ? UpDirection(Vector3.up, upTransform) : Vector3.up;
-            var value = Quaternion.LookRotation(direction, up) * Quaternion.Euler(0f, 0f, roll);
-            value *= Quaternion.Euler(rotationOffset);
+            value = Quaternion.LookRotation(direction, up) * Quaternion.Euler(0f, 0f, roll);
+            return true;
+        }
 
-            ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), value, weight), BooleanVector3.True,
-                rotationDecimals);
+        public override void ActivateConstraint()
+        {
+            if (!TryBaseRotation(out var value)) return;
+            rotationOffset = (Quaternion.Inverse(value) * transform.rotation).eulerAngles.DeltaAngle();
+        }
+
+        public override void ZeroConstraint()
+        {
+            rotationOffset = Vector3.zero;
+            roll = 0f;
         }
     }
 }

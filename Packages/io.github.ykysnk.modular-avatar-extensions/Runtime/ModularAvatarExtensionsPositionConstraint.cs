@@ -36,5 +36,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (!TryAveragePosition(ResolveSources(), out var average)) return;
             positionOffset = transform.position - average;
         }
+
+        public override void ZeroConstraint() => positionOffset = Vector3.zero;
     }
 }

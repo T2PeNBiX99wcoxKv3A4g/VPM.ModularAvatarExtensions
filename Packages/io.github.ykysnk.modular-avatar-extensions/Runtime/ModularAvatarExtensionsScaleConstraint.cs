@@ -37,5 +37,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (!TryAverageScale(ResolveSources(), out var average)) return;
             scaleOffset = transform.lossyScale.Divide(average);
         }
+
+        public override void ZeroConstraint() => scaleOffset = Vector3.one;
     }
 }

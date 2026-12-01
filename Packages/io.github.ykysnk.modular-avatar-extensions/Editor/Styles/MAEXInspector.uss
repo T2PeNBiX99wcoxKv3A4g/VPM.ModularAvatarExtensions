@@ -36,30 +36,56 @@
     border-bottom-color: rgba(127, 127, 127, 0.2);
 }
 
-/* A section that can be collapsed. The header keeps the look of a section title, so a foldout and a plain section
-   read the same way when both are open. */
-.maex-foldout {
+/* A section that can be collapsed. It draws its own header row: Unity's Foldout puts its arrow above the panel edge
+   once the header is styled, which is what made the arrow of every section hang outside the box. */
+.maex-fold {
     margin-bottom: 8px;
 }
 
-.maex-foldout > .unity-foldout__toggle {
-    font-size: 10px;
-    -unity-font-style: bold;
-    color: rgba(127, 127, 127, 0.95);
-    padding: 0 0 3px 0;
+.maex-fold__header {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 2px 3px 2px;
     border-bottom-width: 1px;
     border-bottom-color: rgba(127, 127, 127, 0.2);
 }
 
-.maex-foldout > .unity-foldout__toggle > .unity-toggle__input {
-    margin-right: 4px;
-    background-color: transparent;
+.maex-fold__header--hover {
+    background-color: rgba(127, 127, 127, 0.08);
 }
 
-.maex-foldout > .unity-foldout__content {
-    margin-left: 0;
-    padding-left: 0;
+.maex-fold__chevron {
+    width: 12px;
+    font-size: 8px;
+    color: rgba(127, 127, 127, 0.9);
+    -unity-text-align: middle-left;
+}
+
+.maex-fold__title {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: rgba(127, 127, 127, 0.95);
+}
+
+.maex-fold__content {
     padding-top: 4px;
+}
+
+/* Buttons that sit above the fields, like the Activate and Zero pair of the VRChat constraints. */
+.maex-actions--top {
+    justify-content: flex-start;
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+.maex-actions--top > .unity-button {
+    margin-left: 0;
+    margin-right: 6px;
+    min-width: 84px;
+}
+
+.maex-inline-toggle {
+    margin-left: 6px;
 }
 
 .maex-section > .unity-base-field {

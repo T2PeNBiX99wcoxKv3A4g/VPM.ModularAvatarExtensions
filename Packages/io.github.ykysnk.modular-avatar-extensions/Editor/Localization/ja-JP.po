@@ -507,3 +507,24 @@ msgstr "ワールド上方向"
 msgid "label.constraint.world_up_vector"
 msgstr "ワールド上方向ベクトル"
 
+msgid "label.constraint.section_settings"
+msgstr "Constraint 設定"
+
+msgid "label.constraint.section_advanced"
+msgstr "詳細設定"
+
+msgid "label.constraint.activate_button"
+msgstr "有効化"
+
+msgid "label.constraint.zero_button"
+msgstr "ゼロ"
+
+msgid "label.constraint.freeze_position_axes"
+msgstr "位置の軸を固定"
+
+msgid "label.constraint.freeze_rotation_axes"
+msgstr "回転の軸を固定"
+
+msgid "label.constraint.freeze_scale_axes"
+msgstr "スケールの軸を固定"
+

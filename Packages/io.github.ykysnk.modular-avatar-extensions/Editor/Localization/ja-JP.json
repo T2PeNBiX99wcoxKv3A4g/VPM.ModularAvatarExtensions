@@ -165,5 +165,12 @@
   "label.constraint.aim_axis": "照準軸",
   "label.constraint.up_axis": "上方向軸",
   "label.constraint.world_up": "ワールド上方向",
-  "label.constraint.world_up_vector": "ワールド上方向ベクトル"
+  "label.constraint.world_up_vector": "ワールド上方向ベクトル",
+  "label.constraint.section_settings": "Constraint 設定",
+  "label.constraint.section_advanced": "詳細設定",
+  "label.constraint.activate_button": "有効化",
+  "label.constraint.zero_button": "ゼロ",
+  "label.constraint.freeze_position_axes": "位置の軸を固定",
+  "label.constraint.freeze_rotation_axes": "回転の軸を固定",
+  "label.constraint.freeze_scale_axes": "スケールの軸を固定"
 }

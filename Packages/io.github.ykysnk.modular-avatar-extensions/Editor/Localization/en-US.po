@@ -507,3 +507,24 @@ msgstr "World Up"
 msgid "label.constraint.world_up_vector"
 msgstr "World Up Vector"
 
+msgid "label.constraint.section_settings"
+msgstr "Constraint Settings"
+
+msgid "label.constraint.section_advanced"
+msgstr "Advanced Settings"
+
+msgid "label.constraint.activate_button"
+msgstr "Activate"
+
+msgid "label.constraint.zero_button"
+msgstr "Zero"
+
+msgid "label.constraint.freeze_position_axes"
+msgstr "Freeze Position Axes"
+
+msgid "label.constraint.freeze_rotation_axes"
+msgstr "Freeze Rotation Axes"
+
+msgid "label.constraint.freeze_scale_axes"
+msgstr "Freeze Scale Axes"
+
