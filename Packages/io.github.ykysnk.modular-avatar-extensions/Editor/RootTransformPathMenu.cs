@@ -1,5 +1,6 @@
 using System.Linq;
 using io.github.ykysnk.utils;
+using io.github.ykysnk.utils.Editor;
 using io.github.ykysnk.utils.Extensions;
 using UnityEditor;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             if (obj == null)
             {
-                EditorUtility.DisplayDialog("Error", "Game Object is null", "OK");
+                EditorUtils.DisplayDialog("Error", "Game Object is null");
                 return;
             }
 

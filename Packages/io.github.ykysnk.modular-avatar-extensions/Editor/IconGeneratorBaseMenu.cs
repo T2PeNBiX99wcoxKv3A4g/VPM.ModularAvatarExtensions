@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -25,16 +26,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             if (!AssetDatabase.IsValidFolder(root))
             {
-                EditorUtility.DisplayDialog(Util.SystemName, "There is no generated icon folder yet.", "OK");
+                EditorUtils.DisplayDialog(Util.SystemName, "There is no generated icon folder yet.");
                 return;
             }
 
             // The scan below reads the serialized scenes and prefabs, which only works with text serialization.
             if (EditorSettings.serializationMode != SerializationMode.ForceText)
             {
-                EditorUtility.DisplayDialog(Util.SystemName,
+                EditorUtils.DisplayDialog(Util.SystemName,
                     "Cleaning icons needs text serialization.\n" +
-                    "Set Project Settings > Editor > Asset Serialization to Force Text first.", "OK");
+                    "Set Project Settings > Editor > Asset Serialization to Force Text first.");
                 return;
             }
 
@@ -47,15 +48,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             if (candidates.Length == 0)
             {
-                EditorUtility.DisplayDialog(Util.SystemName, "Every generated icon is still used.", "OK");
+                EditorUtils.DisplayDialog(Util.SystemName, "Every generated icon is still used.");
                 return;
             }
 
-            if (!EditorUtility.DisplayDialog(Util.SystemName,
-                    $"Delete {candidates.Length} generated icon(s) that no scene or prefab references?",
-                    "Delete", "Cancel"))
-                return;
+            EditorUtils.DisplayDialog(Util.SystemName,
+                $"Delete {candidates.Length} generated icon(s) that no scene or prefab references?",
+                "Delete", "Cancel", () => DeleteIcons(root, candidates));
+        }
 
+        private static void DeleteIcons(string root, IEnumerable<string> candidates)
+        {
             AssetDatabase.StartAssetEditing();
             try
             {
