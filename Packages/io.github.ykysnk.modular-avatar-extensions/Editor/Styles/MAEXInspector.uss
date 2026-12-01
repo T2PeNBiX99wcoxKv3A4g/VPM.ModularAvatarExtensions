@@ -36,6 +36,32 @@
     border-bottom-color: rgba(127, 127, 127, 0.2);
 }
 
+/* A section that can be collapsed. The header keeps the look of a section title, so a foldout and a plain section
+   read the same way when both are open. */
+.maex-foldout {
+    margin-bottom: 8px;
+}
+
+.maex-foldout > .unity-foldout__toggle {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: rgba(127, 127, 127, 0.95);
+    padding: 0 0 3px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(127, 127, 127, 0.2);
+}
+
+.maex-foldout > .unity-foldout__toggle > .unity-toggle__input {
+    margin-right: 4px;
+    background-color: transparent;
+}
+
+.maex-foldout > .unity-foldout__content {
+    margin-left: 0;
+    padding-left: 0;
+    padding-top: 4px;
+}
+
 .maex-section > .unity-base-field {
     margin-bottom: 2px;
 }

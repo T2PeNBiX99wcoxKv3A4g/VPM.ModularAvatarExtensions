@@ -157,5 +157,13 @@
   "label.constraint.source_weight": "Weight",
   "label.constraint.source_position_offset": "Position Offset",
   "label.constraint.source_rotation_offset": "Rotation Offset",
-  "label.constraint.info": "Converted when the avatar is built: into a VRChat constraint, or into a Unity constraint when the VRChat SDK is not installed."
+  "label.constraint.info": "Converted when the avatar is built: into a VRChat constraint, or into a Unity constraint when the VRChat SDK is not installed.",
+  "label.constraint.free_edit": "Free Edit",
+  "label.constraint.position_decimals": "Position Decimal Places",
+  "label.constraint.rotation_decimals": "Rotation Decimal Places",
+  "label.constraint.scale_decimals": "Scale Decimal Places",
+  "label.constraint.aim_axis": "Aim Axis",
+  "label.constraint.up_axis": "Up Axis",
+  "label.constraint.world_up": "World Up",
+  "label.constraint.world_up_vector": "World Up Vector"
 }

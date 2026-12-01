@@ -483,3 +483,27 @@ msgstr "回転オフセット"
 msgid "label.constraint.info"
 msgstr "ビルド時に VRChat の Constraint に変換されます（VRChat SDK が入っていない場合は Unity の Constraint）。"
 
+msgid "label.constraint.free_edit"
+msgstr "フリー編集"
+
+msgid "label.constraint.position_decimals"
+msgstr "位置の小数桁数"
+
+msgid "label.constraint.rotation_decimals"
+msgstr "回転の小数桁数"
+
+msgid "label.constraint.scale_decimals"
+msgstr "スケールの小数桁数"
+
+msgid "label.constraint.aim_axis"
+msgstr "照準軸"
+
+msgid "label.constraint.up_axis"
+msgstr "上方向軸"
+
+msgid "label.constraint.world_up"
+msgstr "ワールド上方向"
+
+msgid "label.constraint.world_up_vector"
+msgstr "ワールド上方向ベクトル"
+

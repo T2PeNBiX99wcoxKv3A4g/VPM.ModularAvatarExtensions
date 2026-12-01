@@ -1,3 +1,4 @@
+using io.github.ykysnk.utils.Extensions;
 using io.github.ykysnk.utils.NonUdon;
 using UnityEngine;
 
@@ -5,6 +6,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/MAEX Scale Constraint")]
+    [ExecuteInEditMode]
     public class ModularAvatarExtensionsScaleConstraint : ModularAvatarExtensionsConstraintBase
     {
         /// <summary>Scale used on the axes the constraint does not affect.</summary>
@@ -15,5 +17,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         /// <summary>Axes the constraint writes to.</summary>
         public BooleanVector3 affectsScale = BooleanVector3.True;
+
+        /// <summary>Decimal places kept when writing the scale. Lower values absorb more floating point noise.</summary>
+        [SerializeField] [Range(0, 6)] private int scaleDecimals = 4;
+
+        protected override void Solve()
+        {
+            if (locked) return;
+
+            var value = TryAverageScale(ResolveSources(), out var average)
+                ? Vector3.Scale(average, scaleOffset)
+                : scaleAtRest;
+
+            ApplyScale(Vector3.Lerp(scaleAtRest, value, weight), affectsScale, scaleDecimals);
+        }
+
+        protected override void RebakeOffsets()
+        {
+            if (!TryAverageScale(ResolveSources(), out var average)) return;
+            scaleOffset = transform.lossyScale.Divide(average);
+        }
     }
 }

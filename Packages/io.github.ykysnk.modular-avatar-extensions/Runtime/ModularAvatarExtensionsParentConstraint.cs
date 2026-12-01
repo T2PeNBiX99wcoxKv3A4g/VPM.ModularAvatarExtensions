@@ -5,6 +5,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/MAEX Parent Constraint")]
+    [ExecuteInEditMode]
     public class ModularAvatarExtensionsParentConstraint : ModularAvatarExtensionsConstraintBase
     {
         /// <summary>Position used on the axes the constraint does not affect.</summary>
@@ -19,7 +20,30 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// <summary>Axes the constraint writes the rotation to.</summary>
         public BooleanVector3 affectsRotation = BooleanVector3.True;
 
-        // A parent constraint takes its offset from each source, not from one value on the component: that is how both
-        // the VRChat and the Unity constraint store it, in ConstraintSource.positionOffset / rotationOffset.
+        /// <summary>Decimal places kept when writing the position.</summary>
+        [SerializeField] [Range(0, 6)] private int positionDecimals = 4;
+
+        /// <summary>Decimal places kept when writing the rotation.</summary>
+        [SerializeField] [Range(0, 6)] private int rotationDecimals = 4;
+
+        // The offset of a parent constraint belongs to each source, which is where both the VRChat and the Unity
+        // constraint keep it: ConstraintSource.positionOffset / rotationOffset.
+
+        protected override void Solve()
+        {
+            if (locked) return;
+
+            var sources = ResolveSources();
+
+            if (TryAveragePosition(sources, source => source.Transform.TransformPoint(source.Source.positionOffset),
+                    out var position))
+                ApplyPosition(Vector3.Lerp(positionAtRest, position, weight), affectsPosition, positionDecimals);
+
+            if (TryAverageRotation(
+                    sources, source => source.Transform.rotation * Quaternion.Euler(source.Source.rotationOffset),
+                    out var rotation))
+                ApplyRotation(Quaternion.Slerp(Quaternion.Euler(rotationAtRest), rotation, weight), affectsRotation,
+                    rotationDecimals);
+        }
     }
 }

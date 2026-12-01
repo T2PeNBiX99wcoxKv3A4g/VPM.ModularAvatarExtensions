@@ -40,6 +40,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                                 vrcConstraintBase.IsActive = true;
                                 break;
 #endif
+                            // A wrapper only solves in the editor; switching it back on keeps the constraint it is
+                            // converted into working in the built avatar.
+                            case ModularAvatarExtensionsConstraintBase wrapper:
+                                wrapper.isActive = true;
+                                break;
                             case IConstraint _:
                                 var constraintProxy = new ConstraintProxy(constraint);
                                 if (!constraintProxy.constraintActive)

@@ -124,6 +124,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                     if (upTransform != null) target.WorldUpTransform = upTransform.transform;
                     break;
                 }
+                case ModularAvatarExtensionsAimConstraint aim:
+                {
+                    var target = wrapper.gameObject.AddComponent<VRCAimConstraint>();
+                    CopyCommon(target, wrapper, sources, false);
+                    target.RotationAtRest = aim.rotationAtRest;
+                    target.RotationOffset = aim.rotationOffset;
+                    target.AimAxis = aim.aimAxis;
+                    target.UpAxis = aim.upAxis;
+                    target.WorldUp = (VRCConstraintBase.WorldUpType)(int)aim.worldUp;
+                    target.WorldUpVector = aim.worldUpVector;
+                    var worldUpTransform = aim.worldUpTransform?.Get(aim);
+                    if (worldUpTransform != null) target.WorldUpTransform = worldUpTransform.transform;
+                    target.AffectsRotationX = aim.affectsRotation.x;
+                    target.AffectsRotationY = aim.affectsRotation.y;
+                    target.AffectsRotationZ = aim.affectsRotation.z;
+                    break;
+                }
             }
         }
 
@@ -205,6 +222,21 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                     if (upTransform != null) target.worldUpObject = upTransform.transform;
                     break;
                 }
+                case ModularAvatarExtensionsAimConstraint aim:
+                {
+                    var target = wrapper.gameObject.AddComponent<AimConstraint>();
+                    CopyCommon(target, wrapper, sources);
+                    target.rotationAtRest = aim.rotationAtRest;
+                    target.rotationOffset = aim.rotationOffset;
+                    target.aimVector = aim.aimAxis;
+                    target.upVector = aim.upAxis;
+                    target.worldUpType = (AimConstraint.WorldUpType)(int)aim.worldUp;
+                    target.worldUpVector = aim.worldUpVector;
+                    var worldUpTransform = aim.worldUpTransform?.Get(aim);
+                    if (worldUpTransform != null) target.worldUpObject = worldUpTransform.transform;
+                    target.rotationAxis = ToAxis(aim.affectsRotation);
+                    break;
+                }
             }
         }
 
@@ -238,6 +270,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                     lookAt.constraintActive = wrapper.isActive;
                     lookAt.locked = wrapper.locked;
                     break;
+                case AimConstraint aim:
+                    aim.weight = wrapper.weight;
+                    aim.constraintActive = wrapper.isActive;
+                    aim.locked = wrapper.locked;
+                    break;
             }
 
             SetSources(target, sources);
@@ -267,6 +304,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                     break;
                 case LookAtConstraint lookAt:
                     lookAt.SetSources(constraintSources);
+                    break;
+                case AimConstraint aim:
+                    aim.SetSources(constraintSources);
                     break;
             }
         }

@@ -1,6 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.section.settings" class="maex-section__title"/>
+    <ui:Foldout class="maex-foldout" text="label.section.settings" value="true" name="settings">
         <ui:Toggle label="label.transform_lock.is_lock" binding-path="isLock" name="isLock"/>
         <uie:Vector3Field label="label.transform_lock.lock_position" binding-path="lockPosition" name="lockPosition"/>
         <uie:Vector3Field label="label.transform_lock.lock_rotation" binding-path="lockRotation" name="lockRotation"/>
@@ -15,6 +14,6 @@
             <ui:Button class="maex-button--primary" text="label.transform_lock.activate_button" name="activate"/>
             <ui:Button text="label.transform_lock.zero_button" name="zero"/>
         </ui:VisualElement>
-    </ui:VisualElement>
+    </ui:Foldout>
     <ui:HelpBox class="maex-help" message-type="Warning" text="label.transform_lock.warning"/>
 </ui:UXML>

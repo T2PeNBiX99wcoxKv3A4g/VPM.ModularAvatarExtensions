@@ -157,5 +157,13 @@
   "label.constraint.source_weight": "重み",
   "label.constraint.source_position_offset": "位置オフセット",
   "label.constraint.source_rotation_offset": "回転オフセット",
-  "label.constraint.info": "ビルド時に VRChat の Constraint に変換されます（VRChat SDK が入っていない場合は Unity の Constraint）。"
+  "label.constraint.info": "ビルド時に VRChat の Constraint に変換されます（VRChat SDK が入っていない場合は Unity の Constraint）。",
+  "label.constraint.free_edit": "フリー編集",
+  "label.constraint.position_decimals": "位置の小数桁数",
+  "label.constraint.rotation_decimals": "回転の小数桁数",
+  "label.constraint.scale_decimals": "スケールの小数桁数",
+  "label.constraint.aim_axis": "照準軸",
+  "label.constraint.up_axis": "上方向軸",
+  "label.constraint.world_up": "ワールド上方向",
+  "label.constraint.world_up_vector": "ワールド上方向ベクトル"
 }

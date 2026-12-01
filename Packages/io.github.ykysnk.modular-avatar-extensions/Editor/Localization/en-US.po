@@ -483,3 +483,27 @@ msgstr "Rotation Offset"
 msgid "label.constraint.info"
 msgstr "Converted when the avatar is built: into a VRChat constraint, or into a Unity constraint when the VRChat SDK is not installed."
 
+msgid "label.constraint.free_edit"
+msgstr "Free Edit"
+
+msgid "label.constraint.position_decimals"
+msgstr "Position Decimal Places"
+
+msgid "label.constraint.rotation_decimals"
+msgstr "Rotation Decimal Places"
+
+msgid "label.constraint.scale_decimals"
+msgstr "Scale Decimal Places"
+
+msgid "label.constraint.aim_axis"
+msgstr "Aim Axis"
+
+msgid "label.constraint.up_axis"
+msgstr "Up Axis"
+
+msgid "label.constraint.world_up"
+msgstr "World Up"
+
+msgid "label.constraint.world_up_vector"
+msgstr "World Up Vector"
+

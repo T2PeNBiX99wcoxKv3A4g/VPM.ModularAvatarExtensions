@@ -1,33 +1,33 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.section.settings" class="maex-section__title"/>
+    <ui:Foldout class="maex-foldout" text="label.section.settings" value="true" name="settings">
         <ui:Toggle label="label.constraint.is_active" binding-path="isActive" name="isActive"/>
         <ui:Slider label="label.constraint.weight" binding-path="weight" low-value="0" high-value="1"
                    show-input-field="true" name="weight"/>
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
+        <ui:Toggle label="label.constraint.free_edit" binding-path="freeEdit" name="freeEdit"/>
         <uie:Vector3Field label="label.constraint.position_at_rest" binding-path="positionAtRest" name="positionAtRest"/>
         <uie:Vector3Field label="label.constraint.position_offset" binding-path="positionOffset" name="positionOffset"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field label="label.constraint.affects_position"
                                                                      binding-path="affectsPosition" name="affectsPosition"/>
-    </ui:VisualElement>
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.constraint.sources" class="maex-section__title"/>
+        <ui:SliderInt label="label.constraint.position_decimals" binding-path="positionDecimals" low-value="0"
+                      high-value="6" show-input-field="true" name="positionDecimals"/>
+    </ui:Foldout>
+    <ui:Foldout class="maex-foldout" text="label.constraint.sources" value="true" name="sourcesSection">
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight" binding-path="sources"
                      reorderable="true" reorder-mode="Animated" show-add-remove-footer="true" selection-type="Multiple"
                      show-alternating-row-backgrounds="ContentOnly" show-border="true" name="sources"
                      show-bound-collection-size="false"/>
-    </ui:VisualElement>
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.constraint.section_vrchat" class="maex-section__title"/>
+    </ui:Foldout>
+    <ui:Foldout class="maex-foldout" text="label.constraint.section_vrchat" value="true" name="vrchatSection">
         <ui:Toggle label="label.constraint.solve_in_local_space" binding-path="solveInLocalSpace"
                    name="solveInLocalSpace"/>
         <ui:Toggle label="label.constraint.freeze_to_world" binding-path="freezeToWorld" name="freezeToWorld"/>
         <ui:Toggle label="label.constraint.rebake_offsets_when_unfrozen" binding-path="rebakeOffsetsWhenUnfrozen"
                    name="rebakeOffsetsWhenUnfrozen"/>
-        <ui:Slider label="label.constraint.smoothing_factor" binding-path="smoothingFactor" low-value="0" high-value="1"
-                   show-input-field="true" name="smoothingFactor"/>
+        <ui:FloatField label="label.constraint.smoothing_factor" binding-path="smoothingFactor"
+                       name="smoothingFactor"/>
         <uie:PropertyField label="label.constraint.target_transform" binding-path="targetTransform"
                            name="targetTransform"/>
-    </ui:VisualElement>
+    </ui:Foldout>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
 </ui:UXML>
