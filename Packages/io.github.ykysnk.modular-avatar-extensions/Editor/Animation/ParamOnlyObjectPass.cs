@@ -24,6 +24,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
         protected override void Execute(BuildContext ctx)
         {
+            // The pass instance lives for the whole editor session, so anything collected here has to be dropped
+            // before this build or the entries of every earlier avatar stay referenced (and their parameter names
+            // would be added to this avatar's controllers).
+            _gameObjectWithParamData.Clear();
+            _paramNames.Clear();
+
             var avatar = ctx.AvatarRootObject;
             var paramOnlyObjectBases = avatar.GetComponentsInChildren<ModularAvatarExtensionsParamOnlyObjectBase>(true)
                 .Where(c => c).Select(x => x.gameObject).Distinct().ToDictionary(x => x,

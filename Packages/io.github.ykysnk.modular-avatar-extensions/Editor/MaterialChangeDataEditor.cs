@@ -60,14 +60,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             materialIndex.formatSelectedValueCallback =
                 pair => "label.material_change_data.material_selected_value".Sf(pair.Key);
 
-            InternalLocalizationExtensions.Helper.UpdateRegister("label.material_change_data.material_index_item",
-                (label, tooltip) =>
-                {
-                    materialIndex.formatListItemCallback = pair =>
-                        "label.material_change_data.material_index_item".Sf(pair.Key, pair.Value);
-                    materialIndex.formatSelectedValueCallback =
-                        pair => "label.material_change_data.material_selected_value".Sf(pair.Key);
-                });
+            // The registration lives in a static list and holds this row, so it has to be dropped with the row.
+            var registration =
+                InternalLocalizationExtensions.Helper.UpdateRegister("label.material_change_data.material_index_item",
+                    (label, tooltip) =>
+                    {
+                        materialIndex.formatListItemCallback = pair =>
+                            "label.material_change_data.material_index_item".Sf(pair.Key, pair.Value);
+                        materialIndex.formatSelectedValueCallback =
+                            pair => "label.material_change_data.material_selected_value".Sf(pair.Key);
+                    });
+            tree.RegisterCallback<DetachFromPanelEvent>(_ => registration.Dispose());
 
             materialIndex.RegisterValueChangedCallback(x =>
             {

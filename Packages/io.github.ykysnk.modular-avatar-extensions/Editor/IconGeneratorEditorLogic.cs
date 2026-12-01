@@ -306,6 +306,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         $"Generate Error: {ex.Message}\n{ex.StackTrace}");
                 }
             });
+
+            Progress.UnregisterCancelCallback(progressId);
+            cts.Dispose();
         }
 
         private static async UniTask GenerateIcon(ModularAvatarExtensionsIconGeneratorBase generator,
@@ -652,6 +655,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         $"Apply Error: {ex.Message}\n{ex.StackTrace}");
                 }
             });
+
+            Progress.UnregisterCancelCallback(progressId);
+            cts.Dispose();
         }
 
         private sealed class GeneratorState

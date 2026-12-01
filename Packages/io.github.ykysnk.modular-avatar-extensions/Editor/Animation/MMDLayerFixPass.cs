@@ -28,6 +28,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
         protected override void Execute(BuildContext ctx)
         {
+            // The pass instance lives for the whole editor session; the numbering of the dummy parameters must not
+            // keep rising from build to build.
+            _index = 0;
+
             var avatar = ctx.AvatarRootObject;
             var layerFix = avatar.GetComponentInChildren<ModularAvatarExtensionsMmdLayerFix>(true);
 
