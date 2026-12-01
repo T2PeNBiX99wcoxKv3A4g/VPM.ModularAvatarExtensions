@@ -80,11 +80,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         /// </summary>
         internal static void RefreshListsOnAttach(VisualElement root)
         {
-            root.RegisterCallback<AttachToPanelEvent>(_ => root.schedule.Execute(() =>
+            root.RegisterCallback<AttachToPanelEvent>(_ =>
             {
-                foreach (var list in root.Query<ListView>().ToList())
-                    list.RefreshItems();
-            }));
+                // Rebuild drops the cached row heights; a second pass after the drawers laid out picks up the final
+                // height (a row measured before its content grew would leave the selection covering only part of it).
+                root.schedule.Execute(() =>
+                {
+                    foreach (var list in root.Query<ListView>().ToList())
+                        list.Rebuild();
+                });
+
+                root.schedule.Execute(() =>
+                {
+                    foreach (var list in root.Query<ListView>().ToList())
+                        list.RefreshItems();
+                }).ExecuteLater(120);
+            });
         }
 
         /// <summary>

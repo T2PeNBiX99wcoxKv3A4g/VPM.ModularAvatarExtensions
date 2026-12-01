@@ -135,6 +135,11 @@
     background-color: transparent;
 }
 
+/* Lists whose rows are two-line property drawers keep a stable height, so the selection box always covers both lines. */
+.maex-list--rows .unity-list-view__reorderable-item {
+    min-height: 50px;
+}
+
 .maex-list .unity-list-view__header {
     padding: 3px 4px;
     border-width: 0;
