@@ -51,7 +51,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             value = Quaternion.identity;
             if (!TryAveragePosition(ResolveSources(), out var point)) return false;
 
-            var direction = point - Target.position;
+            var direction = point - TargetPosition;
             if (direction.sqrMagnitude < 1e-8f) return false;
 
             var up = worldUp switch
@@ -78,7 +78,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public override void ActivateConstraint()
         {
             if (!TryLookRotation(out var value)) return;
-            rotationOffset = (Quaternion.Inverse(value) * Target.rotation).eulerAngles.DeltaAngle();
+            rotationOffset = (Quaternion.Inverse(value) * TargetRotation).eulerAngles.DeltaAngle();
         }
 
         public override void ZeroConstraint() => rotationOffset = Vector3.zero;
@@ -90,7 +90,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var axis = upAxis.sqrMagnitude < 1e-8f ? Vector3.up : upAxis.normalized;
             if (up == null) return axis;
 
-            var direction = up.transform.rotation * axis;
+            var upRotation = solveInLocalSpace ? up.transform.localRotation : up.transform.rotation;
+            var direction = upRotation * axis;
             return direction.sqrMagnitude < 1e-8f ? axis : direction.normalized;
         }
     }

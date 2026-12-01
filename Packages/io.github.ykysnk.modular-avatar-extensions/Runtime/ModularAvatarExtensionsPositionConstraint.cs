@@ -32,7 +32,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void RebakeOffsets()
         {
             if (!TryAveragePosition(ResolveSources(), out var average)) return;
-            positionOffset = Target.position - average;
+            positionOffset = TargetPosition - average;
         }
 
         public override void ZeroConstraint() => positionOffset = Vector3.zero;

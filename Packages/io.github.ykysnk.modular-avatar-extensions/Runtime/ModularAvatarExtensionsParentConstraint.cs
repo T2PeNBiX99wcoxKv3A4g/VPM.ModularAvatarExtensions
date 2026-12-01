@@ -39,18 +39,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                     positionDecimals);
 
             if (TryAverageRotation(
-                    sources, source => source.Transform.rotation * Quaternion.Euler(source.Source.rotationOffset),
+                    sources, source => SourceRotation(source) * Quaternion.Euler(source.Source.rotationOffset),
                     out var rotation))
                 ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest), rotation, weight),
                     affectsRotation, rotationDecimals);
         }
 
         /// <summary>
-        ///     Where a source puts the object: its position plus the offset turned by its rotation. The offset is not
-        ///     scaled by the source, which is how both the Unity and the VRChat constraint read it.
+        ///     Where a source puts the object: its position plus the offset turned by its rotation, both read in the
+        ///     space the constraint solves in. The offset is not scaled by the source, which is how both the Unity and
+        ///     the VRChat constraint read it.
         /// </summary>
-        private static Vector3 SourcePoint(ResolvedSource source) =>
-            source.Transform.position + source.Transform.rotation * source.Source.positionOffset;
+        private Vector3 SourcePoint(ResolvedSource source)
+        {
+            var rotation = SourceRotation(source);
+            return SourcePosition(source) + rotation * source.Source.positionOffset;
+        }
 
         /// <summary>
         ///     Bakes the offsets so the constraint keeps the position and rotation the object has right now. Every
@@ -63,19 +67,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             if (TryAveragePosition(sources, SourcePoint, out var position))
             {
-                var delta = Target.position - position;
+                var delta = TargetPosition - position;
                 foreach (var source in sources)
-                    source.Source.positionOffset += Quaternion.Inverse(source.Transform.rotation) * delta;
+                    source.Source.positionOffset += Quaternion.Inverse(SourceRotation(source)) * delta;
             }
 
             if (TryAverageRotation(
-                    sources, source => source.Transform.rotation * Quaternion.Euler(source.Source.rotationOffset),
+                    sources, source => SourceRotation(source) * Quaternion.Euler(source.Source.rotationOffset),
                     out var rotation))
             {
-                var delta = Target.rotation * Quaternion.Inverse(rotation);
+                var delta = TargetRotation * Quaternion.Inverse(rotation);
                 foreach (var source in sources)
                 {
-                    var local = Quaternion.Inverse(source.Transform.rotation) * delta * source.Transform.rotation;
+                    var sourceRotation = SourceRotation(source);
+                    var local = Quaternion.Inverse(sourceRotation) * delta * sourceRotation;
                     source.Source.rotationOffset += local.eulerAngles.DeltaAngle();
                 }
             }

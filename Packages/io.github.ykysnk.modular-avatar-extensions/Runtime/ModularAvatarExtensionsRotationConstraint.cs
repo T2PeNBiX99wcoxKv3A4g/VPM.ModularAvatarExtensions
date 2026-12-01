@@ -24,7 +24,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void Solve()
         {
             var sources = ResolveSources();
-            var value = TryAverageRotation(sources, source => source.Transform.rotation, out var average)
+            var value = TryAverageRotation(sources, SourceRotation, out var average)
                 ? average
                 : Quaternion.Euler(rotationAtRest);
 
@@ -36,8 +36,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void RebakeOffsets()
         {
-            if (!TryAverageRotation(ResolveSources(), source => source.Transform.rotation, out var average)) return;
-            rotationOffset = (Quaternion.Inverse(average) * Target.rotation).eulerAngles.DeltaAngle();
+            if (!TryAverageRotation(ResolveSources(), SourceRotation, out var average)) return;
+            rotationOffset = (Quaternion.Inverse(average) * TargetRotation).eulerAngles.DeltaAngle();
         }
 
         public override void ZeroConstraint() => rotationOffset = Vector3.zero;

@@ -40,9 +40,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public bool freeEdit;
 
         /// <summary>
-        ///     Solve in local space instead of world space. VRChat only, and the preview still solves in world space:
-        ///     VRChat blends the sources' local position and writes the local position of the object, which a preview of
-        ///     an avatar standing in its own space has no meaningful counterpart for.
+        ///     Solve in local space instead of world space. VRChat only: the sources are read at their own local position,
+        ///     rotation and scale, and the result is written to the local transform of the driven object. The preview
+        ///     solves the same way.
         /// </summary>
         public bool solveInLocalSpace;
 
@@ -111,9 +111,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             Solve();
 
             var target = Target;
-            _solvedPosition = target.position;
-            _solvedRotation = target.rotation;
-            _solvedScale = target.lossyScale;
+            _solvedPosition = solveInLocalSpace ? target.localPosition : target.position;
+            _solvedRotation = solveInLocalSpace ? target.localRotation : target.rotation;
+            _solvedScale = solveInLocalSpace ? target.localScale : target.lossyScale;
             _hasSolved = true;
         }
 
@@ -121,14 +121,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         ///     Whether the object was moved by something else since the last solve. The thresholds sit above the noise of
         ///     reading a world transform back after writing it, so a solve that writes the same value never counts.
         /// </summary>
-        private bool WasMovedSinceLastSolve()
-        {
-            var target = Target;
-
-            return (target.position - _solvedPosition).sqrMagnitude > 1e-8f ||
-                   Quaternion.Angle(target.rotation, _solvedRotation) > 1e-3f ||
-                   (target.lossyScale - _solvedScale).sqrMagnitude > 1e-8f;
-        }
+        private bool WasMovedSinceLastSolve() =>
+            (TargetPosition - _solvedPosition).sqrMagnitude > 1e-8f ||
+            Quaternion.Angle(TargetRotation, _solvedRotation) > 1e-3f ||
+            (TargetScale - _solvedScale).sqrMagnitude > 1e-8f;
 
         /// <summary>
         ///     Transform the constraint drives. Empty <see cref="targetTransform" /> means the object this component sits
@@ -181,8 +177,53 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             return resolved;
         }
 
-        protected static bool TryAveragePosition(IReadOnlyList<ResolvedSource> sources, out Vector3 value) =>
-            TryAveragePosition(sources, source => source.Transform.position, out value);
+        /// <summary>
+        ///     Position a source contributes, in the space the constraint solves in. Solving in local space reads the
+        ///     source's own local position, which is what VRChat does with it.
+        /// </summary>
+        protected Vector3 SourcePosition(ResolvedSource source) =>
+            solveInLocalSpace ? source.Transform.localPosition : source.Transform.position;
+
+        /// <summary>Rotation a source contributes, in the space the constraint solves in.</summary>
+        protected Quaternion SourceRotation(ResolvedSource source) =>
+            solveInLocalSpace ? source.Transform.localRotation : source.Transform.rotation;
+
+        /// <summary>Scale a source contributes, in the space the constraint solves in.</summary>
+        protected Vector3 SourceScale(ResolvedSource source) =>
+            solveInLocalSpace ? source.Transform.localScale : source.Transform.lossyScale;
+
+        /// <summary>Position of the driven object in the space the constraint solves in.</summary>
+        protected Vector3 TargetPosition
+        {
+            get
+            {
+                var target = Target;
+                return solveInLocalSpace ? target.localPosition : target.position;
+            }
+        }
+
+        /// <summary>Rotation of the driven object in the space the constraint solves in.</summary>
+        protected Quaternion TargetRotation
+        {
+            get
+            {
+                var target = Target;
+                return solveInLocalSpace ? target.localRotation : target.rotation;
+            }
+        }
+
+        /// <summary>Scale of the driven object in the space the constraint solves in.</summary>
+        protected Vector3 TargetScale
+        {
+            get
+            {
+                var target = Target;
+                return solveInLocalSpace ? target.localScale : target.lossyScale;
+            }
+        }
+
+        protected bool TryAveragePosition(IReadOnlyList<ResolvedSource> sources, out Vector3 value) =>
+            TryAveragePosition(sources, source => SourcePosition(source), out value);
 
         protected static bool TryAveragePosition(IReadOnlyList<ResolvedSource> sources,
             Func<ResolvedSource, Vector3> select, out Vector3 value)
@@ -262,7 +303,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         ///     way or it would predict a different avatar. A zero or negative scale has no logarithm, so a source like
         ///     that falls back to the plain weighted average.
         /// </summary>
-        protected static bool TryAverageScale(IReadOnlyList<ResolvedSource> sources, out Vector3 value)
+        protected bool TryAverageScale(IReadOnlyList<ResolvedSource> sources, out Vector3 value)
         {
             var total = 0f;
             var logSum = Vector3.zero;
@@ -271,7 +312,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             for (var i = 0; i < sources.Count; i++)
             {
-                var scale = sources[i].Transform.lossyScale;
+                var scale = SourceScale(sources[i]);
                 var weight = sources[i].Weight;
 
                 if (scale.x <= 0f || scale.y <= 0f || scale.z <= 0f) geometric = false;
@@ -300,7 +341,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected void ApplyPosition(Vector3 value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = driven.position.Round(decimals);
+            var current = (solveInLocalSpace ? driven.localPosition : driven.position).Round(decimals);
             var target = current;
 
             if (affects.x) target.x = value.x;
@@ -310,13 +351,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             target = target.Round(decimals);
             if (target.Equals(current)) return;
 
-            driven.position = target;
+            if (solveInLocalSpace) driven.localPosition = target;
+            else driven.position = target;
         }
 
         protected void ApplyRotation(Quaternion value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = driven.eulerAngles;
+            var current = solveInLocalSpace ? driven.localEulerAngles : driven.eulerAngles;
             var target = current;
             var euler = value.eulerAngles;
 
@@ -333,13 +375,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 Mathf.Abs(Mathf.DeltaAngle(current.y, target.y)) <= tolerance &&
                 Mathf.Abs(Mathf.DeltaAngle(current.z, target.z)) <= tolerance) return;
 
-            driven.eulerAngles = target;
+            if (solveInLocalSpace) driven.localEulerAngles = target;
+            else driven.eulerAngles = target;
         }
 
         protected void ApplyScale(Vector3 value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = driven.lossyScale.Round(decimals);
+            var current = (solveInLocalSpace ? driven.localScale : driven.lossyScale).Round(decimals);
             var target = current;
 
             if (affects.x) target.x = value.x;
@@ -349,7 +392,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             target = target.Round(decimals);
             if (target.Equals(current)) return;
 
-            driven.SetLossyScale(target);
+            if (solveInLocalSpace) driven.localScale = target;
+            else driven.SetLossyScale(target);
         }
 
         /// <summary>World up direction towards an object, or <paramref name="fallback" /> when there is no usable one.</summary>
@@ -358,7 +402,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var up = reference?.Get(this);
             if (up == null) return fallback;
 
-            var direction = up.transform.position - Target.position;
+            var upPosition = solveInLocalSpace ? up.transform.localPosition : up.transform.position;
+            var direction = upPosition - TargetPosition;
             return direction.sqrMagnitude < 1e-8f ? fallback : direction.normalized;
         }
     }
