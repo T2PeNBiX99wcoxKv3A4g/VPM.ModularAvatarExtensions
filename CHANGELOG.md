@@ -1,5 +1,53 @@
 # Changelog
 
+## [1.1.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.0.0..1.1.0) - 2026-12-01
+
+### ⛰️  Features
+
+- *(editor)* Frame every list and accept dropped objects - ([ac5e131](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ac5e13114585fc9a8626d3e3788afbe474f10785))
+- *(ui)* Use the package dialog for menu prompts and restyle every list - ([ade6e20](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ade6e20d8839727b8bc4b44ec41145ad3e5e1675))
+- *(ui)* Rebuild the component inspectors on one shared style sheet - ([1126f54](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1126f5458c7dbfa2b9d5244b0c177ef2511c1b8d))
+
+### 🐛 Bug Fixes
+
+- *(editor)* Stop the state that outlives what it belongs to - ([c8fb4ab](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c8fb4ab9f37896faf28673eb790c3ef1e486bee9))
+- *(editor)* Guard the avatar-only animation code with the avatar SDK define - ([db47f44](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/db47f44002f8b87daf636ebafc1002a838e7b7c7))
+- *(editor)* Stop the last list row from being clipped - ([0d79215](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/0d79215f1dfab4be7373e59699bb213bf92567e9))
+- *(localization)* Correct the English and Japanese texts - ([59443d8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/59443d80c47df380416f286f9cf3b579d6acea13))
+- *(ui)* Rebuild the list rows after the inspector is attached - ([92026df](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/92026df82000bf6b9b93f7b62d6dce04a6410142))
+- *(ui)* Draw the row selection on the row itself - ([6184c83](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6184c830d88072512870dc533693f648668d4724))
+- *(ui)* Deepen the input fill and give every list row the same chip - ([0849aad](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/0849aad2fe79a3e08729dd715d41d2e406fb2959))
+- *(ui)* Restyle the help boxes as flat callouts - ([bd7bb89](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/bd7bb89e212d0b2e3f1a104cafbac8025d5f3bd2))
+- *(ui)* Keep list rows inside their width and add the MMD Layer Fix inspector - ([0964df0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/0964df06a2336b0917a1a8d2cb9a5aa47b2eeab4))
+- Ship licenses, rebuild localization and cut icon generator load - ([7b1be23](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7b1be23c1f820c73f47a73669e979f59561f7524))
+
+### 🚜 Refactor
+
+- *(editor)* Declare the localization id on the assembly - ([2e78ade](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2e78ade71d5025ea1aeab7c91e65cf103b5cdd72))
+- *(icon-generator)* Move the editor logic out of the runtime base - ([43aed52](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/43aed52c3d915429b95b56882fe711b59ffb1492))
+- *(logs)* Stop embedding full names in the build logs - ([1395a15](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1395a15a2b1c3fc9297ba66ba9e794375218233e))
+- *(ui)* Remove the field and list frames - ([d67bb7c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d67bb7c18ac74a63916f3b821098a7e08d3b4d83))
+
+### 🎨 Styling
+
+- *(editor)* Put every inspector in one panel - ([cb8d02f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/cb8d02f32ba564f7a11d5ad8d9bd59eb0e893566))
+- *(editor)* Tidy the layout of list entries - ([fcafa22](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fcafa22718cf207f8869878b8d9032cf3d4e7d0b))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.1.0 - ([b0c6a63](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b0c6a632b5e62bb260cbd70c65d4250d0e97a43d))
+- Add Unity MCP package and update dependencies - ([ca82c7a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ca82c7a684afbc1ca067d9f9385e4c1c56909424))
+- Drop the local Website copy, the listing is built from VPM-WebSite - ([ec34610](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ec34610e7d82e5d7dc07bb7f91fa950ae14ba759))
+- Use the shared Release-Workflows release and listing workflows - ([3235477](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3235477e4535a947dc428041fac89d7acec3697a))
+
+### Action
+
+- Update `CHANGELOG.md` - ([51028a3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/51028a3703af2fc89bd301ce65c229860276db68))
+
+## New Contributors ❤️
+
+* @opencode-agent[bot] made their first contribution
+
 ## [1.0.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/0.26.3..1.0.0) - 2026-07-16
 
 ### 🚜 Refactor
