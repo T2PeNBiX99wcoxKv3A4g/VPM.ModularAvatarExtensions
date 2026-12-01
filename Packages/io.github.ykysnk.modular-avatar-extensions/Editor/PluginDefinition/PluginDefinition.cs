@@ -46,17 +46,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             });
 
 #if MAEX_VRCSDK3_AVATARS
+            // One pass for everything the param-only objects need: it writes the FX layer that toggles them and leaves
+            // them active. It runs after Modular Avatar so a toggle of theirs cannot leave a target inactive.
             seq = InPhase(BuildPhase.Transforming);
-            seq.BeforePlugin(ModularAvatarQualifiedName);
+            seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext),
                 s =>
                 {
                     s.WithRequiredExtension(typeof(AnimatorServicesContext),
-                        s2 =>
-                        {
-                            s2.WithRequiredExtension(typeof(ParamOnlyObjectExtension),
-                                s3 => { s3.Run(ParamOnlyObjectPass.Instance); });
-                        });
+                        s2 => { s2.Run(ParamOnlyObjectPass.Instance); });
                 });
 #endif
 
@@ -64,9 +62,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
-#if MAEX_VRCSDK3_AVATARS
-                s.Run(ParamOnlyObjectDelayDisablePass.Instance);
-#endif
                 s.Run(TurnOffInBuildDelayPass.Instance);
                 s.Run(TurnOnInBuildDelayPass.Instance);
             });

@@ -16,34 +16,30 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
     [RunsOnPlatforms(WellKnownPlatforms.VRChatAvatar30)]
     internal class ParamOnlyObjectPass : MaexPass<ParamOnlyObjectPass>
     {
-        private readonly Dictionary<GameObject, ParamPassData> _gameObjectWithParamData = new();
-        private readonly HashSet<string> _paramNames = new();
+        /// <summary>Constant parameter that keeps every direct blend tree child at full weight.</summary>
+        private const string AlwaysOne = "__ModularAvatarInternal/One";
 
         public override string QualifiedName => "io.github.ykysnk.ModularAvatarExtensions.ParamOnlyObject";
         public override string DisplayName => "Modular Avatar Extensions Param-Only Object";
 
         protected override void Execute(BuildContext ctx)
         {
-            // The pass instance lives for the whole editor session, so anything collected here has to be dropped
-            // before this build or the entries of every earlier avatar stay referenced (and their parameter names
-            // would be added to this avatar's controllers).
-            _gameObjectWithParamData.Clear();
-            _paramNames.Clear();
-
             var avatar = ctx.AvatarRootObject;
-            var paramOnlyObjectBases = avatar.GetComponentsInChildren<ModularAvatarExtensionsParamOnlyObjectBase>(true)
-                .Where(c => c).Select(x => x.gameObject).Distinct().ToDictionary(x => x,
-                    x => x.GetComponents<ModularAvatarExtensionsParamOnlyObjectBase>());
+            var objectGroups = avatar.GetComponentsInChildren<ModularAvatarExtensionsParamOnlyObjectBase>(true)
+                .Where(c => c)
+                .GroupBy(c => c.gameObject)
+                .Select(group => (gameObject: group.Key, components: group.ToArray()))
+                .ToArray();
 
-            LogC($"Find {paramOnlyObjectBases.Count} param only objects");
+            LogC($"Find {objectGroups.Length} param only objects");
 
-            if (paramOnlyObjectBases.Count < 1) return;
+            if (objectGroups.Length < 1) return;
 
-            var asc = ctx.Extension<AnimatorServicesContext>();
-            var objectSaver = ctx.Extension<ParamOnlyObjectExtension>();
             var fullNameSaver = ctx.GetState<ModularAvatarExtensionsContext.Retained>().ComponentFullPathProps;
+            var targets = new List<(GameObject gameObject, ParamPassData data)>();
+            var paramNames = new HashSet<string>();
 
-            foreach (var (gameObject, components) in paramOnlyObjectBases)
+            foreach (var (gameObject, components) in objectGroups)
                 using (ErrorReport.WithContextObject(gameObject))
                     try
                     {
@@ -64,12 +60,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                             continue;
                         }
 
+                        // A param-only object component on the same object as a plain one follows that one, so the
+                        // dedicated "only" components win over the configurable one.
                         var reverse = components.Any(x => x is ModularAvatarExtensionsParamOnlyObject)
                             ? components.Any(x => x is ModularAvatarExtensionsParamOnlyObject { reverse: true })
                             : components.First().reverse;
-                        var passData = new ParamPassData(allParams, reverse);
-                        _gameObjectWithParamData.TryAdd(gameObject, passData);
-                        _paramNames.UnionWith(allParams.Select(x => x.ParamName));
+
+                        targets.Add((gameObject, new ParamPassData(allParams, reverse)));
+                        paramNames.UnionWith(allParams.Select(x => x.ParamName));
                     }
                     catch (Exception e)
                     {
@@ -77,11 +75,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                         throw;
                     }
 
-            foreach (var (gameObject, data) in _gameObjectWithParamData)
+            // The animation can only hide an object, so every target has to be active in the built avatar. This runs
+            // after Modular Avatar so a toggle of theirs cannot leave one of them inactive.
+            foreach (var (gameObject, _) in targets)
                 using (ErrorReport.WithContextObject(gameObject))
                     try
                     {
-                        objectSaver.AddGameObject(gameObject, data.Reverse);
+                        gameObject.SetActive(true);
                     }
                     catch (Exception e)
                     {
@@ -89,6 +89,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                         throw;
                     }
 
+            var asc = ctx.Extension<AnimatorServicesContext>();
             var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
             if (fx == null) return;
 
@@ -101,14 +102,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             {
                 blendType = BlendTreeType.Direct,
                 useAutomaticThresholds = false,
-                children = _gameObjectWithParamData
-                    .Where(prop => prop.Key && prop.Value.ParamDatas.Any())
-                    .SelectMany(prop =>
+                children = targets
+                    .Where(target => target.gameObject && target.data.ParamDatas.Any())
+                    .SelectMany(target =>
                     {
-                        using (ErrorReport.WithContextObject(prop.Key))
+                        using (ErrorReport.WithContextObject(target.gameObject))
                             try
                             {
-                                return GenerateChild(asc, nullMotion, prop.Key, prop.Value);
+                                return GenerateChild(asc, nullMotion, target.gameObject, target.data);
                             }
                             catch (Exception e)
                             {
@@ -126,7 +127,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             state.WriteDefaultValues = true;
             state.Motion = asc.ControllerContext.Clone(blendTree);
 
-            foreach (var paramName in _paramNames.Where(paramName => !fx.Parameters.TryGetValue(paramName, out _)))
+            foreach (var paramName in paramNames.Where(paramName => !fx.Parameters.TryGetValue(paramName, out _)))
                 fx.Parameters = fx.Parameters.Add(paramName, new()
                 {
                     name = paramName,
@@ -159,12 +160,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             if (!gameObject)
                 throw new ArgumentNullException(nameof(gameObject));
 
+            // The object is active in the built avatar, so every case animates "hide" and the target value only decides
+            // which side of the threshold hides it. That is what makes the inverted component actually invert.
             var clip = new AnimationClip
             {
-                name = data.Reverse ? "Enable" : "Disable"
+                name = "Disable"
             };
 
-            Toggling(asc, clip, gameObject, data.Reverse);
+            Toggling(asc, clip, gameObject, false);
 
             return data.ParamDatas.Select(paramData => paramData.ParamValue > 0
                 ? new ChildMotion
@@ -191,7 +194,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                             }
                         }
                     },
-                    directBlendParameter = GameObjectDelayDisablePass.AlwaysOne,
+                    directBlendParameter = AlwaysOne,
                     timeScale = 1
                 }
                 : new()
@@ -218,7 +221,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                             }
                         }
                     },
-                    directBlendParameter = GameObjectDelayDisablePass.AlwaysOne,
+                    directBlendParameter = AlwaysOne,
                     timeScale = 1
                 }).ToArray();
         }
