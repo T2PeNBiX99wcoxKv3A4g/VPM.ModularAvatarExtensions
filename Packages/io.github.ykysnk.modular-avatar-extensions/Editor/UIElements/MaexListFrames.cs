@@ -1,10 +1,9 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Object = UnityEngine.Object;
 using RuntimeUtil = nadena.dev.ndmf.runtime.RuntimeUtil;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
@@ -44,7 +43,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 return parent;
             }
 
-            var frame = new VisualElement { name = "maex-list-frame" };
+            var frame = new VisualElement
+            {
+                name = "maex-list-frame"
+            };
             frame.AddToClassList(FrameClassName);
             parent.Insert(parent.IndexOf(list), frame);
             frame.Add(list);
@@ -64,8 +66,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             private readonly VisualElement _host;
             private readonly ListView _list;
-            private readonly SerializedObject _serializedObject;
             private readonly SerializedProperty _references;
+            private readonly SerializedObject _serializedObject;
 
             private ObjectDropTarget(VisualElement host, ListView list, SerializedObject serializedObject,
                 SerializedProperty references)
@@ -88,7 +90,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 if (list.bindingPath == null) return;
                 var property = serializedObject.FindProperty(list.bindingPath);
                 if (property is not { isArray: true }) return;
-                if (!property.arrayElementType.EndsWith(ElementTypeName, System.StringComparison.Ordinal)) return;
+                if (!property.arrayElementType.EndsWith(ElementTypeName, StringComparison.Ordinal)) return;
                 new ObjectDropTarget(host, list, serializedObject, property);
             }
 
@@ -169,7 +171,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 var paths = new HashSet<string>();
                 for (var i = 0; i < _references.arraySize; i++)
                     paths.Add(_references.GetArrayElementAtIndex(i).FindPropertyRelative(ReferencePathFieldName)
-                                  .stringValue ?? "");
+                        .stringValue ?? "");
                 return paths;
             }
 

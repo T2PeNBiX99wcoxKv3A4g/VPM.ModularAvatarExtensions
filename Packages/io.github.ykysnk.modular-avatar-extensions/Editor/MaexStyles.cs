@@ -1,4 +1,4 @@
-using System.Linq;
+using System;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -54,7 +54,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                 foreach (var iconClass in icon.GetClasses())
                 {
-                    if (!iconClass.StartsWith(HelpBoxIconPrefix, System.StringComparison.Ordinal)) continue;
+                    if (!iconClass.StartsWith(HelpBoxIconPrefix, StringComparison.Ordinal)) continue;
                     box.AddToClassList($"maex-help-box--{iconClass.Substring(HelpBoxIconPrefix.Length)}");
                     break;
                 }

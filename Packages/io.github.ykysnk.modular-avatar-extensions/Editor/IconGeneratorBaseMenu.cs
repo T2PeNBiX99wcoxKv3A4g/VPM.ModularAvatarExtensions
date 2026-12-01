@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -108,7 +107,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
             finally
             {
-                UnityEngine.Object.DestroyImmediate(texture);
+                Object.DestroyImmediate(texture);
             }
         }
 

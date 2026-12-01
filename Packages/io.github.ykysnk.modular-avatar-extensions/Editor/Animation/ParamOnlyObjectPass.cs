@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
-using io.github.ykysnk.utils.Extensions;
 using nadena.dev.ndmf;
 using nadena.dev.ndmf.animator;
 using UnityEditor.Animations;
