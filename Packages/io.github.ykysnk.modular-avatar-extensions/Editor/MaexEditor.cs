@@ -42,12 +42,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var accent = new VisualElement { name = "maex-accent", pickingMode = PickingMode.Ignore };
             accent.AddToClassList("maex-accent");
             root.Add(accent);
-            root.Add(tree);
+
+            var frame = new VisualElement { name = "maex-frame" };
+            frame.AddToClassList("maex-frame");
+            frame.Add(tree);
+            root.Add(frame);
+
             MaexStyles.StyleHelpBoxes(root);
             MaexListFrames.Apply(root, serializedObject);
 
             root.Bind(serializedObject);
-            InternalLocalizationExtensions.Helper.UILocalize(root);
+            // The helper appends its language picker to the element it localizes, so the frame gets the picker.
+            InternalLocalizationExtensions.Helper.UILocalize(frame);
             MaexStyles.StyleLanguagePicker(root);
             MaexStyles.RefreshListsOnAttach(root);
 
