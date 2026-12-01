@@ -50,15 +50,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             if (!newRotation.Equals(oldRotation)) transform.eulerAngles = newRotation;
 
-            var objScale = Vector3.Scale(obj.transform.localScale, scaleOffset).Round(scaleDecimals);
-            var oldScale = transform.localScale.Round(scaleDecimals);
+            // Scale is a world-space ratio (that is what ActivateConstraint stores), so it has to be read and written
+            // through the lossy scale: using the target's local scale here would only be right while both parents have
+            // a scale of one.
+            var objScale = Vector3.Scale(obj.transform.lossyScale, scaleOffset).Round(scaleDecimals);
+            var oldScale = transform.lossyScale.Round(scaleDecimals);
             var newScale = oldScale;
 
             if (isLockScale.x) newScale.x = objScale.x;
             if (isLockScale.y) newScale.y = objScale.y;
             if (isLockScale.z) newScale.z = objScale.z;
 
-            if (!newScale.Equals(oldScale)) transform.localScale = newScale;
+            if (!newScale.Equals(oldScale)) transform.SetLossyScale(newScale);
         }
 
         protected override void OnChange() => FindBoneProxy();

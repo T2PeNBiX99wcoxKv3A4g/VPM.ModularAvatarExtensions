@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.settings" class="maex-section__title"/>
+        <ui:Toggle label="label.transform_lock.is_lock" binding-path="isLock" name="isLock"/>
+        <uie:Vector3Field label="label.transform_lock.lock_position" binding-path="lockPosition" name="lockPosition"/>
+        <uie:Vector3Field label="label.transform_lock.lock_rotation" binding-path="lockRotation" name="lockRotation"/>
+        <uie:Vector3Field label="label.transform_lock.lock_scale" binding-path="lockScale" name="lockScale"/>
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
+                label="label.transform_lock.is_lock_position" binding-path="isLockPosition" name="isLockPosition"/>
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
+                label="label.transform_lock.is_lock_rotation" binding-path="isLockRotation" name="isLockRotation"/>
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
+                label="label.transform_lock.is_lock_scale" binding-path="isLockScale" name="isLockScale"/>
+        <ui:VisualElement class="maex-actions">
+            <ui:Button class="maex-button--primary" text="label.transform_lock.activate_button" name="activate"/>
+            <ui:Button text="label.transform_lock.zero_button" name="zero"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:HelpBox class="maex-help" message-type="Warning" text="label.transform_lock.warning"/>
+</ui:UXML>

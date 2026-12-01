@@ -1,7 +1,10 @@
+using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
@@ -16,6 +19,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         private const string IsLockPositionProp = "isLockPosition";
         private const string IsLockRotationProp = "isLockRotation";
         private const string IsLockScaleProp = "isLockScale";
+
+        [SerializeField] private VisualTreeAsset? uxml;
 
         private SerializedProperty? _isLock;
         private SerializedProperty? _isLockPosition;
@@ -36,10 +41,41 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             _isLockScale = serializedObject.FindProperty(IsLockScaleProp);
         }
 
+        protected override VisualElement CreateInnerInspectorGUI()
+        {
+            var tree = uxml!.CloneTree();
+
+            tree.Q<Button>("activate").clicked += () => ApplyFromButton("Activate Transform Lock",
+                transformLock => transformLock.ActivateConstraint(), tree);
+            tree.Q<Button>("zero").clicked += () => ApplyFromButton("Zero Transform Lock",
+                transformLock => transformLock.ZeroConstraint(), tree);
+
+            return tree;
+        }
+
+        private void ApplyFromButton(string undoName, Action<ModularAvatarExtensionsTransformLock> action,
+            VisualElement tree)
+        {
+            ApplyToTargets(undoName, action);
+
+            // The buttons write the fields on the components themselves, so the serialized copy the bound fields read
+            // from is stale until it is refreshed and the tree is bound to it again.
+            serializedObject.Update();
+            tree.Bind(serializedObject);
+        }
+
+        private void ApplyToTargets(string undoName, Action<ModularAvatarExtensionsTransformLock> action)
+        {
+            foreach (var transformLock in targets.OfType<ModularAvatarExtensionsTransformLock>())
+            {
+                Undo.RecordObject(transformLock, undoName);
+                action(transformLock);
+                EditorUtility.SetDirty(transformLock);
+            }
+        }
+
         protected override void OnInnerInspectorGUI()
         {
-            var transformLocks = targets.Select(t => (ModularAvatarExtensionsTransformLock)t).ToArray();
-
             EditorGUILayout.BeginHorizontal();
 
             var activateButton = GUILayout.Button("label.transform_lock.activate_button".G());
@@ -47,11 +83,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             EditorGUILayout.EndHorizontal();
 
-            foreach (var transformLock in transformLocks)
-                if (activateButton)
-                    transformLock.ActivateConstraint();
-                else if (zeroButton)
-                    transformLock.ZeroConstraint();
+            if (activateButton)
+                ApplyToTargets("Activate Transform Lock", transformLock => transformLock.ActivateConstraint());
+            else if (zeroButton)
+                ApplyToTargets("Zero Transform Lock", transformLock => transformLock.ZeroConstraint());
 
             EditorGUILayout.PropertyField(_isLock, "label.transform_lock.is_lock".G());
             EditorGUILayout.PropertyField(_lockPosition, "label.transform_lock.lock_position".G());

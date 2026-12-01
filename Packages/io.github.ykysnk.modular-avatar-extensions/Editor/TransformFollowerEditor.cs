@@ -1,8 +1,11 @@
+using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
@@ -21,6 +24,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         private const string PositionDecimalsProp = "positionDecimals";
         private const string RotationDecimalsProp = "rotationDecimals";
         private const string ScaleDecimalsProp = "scaleDecimals";
+
+        [SerializeField] private VisualTreeAsset? uxml;
 
         private SerializedProperty? _isLock;
         private SerializedProperty? _isLockPosition;
@@ -49,9 +54,60 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             _scaleDecimals = serializedObject.FindProperty(ScaleDecimalsProp);
         }
 
+        protected override VisualElement CreateInnerInspectorGUI()
+        {
+            var tree = uxml!.CloneTree();
+
+            tree.Q<Button>("activate").clicked += () => ApplyFromButton("Activate Transform Follower",
+                follower => follower.ActivateConstraint(), tree);
+            tree.Q<Button>("zero").clicked += () => ApplyFromButton("Zero Transform Follower",
+                follower => follower.ZeroConstraint(), tree);
+
+            // The Bone Proxy can be added or removed while the inspector stays open.
+            tree.schedule.Execute(() => SetBoneProxyInfo(tree)).Every(100);
+            SetBoneProxyInfo(tree);
+            return tree;
+        }
+
+        private void ApplyFromButton(string undoName, Action<ModularAvatarExtensionsTransformFollower> action,
+            VisualElement tree)
+        {
+            ApplyToTargets(undoName, action);
+
+            // The buttons write the fields on the components themselves, so the serialized copy the bound fields read
+            // from is stale until it is refreshed and the tree is bound to it again.
+            serializedObject.Update();
+            tree.Bind(serializedObject);
+            SetBoneProxyInfo(tree);
+        }
+
+        private void ApplyToTargets(string undoName, Action<ModularAvatarExtensionsTransformFollower> action)
+        {
+            foreach (var follower in targets.OfType<ModularAvatarExtensionsTransformFollower>())
+            {
+                Undo.RecordObject(follower, undoName);
+                action(follower);
+                EditorUtility.SetDirty(follower);
+            }
+        }
+
+        /// <summary>
+        ///     The target comes from the Bone Proxy when there is one, so the reference field would only overwrite it.
+        /// </summary>
+        private void SetBoneProxyInfo(VisualElement tree)
+        {
+            if (target is not ModularAvatarExtensionsTransformFollower follower) return;
+
+            var hasBoneProxy = follower.GetComponent<ModularAvatarBoneProxy>() != null &&
+                               follower.reference is { referencePath: not null };
+            tree.Q<PropertyField>("reference").style.display =
+                hasBoneProxy ? DisplayStyle.None : DisplayStyle.Flex;
+            tree.Q<HelpBox>("boneProxyInfo").style.display =
+                hasBoneProxy ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         protected override void OnInnerInspectorGUI()
         {
-            var transformFollowers = targets.Select(t => (ModularAvatarExtensionsTransformFollower)t).ToArray();
             var transformFollower = (ModularAvatarExtensionsTransformFollower)target;
 
             EditorGUILayout.BeginHorizontal();
@@ -61,11 +117,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             EditorGUILayout.EndHorizontal();
 
-            foreach (var transformFollower2 in transformFollowers)
-                if (activateButton)
-                    transformFollower2.ActivateConstraint();
-                else if (zeroButton)
-                    transformFollower2.ZeroConstraint();
+            if (activateButton)
+                ApplyToTargets("Activate Transform Follower", follower => follower.ActivateConstraint());
+            else if (zeroButton)
+                ApplyToTargets("Zero Transform Follower", follower => follower.ZeroConstraint());
 
             EditorGUILayout.PropertyField(_isLock, "label.transform_follower.is_lock".G());
 

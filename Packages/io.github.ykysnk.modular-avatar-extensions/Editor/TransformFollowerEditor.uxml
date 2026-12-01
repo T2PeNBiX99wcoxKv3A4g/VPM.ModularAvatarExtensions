@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.references" class="maex-section__title"/>
+        <uie:PropertyField name="reference" binding-path="reference" label="label.transform_follower.reference"/>
+        <ui:HelpBox class="maex-help" name="boneProxyInfo" message-type="Info"
+                    text="label.transform_follower.bone_proxy_found"/>
+    </ui:VisualElement>
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.settings" class="maex-section__title"/>
+        <ui:Toggle label="label.transform_follower.is_lock" binding-path="isLock" name="isLock"/>
+        <uie:Vector3Field label="label.transform_follower.position_offset" binding-path="positionOffset"
+                          name="positionOffset"/>
+        <uie:Vector3Field label="label.transform_follower.rotation_offset" binding-path="rotationOffset"
+                          name="rotationOffset"/>
+        <uie:Vector3Field label="label.transform_follower.scale_offset" binding-path="scaleOffset" name="scaleOffset"/>
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
+                label="label.transform_follower.is_lock_position" binding-path="isLockPosition" name="isLockPosition"/>
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
+                label="label.transform_follower.is_lock_rotation" binding-path="isLockRotation" name="isLockRotation"/>
+        <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
+                label="label.transform_follower.is_lock_scale" binding-path="isLockScale" name="isLockScale"/>
+        <uie:PropertyField label="label.transform_follower.position_decimals" binding-path="positionDecimals"
+                           name="positionDecimals"/>
+        <uie:PropertyField label="label.transform_follower.rotation_decimals" binding-path="rotationDecimals"
+                           name="rotationDecimals"/>
+        <uie:PropertyField label="label.transform_follower.scale_decimals" binding-path="scaleDecimals"
+                           name="scaleDecimals"/>
+        <ui:VisualElement class="maex-actions">
+            <ui:Button class="maex-button--primary" text="label.transform_follower.activate_button" name="activate"/>
+            <ui:Button text="label.transform_follower.zero_button" name="zero"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:HelpBox class="maex-help" message-type="Warning" text="label.transform_follower.warning"/>
+</ui:UXML>

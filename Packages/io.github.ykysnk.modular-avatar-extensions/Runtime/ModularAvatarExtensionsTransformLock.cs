@@ -33,9 +33,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var oldRotation = transform.localEulerAngles;
             var newRotation = oldRotation;
 
-            if (isLockRotation.x) newRotation.x = lockRotation.x;
-            if (isLockRotation.y) newRotation.y = lockRotation.y;
-            if (isLockRotation.z) newRotation.z = lockRotation.z;
+            // localEulerAngles reads back in [0, 360), so a stored negative angle (or 360) would never compare equal and
+            // would rewrite the transform, dirtying the scene, on every update.
+            if (isLockRotation.x) newRotation.x = Mathf.Repeat(lockRotation.x, 360f);
+            if (isLockRotation.y) newRotation.y = Mathf.Repeat(lockRotation.y, 360f);
+            if (isLockRotation.z) newRotation.z = Mathf.Repeat(lockRotation.z, 360f);
 
             if (newRotation != oldRotation) transform.localEulerAngles = newRotation;
 
