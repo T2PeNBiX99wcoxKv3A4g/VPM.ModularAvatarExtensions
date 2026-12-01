@@ -1,6 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:HelpBox name="errorMenuItem" message-type="Error" text="label.icon_generator.menu_item_not_found"/>
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.references" class="maex-section__title"/>
     <uie:ObjectField label="label.icon_generator_target.icon_generator"
-                     type="io.github.ykysnk.ModularAvatarExtensions.ModularAvatarExtensionsIconGeneratorBase, io.github.ykysnk.modular-avatar-extensions"
-                     binding-path="iconGenerator" name="iconGenerator"/>
+                             type="io.github.ykysnk.ModularAvatarExtensions.ModularAvatarExtensionsIconGeneratorBase, io.github.ykysnk.modular-avatar-extensions"
+                             binding-path="iconGenerator" name="iconGenerator"/>
+    </ui:VisualElement>
 </ui:UXML>

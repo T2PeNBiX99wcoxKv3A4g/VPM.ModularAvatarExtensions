@@ -33,8 +33,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         {
             var tree = CreateInnerInspectorGUI();
             if (tree == null) return null;
-            var root = new VisualElement();
+
+            var root = new VisualElement { name = "maex-inspector" };
+            root.AddToClassList("maex-inspector");
+            MaexStyles.Apply(root);
+
+            var accent = new VisualElement { name = "maex-accent", pickingMode = PickingMode.Ignore };
+            accent.AddToClassList("maex-accent");
+            root.Add(accent);
             root.Add(tree);
+
             root.Bind(serializedObject);
             InternalLocalizationExtensions.Helper.UILocalize(root);
 

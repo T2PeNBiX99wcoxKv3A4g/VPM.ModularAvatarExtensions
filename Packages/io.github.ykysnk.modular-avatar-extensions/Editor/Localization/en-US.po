@@ -387,3 +387,9 @@ msgstr "Game object ({0}) no longer exists, so its active state cannot be restor
 msgid "error.param_only_object_delay_disable_pass.game_object_gone:hint"
 msgstr "Check whether another build step removed this object."
 
+msgid "label.section.settings"
+msgstr "Settings"
+
+msgid "label.section.references"
+msgstr "References"
+

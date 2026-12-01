@@ -125,5 +125,7 @@
   "error.param_only_object_pass.no_param_data:hint": "Add at least one parameter to the param-only object component.",
   "error.param_only_object_delay_disable_pass.game_object_gone": "Game Object Is Gone",
   "error.param_only_object_delay_disable_pass.game_object_gone:description": "Game object ({0}) no longer exists, so its active state cannot be restored.",
-  "error.param_only_object_delay_disable_pass.game_object_gone:hint": "Check whether another build step removed this object."
+  "error.param_only_object_delay_disable_pass.game_object_gone:hint": "Check whether another build step removed this object.",
+  "label.section.settings": "Settings",
+  "label.section.references": "References"
 }

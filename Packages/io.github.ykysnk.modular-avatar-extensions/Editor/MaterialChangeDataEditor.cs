@@ -21,6 +21,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (uxml == null) return BasicEditor.CreateUxmlImportErrorUI();
 
             var tree = uxml.CloneTree();
+            tree.AddToClassList("maex-property");
+            MaexStyles.Apply(tree);
             InternalLocalizationExtensions.Helper.UILocalize(tree, false);
             tree.Bind(property.serializedObject);
 

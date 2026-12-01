@@ -1,22 +1,26 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <Style src="project://database/Packages/io.github.ykysnk.modular-avatar-extensions/Editor/IconGeneratorBaseEditor.uss?fileID=7433441132597879392&amp;guid=2537803ec88150a4fb48cccbd06ef07b&amp;type=3#IconGeneratorBaseEditor"/>
     <ui:HelpBox name="errorMenuItem" message-type="Error" text="label.icon_generator.menu_item_not_found"/>
     <ui:HelpBox name="errorObjectToggle" message-type="Error" text="label.icon_generator.object_toggle_not_found"/>
     <ui:HelpBox message-type="Info" text="label.icon_generator.non_first" name="nonFirstInfo"/>
-    <ui:VisualElement style="flex-direction: row;">
-        <ui:VisualElement style="min-width: 80%; align-self: stretch; padding-right: 6px;">
-            <uie:ObjectField binding-path="iconTexture" name="iconTexture"
-                             type="UnityEngine.Texture2D, UnityEngine.CoreModule"
-                             label="label.icon_generator.icon_texture"/>
-            <uie:ObjectField label="label.icon_generator.preset" name="preset"
-                             type="UnityEditor.Presets.Preset, UnityEditor.CoreModule"/>
-            <ui:IntegerField label="label.icon_generator.scale_width" binding-path="scaleWidth" name="width"/>
-            <ui:IntegerField label="label.icon_generator.scale_height" binding-path="scaleHeight" name="height"/>
-            <ui:Button text="label.icon_generator.generate_icon" name="generateIcon" parse-escape-sequences="true"
-                       display-tooltip-when-elided="true" style="align-self: stretch;"/>
-        </ui:VisualElement>
-        <uie:ObjectField name="icon" binding-path="iconTexture" type="UnityEngine.Texture2D, UnityEngine.CoreModule"
-                         class="square-objectfield"/>
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.settings" class="maex-section__title"/>
+            <ui:VisualElement class="maex-row">
+                <ui:VisualElement class="maex-grow">
+                    <uie:ObjectField binding-path="iconTexture" name="iconTexture"
+                                     type="UnityEngine.Texture2D, UnityEngine.CoreModule"
+                                     label="label.icon_generator.icon_texture"/>
+                    <uie:ObjectField label="label.icon_generator.preset" name="preset"
+                                     type="UnityEditor.Presets.Preset, UnityEditor.CoreModule"/>
+                    <ui:IntegerField label="label.icon_generator.scale_width" binding-path="scaleWidth" name="width"/>
+                    <ui:IntegerField label="label.icon_generator.scale_height" binding-path="scaleHeight" name="height"/>
+                </ui:VisualElement>
+                <uie:ObjectField name="icon" binding-path="iconTexture"
+                                 type="UnityEngine.Texture2D, UnityEngine.CoreModule" class="square-objectfield"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="maex-actions">
+                <ui:Button class="maex-button--primary" text="label.icon_generator.generate_icon" name="generateIcon"
+                           parse-escape-sequences="true" display-tooltip-when-elided="true"/>
+            </ui:VisualElement>
     </ui:VisualElement>
     <ui:DropdownField name="referenceExtraDatasAdd"/>
 </ui:UXML>

@@ -125,5 +125,7 @@
   "error.param_only_object_pass.no_param_data:hint": "パラメーター専用オブジェクトコンポーネントに 1 つ以上のパラメーターを追加してください。",
   "error.param_only_object_delay_disable_pass.game_object_gone": "ゲームオブジェクトが消えました",
   "error.param_only_object_delay_disable_pass.game_object_gone:description": "ゲームオブジェクト ({0}) が存在しなくなったため、アクティブ状態を復元できません。",
-  "error.param_only_object_delay_disable_pass.game_object_gone:hint": "他のビルド工程がこのオブジェクトを削除していないか確認してください。"
+  "error.param_only_object_delay_disable_pass.game_object_gone:hint": "他のビルド工程がこのオブジェクトを削除していないか確認してください。",
+  "label.section.settings": "設定",
+  "label.section.references": "参照"
 }

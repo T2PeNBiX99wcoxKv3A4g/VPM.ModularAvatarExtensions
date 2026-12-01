@@ -1,5 +1,8 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.settings" class="maex-section__title"/>
     <ui:Toggle label="label.is_early" binding-path="isEarly" name="isDelay"/>
-    <ui:Toggle label="label.preview" name="preview" binding-path="preview"/>
-    <ui:HelpBox message-type="Info" text="label.turn_off_in_build.info"/>
+    <ui:Toggle label="label.preview" binding-path="preview" name="preview"/>
+    </ui:VisualElement>
+    <ui:HelpBox class="maex-help" message-type="Info" text="label.turn_off_in_build.info"/>
 </ui:UXML>

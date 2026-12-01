@@ -1,0 +1,144 @@
+/* Shared inspector styling for every Modular Avatar EX component editor. */
+
+.maex-inspector {
+    padding: 8px 10px 10px 10px;
+}
+
+.maex-accent {
+    height: 2px;
+    margin-bottom: 8px;
+    border-radius: 1px;
+    background-color: rgba(0, 160, 233, 0.65);
+}
+
+.maex-section {
+    margin-bottom: 8px;
+    padding: 8px 9px 7px 9px;
+    border-radius: 4px;
+    background-color: rgba(127, 127, 127, 0.07);
+}
+
+.maex-section__title {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: rgba(127, 127, 127, 0.95);
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(127, 127, 127, 0.2);
+}
+
+.maex-section > .unity-base-field {
+    margin-bottom: 2px;
+}
+
+.maex-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.maex-grow {
+    flex-grow: 1;
+}
+
+.maex-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 7px;
+}
+
+.maex-actions > .unity-button {
+    margin-left: 6px;
+    min-width: 96px;
+}
+
+.maex-button--primary {
+    background-color: rgba(0, 140, 204, 0.9);
+    color: rgb(255, 255, 255);
+    border-width: 0;
+    border-radius: 3px;
+    padding: 3px 10px;
+}
+
+.maex-button--primary:hover {
+    background-color: rgba(0, 160, 233, 1);
+}
+
+.maex-help {
+    margin-top: 2px;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.maex-readonly .unity-base-field__input {
+    opacity: 0.85;
+}
+
+.maex-list {
+    margin-top: 2px;
+}
+
+.maex-list-section {
+    margin-bottom: 8px;
+    padding: 6px 8px 7px 8px;
+    border-radius: 4px;
+    background-color: rgba(127, 127, 127, 0.05);
+}
+
+.maex-list-section__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.maex-list-section__title {
+    flex-grow: 1;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgba(127, 127, 127, 0.95);
+}
+
+.maex-property {
+    padding: 2px 0;
+}
+
+/* Inline property drawers keep their labels next to the value. */
+.custom_label .unity-base-field__label {
+    margin-right: 2px;
+    min-width: 0;
+    flex-basis: auto;
+}
+
+.small_toggle .unity-toggle__input {
+    min-width: 0;
+    max-width: 24px;
+    flex-basis: auto;
+}
+
+/* 100 x 100 icon preview used by the icon generator inspectors. */
+.square-objectfield .unity-object-field__input {
+    width: 100px;
+    height: 100px;
+    max-height: 100px;
+    max-width: 100px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.square-objectfield .unity-object-field-display,
+.square-objectfield .unity-object-field-display__icon,
+.square-objectfield .unity-object-field__object {
+    width: 100px;
+    height: 100px;
+    max-height: 100px;
+    max-width: 100px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.square-objectfield .unity-object-field-display__label,
+.square-objectfield .unity-object-field__selector {
+    display: none;
+}

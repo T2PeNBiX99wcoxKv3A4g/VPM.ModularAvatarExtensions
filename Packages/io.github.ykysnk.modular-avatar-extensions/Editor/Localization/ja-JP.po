@@ -387,3 +387,9 @@ msgstr "ゲームオブジェクト ({0}) が存在しなくなったため、�
 msgid "error.param_only_object_delay_disable_pass.game_object_gone:hint"
 msgstr "他のビルド工程がこのオブジェクトを削除していないか確認してください。"
 
+msgid "label.section.settings"
+msgstr "設定"
+
+msgid "label.section.references"
+msgstr "参照"
+
