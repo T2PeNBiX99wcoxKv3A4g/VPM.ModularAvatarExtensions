@@ -19,12 +19,12 @@
                 label="label.transform_follower.is_lock_rotation" binding-path="isLockRotation" name="isLockRotation"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
                 label="label.transform_follower.is_lock_scale" binding-path="isLockScale" name="isLockScale"/>
-        <uie:PropertyField label="label.transform_follower.position_decimals" binding-path="positionDecimals"
-                           name="positionDecimals"/>
-        <uie:PropertyField label="label.transform_follower.rotation_decimals" binding-path="rotationDecimals"
-                           name="rotationDecimals"/>
-        <uie:PropertyField label="label.transform_follower.scale_decimals" binding-path="scaleDecimals"
-                           name="scaleDecimals"/>
+        <ui:SliderInt label="label.transform_follower.position_decimals" binding-path="positionDecimals"
+                      name="positionDecimals" low-value="0" high-value="6" show-input-field="true"/>
+        <ui:SliderInt label="label.transform_follower.rotation_decimals" binding-path="rotationDecimals"
+                      name="rotationDecimals" low-value="0" high-value="6" show-input-field="true"/>
+        <ui:SliderInt label="label.transform_follower.scale_decimals" binding-path="scaleDecimals"
+                      name="scaleDecimals" low-value="0" high-value="6" show-input-field="true"/>
         <ui:VisualElement class="maex-actions">
             <ui:Button class="maex-button--primary" text="label.transform_follower.activate_button" name="activate"/>
             <ui:Button text="label.transform_follower.zero_button" name="zero"/>
