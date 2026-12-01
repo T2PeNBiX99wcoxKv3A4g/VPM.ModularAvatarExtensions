@@ -93,6 +93,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
             if (fx == null) return;
 
+            // The "do nothing" side of every blend tree below: an empty clip. While a condition holds, this layer has to
+            // contribute nothing at all, so the layers under it keep driving the object. Modular Avatar builds the same
+            // shape for its delayed object disables (an empty "NullMotion" clip inside a Direct blend tree of a state
+            // with WriteDefaultValues on), so do not give this clip a curve.
             var nullMotion = new AnimationClip
             {
                 name = "_"
