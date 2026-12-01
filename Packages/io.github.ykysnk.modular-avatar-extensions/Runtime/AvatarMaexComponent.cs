@@ -10,27 +10,48 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     [DefaultExecutionOrder(-9999)]
     public abstract class AvatarMaexComponent : MonoBehaviour, INDMFEditorOnly
     {
-        // Inspector sections the user left open, by the name the section has in the uxml. Kept on the component so each
-        // one remembers its own layout instead of sharing one setting for the whole window.
-        [SerializeField] private List<string> expandedSections = new();
+        // Open/closed state of the inspector sections, as "name:0" or "name:1". A section with no entry keeps the
+        // state its uxml asks for, so a section can default to open while the others start closed.
+        [SerializeField] private List<string> sectionStates = new();
 
         public virtual bool DontDestroyOnBuild { get; set; }
 
-        /// <summary>Whether the inspector section with this name was left open by the user.</summary>
-        public bool IsSectionExpanded(string section) =>
-            expandedSections != null && expandedSections.Contains(section);
+        /// <summary>Stored state of the inspector section with this name, or null when it was never toggled.</summary>
+        public bool? GetSectionState(string section)
+        {
+            var prefix = section + ":";
+            foreach (var entry in sectionStates ??= new List<string>())
+            {
+                if (!entry.StartsWith(prefix, System.StringComparison.Ordinal)) continue;
+                return entry.Length > prefix.Length && entry[prefix.Length] == '1';
+            }
+
+            return null;
+        }
 
         /// <summary>Stores whether the inspector section with this name is open.</summary>
-        public void SetSectionExpanded(string section, bool expanded)
+        public void SetSectionState(string section, bool expanded)
         {
-            expandedSections ??= new List<string>();
+            sectionStates ??= new List<string>();
 
-            if (expanded == expandedSections.Contains(section)) return;
-            if (expanded)
-                expandedSections.Add(section);
-            else
-                expandedSections.Remove(section);
+            var prefix = section + ":";
+            var value = prefix + (expanded ? "1" : "0");
 
+            for (var i = 0; i < sectionStates.Count; i++)
+            {
+                if (!sectionStates[i].StartsWith(prefix, System.StringComparison.Ordinal)) continue;
+                if (sectionStates[i] == value) return;
+                sectionStates[i] = value;
+                MarkSectionsDirty();
+                return;
+            }
+
+            sectionStates.Add(value);
+            MarkSectionsDirty();
+        }
+
+        private void MarkSectionsDirty()
+        {
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.SetDirty(this);
 #endif

@@ -25,7 +25,7 @@
                       high-value="6" show-input-field="true" name="scaleDecimals"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.constraint.sources" name="sourcesSection">
+            text="label.constraint.sources" name="sourcesSection" expanded="true">
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight" binding-path="sources"
                      reorderable="true" reorder-mode="Animated" show-add-remove-footer="true" selection-type="Multiple"
                      show-alternating-row-backgrounds="ContentOnly" show-border="true" name="sources"

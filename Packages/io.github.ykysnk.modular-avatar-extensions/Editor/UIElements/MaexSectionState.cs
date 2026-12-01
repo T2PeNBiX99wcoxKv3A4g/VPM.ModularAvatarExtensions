@@ -20,12 +20,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 var name = section.name;
                 if (string.IsNullOrEmpty(name)) continue;
 
-                section.SetExpandedWithoutNotify(targets[0].IsSectionExpanded(name));
+                // A section the component has no state for keeps what its uxml asked for, so Sources can start open
+                // while the rest start closed.
+                var state = targets[0].GetSectionState(name);
+                if (state.HasValue) section.SetExpandedWithoutNotify(state.Value);
+
                 section.expandedChanged += expanded =>
                 {
                     foreach (var target in targets)
                         if (target != null)
-                            target.SetSectionExpanded(name, expanded);
+                            target.SetSectionState(name, expanded);
                 };
             }
         }
