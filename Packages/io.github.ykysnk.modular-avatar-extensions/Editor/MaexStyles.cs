@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,6 +13,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
     {
         internal const string StyleSheetPath =
             "Packages/io.github.ykysnk.modular-avatar-extensions/Editor/Styles/MAEXInspector.uss";
+
+        private const string HelpBoxIconPrefix = "unity-help-box__icon--";
 
         private static StyleSheet? _styleSheet;
         private static bool _warned;
@@ -34,6 +37,40 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var styleSheet = Inspector;
             if (styleSheet != null)
                 element.styleSheets.Add(styleSheet);
+        }
+
+        /// <summary>
+        ///     Marks the <see cref="HelpBox" /> elements in a tree with the type they show. Unity only puts the message
+        ///     type on the icon, so the stylesheet cannot colour the box itself without this.
+        /// </summary>
+        internal static void StyleHelpBoxes(VisualElement root)
+        {
+            foreach (var box in root.Query<HelpBox>().ToList())
+            {
+                box.AddToClassList("maex-help-box");
+
+                var icon = box.Q(className: "unity-help-box__icon");
+                if (icon == null) continue;
+
+                foreach (var iconClass in icon.GetClasses())
+                {
+                    if (!iconClass.StartsWith(HelpBoxIconPrefix, System.StringComparison.Ordinal)) continue;
+                    box.AddToClassList($"maex-help-box--{iconClass.Substring(HelpBoxIconPrefix.Length)}");
+                    break;
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Styles a warning, error or info box that stands alone (a property drawer returning one instead of its
+        ///     tree), so it looks the same as the boxes inside an inspector.
+        /// </summary>
+        internal static VisualElement StyleStandalone(VisualElement element)
+        {
+            element.AddToClassList("maex-property");
+            Apply(element);
+            StyleHelpBoxes(element);
+            return element;
         }
     }
 }

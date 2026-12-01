@@ -31,12 +31,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             if (property.serializedObject.targetObject is not ModularAvatarExtensionsChangeMaterialInBuild
                 targetComponent)
-                return BasicEditor.CreateErrorUI(
-                    "The target object is not ModularAvatarExtensionsChangeMaterialInBuild.");
+                return MaexStyles.StyleStandalone(BasicEditor.CreateErrorUI(
+                    "The target object is not ModularAvatarExtensionsChangeMaterialInBuild."));
 
             var renderer = targetComponent.Renderer;
             if (renderer == null)
-                return BasicEditor.CreateWarningUI("Renderer is not assigned or found in the target component.");
+                return MaexStyles.StyleStandalone(
+                    BasicEditor.CreateWarningUI("Renderer is not assigned or found in the target component."));
 
             var materialIndexField = new IntegerField
             {

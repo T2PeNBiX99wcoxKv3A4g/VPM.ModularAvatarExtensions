@@ -42,6 +42,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             accent.AddToClassList("maex-accent");
             root.Add(accent);
             root.Add(tree);
+            MaexStyles.StyleHelpBoxes(root);
 
             root.Bind(serializedObject);
             InternalLocalizationExtensions.Helper.UILocalize(root);
