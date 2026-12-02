@@ -224,7 +224,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             return found == null ? null : found.gameObject;
         }
 
-        private void Clear()
+        private new void Clear()
         {
             Write(null);
         }
