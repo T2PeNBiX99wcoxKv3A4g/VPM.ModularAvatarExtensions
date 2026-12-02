@@ -29,7 +29,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var obj = reference?.Get(this);
             if (obj == null) return;
 
-            var objPosition = obj.transform.TransformPointUnscaled(positionOffset).Round(positionDecimals);
+            // Everything is read the way a child of the target would read it: the position offset is turned and scaled
+            // by the target, the rotation offset is turned by it, and the scale offset multiplies it.
+            var objPosition = obj.transform.TransformPoint(positionOffset).Round(positionDecimals);
             var oldPosition = transform.position.Round(positionDecimals);
             var newPosition = oldPosition;
 
@@ -39,8 +41,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             if (!newPosition.Equals(oldPosition)) transform.position = newPosition;
 
-            var objRotation =
-                (obj.transform.rotation * Quaternion.Euler(rotationOffset)).eulerAngles.Round(rotationDecimals);
+            var objRotation = (obj.transform.rotation * Quaternion.Euler(rotationOffset)).eulerAngles
+                .Round(rotationDecimals);
             var oldRotation = transform.eulerAngles.Round(rotationDecimals);
             var newRotation = oldRotation;
 
@@ -89,7 +91,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             FindBoneProxy();
             var obj = reference?.Get(this);
             if (obj == null) return;
-            positionOffset = obj.transform.InverseTransformPointUnscaled(transform.position).Round(positionDecimals);
+            positionOffset = obj.transform.InverseTransformPoint(transform.position).Round(positionDecimals);
             rotationOffset = (Quaternion.Inverse(obj.transform.rotation) * transform.rotation).eulerAngles.DeltaAngle()
                 .Round(rotationDecimals);
             scaleOffset = transform.lossyScale.Divide(obj.transform.lossyScale).Round(scaleDecimals);
