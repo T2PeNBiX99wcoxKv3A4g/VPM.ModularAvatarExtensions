@@ -53,8 +53,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var previewMaterialField = tree.Q<ObjectField>("previewMaterial");
 
             var materialIndex = tree.Q<MaterialField>("materialIndex");
-            materialIndex.choices = renderer.sharedMaterials.Select(t => t.name)
-                .Select((materialName, i) => new KeyValuePair<int, string>(i, materialName)).ToList();
+            var materials = renderer.sharedMaterials;
+            materialIndex.choices = materials
+                .Select((material, i) => new KeyValuePair<int, string>(i,
+                    material == null ? "label.material_change_data.empty_slot".S() : material.name))
+                .ToList();
             materialIndex.index = 0;
             materialIndex.formatListItemCallback = pair =>
                 "label.material_change_data.material_index_item".Sf(pair.Key, pair.Value);
@@ -73,7 +76,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             materialIndex.RegisterValueChangedCallback(x =>
             {
                 materialIndexField.value = x.newValue.Key;
-                previewMaterialField.value = renderer.sharedMaterials[x.newValue.Key];
+                var current = renderer.sharedMaterials;
+                previewMaterialField.value = x.newValue.Key >= 0 && x.newValue.Key < current.Length
+                    ? current[x.newValue.Key]
+                    : null;
             });
 
             tree.schedule.Execute(OnDelayCall);
@@ -81,9 +87,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             void OnDelayCall()
             {
-                materialIndex.index = materialIndexField.value =
-                    Mathf.Clamp(materialIndexField.value, 0, materialIndex.choices.Count - 1);
-                var material = renderer.sharedMaterials[materialIndex.index];
+                // A renderer with no material slots has nothing to pick from; the field stays empty instead of asking
+                // for an index below zero.
+                if (materialIndex.choices.Count == 0) return;
+
+                var index = Mathf.Clamp(materialIndexField.value, 0, materialIndex.choices.Count - 1);
+                materialIndex.index = materialIndexField.value = index;
+
+                var current = renderer.sharedMaterials;
+                if (index >= current.Length) return;
+
+                var material = current[index];
                 if (material == null) return;
                 previewMaterialField.value = material;
             }

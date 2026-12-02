@@ -531,6 +531,41 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.material_change_data.empty_slot
+    translate: Empty
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.no_renderer
+    translate: Renderer Not Found
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.no_renderer:description
+    translate: The change material in build component has no renderer on its object.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.no_renderer:hint
+    translate: Put the component on the object that has the renderer you want to change.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.index_out_of_range
+    translate: Material Index Out Of Range
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.index_out_of_range:description
+    translate: "Material index {0} is out of range: the renderer has {1} material slots."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.index_out_of_range:hint
+    translate: Pick a slot the renderer has, or add the material to it first.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.mmd_layer_fix_pass.layers_not_found
     translate: MMD Layers Not Found
     tooltip: 

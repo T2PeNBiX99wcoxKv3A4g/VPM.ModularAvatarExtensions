@@ -24,29 +24,41 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 using (ErrorReport.WithContextObject(changeMaterialInBuild))
                     try
                     {
-                        var renderer = changeMaterialInBuild.GetComponent<Renderer>();
-                        var materialChangeDatas = changeMaterialInBuild.MaterialChangeDatas.Distinct().ToArray();
-
-                        if (renderer == null)
-                            throw new("Renderer is not assigned or found in the target component.");
-
-                        var newMaterials = new Material[renderer.sharedMaterials.Length];
-
-                        for (var i = 0; i < newMaterials.Length; i++)
-                            newMaterials[i] = renderer.sharedMaterials[i];
-
-                        foreach (var materialChangeData in materialChangeDatas)
-                            if (!newMaterials.TrySetValue(materialChangeData.MaterialIndex, materialChangeData.Material))
-                                throw new ArgumentOutOfRangeException(nameof(materialChangeData.MaterialIndex),
-                                    $"Material index {materialChangeData.MaterialIndex} is out of range.");
-
-                        renderer.materials = newMaterials;
+                        Change(changeMaterialInBuild);
                     }
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
+        }
+
+        private static void Change(ModularAvatarExtensionsChangeMaterialInBuild changeMaterialInBuild)
+        {
+            var renderer = changeMaterialInBuild.GetComponent<Renderer>();
+            if (renderer == null)
+            {
+                LogNonFatal("error.change_material_in_build.no_renderer");
+                return;
+            }
+
+            // The array the renderer hands out is a copy, and one that is re-read per entry would be a copy per entry.
+            var materials = renderer.sharedMaterials;
+            var changes = changeMaterialInBuild.MaterialChangeDatas.Distinct().ToArray();
+
+            // An entry that points at a slot the renderer does not have is reported, and the entries that do point at
+            // one are applied: a second component (or a shorter renderer than the one it was set up on) should not take
+            // the whole change with it.
+            var invalid = changes.FirstOrDefault(change =>
+                change.MaterialIndex < 0 || change.MaterialIndex >= materials.Length);
+            if (invalid != null)
+                LogNonFatal("error.change_material_in_build.index_out_of_range", invalid.MaterialIndex,
+                    materials.Length);
+
+            foreach (var change in changes)
+                if (change.MaterialIndex >= 0 && change.MaterialIndex < materials.Length)
+                    materials[change.MaterialIndex] = change.Material;
+
+            renderer.sharedMaterials = materials;
         }
     }
 }
