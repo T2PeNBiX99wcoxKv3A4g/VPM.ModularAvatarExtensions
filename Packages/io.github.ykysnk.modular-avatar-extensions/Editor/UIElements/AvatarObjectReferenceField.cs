@@ -125,7 +125,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _missing.tooltip = missing ? path : "";
         }
 
-        private void Clear()
+        private new void Clear()
         {
             Write(null);
         }
