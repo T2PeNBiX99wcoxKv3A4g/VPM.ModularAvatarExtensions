@@ -346,12 +346,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             else driven.position = target;
         }
 
-        protected void ApplyRotation(Quaternion value, BooleanVector3 affects, int decimals)
+        /// <summary>
+        ///     Writes the rotation of the constrained object. The constrained value is blended with the rest rotation in
+        ///     the object's own space, which is where the VRChat constraint does it: the rest rotation is the angles the
+        ///     object has when there is nothing to follow, so it is a local rotation, and mixing it with a world one
+        ///     would make the result depend on where the parent happens to point.
+        /// </summary>
+        protected void ApplyRotation(Quaternion value, Vector3 atRest, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = solveInLocalSpace ? driven.localEulerAngles : driven.eulerAngles;
+
+            // The mask belongs to the space the object has in its parent, not to the world: the same rotation is a
+            // different set of angles there, and the axes the mask does not name have to stay where they are.
+            var parent = driven.parent;
+            var local = solveInLocalSpace || parent == null ? value : Quaternion.Inverse(parent.rotation) * value;
+            var blended = Quaternion.SlerpUnclamped(Quaternion.Euler(atRest), local, weight);
+
+            var current = driven.localEulerAngles;
             var target = current;
-            var euler = value.eulerAngles;
+            var euler = blended.eulerAngles;
 
             if (affects.x) target.x = euler.x;
             if (affects.y) target.y = euler.y;
@@ -366,8 +379,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 Mathf.Abs(Mathf.DeltaAngle(current.y, target.y)) <= tolerance &&
                 Mathf.Abs(Mathf.DeltaAngle(current.z, target.z)) <= tolerance) return;
 
-            if (solveInLocalSpace) driven.localEulerAngles = target;
-            else driven.eulerAngles = target;
+            driven.localEulerAngles = target;
         }
 
         protected void ApplyScale(Vector3 value, BooleanVector3 affects, int decimals)

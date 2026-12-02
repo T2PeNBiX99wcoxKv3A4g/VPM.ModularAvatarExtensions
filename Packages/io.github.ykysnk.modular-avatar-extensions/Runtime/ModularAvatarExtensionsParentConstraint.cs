@@ -41,7 +41,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (TryAverageRotation(
                     sources, source => SourceRotation(source) * Quaternion.Euler(source.Source.rotationOffset),
                     out var rotation))
-                ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest), rotation, weight),
+                ApplyRotation(rotation, rotationAtRest,
                     affectsRotation, rotationDecimals);
         }
 

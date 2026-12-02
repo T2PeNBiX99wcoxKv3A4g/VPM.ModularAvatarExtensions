@@ -41,8 +41,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         {
             if (!TryLookRotation(out var value)) return;
 
-            ApplyRotation(Quaternion.SlerpUnclamped(Quaternion.Euler(rotationAtRest),
-                value * Quaternion.Euler(rotationOffset), weight), affectsRotation, rotationDecimals);
+            ApplyRotation(value * Quaternion.Euler(rotationOffset), rotationAtRest, affectsRotation,
+                rotationDecimals);
         }
 
         /// <summary>The rotation that points <see cref="aimAxis" /> at the sources, before the offset and the weight.</summary>
