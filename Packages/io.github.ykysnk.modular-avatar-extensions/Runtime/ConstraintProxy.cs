@@ -1,6 +1,6 @@
 #if UNITY_EDITOR
 using System.Diagnostics.CodeAnalysis;
-using HarmonyLib;
+using io.github.ykysnk.utils.NonUdon.Reflection;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -9,20 +9,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     [PublicAPI]
     public class ConstraintProxy
     {
-        private readonly Component _component;
-        private readonly string _propertyName;
+        private readonly PropertyAccess _constraintActive;
 
-        public ConstraintProxy(Component component, string propertyName = nameof(constraintActive))
-        {
-            _component = component;
-            _propertyName = propertyName;
-        }
+        public ConstraintProxy(Component component, string propertyName = nameof(constraintActive)) =>
+            _constraintActive = Reflect.For(component).Property(propertyName);
 
         [SuppressMessage("ReSharper", "InconsistentNaming")]
         public bool constraintActive
         {
-            get => Traverse.Create(_component).Property<bool>(_propertyName).Value;
-            set => Traverse.Create(_component).Property<bool>(_propertyName).Value = value;
+            get => _constraintActive.Get<bool>();
+            set => _constraintActive.Set(value);
         }
     }
 }

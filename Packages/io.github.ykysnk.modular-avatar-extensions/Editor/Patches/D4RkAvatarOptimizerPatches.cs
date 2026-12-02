@@ -8,6 +8,7 @@ using d4rkpl4y3r.AvatarOptimizer.Extensions;
 using HarmonyLib;
 using io.github.ykysnk.utils.Editor.Patches;
 using io.github.ykysnk.utils.NonUdon;
+using io.github.ykysnk.utils.NonUdon.Reflection;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -45,8 +46,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Patches
                 [SuppressMessage("ReSharper", "RedundantAssignment")]
                 ref HashSet<Transform> __result)
             {
-                var cacheGetAllExcludedTransforms = Traverse.Create(__instance)
-                    .Field<HashSet<Transform>>(CacheGetAllExcludedTransformsName).Value;
+                var cacheGetAllExcludedTransforms = Reflect.For(__instance)
+                    .Field(CacheGetAllExcludedTransformsName).Get<HashSet<Transform>>();
                 if (cacheGetAllExcludedTransforms != null)
                 {
                     __result = cacheGetAllExcludedTransforms;

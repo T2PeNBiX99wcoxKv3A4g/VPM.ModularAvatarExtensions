@@ -1,6 +1,6 @@
 #if UNITY_EDITOR
 using System.Diagnostics.CodeAnalysis;
-using HarmonyLib;
+using io.github.ykysnk.utils.NonUdon.Reflection;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -9,20 +9,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     [PublicAPI]
     public class RootTransformProxy
     {
-        private readonly Component _component;
-        private readonly string _fieldName;
+        private readonly FieldAccess _rootTransform;
 
-        public RootTransformProxy(Component component, string fieldName = nameof(rootTransform))
-        {
-            _component = component;
-            _fieldName = fieldName;
-        }
+        public RootTransformProxy(Component component, string fieldName = nameof(rootTransform)) =>
+            _rootTransform = Reflect.For(component).Field(fieldName);
 
         [SuppressMessage("ReSharper", "InconsistentNaming")]
         public Transform? rootTransform
         {
-            get => Traverse.Create(_component).Field<Transform?>(_fieldName).Value;
-            set => Traverse.Create(_component).Field<Transform?>(_fieldName).Value = value;
+            get => _rootTransform.Get<Transform>();
+            set => _rootTransform.Set(value);
         }
     }
 }

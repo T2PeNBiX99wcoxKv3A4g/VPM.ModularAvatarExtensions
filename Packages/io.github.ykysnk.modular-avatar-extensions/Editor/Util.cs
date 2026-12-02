@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
-using HarmonyLib;
 using io.github.ykysnk.utils;
+using io.github.ykysnk.utils.NonUdon.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -38,13 +38,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (SessionState.GetBool("MAEXIconsDisabled", false))
                 return;
 
-            var annotations = (Array)Traverse.CreateWithType("UnityEditor.AnnotationUtility").Method("GetAnnotations")
-                .GetValue();
-            var hasTurnOffInBuild = (from object? annotation in annotations
-                let classID = Traverse.Create(annotation).Field<int>("classID").Value
-                let scriptClass = Traverse.Create(annotation).Field<string>("scriptClass").Value
-                where classID == 114 && scriptClass == "ModularAvatarExtensionsTurnOffInBuild"
-                select classID).Any();
+            var annotationUtility = typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.AnnotationUtility");
+            if (annotationUtility == null) return;
+
+            if (!Reflect.For(annotationUtility).Method("GetAnnotations").TryInvoke<Array>(out var annotations) ||
+                annotations == null) return;
+
+            var hasTurnOffInBuild = annotations.Cast<object>().Any(annotation =>
+            {
+                var access = Reflect.For(annotation);
+                return access.Field("classID").Get<int>() == 114 &&
+                       access.Field("scriptClass").Get<string>() == nameof(ModularAvatarExtensionsTurnOffInBuild);
+            });
 
             if (!hasTurnOffInBuild)
                 return;
