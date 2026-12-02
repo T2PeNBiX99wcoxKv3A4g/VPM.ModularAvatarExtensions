@@ -5,6 +5,7 @@ using System.Linq;
 using io.github.ykysnk.utils.Extensions;
 using nadena.dev.ndmf;
 using nadena.dev.ndmf.animator;
+using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
@@ -82,6 +83,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             var moveMmdLayer = false;
 
             if (mmdLayer != null)
+                AddParameters(fx, mmdLayer, layerFix.parameters);
+            else if (layerFix.parameters.Count > 0)
+                using (ErrorReport.WithContextObject(layerFix))
+                    LogNonFatal("error.mmd_layer_fix_pass.no_mmd_layer");
+
+            if (mmdLayer != null)
             {
                 LogC($"MA MMD layer found! -> Name: {mmdLayer.Name} | Index: {mmdLayerIndex}");
 
@@ -135,6 +142,48 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             }
 
             fx.Layers = newLayers.Concat(currentLayers).ToArray();
+        }
+
+        /// <summary>
+        ///     Writes the parameters the user asked for into the clip Modular Avatar's control layer runs. That clip
+        ///     holds each of them at 1 while the layer is alive; an MMD world turns the layer's weight to zero, the clip
+        ///     stops running, and with write defaults on the parameters fall back to their default of 0.
+        /// </summary>
+        private static void AddParameters(VirtualAnimatorController fx, VirtualLayer mmdLayer,
+            IReadOnlyCollection<string> names)
+        {
+            if (names.Count == 0) return;
+
+            var motions = mmdLayer.StateMachine == null
+                ? new List<VirtualClip>()
+                : mmdLayer.StateMachine.AllStates()
+                    .Select(state => state.Motion)
+                    .OfType<VirtualClip>()
+                    .Distinct()
+                    .ToList();
+
+            if (motions.Count == 0)
+            {
+                LogNonFatal("error.mmd_layer_fix_pass.no_detection_clip");
+                return;
+            }
+
+            foreach (var name in names)
+            {
+                if (string.IsNullOrEmpty(name)) continue;
+
+                // An existing parameter is the user's, and its type is the one their own transitions expect.
+                if (!fx.Parameters.ContainsKey(name))
+                    fx.SetParameter(name, new AnimatorControllerParameter
+                    {
+                        name = name,
+                        type = AnimatorControllerParameterType.Bool,
+                        defaultBool = false
+                    });
+
+                var binding = EditorCurveBinding.FloatCurve("", typeof(Animator), name);
+                foreach (var motion in motions) motion.SetFloatCurve(binding, AnimationCurve.Constant(0, 1, 1));
+            }
         }
 
         private void CreateDummyLayer(VirtualAnimatorController fx, List<VirtualLayer> newLayers)

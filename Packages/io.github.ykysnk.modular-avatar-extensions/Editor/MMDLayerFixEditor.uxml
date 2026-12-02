@@ -3,5 +3,13 @@
         <ui:Label text="label.section.behaviour" class="maex-section__title"/>
         <ui:HelpBox class="maex-help" message-type="Info" text="label.mmd_layer_fix.info"/>
     </ui:VisualElement>
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.mmd_layer_fix.parameters" class="maex-section__title"/>
+        <ui:ListView class="maex-list maex-list--rows" name="parameters" binding-path="parameters"
+                     show-add-remove-footer="true" reorderable="true" selection-type="Multiple"
+                     virtualization-method="DynamicHeight" show-border="true" show-bound-collection-size="false"
+                     reorder-mode="Animated"/>
+        <ui:HelpBox class="maex-help" message-type="Info" text="label.mmd_layer_fix.parameters.info"/>
+    </ui:VisualElement>
     <ui:Label text="label.mmd_layer_fix.requirement" class="maex-hint"/>
 </ui:UXML>

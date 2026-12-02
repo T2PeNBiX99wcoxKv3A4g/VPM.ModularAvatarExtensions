@@ -547,6 +547,31 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_mmd_layer
+    translate: MMD Control Layer Not Found
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_mmd_layer:description
+    translate: The parameters cannot be written because Modular Avatar did not create its MMD control layer.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_mmd_layer:hint
+    translate: Make sure Modular Avatar's MMD support is set up on this avatar.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_detection_clip
+    translate: MMD Detection Clip Not Found
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_detection_clip:description
+    translate: The MMD control layer has no motion clip, so the parameters cannot be written into it.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: error.param_only_object_pass.game_object_is_null
     translate: Game Object Is Missing
     tooltip: 
@@ -617,6 +642,16 @@ MonoBehaviour:
     tooltipSuffix: :tooltip
   - key: label.mmd_layer_fix.requirement
     translate: Only applies when Modular Avatar creates the MMD layers for this avatar.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.parameters
+    translate: MMD Parameters
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.parameters.info
+    translate: Each parameter is 1 while the avatar is not in an MMD world and 0 in one. A parameter the FX controller does not have yet is added to it as a bool.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
