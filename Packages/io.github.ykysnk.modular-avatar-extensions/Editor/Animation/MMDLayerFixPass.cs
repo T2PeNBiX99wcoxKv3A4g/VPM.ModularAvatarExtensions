@@ -1,4 +1,5 @@
 #if MAEX_VRCSDK3_AVATARS
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -34,9 +35,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             _index = 0;
 
             var avatar = ctx.AvatarRootObject;
-            var layerFix = avatar.GetComponentInChildren<ModularAvatarExtensionsMmdLayerFix>(true);
+            var layerFixes = avatar.GetComponentsInChildren<ModularAvatarExtensionsMmdLayerFix>(true);
 
-            if (layerFix == null) return;
+            if (layerFixes.Length == 0) return;
             var asc = ctx.Extension<AnimatorServicesContext>();
             var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
 
@@ -70,19 +71,28 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
             if (found < 1)
             {
-                using (ErrorReport.WithContextObject(layerFix))
+                using (ErrorReport.WithContextObject(layerFixes[0]))
                     LogNonFatal("error.mmd_layer_fix_pass.layers_not_found");
                 return;
             }
+
+            // Every fix in the avatar contributes, wherever it sits: the parameters they name are one list, and a name
+            // two of them ask for is only written once.
+            var parameters = layerFixes
+                .SelectMany(layerFix => layerFix.parameters)
+                .Where(parameter => parameter != null && !string.IsNullOrWhiteSpace(parameter.ParamName))
+                .GroupBy(parameter => parameter.ParamName, StringComparer.Ordinal)
+                .Select(group => group.First())
+                .ToArray();
 
             var currentLayers = fx.Layers.ToList();
             var newLayers = new List<VirtualLayer>();
             var moveMmdLayer = false;
 
             if (mmdLayer != null)
-                AddParameters(fx, mmdLayer, layerFix.parameters);
-            else if (layerFix.parameters.Count > 0)
-                using (ErrorReport.WithContextObject(layerFix))
+                AddParameters(fx, mmdLayer, parameters);
+            else if (parameters.Length > 0)
+                using (ErrorReport.WithContextObject(layerFixes[0]))
                     LogNonFatal("error.mmd_layer_fix_pass.no_mmd_layer");
 
             if (mmdLayer != null)
