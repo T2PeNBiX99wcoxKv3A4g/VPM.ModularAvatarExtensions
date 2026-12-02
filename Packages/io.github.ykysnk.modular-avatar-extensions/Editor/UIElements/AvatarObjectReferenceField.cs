@@ -41,7 +41,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             };
             row.AddToClassList(RowClassName);
 
-            _objectField = new ObjectField
+            _objectField = new()
             {
                 objectType = typeof(GameObject),
                 allowSceneObjects = true
@@ -49,7 +49,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _objectField.AddToClassList("maex-grow");
             _objectField.RegisterValueChangedCallback(OnObjectChanged);
 
-            _clear = new Button(Clear)
+            _clear = new(Clear)
             {
                 text = "×"
             };

@@ -71,7 +71,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                             ? components.Any(x => x is ModularAvatarExtensionsParamOnlyObject { reverse: true })
                             : components.First().reverse;
 
-                        targets.Add((gameObject, new ParamPassData(allParams, reverse)));
+                        targets.Add((gameObject, new(allParams, reverse)));
                         paramNames.UnionWith(allParams.Select(x => x.ParamName));
                     }
                     catch (Exception e)
@@ -136,7 +136,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                 })
                 .ToImmutableList();
 
-            var layer = fx.AddLayer(new LayerPriority(999999), LayerName);
+            var layer = fx.AddLayer(new(999999), LayerName);
             layer.BlendingMode = AnimatorLayerBlendingMode.Override;
             layer.DefaultWeight = 1;
 

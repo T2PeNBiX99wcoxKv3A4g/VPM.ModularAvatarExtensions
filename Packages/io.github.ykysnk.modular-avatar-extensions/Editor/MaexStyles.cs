@@ -124,7 +124,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 input.style.borderBottomLeftRadius = 3;
                 input.style.borderBottomRightRadius = 3;
                 input.style.backgroundColor = new Color(0, 0, 0, 0.12f);
-                input.style.backgroundImage = new StyleBackground();
+                input.style.backgroundImage = new();
             }
         }
     }

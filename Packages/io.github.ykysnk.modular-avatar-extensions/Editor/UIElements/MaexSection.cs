@@ -18,17 +18,29 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private readonly Label _title;
         private bool _expanded;
 
+        /// <summary>Raised when the user opens or closes the section, not when the state is restored.</summary>
+        public Action<bool>? expandedChanged;
+
         public MaexSection()
         {
             AddToClassList("maex-fold");
 
-            var header = new VisualElement { name = "header" };
+            var header = new VisualElement
+            {
+                name = "header"
+            };
             header.AddToClassList("maex-fold__header");
 
-            _chevron = new Label(CollapsedChevron) { name = "chevron" };
+            _chevron = new(CollapsedChevron)
+            {
+                name = "chevron"
+            };
             _chevron.AddToClassList("maex-fold__chevron");
 
-            _title = new Label { name = "title" };
+            _title = new()
+            {
+                name = "title"
+            };
             _title.AddToClassList("maex-fold__title");
 
             header.Add(_chevron);
@@ -37,7 +49,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             header.RegisterCallback<PointerEnterEvent>(_ => header.AddToClassList("maex-fold__header--hover"));
             header.RegisterCallback<PointerLeaveEvent>(_ => header.RemoveFromClassList("maex-fold__header--hover"));
 
-            _content = new VisualElement { name = "content" };
+            _content = new()
+            {
+                name = "content"
+            };
             _content.AddToClassList("maex-fold__content");
 
             // hierarchy, not Add: Add would put the header and the content into the content container.
@@ -46,9 +61,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             SetExpanded(false);
         }
-
-        /// <summary>Raised when the user opens or closes the section, not when the state is restored.</summary>
-        public Action<bool>? expandedChanged;
 
         public override VisualElement contentContainer => _content;
 
@@ -86,17 +98,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
         public new class UxmlTraits : VisualElement.UxmlTraits
         {
-            private readonly UxmlStringAttributeDescription _text = new() { name = "text" };
-
             private readonly UxmlBoolAttributeDescription _expanded = new()
             {
                 name = "expanded",
                 defaultValue = false
             };
 
+            private readonly UxmlStringAttributeDescription _text = new()
+            {
+                name = "text"
+            };
+
             public override IEnumerable<UxmlChildElementDescription> uxmlChildElementsDescription
             {
-                get { yield return new UxmlChildElementDescription(typeof(VisualElement)); }
+                get { yield return new(typeof(VisualElement)); }
             }
 
             public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)

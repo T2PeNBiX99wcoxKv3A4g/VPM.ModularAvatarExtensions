@@ -156,7 +156,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             var targetTransform = wrapper.targetTransform?.Get(wrapper);
             if (targetTransform != null) target.TargetTransform = targetTransform.transform;
 
-            target.Sources = new VRCConstraintSourceKeyableList(sources.Select(source => new VRCConstraintSource
+            target.Sources = new(sources.Select(source => new VRCConstraintSource
             {
                 SourceTransform = source.Transform,
                 Weight = source.Weight,
