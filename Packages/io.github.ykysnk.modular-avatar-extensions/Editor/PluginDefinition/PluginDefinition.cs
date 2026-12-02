@@ -63,7 +63,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
-                s.Run(ConstraintConvertPass.Instance);
+                // The animation curves that animate a wrapper are moved to the constraint it becomes, which needs the
+                // animation services of the build.
+                s.WithRequiredExtension(typeof(AnimatorServicesContext),
+                    s2 => s2.Run(ConstraintConvertPass.Instance));
                 s.Run(TurnInBuildDelayPass.Instance);
             });
 

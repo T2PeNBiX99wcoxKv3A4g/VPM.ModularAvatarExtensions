@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.ndmf;
+using nadena.dev.ndmf.animator;
 using UnityEngine;
 using Object = UnityEngine.Object;
 #if MAEX_VRCSDK3_BASE
@@ -26,18 +28,55 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
         protected override void Execute(BuildContext ctx)
         {
             var wrappers = ctx.AvatarRootObject.GetComponentsInChildren<ModularAvatarExtensionsConstraintBase>(true);
+            if (wrappers.Length == 0) return;
+
+            var animatorServices = AnimatorServicesOrNull(ctx);
+            var animatedPaths = new HashSet<string>();
 
             foreach (var wrapper in wrappers)
                 using (ErrorReport.WithContextObject(wrapper))
                     try
                     {
                         if (!wrapper) continue;
+
+                        // A curve animates the object the wrapper sits on, so the paths of that object are the ones a
+                        // wrapper can have left curves on. An editor-only wrapper builds nothing, so it moves none.
+                        if (animatorServices != null && !wrapper.editorOnly)
+                            animatedPaths.UnionWith(PathsOf(animatorServices.ObjectPathRemapper, wrapper.gameObject));
+
                         Convert(wrapper);
                     }
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
                     }
+
+            if (animatorServices != null && animatedPaths.Count > 0)
+                ConstraintAnimationRetargeter.Retarget(animatorServices.AnimationIndex, animatedPaths);
+        }
+
+        /// <summary>
+        ///     The animation services of the build, or null on a platform that does not virtualize animators. The
+        ///     constraints are converted either way; only the retargeting of the curves needs the services.
+        /// </summary>
+        private static AnimatorServicesContext? AnimatorServicesOrNull(BuildContext ctx)
+        {
+            try
+            {
+                return ctx.Extension<AnimatorServicesContext>();
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Every path the object is known by in animations, current and the ones it was moved from.</summary>
+        private static IEnumerable<string> PathsOf(ObjectPathRemapper remapper, GameObject gameObject)
+        {
+            // Asking for the virtual path first registers the object, so an object the build created has one too.
+            remapper.GetVirtualPathForObject(gameObject);
+            return remapper.GetAllPathsForObject(gameObject);
         }
 
         private static void Convert(ModularAvatarExtensionsConstraintBase wrapper)
