@@ -16,8 +16,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     ///     <para>
     ///         The solver is an approximation of the one in VRChat, not a port of it: the bones are followed as points
     ///         that keep their rest length, pulled towards where they rest, pushed by gravity, and kept out of the
-    ///         colliders of the phys bone. The pull, spring, stiffness, gravity, immobile, the angle limits and the
-    ///         collision radius are the fields of the wrapper, so the preview follows the settings as they are edited.
+    ///         colliders of the phys bone. A bone carries the weight of the bones below it, so a chain droops most where
+    ///         it is attached, the way a hanging chain does. The pull, spring, stiffness, gravity, immobile, the angle
+    ///         limits and the collision radius are the fields of the wrapper, so the preview follows the settings as
+    ///         they are edited.
     ///     </para>
     /// </summary>
     internal sealed class PhysBonePreview
@@ -193,7 +195,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     Length = Mathf.Max(localEndpoint.magnitude, MinLength),
                     Tip = transform.TransformPoint(localEndpoint),
                     PreviousTip = transform.TransformPoint(localEndpoint),
-                    Gravity = 1f - _wrapper.gravityFalloff * (chain.Count == 1 ? 0f : (float)i / (chain.Count - 1))
+                    Gravity = 1f - _wrapper.gravityFalloff * (chain.Count == 1 ? 0f : (float)i / (chain.Count - 1)),
+                    // Every bone carries the bones below it, so the ones near the root are pulled down by more weight
+                    // than the ones at the tip. The weights are scaled to average one, so how much the chain droops in
+                    // total does not change with the length of the chain.
+                    Weight = 2f * (chain.Count - i) / (chain.Count + 1)
                 };
 
                 _bones.Add(bone);
@@ -324,7 +330,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                 var next = bone.Tip + velocity
                            + (target - bone.Tip) * pull * Step * Step
-                           + Vector3.down * (gravity * bone.Gravity * 9.81f * Step * Step);
+                           + Vector3.down * (gravity * bone.Gravity * bone.Weight * 9.81f * Step * Step);
 
                 var direction = next - pivot;
                 if (direction.sqrMagnitude > 1e-10f)
@@ -480,6 +486,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             internal Vector3 PreviousTip;
             internal Vector3 StartTip;
             internal float Gravity;
+
+            /// <summary>Share of the chain this bone carries, 1 at the middle of the chain and less towards the tip.</summary>
+            internal float Weight;
         }
 
         private struct ColliderShape
