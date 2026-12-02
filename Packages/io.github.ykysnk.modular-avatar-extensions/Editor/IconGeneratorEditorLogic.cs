@@ -597,7 +597,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (preset == null) return;
 
             EnsureFolder();
-            var folder = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
+            const string folder = ModularAvatarExtensionsIconGeneratorBase.FolderPath;
             var paths = Directory.GetFiles(folder, "*.png");
             var total = paths.Length;
             var cts = CancellationTokenSource.CreateLinkedTokenSource(token);
