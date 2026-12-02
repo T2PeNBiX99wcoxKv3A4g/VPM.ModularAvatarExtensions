@@ -231,7 +231,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (!generator.objects.Any(obj => obj)) return false;
 
             var meshDatas = generator.objects.Select(obj => new MeshData(obj)).ToArray();
-            if (!meshDatas.Any(meshData => meshData.Mesh != null)) return false;
+            if (meshDatas.All(meshData => meshData.Mesh == null)) return false;
 
             var newIconName = GetIconName(generator, meshDatas);
             var newIconNameWithLastTime = GetIconNameWithLastTime(generator, meshDatas);
@@ -493,7 +493,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                      {
                          scaleTex, trimTex, tex
                      })
-                if (texture) Object.DestroyImmediate(texture);
+                if (texture)
+                    Object.DestroyImmediate(texture);
 
             return bytes;
         }
