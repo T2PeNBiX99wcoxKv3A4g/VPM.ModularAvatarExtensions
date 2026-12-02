@@ -35,8 +35,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             {
                 s.Run(ConstraintDisablerPass.Instance);
                 s.Run(RootTransformPathPass.Instance);
-                s.Run(TurnOffInBuildEarlyPass.Instance).PreviewingWith(new TurnOnOffPreview());
-                s.Run(TurnOnInBuildEarlyPass.Instance);
+                s.Run(TurnInBuildEarlyPass.Instance).PreviewingWith(new TurnOnOffPreview());
                 s.Run(EditorOnlyPass.Instance);
                 s.Run(ChangeMaterialInBuildPass.Instance);
 #if MAEX_VRCSDK3_BASE
@@ -65,8 +64,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
                 s.Run(ConstraintConvertPass.Instance);
-                s.Run(TurnOffInBuildDelayPass.Instance);
-                s.Run(TurnOnInBuildDelayPass.Instance);
+                s.Run(TurnInBuildDelayPass.Instance);
             });
 
 #if MAEX_VRCSDK3_AVATARS
