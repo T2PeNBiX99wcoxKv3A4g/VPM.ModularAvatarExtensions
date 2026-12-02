@@ -49,6 +49,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
+                        throw;
                     }
 
             if (animatorServices != null && animatedPaths.Count > 0)
