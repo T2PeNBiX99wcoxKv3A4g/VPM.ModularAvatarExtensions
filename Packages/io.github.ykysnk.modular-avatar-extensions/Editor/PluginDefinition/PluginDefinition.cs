@@ -76,7 +76,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext),
                 s =>
                 {
-                    s.WithRequiredExtension(typeof(AnimatorServicesContext), s2 => { s2.Run(MmdLayerFixPass.Instance); });
+                    s.WithRequiredExtension(typeof(AnimatorServicesContext), s2 =>
+                    {
+                        s2.Run(MmdLayerFixPass.Instance);
+                        s2.Run(GpuInstancingPass.Instance);
+                    });
                 });
 #endif
 

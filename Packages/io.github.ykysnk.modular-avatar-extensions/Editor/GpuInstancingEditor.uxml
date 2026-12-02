@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.behaviour" class="maex-section__title"/>
+        <ui:HelpBox class="maex-help" message-type="Info" text="label.gpu_instancing.info"/>
+    </ui:VisualElement>
+    <ui:Label text="label.gpu_instancing.hint" class="maex-hint"/>
+</ui:UXML>

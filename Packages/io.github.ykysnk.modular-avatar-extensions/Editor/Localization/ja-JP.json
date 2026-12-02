@@ -148,6 +148,8 @@
   "label.mmd_layer_fix.parameters": "MMD パラメーター",
   "label.mmd_layer_fix.parameters.info": "各パラメーターは、MMD ワールドにいない間は 1、MMD ワールドでは 0 になります。状態は float のカーブで書き込むため、設定した型に関わらず FX コントローラーには float として追加されます。",
   "label.mmd_layer_fix.requirement": "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。",
+  "label.gpu_instancing.info": "アバターのビルド時に、使用しているすべてのマテリアルを GPU Instancing を有効にしたコピーに置き換えます。アニメーションで切り替えるマテリアルも対象で、すでに有効なマテリアルはそのまま使われます。",
+  "label.gpu_instancing.hint": "アバター内のどこかに 1 つあれば、アバター全体に適用されます。",
   "label.constraint.is_active": "有効",
   "label.constraint.weight": "重み",
   "label.constraint.locked": "ロック",

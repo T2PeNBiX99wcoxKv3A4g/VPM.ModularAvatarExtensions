@@ -645,6 +645,16 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.gpu_instancing.info
+    translate: "When the avatar is built, every material it uses is replaced by a copy with GPU instancing on. Materials an animation switches to are covered too, and materials that already have instancing are left as they are."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.gpu_instancing.hint
+    translate: One of these anywhere in the avatar applies to the whole avatar.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.mmd_layer_fix.parameters
     translate: MMD Parameters
     tooltip: 
