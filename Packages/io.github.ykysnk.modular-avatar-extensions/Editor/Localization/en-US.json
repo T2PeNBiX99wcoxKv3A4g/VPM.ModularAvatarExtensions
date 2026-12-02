@@ -146,7 +146,7 @@
   "label.section.behaviour": "Behaviour",
   "label.mmd_layer_fix.info": "During the build, the Modular Avatar MMD Control layer and the Merge Blend Tree layer are moved to layer index 2 and 3. Missing layers are filled with dummy layers so the indices stay stable.",
   "label.mmd_layer_fix.parameters": "MMD Parameters",
-  "label.mmd_layer_fix.parameters.info": "Each parameter is 1 while the avatar is not in an MMD world and 0 in one. A parameter the FX controller does not have yet is added to it as a bool.",
+  "label.mmd_layer_fix.parameters.info": "Each parameter is 1 while the avatar is not in an MMD world and 0 in one. It is added to the FX controller as a float, whatever type it is set to, because the state is written as a float curve.",
   "label.mmd_layer_fix.requirement": "Only applies when Modular Avatar creates the MMD layers for this avatar.",
   "label.constraint.is_active": "Is Active",
   "label.constraint.weight": "Weight",

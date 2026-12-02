@@ -651,7 +651,7 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.mmd_layer_fix.parameters.info
-    translate: Each parameter is 1 while the avatar is not in an MMD world and 0 in one. A parameter the FX controller does not have yet is added to it as a bool.
+    translate: Each parameter is 1 while the avatar is not in an MMD world and 0 in one. It is added to the FX controller as a float, whatever type it is set to, because the state is written as a float curve.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip

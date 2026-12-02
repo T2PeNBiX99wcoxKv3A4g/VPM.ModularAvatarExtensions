@@ -146,7 +146,7 @@
   "label.section.behaviour": "動作",
   "label.mmd_layer_fix.info": "ビルド時に Modular Avatar の MMD 制御レイヤーとマージブレンドツリーレイヤーをインデックス 2 と 3 に移動します。レイヤーが足りない場合はダミーレイヤーで埋めて、インデックスを維持します。",
   "label.mmd_layer_fix.parameters": "MMD パラメーター",
-  "label.mmd_layer_fix.parameters.info": "各パラメーターは、MMD ワールドにいない間は 1、MMD ワールドでは 0 になります。FX コントローラーに無いパラメーターは Bool として追加されます。",
+  "label.mmd_layer_fix.parameters.info": "各パラメーターは、MMD ワールドにいない間は 1、MMD ワールドでは 0 になります。状態は float のカーブで書き込むため、設定した型に関わらず FX コントローラーには float として追加されます。",
   "label.mmd_layer_fix.requirement": "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。",
   "label.constraint.is_active": "有効",
   "label.constraint.weight": "重み",

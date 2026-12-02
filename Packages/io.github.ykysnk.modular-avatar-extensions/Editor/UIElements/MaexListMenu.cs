@@ -119,6 +119,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private static string? PropertyPath(VisualElement element) => element switch
         {
             // The rows this package draws are fields too, and their binding path is empty, so they come first.
+            MmdParameterField field => field.boundPropertyPath,
             MaexStringField field => field.boundPropertyPath,
             AvatarObjectReferenceField field => field.boundPropertyPath,
             IBindable bindable => bindable.bindingPath,

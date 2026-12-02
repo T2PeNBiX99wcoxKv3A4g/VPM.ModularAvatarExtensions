@@ -150,9 +150,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
         ///     stops running, and with write defaults on the parameters fall back to their default of 0.
         /// </summary>
         private static void AddParameters(VirtualAnimatorController fx, VirtualLayer mmdLayer,
-            IReadOnlyCollection<string> names)
+            IReadOnlyCollection<MmdLayerFixParameter> parameters)
         {
-            if (names.Count == 0) return;
+            if (parameters.Count == 0) return;
 
             var motions = mmdLayer.StateMachine == null
                 ? new List<VirtualClip>()
@@ -168,18 +168,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                 return;
             }
 
-            foreach (var name in names)
+            foreach (var parameter in parameters)
             {
+                var name = parameter?.ParamName;
                 if (string.IsNullOrEmpty(name)) continue;
 
-                // An existing parameter is the user's, and its type is the one their own transitions expect.
-                if (!fx.Parameters.ContainsKey(name))
-                    fx.SetParameter(name, new AnimatorControllerParameter
-                    {
-                        name = name,
-                        type = AnimatorControllerParameterType.Bool,
-                        defaultBool = false
-                    });
+                // The state is written with a float curve, so the parameter is a float whatever type the entry names:
+                // a curve cannot drive a bool or an int parameter. An existing one is turned into a float as well, so
+                // the parameter the avatar ends up with is the one the detection writes.
+                fx.SetParameter(name, new AnimatorControllerParameter
+                {
+                    name = name,
+                    type = AnimatorControllerParameterType.Float,
+                    defaultFloat = 0
+                });
 
                 var binding = EditorCurveBinding.FloatCurve("", typeof(Animator), name);
                 foreach (var motion in motions) motion.SetFloatCurve(binding, AnimationCurve.Constant(0, 1, 1));
