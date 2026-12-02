@@ -3,11 +3,6 @@
         <ui:Button class="maex-button--primary" text="label.constraint.activate_button" name="activate"/>
         <ui:Button text="label.constraint.zero_button" name="zero"/>
     </ui:VisualElement>
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.section.build" class="maex-section__title"/>
-        <ui:Toggle label="label.constraint.editor_only" binding-path="editorOnly" name="editorOnly"/>
-        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning" text="label.constraint.editor_only.info" style="display: none"/>
-    </ui:VisualElement>
     <ui:Toggle label="label.constraint.is_active" binding-path="isActive" name="isActive"/>
     <ui:VisualElement class="maex-row">
         <ui:VisualElement class="maex-grow">
@@ -53,4 +48,9 @@
                    name="rebakeOffsetsWhenUnfrozen"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.build" class="maex-section__title"/>
+        <ui:Toggle label="label.constraint.editor_only" binding-path="editorOnly" name="editorOnly"/>
+        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning" text="label.constraint.editor_only.info" style="display: none"/>
+    </ui:VisualElement>
 </ui:UXML>
