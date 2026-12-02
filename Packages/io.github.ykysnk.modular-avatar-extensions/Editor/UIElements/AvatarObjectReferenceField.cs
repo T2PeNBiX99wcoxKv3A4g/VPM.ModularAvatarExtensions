@@ -65,6 +65,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _label.AddToClassList("unity-base-field__label");
             _label.AddToClassList(ClassName + "__label");
 
+            // Nothing sets a label on a field that is a list row, and the label would otherwise reserve its width.
+            _label.style.display = DisplayStyle.None;
+
             _objectField = new ObjectField
             {
                 objectType = typeof(GameObject),
@@ -124,6 +127,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             {
                 _labelKey = value ?? "";
                 _label.text = S(_labelKey);
+
+                // A row of a list is the field on its own and has no label; an empty label element would keep the
+                // column it was styled for and leave a gap in front of the field.
+                _label.style.display = string.IsNullOrEmpty(_labelKey) ? DisplayStyle.None : DisplayStyle.Flex;
             }
         }
 
