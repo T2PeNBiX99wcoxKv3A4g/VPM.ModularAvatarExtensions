@@ -51,6 +51,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             MaexStyles.StyleHelpBoxes(root);
             MaexListFrames.Apply(root, serializedObject);
+            MaexReferenceFields.Apply(root, serializedObject);
 
             root.Bind(serializedObject);
             // The helper appends its language picker to the element it localizes, so the frame gets the picker.

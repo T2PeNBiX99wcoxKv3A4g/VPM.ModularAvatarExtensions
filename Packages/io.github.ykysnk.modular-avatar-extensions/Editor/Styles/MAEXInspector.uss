@@ -451,3 +451,51 @@
 .square-objectfield .unity-object-field__selector {
     display: none;
 }
+
+/* Avatar object reference field: the object it points at, and a button that clears the path. */
+.maex-object-reference {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.maex-object-reference__row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.maex-object-reference__row > .unity-object-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.maex-object-reference__clear {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin-left: 2px;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    background-color: transparent;
+    border-width: 0;
+    color: var(--unity-colors-label-text);
+}
+
+.maex-object-reference__clear:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+}
+
+/* A path that no longer resolves: the object field is empty and the stored path is shown under it. */
+.maex-object-reference--missing .unity-object-field__input {
+    border-color: rgba(255, 107, 107, 0.8);
+    border-width: 1px;
+}
+
+.maex-object-reference--missing > .maex-hint {
+    color: rgb(255, 107, 107);
+    margin-left: 2px;
+}

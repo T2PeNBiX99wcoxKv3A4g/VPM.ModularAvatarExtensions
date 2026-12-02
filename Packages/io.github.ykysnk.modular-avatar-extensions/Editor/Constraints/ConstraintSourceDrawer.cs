@@ -1,4 +1,5 @@
 using io.github.ykysnk.Localization.Editor;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -27,6 +28,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
             var tree = uxml.CloneTree();
             MaexStyles.Apply(tree);
+
+            // The object of a source is an avatar object reference: swap the property field for the one this package
+            // styles, so the row is not an IMGUI container in the middle of the panel.
+            var sourceField = tree.Q<PropertyField>("source");
+            if (sourceField != null)
+                MaexReferenceFields.Replace(sourceField, property.FindPropertyRelative(nameof(ConstraintSource.source)));
+
             tree.UILocalize(false);
 
             // Only a parent constraint reads an offset from its sources: VRChat keeps the two fields on every source
@@ -50,7 +58,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
             void BindAll()
             {
-                Bind(tree.Q<VisualElement>("source"), property, "source");
+                // The object field binds itself while the row is built, see CreatePropertyGUI.
                 Bind(tree.Q<VisualElement>("weight"), property, "weight");
                 Bind(tree.Q<VisualElement>("weightFree"), property, "weight");
                 Bind(tree.Q<VisualElement>("freeEdit"), property, "freeEdit");
