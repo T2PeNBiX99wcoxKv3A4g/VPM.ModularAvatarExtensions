@@ -1,5 +1,4 @@
-using io.github.ykysnk.Localization.Editor;
-using JetBrains.Annotations;
+using System;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -47,6 +46,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private readonly TextField _path;
         private bool _editing;
         private SerializedProperty? _property;
+
+        /// <summary>Raised after the field wrote a reference, for the drawers that need to react to the new object.</summary>
+        internal event Action? changed;
 
         internal AvatarObjectReferenceField()
         {
@@ -264,6 +266,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             serializedObject.ApplyModifiedProperties();
             Refresh();
+            changed?.Invoke();
         }
 
         /// <summary>
@@ -298,7 +301,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         ///     The avatar every edited component belongs to, or null when they are not all in the same one: a path
         ///     relative to one avatar would not resolve for the others.
         /// </summary>
-        [CanBeNull]
         private Transform? AvatarRoot()
         {
             var property = _property;

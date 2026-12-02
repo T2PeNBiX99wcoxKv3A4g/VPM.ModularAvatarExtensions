@@ -41,9 +41,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             shapeKeyNameField.RegisterValueChangedCallback(evt => shapeKeyName.value = evt.newValue);
 
             var reference = tree.Q<PropertyField>("reference");
-            reference.label = "";
-            reference.RegisterValueChangeCallback(_ => UpdateShapeDropdown());
-            reference.schedule.Execute(UpdateShapeDropdown);
+            var referenceField = reference == null
+                ? null
+                : MaexReferenceFields.Replace(reference, property.FindPropertyRelative("reference"));
+            referenceField?.schedule.Execute(UpdateShapeDropdown);
+            if (referenceField != null) referenceField.changed += UpdateShapeDropdown;
 
             return tree;
 
