@@ -54,6 +54,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext),
                 s =>
                 {
+                    // The toggle's name has to be on the menu item before Modular Avatar hands out the parameters.
+                    s.Run(ObjectToggleParameterPass.Instance);
                     s.WithRequiredExtension(typeof(AnimatorServicesContext),
                         s2 => { s2.Run(ParamOnlyObjectPass.Instance); });
                 });
