@@ -3,7 +3,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using io.github.ykysnk.Localization.Editor;
-using JetBrains.Annotations;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -49,8 +48,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         }
 
         /// <summary>Appends the actions of the row under <paramref name="mousePosition" />, if there is one.</summary>
-        internal static void Populate(ListView list, [CanBeNull] SerializedObject serializedObject,
-            [CanBeNull] DropdownMenu menu, Vector2 mousePosition, [CanBeNull] VisualElement? target)
+        internal static void Populate(ListView list, SerializedObject? serializedObject,
+            DropdownMenu? menu, Vector2 mousePosition, VisualElement? target)
         {
             if (menu == null || serializedObject == null || serializedObject.targetObject == null) return;
 
@@ -77,7 +76,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         }
 
         /// <summary>The row whose box holds the position, which is in the list's panel coordinates.</summary>
-        [CanBeNull]
         private static VisualElement? RowAt(ListView list, Vector2 panelPosition)
         {
             // The list refuses children of its own (its content container is null on purpose); the rows hang off the
@@ -115,7 +113,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         ///     The property an element of a row shows. A row bound by the inspector carries a binding path on its fields;
         ///     a row this package builds itself binds by hand and reports the property it was given.
         /// </summary>
-        [CanBeNull]
         private static string? PropertyPath(VisualElement element) => element switch
         {
             // The rows this package draws are fields too, and their binding path is empty, so they come first.
@@ -126,7 +123,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _ => null
         };
 
-        private static bool TrySplitEntry([CanBeNull] string? propertyPath, out string arrayPath, out int index)
+        private static bool TrySplitEntry(string? propertyPath, out string arrayPath, out int index)
         {
             arrayPath = string.Empty;
             index = -1;
@@ -141,7 +138,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         }
 
         /// <summary>Whether the click landed on text being edited, whose field draws its own menu.</summary>
-        private static bool IsTextInput([CanBeNull] VisualElement? target, VisualElement list)
+        private static bool IsTextInput(VisualElement? target, VisualElement list)
         {
             for (var element = target; element != null && element != list; element = element.parent)
                 if (element is TextInputBaseField<string>) return true;

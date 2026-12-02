@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -77,8 +76,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         ///     Replaces one property field with the reference field. Returns null when the field has no parent to take
         ///     its place in.
         /// </summary>
-        [CanBeNull]
-        internal static AvatarObjectReferenceField Replace(PropertyField field, SerializedProperty property)
+        internal static AvatarObjectReferenceField? Replace(PropertyField field, SerializedProperty property)
         {
             var parent = field.parent;
             if (parent == null) return null;
