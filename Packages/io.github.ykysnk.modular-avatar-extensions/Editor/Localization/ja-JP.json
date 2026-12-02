@@ -1,6 +1,8 @@
 {
   "label.language": "言語",
   "label.language:tooltip": "エディターでターゲット言語を変更します。",
+  "label.reference_field.no_avatar": "このオブジェクトをアバターの下に置いてください。",
+  "label.reference_field.edit_path": "パスを直接編集",
   "label.constraint_disabler.constraint": "コンストレイント",
   "label.constraint_disabler.constraint:tooltip": "制約コンポーネント",
   "label.constraint_disabler.is_active": "アクティブ",

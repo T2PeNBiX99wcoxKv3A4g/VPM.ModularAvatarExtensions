@@ -1,6 +1,8 @@
 {
   "label.language": "Language",
   "label.language:tooltip": "Change your target language in the editor.",
+  "label.reference_field.no_avatar": "Place this object under an avatar to use this field.",
+  "label.reference_field.edit_path": "Edit the path by hand",
   "label.constraint_disabler.constraint": "Constraint",
   "label.constraint_disabler.constraint:tooltip": "Constraint Component",
   "label.constraint_disabler.is_active": "Is Active",
