@@ -47,6 +47,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private bool _editing;
         private SerializedProperty? _property;
 
+        /// <summary>The property path the row was bound to, so a list menu can tell which entry it shows.</summary>
+        internal string? boundPropertyPath => _property?.propertyPath;
+
         /// <summary>Raised after the field wrote a reference, for the drawers that need to react to the new object.</summary>
         internal event Action? changed;
 
