@@ -36,6 +36,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
 
             var worldPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(worldPrefabPath);
+            if (worldPrefab == null)
+            {
+                LogError("error.world_scale_pass.world_prefab_not_found");
+                return;
+            }
 
             foreach (var worldScale in worldScales)
                 using (ErrorReport.WithContextObject(worldScale))
@@ -65,7 +70,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
         }
     }

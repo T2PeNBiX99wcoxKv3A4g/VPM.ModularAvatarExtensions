@@ -32,7 +32,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                         foreach (var component in components)
                         {
+                            // The wrappers of this package are constraints too: they would otherwise be turned into
+                            // real ones later in the build, after this pass has already cleaned the object.
                             if (component is not (ModularAvatarBoneProxy or
+                                ModularAvatarExtensionsConstraintBase or
 #if MAEX_VRCSDK3_BASE
                                 VRCConstraintBase or
 #endif
@@ -46,7 +49,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
         }
     }

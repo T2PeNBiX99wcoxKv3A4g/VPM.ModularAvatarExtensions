@@ -77,7 +77,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
 
             // The animation can only hide an object, so every target has to be active in the built avatar. This runs
@@ -91,12 +90,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
 
             var asc = ctx.Extension<AnimatorServicesContext>();
-            var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
-            if (fx == null) return;
+            if (!asc.ControllerContext.Controllers.TryGetValue(VRCAvatarDescriptor.AnimLayerType.FX, out var fx) ||
+                fx == null) return;
 
             // Only the conditions need declaring; AlwaysOne is Modular Avatar's own parameter and is declared with a
             // default of 1 in every build (MergeBlendTreePass adds it unconditionally, even with no merge blend tree on
@@ -131,7 +129,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                         catch (Exception e)
                         {
                             ErrorReport.ReportException(e);
-                            throw;
+                            return Array.Empty<VirtualBlendTree.VirtualChildMotion>();
                         }
                 })
                 .ToImmutableList();

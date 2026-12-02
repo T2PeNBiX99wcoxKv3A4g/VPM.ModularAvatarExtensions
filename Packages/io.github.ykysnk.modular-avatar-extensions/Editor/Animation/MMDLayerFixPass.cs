@@ -39,7 +39,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
 
             if (layerFixes.Length == 0) return;
             var asc = ctx.Extension<AnimatorServicesContext>();
-            var fx = asc.ControllerContext.Controllers[VRCAvatarDescriptor.AnimLayerType.FX];
+            if (!asc.ControllerContext.Controllers.TryGetValue(VRCAvatarDescriptor.AnimLayerType.FX, out var fx) ||
+                fx == null)
+            {
+                using (ErrorReport.WithContextObject(layerFixes[0]))
+                    LogNonFatal("error.mmd_layer_fix_pass.layers_not_found");
+                return;
+            }
 
             var index = 0;
             var found = 0;
