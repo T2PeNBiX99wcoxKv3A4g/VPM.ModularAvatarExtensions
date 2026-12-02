@@ -58,17 +58,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         /// <summary>The points the grab tool can pick, which are the bones themselves.</summary>
         internal IEnumerable<Vector3> GrabPoints =>
-            Bones().Where(bone => bone.Transform != null).Select(bone => bone.Transform.position);
+            Bones().Where(bone => bone.Transform != null && !bone.IsChainRoot)
+                .Select(bone => bone.Transform.position);
 
         /// <summary>Grabs the bone closest to <paramref name="point" />, so the bone itself follows the mouse.</summary>
         internal void BeginGrab(Vector3 point)
         {
+            // A phys bone cannot be grabbed when grabbing is turned off, and the bone a chain starts at cannot move
+            // away from its parent at all, so it is not a handle either.
+            if (_wrapper == null || _wrapper.allowGrabbing == VRCPhysBoneBase.AdvancedBool.False) return;
+
             Bone? closest = null;
             var best = float.MaxValue;
 
             foreach (var bone in Bones())
             {
-                if (bone.Transform == null) continue;
+                if (bone.Transform == null || bone.IsChainRoot) continue;
 
                 var distance = Vector3.Distance(bone.Transform.position, point);
                 if (distance >= best) continue;
@@ -76,6 +81,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 best = distance;
                 closest = bone;
             }
+
+            if (closest == null) return;
 
             _grabBone = closest;
             _grabTarget = point;
@@ -91,9 +98,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (_grabBone is { Transform: not null } bone)
             {
-                bone.Posed = pose;
+                // Posing is its own setting; when it is off, letting go always springs the bone back.
+                bone.Posed = pose && _wrapper != null &&
+                             _wrapper.allowPosing != VRCPhysBoneBase.AdvancedBool.False;
 
-                if (pose)
+                if (bone.Posed)
                 {
                     bone.PosedPosition = bone.Transform.position;
                     // The orientation it is posed in also becomes where it wants to be, so the physics does not pull it
@@ -261,6 +270,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     bones.Add(new Bone
                     {
                         Transform = transform,
+                        IsChainRoot = i == 0,
                         RestLocalPosition = transform.localPosition,
                         RestLocalRotation = transform.localRotation,
                         RestLocalScale = transform.localScale,
@@ -513,6 +523,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var parent = transform.parent;
                 var delta = _grabTarget - transform.position;
                 if (parent != null) delta = parent.InverseTransformVector(delta);
+
+                // A low grab movement lets the bone reach the mouse the way pull and spring would, instead of moving
+                // with it one to one.
+                delta *= Mathf.Clamp01(0.05f + Mathf.Clamp01(wrapper.grabMovement) * 0.95f);
 
                 var rest = _grabBone.RestLocalPosition * _grabBone.StretchScale;
                 var local = rest + _grabBone.PositionOffset + delta;
@@ -852,6 +866,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             internal Vector3 RestLocalPosition;
             internal Quaternion RestLocalRotation;
             internal Vector3 RestLocalScale;
+
+            /// <summary>Whether this is the bone its chain starts at, which may rotate but not be moved.</summary>
+            internal bool IsChainRoot;
             internal Vector3 LocalEndpoint;
             internal Vector3 LocalAim;
             internal float RestLength;
