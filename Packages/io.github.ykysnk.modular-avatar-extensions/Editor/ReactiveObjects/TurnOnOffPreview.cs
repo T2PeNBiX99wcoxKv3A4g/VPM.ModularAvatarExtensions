@@ -35,7 +35,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.ReactiveObjects
 
         private static IEnumerable<RenderGroup> RootsForAvatar(ComputeContext context, GameObject avatarRoot)
         {
-            if (!context.ActiveInHierarchy(avatarRoot))
+            if (avatarRoot == null || !context.ActiveInHierarchy(avatarRoot))
                 yield break;
 
             var renderers = context.GetComponentsInChildren<Renderer>(avatarRoot, true);
@@ -44,16 +44,35 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.ReactiveObjects
             {
                 if (renderer is not MeshRenderer and not SkinnedMeshRenderer) continue;
                 var currentlyEnabled = context.ActiveInHierarchy(renderer.gameObject);
-                var overrideEnabled = currentlyEnabled;
-
-                if (renderer.TryGetComponent<ModularAvatarExtensionsTurnOffInBuild>(out var turnOff) && turnOff.Preview)
-                    overrideEnabled = false;
-                else if (renderer.TryGetComponent<ModularAvatarExtensionsTurnOnInBuild>(out var turnOn) && turnOn.Preview)
-                    overrideEnabled = true;
+                var overrideEnabled = EnabledAfterBuild(renderer.transform, avatarRoot.transform);
 
                 if (overrideEnabled != currentlyEnabled)
                     yield return RenderGroup.For(renderer).WithData(overrideEnabled, (x, y) => x == y);
             }
+        }
+
+        /// <summary>
+        ///     Whether the renderer is visible once the build has turned its objects on and off. The components sit
+        ///     anywhere above the renderer, not only on its own object: turning off a parent hides everything under it,
+        ///     whatever a child says. Turning on wins over turning off on the same object, which is the order the passes
+        ///     run in.
+        /// </summary>
+        private static bool EnabledAfterBuild(Transform start, Transform avatarRoot)
+        {
+            for (var cursor = start; cursor != null; cursor = cursor.parent)
+            {
+                var enabled = cursor.gameObject.activeSelf;
+
+                if (cursor.TryGetComponent<ModularAvatarExtensionsTurnOffInBuild>(out var turnOff) && turnOff.Preview)
+                    enabled = false;
+                if (cursor.TryGetComponent<ModularAvatarExtensionsTurnOnInBuild>(out var turnOn) && turnOn.Preview)
+                    enabled = true;
+
+                if (!enabled) return false;
+                if (cursor == avatarRoot) break;
+            }
+
+            return true;
         }
 
         private class Node : IRenderFilterNode
