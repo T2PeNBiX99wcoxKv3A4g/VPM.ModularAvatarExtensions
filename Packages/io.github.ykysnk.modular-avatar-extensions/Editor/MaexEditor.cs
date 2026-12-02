@@ -11,24 +11,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
     internal abstract class MaexEditor : BasicEditor
     {
-        private bool _showDebug;
-
+        /// <summary>
+        ///     Every inspector of this package is built with UI Toolkit. Unity only takes this path when it cannot host a
+        ///     VisualElement, so all it says is where the inspector actually is.
+        /// </summary>
         protected override void OnErrorHandleInspectorGUI()
         {
-            OnInnerInspectorGUI();
-            GUI.enabled = true;
-            EditorGUILayout.Separator();
-            LocalizationHelper.For(typeof(MaexEditor)).SelectLanguageGUI();
-
-            if (!SessionState.GetBool("MAEX_DebugMode", false)) return;
-            EditorGUILayout.Separator();
-            _showDebug = EditorGUILayout.Foldout(_showDebug, "Debug UI");
-
-            if (!_showDebug) return;
-            var iterator = serializedObject.GetIterator();
-            if (!iterator.NextVisible(true)) return;
-            while (iterator.NextVisible(false))
-                EditorGUILayout.PropertyField(iterator.Copy());
+            EditorGUILayout.HelpBox("label.only_ui_toolkit".S(), MessageType.Info);
         }
 
         protected override VisualElement? CreateErrorHandleInspectorGUI()
@@ -83,12 +72,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             root.Add(debugFoldout);
             return root;
-        }
-
-        [PublicAPI]
-        protected virtual void OnInnerInspectorGUI()
-        {
-            EditorGUILayout.HelpBox("label.only_ui_toolkit".S(), MessageType.Info);
         }
 
         [PublicAPI]
