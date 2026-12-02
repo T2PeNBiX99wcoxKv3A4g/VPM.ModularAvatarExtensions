@@ -104,10 +104,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             var hasBoneProxy = follower.GetComponent<ModularAvatarBoneProxy>() != null &&
                                follower.reference is { referencePath: not null };
-            tree.Q<PropertyField>("reference").style.display =
-                hasBoneProxy ? DisplayStyle.None : DisplayStyle.Flex;
-            tree.Q<HelpBox>("boneProxyInfo").style.display =
-                hasBoneProxy ? DisplayStyle.Flex : DisplayStyle.None;
+
+            // The reference is not a plain property field here: it may have been replaced by the reference field this
+            // package draws, so the element is looked up by name.
+            var reference = tree.Q("reference");
+            if (reference != null)
+                reference.style.display = hasBoneProxy ? DisplayStyle.None : DisplayStyle.Flex;
+
+            var info = tree.Q<HelpBox>("boneProxyInfo");
+            if (info != null)
+                info.style.display = hasBoneProxy ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         protected override void OnInnerInspectorGUI()
