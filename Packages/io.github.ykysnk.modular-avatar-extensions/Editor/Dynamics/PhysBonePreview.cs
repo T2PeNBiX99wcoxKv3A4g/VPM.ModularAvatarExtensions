@@ -56,11 +56,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         internal bool IsGrabbing => _grabBone != null;
 
-        /// <summary>The points the grab tool can pick, which are the joints the chains move.</summary>
+        /// <summary>The points the grab tool can pick, which are the bones themselves.</summary>
         internal IEnumerable<Vector3> GrabPoints =>
-            Bones().Where(bone => bone.Transform != null).Select(bone => bone.Tip);
+            Bones().Where(bone => bone.Transform != null).Select(bone => bone.Transform.position);
 
-        /// <summary>Grabs the bone whose tip is closest to <paramref name="point" />, so the joint follows the mouse.</summary>
+        /// <summary>Grabs the bone closest to <paramref name="point" />, so the bone itself follows the mouse.</summary>
         internal void BeginGrab(Vector3 point)
         {
             Bone? closest = null;
@@ -70,7 +70,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             {
                 if (bone.Transform == null) continue;
 
-                var distance = Vector3.Distance(bone.Tip, point);
+                var distance = Vector3.Distance(bone.Transform.position, point);
                 if (distance >= best) continue;
 
                 best = distance;
@@ -84,13 +84,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         internal void DragGrab(Vector3 point) => _grabTarget = point;
 
         /// <summary>
-        ///     Lets go of the grabbed bone. With pose the bone keeps the orientation it has now: the preview treats that
-        ///     as the new rest for the rest of the session, which holds the chain there the way a pose does.
+        ///     Lets go of the grabbed bone. With pose the bone keeps where it was put; without it, it drifts back to where
+        ///     it rests.
         /// </summary>
         internal void EndGrab(bool pose)
         {
-            if (pose && _grabBone is { Transform: not null })
-                _grabBone.RestLocalRotation = _grabBone.Transform.localRotation;
+            if (_grabBone is { Transform: not null } bone)
+            {
+                bone.Posed = pose;
+
+                if (pose)
+                {
+                    bone.PosedPosition = bone.Transform.position;
+                    // The orientation it is posed in also becomes where it wants to be, so the physics does not pull it
+                    // back while the pose is held.
+                    bone.RestLocalRotation = bone.Transform.localRotation;
+                }
+            }
 
             _grabBone = null;
         }
@@ -251,8 +261,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     bones.Add(new Bone
                     {
                         Transform = transform,
-                        Child = child,
-                        RestChildLocalPosition = child != null ? child.localPosition : localEndpoint,
                         RestLocalPosition = transform.localPosition,
                         RestLocalRotation = transform.localRotation,
                         RestLocalScale = transform.localScale,
@@ -268,6 +276,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         Weight = 2f * (chain.Count - i) / (chain.Count + 1)
                     });
                 }
+
+                for (var i = 0; i + 1 < bones.Count; i++) bones[i].Child = bones[i + 1];
 
                 _chains.Add(bones);
             }
@@ -493,26 +503,38 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 bone.Tip = next;
             }
 
-            // A grabbed bone follows the mouse, as far as the length and the stretch settings of the chain allow.
+            // A grabbed bone follows the mouse itself: its position is moved, and the chain below is carried along. The
+            // bone above keeps its own physics, so the rest of the chain stays where it hangs.
             if (_grabBone is { Transform: not null })
             {
-                var bone = _grabBone;
-                var pivot = bone.Transform.position;
-                var follow = Mathf.Clamp01(0.2f + wrapper.grabMovement);
-                var grabbed = Vector3.Lerp(bone.Tip, _grabTarget, follow);
-                var direction = grabbed - pivot;
+                _grabBone.Posed = false;
 
-                if (direction.sqrMagnitude > 1e-10f)
-                {
-                    var distance = Mathf.Clamp(direction.magnitude,
-                        bone.RestLength * (1f - Mathf.Clamp01(wrapper.maxSquish)),
-                        bone.RestLength * (1f + wrapper.maxStretch));
+                var transform = _grabBone.Transform;
+                var parent = transform.parent;
+                var delta = _grabTarget - transform.position;
+                if (parent != null) delta = parent.InverseTransformVector(delta);
 
-                    bone.Tip = pivot + direction.normalized * distance;
-                }
-                else
+                _grabBone.PositionOffset += delta;
+            }
+            else
+            {
+                // A bone that was let go drifts back to where it rests; a posed one stays where it was put, even while
+                // the bone above keeps moving.
+                foreach (var bone in Bones())
                 {
-                    bone.Tip = grabbed;
+                    if (bone.Transform == null) continue;
+
+                    if (!bone.Posed)
+                    {
+                        bone.PositionOffset = Vector3.Lerp(bone.PositionOffset, Vector3.zero, 0.15f);
+                        continue;
+                    }
+
+                    var parent = bone.Transform.parent;
+                    var delta = bone.PosedPosition - bone.Transform.position;
+                    if (parent != null) delta = parent.InverseTransformVector(delta);
+
+                    bone.PositionOffset += delta;
                 }
             }
 
@@ -550,10 +572,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 // A stretched or squished bone moves the child it carries, so the mesh follows the length as well.
                 if (bone.Child == null || bone.RestLength < 1e-10f) continue;
 
-                var scale = bone.Length / bone.RestLength;
-                if (Mathf.Abs(scale - 1f) < 1e-5f) continue;
+                bone.Child.StretchScale = Mathf.Clamp(bone.Length / bone.RestLength, 1f - wrapper.maxSquish,
+                    1f + wrapper.maxStretch);
+            }
 
-                bone.Child.localPosition = bone.RestChildLocalPosition * scale;
+            // Where a bone sits is its rest position scaled by the stretch of the bone above it, plus whatever a grab
+            // moved it by.
+            foreach (var chain in _chains)
+            foreach (var bone in chain)
+            {
+                if (bone.Transform == null) continue;
+
+                bone.Transform.localPosition = bone.RestLocalPosition * bone.StretchScale + bone.PositionOffset;
             }
 
             foreach (var chain in _chains) SyncTips(chain);
@@ -803,10 +833,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             internal Transform Transform = null!;
 
-            /// <summary>The bone this one carries, whose position moves when the bone is stretched or squished.</summary>
-            internal Transform? Child;
+            /// <summary>The bone this one carries; its position scales with how far this bone is stretched.</summary>
+            internal Bone? Child;
 
-            internal Vector3 RestChildLocalPosition;
             internal Vector3 RestLocalPosition;
             internal Quaternion RestLocalRotation;
             internal Vector3 RestLocalScale;
@@ -820,6 +849,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             /// <summary>Share of the chain this bone carries, 1 in the middle of the chain and less towards the tip.</summary>
             internal float Weight;
+
+            /// <summary>How far the bone above has stretched or squished this bone.</summary>
+            internal float StretchScale = 1f;
+
+            /// <summary>How far a grab has moved this bone away from its rest position, in the space of its parent.</summary>
+            internal Vector3 PositionOffset;
+
+            /// <summary>A posed bone keeps its offset; every other bone drifts back once it is let go.</summary>
+            internal bool Posed;
+
+            /// <summary>Where a posed bone was put, so it can be held there while the chain above moves.</summary>
+            internal Vector3 PosedPosition;
         }
 
         private struct ColliderShape
