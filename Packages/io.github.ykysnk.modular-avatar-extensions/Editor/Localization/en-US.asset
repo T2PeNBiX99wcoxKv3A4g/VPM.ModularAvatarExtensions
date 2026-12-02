@@ -1383,9 +1383,10 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.phys_bone.preview_info
-    translate: Moves the bones in the editor the way the phys bone would. Stop Preview
-      puts every bone back; Apply Position keeps the pose the bones are in now, as
-      one undoable change.
+    translate: Moves the bones in the editor the way the phys bone would. Drag a
+      joint in the scene view to pull the chain; hold Shift when you let go to keep
+      it there. Stop Preview puts every bone back; Apply Position keeps the pose
+      the bones are in now, as one undoable change.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip

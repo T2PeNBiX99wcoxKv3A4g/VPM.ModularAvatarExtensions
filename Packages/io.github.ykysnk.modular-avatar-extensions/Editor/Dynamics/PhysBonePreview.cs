@@ -47,6 +47,54 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private Quaternion _limitOffset = Quaternion.identity;
         private Vector3 _freezeAxis;
 
+        private Bone? _grabBone;
+        private Vector3 _grabTarget;
+
+        /// <summary>The preview the grab tool works on: the only one running, or the first of several.</summary>
+        internal static PhysBonePreview? Active =>
+            Running.Count == 0 ? null : Running.Values.First();
+
+        internal bool IsGrabbing => _grabBone != null;
+
+        /// <summary>The points the grab tool can pick, which are the joints the chains move.</summary>
+        internal IEnumerable<Vector3> GrabPoints =>
+            Bones().Where(bone => bone.Transform != null).Select(bone => bone.Tip);
+
+        /// <summary>Grabs the bone whose tip is closest to <paramref name="point" />, so the joint follows the mouse.</summary>
+        internal void BeginGrab(Vector3 point)
+        {
+            Bone? closest = null;
+            var best = float.MaxValue;
+
+            foreach (var bone in Bones())
+            {
+                if (bone.Transform == null) continue;
+
+                var distance = Vector3.Distance(bone.Tip, point);
+                if (distance >= best) continue;
+
+                best = distance;
+                closest = bone;
+            }
+
+            _grabBone = closest;
+            _grabTarget = point;
+        }
+
+        internal void DragGrab(Vector3 point) => _grabTarget = point;
+
+        /// <summary>
+        ///     Lets go of the grabbed bone. With pose the bone keeps the orientation it has now: the preview treats that
+        ///     as the new rest for the rest of the session, which holds the chain there the way a pose does.
+        /// </summary>
+        internal void EndGrab(bool pose)
+        {
+            if (pose && _grabBone is { Transform: not null })
+                _grabBone.RestLocalRotation = _grabBone.Transform.localRotation;
+
+            _grabBone = null;
+        }
+
         private PhysBonePreview(ModularAvatarExtensionsPhysBone wrapper) => _wrapper = wrapper;
 
         internal static bool IsRunning(ModularAvatarExtensionsPhysBone wrapper) =>
@@ -443,6 +491,29 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                 bone.Length = (next - pivot).magnitude;
                 bone.Tip = next;
+            }
+
+            // A grabbed bone follows the mouse, as far as the length and the stretch settings of the chain allow.
+            if (_grabBone is { Transform: not null })
+            {
+                var bone = _grabBone;
+                var pivot = bone.Transform.position;
+                var follow = Mathf.Clamp01(0.2f + wrapper.grabMovement);
+                var grabbed = Vector3.Lerp(bone.Tip, _grabTarget, follow);
+                var direction = grabbed - pivot;
+
+                if (direction.sqrMagnitude > 1e-10f)
+                {
+                    var distance = Mathf.Clamp(direction.magnitude,
+                        bone.RestLength * (1f - Mathf.Clamp01(wrapper.maxSquish)),
+                        bone.RestLength * (1f + wrapper.maxStretch));
+
+                    bone.Tip = pivot + direction.normalized * distance;
+                }
+                else
+                {
+                    bone.Tip = grabbed;
+                }
             }
 
             // Turn every bone so it points at the tip that was just found, and let the limits decide how far it may
