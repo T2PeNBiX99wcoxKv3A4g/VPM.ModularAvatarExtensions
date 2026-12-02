@@ -278,4 +278,9 @@
   "label.contact.sender.info": "ビルド時に VRChat の Contact Sender に変換されます。",
   "label.contact.receiver.info": "ビルド時に VRChat の Contact Receiver に変換されます。",
   "error.dynamics_pass.unknown_contact": "不明なコンタクトラッパー: {0}",
+  "label.phys_bone.section_preview": "プレビュー",
+  "label.phys_bone.preview_start": "プレビュー開始",
+  "label.phys_bone.preview_stop": "プレビュー停止",
+  "label.phys_bone.preview_apply": "位置を適用",
+  "label.phys_bone.preview_info": "エディター上で Phys Bone と同じようにボーンを動かします。プレビュー停止で元の位置に戻り、位置を適用でその時点のポーズを 1 回の Undo として保持します。"
 }

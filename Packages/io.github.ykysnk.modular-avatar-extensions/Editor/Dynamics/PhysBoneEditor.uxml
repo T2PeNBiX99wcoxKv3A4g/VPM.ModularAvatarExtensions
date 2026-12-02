@@ -1,5 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.phys_bone.section_preview" name="preview" expanded="true">
+        <ui:VisualElement class="maex-actions">
+            <ui:Button class="maex-button--primary" text="label.phys_bone.preview_start" name="preview"/>
+            <ui:Button text="label.phys_bone.preview_apply" name="apply"/>
+        </ui:VisualElement>
+        <ui:HelpBox class="maex-help" message-type="Info" text="label.phys_bone.preview_info"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_transforms" name="transforms" expanded="true">
         <uie:PropertyField label="label.phys_bone.root_transform" binding-path="rootTransform" name="rootTransform"/>
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"

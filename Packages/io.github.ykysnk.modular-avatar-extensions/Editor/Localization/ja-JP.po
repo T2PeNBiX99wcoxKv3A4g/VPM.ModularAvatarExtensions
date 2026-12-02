@@ -765,3 +765,18 @@ msgstr "ビルド時に VRChat の Contact Receiver に変換されます。"
 msgid "error.dynamics_pass.unknown_contact"
 msgstr "不明なコンタクトラッパー: {0}"
 
+msgid "label.phys_bone.section_preview"
+msgstr "プレビュー"
+
+msgid "label.phys_bone.preview_start"
+msgstr "プレビュー開始"
+
+msgid "label.phys_bone.preview_stop"
+msgstr "プレビュー停止"
+
+msgid "label.phys_bone.preview_apply"
+msgstr "位置を適用"
+
+msgid "label.phys_bone.preview_info"
+msgstr "エディター上で Phys Bone と同じようにボーンを動かします。プレビュー停止で元の位置に戻り、位置を適用でその時点のポーズを 1 回の Undo として保持します。"
+

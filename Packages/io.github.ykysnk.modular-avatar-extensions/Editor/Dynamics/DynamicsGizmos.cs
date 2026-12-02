@@ -1,7 +1,4 @@
 #if MAEX_VRCSDK3_BASE
-using System.Collections.Generic;
-using System.Linq;
-using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
 using VRC.Dynamics;
@@ -26,9 +23,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (!wrapper.showGizmos || !wrapper.isActiveAndEnabled) return;
 
-            var root = Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
-            var ignored = ResolveAll(wrapper.ignoreTransforms, wrapper);
-            var chain = Chain(root, wrapper.multiChildType == VRCPhysBoneBase.MultiChildType.Ignore, ignored);
+            var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
+            var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
+            var chain = DynamicsChain.Bones(root, wrapper.multiChildType == VRCPhysBoneBase.MultiChildType.Ignore,
+                ignored);
 
             var color = Gizmos.color;
 
@@ -62,7 +60,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (!wrapper.isActiveAndEnabled) return;
 
-            var root = Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
+            var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             var plane = new Vector3(wrapper.radius * 2f, wrapper.radius * 0.02f, wrapper.radius * 2f);
 
             DrawShape(root, wrapper.shapeType, wrapper.position, wrapper.radius, wrapper.height, plane, ColliderColor);
@@ -73,7 +71,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (!wrapper.isActiveAndEnabled) return;
 
-            var root = Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
+            var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             DrawShape(root, ShapeOf(wrapper.shapeType), wrapper.position, wrapper.radius, wrapper.height, wrapper.size,
                 SenderColor);
         }
@@ -83,7 +81,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (!wrapper.isActiveAndEnabled) return;
 
-            var root = Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
+            var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             DrawShape(root, ShapeOf(wrapper.shapeType), wrapper.position, wrapper.radius, wrapper.height, wrapper.size,
                 ReceiverColor);
         }
@@ -140,46 +138,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 Gizmos.DrawLine(top + offset, bottom + offset);
             }
         }
-
-        /// <summary>Where the phys bone chain starts, following the children the way the chain does.</summary>
-        private static List<Transform> Chain(Transform root, bool stopAtBranch, HashSet<Transform> ignored)
-        {
-            var bones = new List<Transform>();
-            var current = root;
-
-            while (current != null && bones.Count < MaxBones)
-            {
-                bones.Add(current);
-
-                Transform? next = null;
-                var branches = 0;
-
-                for (var i = 0; i < current.childCount; i++)
-                {
-                    var child = current.GetChild(i);
-                    if (ignored.Contains(child)) continue;
-
-                    branches++;
-                    next ??= child;
-                }
-
-                if (branches > 1 && stopAtBranch) break;
-
-                current = next;
-            }
-
-            return bones;
-        }
-
-        private static Transform? Root(AvatarObjectReference? reference, Component wrapper) =>
-            reference?.Get(wrapper)?.transform;
-
-        private static HashSet<Transform> ResolveAll(IEnumerable<AvatarObjectReference>? references,
-            Component wrapper) =>
-            references == null
-                ? new HashSet<Transform>()
-                : references.Select(reference => Root(reference, wrapper)).Where(t => t != null)
-                    .ToHashSet()!;
 
         /// <summary>Keeps the handles a visible size at any distance, the way the scene view does for its own gizmos.</summary>
         private static float SceneViewScale(Vector3 position)

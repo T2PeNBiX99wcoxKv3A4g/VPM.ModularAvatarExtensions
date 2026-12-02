@@ -765,3 +765,18 @@ msgstr "Built into a VRChat Contact Receiver when the avatar is built."
 msgid "error.dynamics_pass.unknown_contact"
 msgstr "Unknown contact wrapper: {0}"
 
+msgid "label.phys_bone.section_preview"
+msgstr "Preview"
+
+msgid "label.phys_bone.preview_start"
+msgstr "Start Preview"
+
+msgid "label.phys_bone.preview_stop"
+msgstr "Stop Preview"
+
+msgid "label.phys_bone.preview_apply"
+msgstr "Apply Position"
+
+msgid "label.phys_bone.preview_info"
+msgstr "Moves the bones in the editor the way the phys bone would. Stop Preview puts every bone back; Apply Position keeps the pose the bones are in now, as one undoable change."
+
