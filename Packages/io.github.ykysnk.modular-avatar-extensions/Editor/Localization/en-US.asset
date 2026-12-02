@@ -531,21 +531,6 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.object_toggle_parameter.parameter
-    translate: Parameter
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
-  - key: label.object_toggle_parameter.rename_on_duplicate
-    translate: Rename On Duplicate
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
-  - key: label.object_toggle_parameter.info
-    translate: "Written when the avatar is built: the menu, the expression parameters and the layers the toggle generates take this name. The menu item keeps its automatic parameter in the scene, so the toggle still previews. Empty keeps the automatic name."
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
   - key: error.mmd_layer_fix_pass.layers_not_found
     translate: MMD Layers Not Found
     tooltip: 

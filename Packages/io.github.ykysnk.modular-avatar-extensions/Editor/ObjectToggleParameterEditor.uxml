@@ -1,9 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.section.settings" class="maex-section__title"/>
-        <ui:TextField label="label.object_toggle_parameter.parameter" binding-path="parameter" name="parameter"/>
-        <ui:Toggle label="label.object_toggle_parameter.rename_on_duplicate" binding-path="renameOnDuplicate"
-                   name="renameOnDuplicate"/>
-        <ui:HelpBox class="maex-help" message-type="Info" text="label.object_toggle_parameter.info"/>
-    </ui:VisualElement>
-</ui:UXML>
