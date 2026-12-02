@@ -47,10 +47,10 @@
         <ui:Toggle label="label.constraint.rebake_offsets_when_unfrozen" binding-path="rebakeOffsetsWhenUnfrozen"
                    name="rebakeOffsetsWhenUnfrozen"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
-    <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.build" class="maex-section__title"/>
         <ui:Toggle label="label.constraint.editor_only" binding-path="editorOnly" name="editorOnly"/>
         <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning" text="label.constraint.editor_only.info" style="display: none"/>
     </ui:VisualElement>
+    <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
 </ui:UXML>
