@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -36,7 +35,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         {
             AddToClassList(ClassName);
 
-            var row = new VisualElement { name = "row" };
+            var row = new VisualElement
+            {
+                name = "row"
+            };
             row.AddToClassList(RowClassName);
 
             _objectField = new ObjectField
@@ -57,7 +59,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             row.Add(_clear);
             Add(row);
 
-            _missing = new Label { name = "missing" };
+            _missing = new()
+            {
+                name = "missing"
+            };
             _missing.AddToClassList("maex-hint");
             Add(_missing);
 
@@ -97,7 +102,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             SetReference(current);
             SetMissing(avatar == null
                 ? string.IsNullOrEmpty(path) ? "" : path
-                : current == null && !string.IsNullOrEmpty(path) ? path : "");
+                : current == null && !string.IsNullOrEmpty(path)
+                    ? path
+                    : "");
             _clear.style.display = string.IsNullOrEmpty(path) ? DisplayStyle.None : DisplayStyle.Flex;
 
             // Without an avatar there is no root to write a path against; the stored path is shown instead.

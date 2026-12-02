@@ -1,14 +1,12 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
-using io.github.ykysnk.utils.NonUdon;
 using nadena.dev.ndmf;
 using UnityEngine;
 using Object = UnityEngine.Object;
 #if MAEX_VRCSDK3_BASE
 using VRC.Dynamics;
 using VRC.SDK3.Dynamics.Constraint.Components;
+
 #else
 using UnityEngine.Animations;
 #endif
