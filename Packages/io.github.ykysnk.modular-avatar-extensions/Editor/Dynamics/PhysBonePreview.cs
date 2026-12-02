@@ -47,8 +47,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private Quaternion _limitOffset = Quaternion.identity;
         private Vector3 _freezeAxis;
 
-
-
         private Bone? _grabBone;
         private Vector3 _grabTarget;
 
