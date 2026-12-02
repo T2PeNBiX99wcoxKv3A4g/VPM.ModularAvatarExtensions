@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using nadena.dev.ndmf;
+using nadena.dev.ndmf.animator;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
@@ -17,6 +18,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             LogC($"Find {autoChangeNames.Length} new name");
 
+            // Animations name the objects by path, so the path an object has now has to be on record before it changes;
+            // otherwise the clips that point at it keep the old name and drive nothing.
+            var remapper = ctx.Extension<AnimatorServicesContext>().ObjectPathRemapper;
+
             foreach (var comp in autoChangeNames)
                 using (ErrorReport.WithContextObject(comp))
                     try
@@ -30,13 +35,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                             continue;
                         }
 
+                        remapper.GetVirtualPathForObject(obj);
+
                         LogC($"Old name: \"{obj.name}\" New name: \"{newName}\"");
                         obj.name = newName;
                     }
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
         }
     }

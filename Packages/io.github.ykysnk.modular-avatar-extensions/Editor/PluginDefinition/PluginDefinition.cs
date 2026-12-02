@@ -25,8 +25,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
                 s.Run(GetFullNamePass.Instance);
-                s.Run(NewNamePass.Instance);
-                s.Run(MoveToRootPass.Instance);
+                // Renames and moves are recorded with the paths the animations use before they happen, so the clips
+                // follow the objects instead of pointing at where they used to be.
+                s.WithRequiredExtension(typeof(AnimatorServicesContext), s2 =>
+                {
+                    s2.Run(NewNamePass.Instance);
+                    s2.Run(MoveToRootPass.Instance);
+                });
             });
 
             seq = InPhase(BuildPhase.Generating);

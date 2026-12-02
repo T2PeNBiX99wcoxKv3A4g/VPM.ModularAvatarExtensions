@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using nadena.dev.ndmf;
+using nadena.dev.ndmf.animator;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
@@ -17,6 +18,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             LogC($"Find {autoMoveToRoots.Length} move to root");
 
+            // Animations name the objects by path, so the path an object has now has to be on record before it changes;
+            // otherwise the clips that point at it keep the old path and drive nothing.
+            var remapper = ctx.Extension<AnimatorServicesContext>().ObjectPathRemapper;
+
             foreach (var moveToRoot in autoMoveToRoots)
                 using (ErrorReport.WithContextObject(moveToRoot))
                     try
@@ -28,13 +33,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                             continue;
                         }
 
+                        remapper.GetVirtualPathForObject(obj);
                         obj.transform.SetParent(ctx.AvatarRootTransform);
                         LogC("Moved to the avatar root");
                     }
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
 
             var autoMoveToRootOfTransforms =
@@ -63,13 +68,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                             continue;
                         }
 
+                        remapper.GetVirtualPathForObject(found);
                         found.transform.SetParent(ctx.AvatarRootTransform);
                         LogC("Moved the referenced object to the avatar root");
                     }
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
-                        throw;
                     }
         }
     }
