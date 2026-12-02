@@ -1,17 +1,19 @@
 using System;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
 using RuntimeUtil = nadena.dev.ndmf.runtime.RuntimeUtil;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 {
     /// <summary>
     ///     Puts every list of an inspector into a frame. The frame is a little larger than the list, so the band
-    ///     around the rows is part of the list's box, and lists of <see cref="AvatarObjectReference" /> accept objects
-    ///     dropped anywhere on that frame.
+    ///     around the rows is part of the list's box, and lists that hold an <see cref="AvatarObjectReference" />
+    ///     accept objects dropped anywhere on that frame.
     /// </summary>
     internal static class MaexListFrames
     {
@@ -19,13 +21,170 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         internal const string DragOverClassName = FrameClassName + "--drag-over";
         internal const string SectionClassName = "maex-list-section";
 
+        private const string ReferencePathFieldName = "referencePath";
+        private const string TargetObjectFieldName = "targetObject";
+        private const string ReferenceTypeName = nameof(AvatarObjectReference);
+
+        /// <summary>Element type that keeps its reference one level down, in <see cref="SourceFieldName" />.</summary>
+        private const string SourceElementTypeName = nameof(ConstraintSource);
+
+        private const string SourceFieldName = "source";
+
         internal static void Apply(VisualElement root, SerializedObject serializedObject)
         {
             foreach (var list in root.Query<ListView>().ToList())
             {
                 var host = FrameList(list);
-                if (host != null) ObjectDropTarget.Attach(host, list, serializedObject);
+                if (host == null) continue;
+                if (!TryGetArray(serializedObject, list, out var array, out var nested)) continue;
+                new DropTarget(host, list, serializedObject, array, nested);
             }
+        }
+
+        /// <summary>
+        ///     The array a list edits, when its entries hold an avatar object reference. A source of a constraint keeps
+        ///     its reference in <c>source</c>; every other list of references stores it in the entry itself.
+        /// </summary>
+        private static bool TryGetArray(SerializedObject serializedObject, ListView list,
+            out SerializedProperty array, out bool nested)
+        {
+            array = null!;
+            nested = false;
+
+            var bindingPath = list.bindingPath;
+            if (string.IsNullOrEmpty(bindingPath)) return false;
+
+            var property = serializedObject.FindProperty(bindingPath);
+            if (property is not { isArray: true }) return false;
+
+            var elementType = property.arrayElementType;
+            if (elementType.EndsWith(ReferenceTypeName, StringComparison.Ordinal))
+            {
+                array = property;
+                return true;
+            }
+
+            if (!elementType.EndsWith(SourceElementTypeName, StringComparison.Ordinal)) return false;
+
+            array = property;
+            nested = true;
+            return true;
+        }
+
+        /// <summary>
+        ///     The dragged objects that can become a new entry: game objects (or components) of the avatar the edited
+        ///     components belong to, that the list does not reference yet.
+        /// </summary>
+        internal static List<GameObject> Collect(SerializedObject serializedObject, SerializedProperty array,
+            bool nested, IReadOnlyList<Object> dropped)
+        {
+            var result = new List<GameObject>();
+
+            var avatarRoot = AvatarRoot(serializedObject);
+            if (avatarRoot == null) return result;
+
+            var known = ReferencedPaths(array, nested);
+            foreach (var obj in dropped)
+            {
+                var gameObject = obj as GameObject ?? (obj as Component)?.gameObject;
+                if (gameObject == null) continue;
+                if (RuntimeUtil.FindAvatarInParents(gameObject.transform) != avatarRoot) continue;
+
+                var referencePath = new AvatarObjectReference(gameObject).referencePath;
+                if (string.IsNullOrEmpty(referencePath)) continue;
+                if (known.Contains(referencePath)) continue;
+                if (result.Contains(gameObject)) continue;
+                result.Add(gameObject);
+            }
+
+            return result;
+        }
+
+        /// <summary>Appends one entry per object and returns how many were added.</summary>
+        internal static int Add(SerializedProperty array, bool nested, IReadOnlyList<GameObject> gameObjects)
+        {
+            var added = 0;
+            foreach (var gameObject in gameObjects)
+            {
+                var reference = new AvatarObjectReference(gameObject);
+                var index = array.arraySize;
+                array.InsertArrayElementAtIndex(index);
+                var element = array.GetArrayElementAtIndex(index);
+
+                var target = nested ? element.FindPropertyRelative(SourceFieldName) : element;
+                if (target == null) continue;
+
+                target.FindPropertyRelative(ReferencePathFieldName).stringValue = reference.referencePath;
+                target.FindPropertyRelative(TargetObjectFieldName).objectReferenceValue = gameObject;
+                added++;
+
+                if (!nested) continue;
+
+                // A new source starts neutral: full weight, no offsets, and its own edit flags off, whatever the
+                // entry it was inserted after carried.
+                SetFloat(element, "weight", 1f);
+                SetBool(element, "freeEdit", false);
+                SetVector(element, "positionOffset");
+                SetVector(element, "rotationOffset");
+            }
+
+            return added;
+        }
+
+        /// <summary>
+        ///     The avatar every edited component belongs to, or null when they are not all in the same one (a path
+        ///     relative to one avatar would not resolve for the others).
+        /// </summary>
+        [CanBeNull]
+        private static Transform? AvatarRoot(SerializedObject serializedObject)
+        {
+            Transform? root = null;
+            foreach (var target in serializedObject.targetObjects)
+            {
+                if (target is not Component component) return null;
+                var candidate = RuntimeUtil.FindAvatarInParents(component.transform);
+                if (candidate == null) return null;
+                if (root == null) root = candidate;
+                else if (root != candidate) return null;
+            }
+
+            return root;
+        }
+
+        private static HashSet<string> ReferencedPaths(SerializedProperty array, bool nested)
+        {
+            var paths = new HashSet<string>();
+            for (var i = 0; i < array.arraySize; i++)
+            {
+                var path = ReferencePath(array.GetArrayElementAtIndex(i), nested);
+                if (path != null) paths.Add(path);
+            }
+
+            return paths;
+        }
+
+        private static string? ReferencePath(SerializedProperty element, bool nested)
+        {
+            var target = nested ? element.FindPropertyRelative(SourceFieldName) : element;
+            return target?.FindPropertyRelative(ReferencePathFieldName)?.stringValue;
+        }
+
+        private static void SetFloat(SerializedProperty element, string name, float value)
+        {
+            var property = element.FindPropertyRelative(name);
+            if (property != null) property.floatValue = value;
+        }
+
+        private static void SetBool(SerializedProperty element, string name, bool value)
+        {
+            var property = element.FindPropertyRelative(name);
+            if (property != null) property.boolValue = value;
+        }
+
+        private static void SetVector(SerializedProperty element, string name)
+        {
+            var property = element.FindPropertyRelative(name);
+            if (property != null) property.vector3Value = Vector3.zero;
         }
 
         /// <summary>
@@ -53,29 +212,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             return frame;
         }
 
-        /// <summary>
-        ///     Turns a frame into a drop target for the lists whose entries are avatar object references, and does
-        ///     nothing for the lists that hold data an object cannot be converted into (parameter values, shape key
-        ///     values, material slots).
-        /// </summary>
-        private class ObjectDropTarget
+        /// <summary>Makes a frame take drops anywhere on the box it draws, including the band around the rows.</summary>
+        private class DropTarget
         {
-            private const string ReferencePathFieldName = "referencePath";
-            private const string TargetObjectFieldName = "targetObject";
-            private const string ElementTypeName = nameof(AvatarObjectReference);
-
+            private readonly SerializedProperty _array;
             private readonly VisualElement _host;
             private readonly ListView _list;
-            private readonly SerializedProperty _references;
+            private readonly bool _nested;
             private readonly SerializedObject _serializedObject;
 
-            private ObjectDropTarget(VisualElement host, ListView list, SerializedObject serializedObject,
-                SerializedProperty references)
+            internal DropTarget(VisualElement host, ListView list, SerializedObject serializedObject,
+                SerializedProperty array, bool nested)
             {
                 _host = host;
                 _list = list;
                 _serializedObject = serializedObject;
-                _references = references;
+                _array = array;
+                _nested = nested;
 
                 // Trickle down, so the drop is taken before the list's own reorder dragger looks at it.
                 host.RegisterCallback<DragEnterEvent>(OnDragEnter, TrickleDown.TrickleDown);
@@ -85,22 +238,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 host.RegisterCallback<DragExitedEvent>(_ => SetDragOver(false), TrickleDown.TrickleDown);
             }
 
-            internal static void Attach(VisualElement host, ListView list, SerializedObject serializedObject)
-            {
-                if (list.bindingPath == null) return;
-                var property = serializedObject.FindProperty(list.bindingPath);
-                if (property is not { isArray: true }) return;
-                if (!property.arrayElementType.EndsWith(ElementTypeName, StringComparison.Ordinal)) return;
-                new ObjectDropTarget(host, list, serializedObject, property);
-            }
-
             private void OnDragEnter(DragEnterEvent evt) => MarkDragOver(evt);
 
             private void OnDragUpdated(DragUpdatedEvent evt) => MarkDragOver(evt);
 
             private void MarkDragOver(EventBase evt)
             {
-                if (CollectObjects().Count == 0) return;
+                if (_serializedObject == null) return;
+                if (Collect(_serializedObject, _array, _nested, DragAndDrop.objectReferences).Count == 0) return;
+
                 DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
                 SetDragOver(true);
                 evt.StopPropagation();
@@ -108,95 +254,26 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             private void OnDragPerform(DragPerformEvent evt)
             {
-                var gameObjects = CollectObjects();
+                var gameObjects = Collect(_serializedObject, _array, _nested, DragAndDrop.objectReferences);
                 if (gameObjects.Count == 0) return;
 
                 DragAndDrop.AcceptDrag();
                 evt.StopPropagation();
                 SetDragOver(false);
-                AddReferences(gameObjects);
+
+                _serializedObject.Update();
+                var added = Add(_array, _nested, gameObjects);
+                if (added > 0) _serializedObject.ApplyModifiedProperties();
+
+                _list.schedule.Execute(() =>
+                {
+                    _list.Rebuild();
+                    _list.ScrollToItem(_array.arraySize - 1);
+                });
             }
 
             private void SetDragOver(bool dragging) =>
                 _host.EnableInClassList(DragOverClassName, dragging);
-
-            /// <summary>
-            ///     The dragged objects that can become a new entry: game objects (or components) of the avatar this
-            ///     inspector edits, that the list does not reference yet.
-            /// </summary>
-            private List<GameObject> CollectObjects()
-            {
-                var result = new List<GameObject>();
-                var avatarRoot = AvatarRoot();
-                if (avatarRoot == null) return result;
-
-                var known = ReferencedPaths();
-                foreach (var obj in DragAndDrop.objectReferences)
-                {
-                    var gameObject = obj as GameObject ?? (obj as Component)?.gameObject;
-                    if (gameObject == null) continue;
-                    if (RuntimeUtil.FindAvatarInParents(gameObject.transform) != avatarRoot) continue;
-
-                    var referencePath = new AvatarObjectReference(gameObject).referencePath;
-                    if (string.IsNullOrEmpty(referencePath)) continue;
-                    if (known.Contains(referencePath)) continue;
-                    if (result.Contains(gameObject)) continue;
-                    result.Add(gameObject);
-                }
-
-                return result;
-            }
-
-            /// <summary>
-            ///     The avatar every edited component belongs to, or null when they are not all in the same avatar
-            ///     (a path relative to one avatar would not resolve for the others).
-            /// </summary>
-            private Transform? AvatarRoot()
-            {
-                Transform? root = null;
-                foreach (var target in _serializedObject.targetObjects)
-                {
-                    if (target is not Component component) return null;
-                    var candidate = RuntimeUtil.FindAvatarInParents(component.transform);
-                    if (candidate == null) return null;
-                    if (root == null) root = candidate;
-                    else if (root != candidate) return null;
-                }
-
-                return root;
-            }
-
-            private HashSet<string> ReferencedPaths()
-            {
-                var paths = new HashSet<string>();
-                for (var i = 0; i < _references.arraySize; i++)
-                    paths.Add(_references.GetArrayElementAtIndex(i).FindPropertyRelative(ReferencePathFieldName)
-                        .stringValue ?? "");
-                return paths;
-            }
-
-            private void AddReferences(List<GameObject> gameObjects)
-            {
-                _serializedObject.Update();
-                foreach (var gameObject in gameObjects)
-                {
-                    var reference = new AvatarObjectReference(gameObject);
-                    var index = _references.arraySize;
-                    _references.InsertArrayElementAtIndex(index);
-                    var element = _references.GetArrayElementAtIndex(index);
-                    element.FindPropertyRelative(ReferencePathFieldName).stringValue = reference.referencePath;
-                    element.FindPropertyRelative(TargetObjectFieldName).objectReferenceValue = gameObject;
-                }
-
-                _serializedObject.ApplyModifiedProperties();
-
-                var lastIndex = _references.arraySize - 1;
-                _list.schedule.Execute(() =>
-                {
-                    _list.Rebuild();
-                    if (lastIndex >= 0) _list.ScrollToItem(lastIndex);
-                });
-            }
         }
     }
 }
