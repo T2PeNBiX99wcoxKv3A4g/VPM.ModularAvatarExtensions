@@ -47,9 +47,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             var mmdLayerIndex = 0;
             var mergeBlendTreeLayerIndex = 0;
 
-            // TODO: Add extra parameters to mmd clip
-            // asc.AnimationIndex.GetClipsForBinding()
-
             foreach (var layer in fx.Layers)
             {
                 if (found > 1) break;
