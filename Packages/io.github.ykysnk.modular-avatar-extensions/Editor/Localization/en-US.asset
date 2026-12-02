@@ -826,6 +826,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.section.build
+    translate: Build
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.constraint.editor_only
     translate: Editor Only
     tooltip: 

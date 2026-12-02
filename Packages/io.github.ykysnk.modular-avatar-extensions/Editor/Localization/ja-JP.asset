@@ -829,6 +829,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.section.build
+    translate: "\u30D3\u30EB\u30C9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.constraint.editor_only
     translate: "\u30A8\u30C7\u30A3\u30BF\u30FC\u5C02\u7528"
     tooltip: 

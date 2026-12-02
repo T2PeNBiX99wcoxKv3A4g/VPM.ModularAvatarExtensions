@@ -3,6 +3,7 @@
   "label.language:tooltip": "エディターでターゲット言語を変更します。",
   "label.reference_field.no_avatar": "このオブジェクトをアバターの下に置いてください。",
   "label.reference_field.edit_path": "パスを直接編集",
+  "label.section.build": "ビルド",
   "label.constraint.editor_only": "エディター専用",
   "label.constraint.editor_only.info": "エディター専用: ビルド時に何も変換されず、このコンポーネントはビルド後に削除されます。オブジェクトはプレビューで動かした位置のまま残ります。",
   "label.constraint_disabler.constraint": "コンストレイント",
