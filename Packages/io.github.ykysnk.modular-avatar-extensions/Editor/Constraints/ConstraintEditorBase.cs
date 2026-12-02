@@ -34,7 +34,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             // Free Edit can also be toggled from another inspector of the same component (or by undo), so the weight
             // row is kept in sync on a timer instead of only when the toggle is clicked.
             SetWeightRow(tree);
-            tree.schedule.Execute(() => SetWeightRow(tree)).Every(100);
+            SetLockedRows(tree);
+            tree.schedule.Execute(() =>
+            {
+                SetWeightRow(tree);
+                SetLockedRows(tree);
+            }).Every(100);
 
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
 
@@ -53,6 +58,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             var field = tree.Q<VisualElement>("weightFree");
             if (slider != null) slider.style.display = free ? DisplayStyle.None : DisplayStyle.Flex;
             if (field != null) field.style.display = free ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>
+        ///     Greys out the values a locked constraint keeps as they are: while it is locked the constraint evaluates
+        ///     with the offsets it already has, so editing them would do nothing. The affected axes and the decimals stay
+        ///     editable, they are not offsets.
+        /// </summary>
+        private void SetLockedRows(VisualElement tree)
+        {
+            var locked = serializedObject != null && serializedObject.FindProperty("locked") is { boolValue: true };
+
+            foreach (var element in tree.Query<VisualElement>(className: "maex-lockable").ToList())
+                element.SetEnabled(!locked);
         }
 
         private void Run(string undoName, Action<ModularAvatarExtensionsConstraintBase> action, VisualElement tree)

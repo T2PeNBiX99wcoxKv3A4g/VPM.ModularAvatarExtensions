@@ -17,10 +17,10 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.constraint.section_settings" name="settings">
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
-        <uie:Vector3Field label="label.constraint.rotation_at_rest" binding-path="rotationAtRest" name="rotationAtRest"/>
-        <uie:Vector3Field label="label.constraint.rotation_offset" binding-path="rotationOffset" name="rotationOffset"/>
+        <uie:Vector3Field label="label.constraint.rotation_at_rest" binding-path="rotationAtRest" class="maex-lockable" name="rotationAtRest"/>
+        <uie:Vector3Field label="label.constraint.rotation_offset" binding-path="rotationOffset" class="maex-lockable" name="rotationOffset"/>
         <ui:Slider label="label.constraint.roll" binding-path="roll" low-value="-180" high-value="180"
-                   show-input-field="true" name="roll"/>
+                   show-input-field="true" class="maex-lockable" name="roll"/>
         <ui:Toggle label="label.constraint.use_up_transform" binding-path="useUpTransform" name="useUpTransform"/>
         <uie:PropertyField label="label.constraint.world_up_transform" binding-path="upTransform" name="upTransform"/>
         <ui:SliderInt label="label.constraint.rotation_decimals" binding-path="rotationDecimals" low-value="0"

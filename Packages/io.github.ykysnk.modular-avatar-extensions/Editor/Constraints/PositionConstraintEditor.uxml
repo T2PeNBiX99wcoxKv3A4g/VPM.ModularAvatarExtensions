@@ -17,8 +17,8 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.constraint.section_settings" name="settings">
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
-        <uie:Vector3Field label="label.constraint.position_at_rest" binding-path="positionAtRest" name="positionAtRest"/>
-        <uie:Vector3Field label="label.constraint.position_offset" binding-path="positionOffset" name="positionOffset"/>
+        <uie:Vector3Field label="label.constraint.position_at_rest" binding-path="positionAtRest" class="maex-lockable" name="positionAtRest"/>
+        <uie:Vector3Field label="label.constraint.position_offset" binding-path="positionOffset" class="maex-lockable" name="positionOffset"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field label="label.constraint.freeze_position_axes"
                                                                      binding-path="affectsPosition" name="affectsPosition"/>
         <ui:SliderInt label="label.constraint.position_decimals" binding-path="positionDecimals" low-value="0"
