@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.modular_avatar.core;
 using UnityEngine;
+using VRC.Dynamics;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 {
@@ -13,6 +14,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     internal static class DynamicsChain
     {
         internal const int MaxBones = 64;
+        private const int MaxChains = 32;
 
         /// <summary>The transform a reference names, or null when it names nothing or nothing inside the avatar.</summary>
         internal static Transform? Root(AvatarObjectReference? reference, Component wrapper) =>
@@ -26,36 +28,86 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     .ToHashSet()!;
 
         /// <summary>
-        ///     The bones the phys bone follows: the root, then the first child of every bone. A bone with more than one
-        ///     child ends the chain when the multi-child type tells the phys bone to ignore the extra children.
+        ///     The chains the phys bone moves. A single child continues the chain the root starts; several children split
+        ///     it the way the multi-child type says: Ignore leaves the root where it is and moves every child as its own
+        ///     chain, First joins the root to the first child and starts the other chains at the children, and Average
+        ///     (which VRChat moves as an average of the chains) is treated as First for the preview.
         /// </summary>
-        internal static List<Transform> Bones(Transform root, bool stopAtBranch, HashSet<Transform> ignored)
+        internal static List<List<Transform>> Chains(Transform root, VRCPhysBoneBase.MultiChildType multiChildType,
+            HashSet<Transform> ignored)
         {
-            var bones = new List<Transform>();
-            var current = root;
+            var chains = new List<List<Transform>>();
+            var children = Children(root, ignored);
+
+            if (children.Count <= 1)
+            {
+                chains.Add(Follow(root, ignored));
+                return chains;
+            }
+
+            if (multiChildType == VRCPhysBoneBase.MultiChildType.Ignore)
+            {
+                foreach (var child in children.Take(MaxChains))
+                    chains.Add(Follow(child, ignored));
+
+                return chains;
+            }
+
+            chains.Add(Follow(root, ignored));
+
+            foreach (var child in children.Skip(1).Take(MaxChains - 1))
+                chains.Add(Follow(child, ignored));
+
+            return chains;
+        }
+
+        /// <summary>Draws all the chains of a phys bone, in one flat list, for the callers that do not split them.</summary>
+        internal static List<Transform> Bones(Transform root, VRCPhysBoneBase.MultiChildType multiChildType,
+            HashSet<Transform> ignored) =>
+            Chains(root, multiChildType, ignored).SelectMany(chain => chain).ToList();
+
+        private static List<Transform> Follow(Transform first, HashSet<Transform> ignored)
+        {
+            var bones = new List<Transform> { first };
+            var current = SingleChild(first, ignored);
 
             while (current != null && bones.Count < MaxBones)
             {
                 bones.Add(current);
-
-                Transform? next = null;
-                var branches = 0;
-
-                for (var i = 0; i < current.childCount; i++)
-                {
-                    var child = current.GetChild(i);
-                    if (ignored.Contains(child)) continue;
-
-                    branches++;
-                    next ??= child;
-                }
-
-                if (branches > 1 && stopAtBranch) break;
-
-                current = next;
+                current = SingleChild(current, ignored);
             }
 
             return bones;
+        }
+
+        /// <summary>The only child of a bone, or null when it has none or several: a branch ends the chain.</summary>
+        private static Transform? SingleChild(Transform parent, HashSet<Transform> ignored)
+        {
+            Transform? only = null;
+
+            for (var i = 0; i < parent.childCount; i++)
+            {
+                var child = parent.GetChild(i);
+                if (ignored.Contains(child)) continue;
+                if (only != null) return null;
+                only = child;
+            }
+
+            return only;
+        }
+
+        private static List<Transform> Children(Transform parent, HashSet<Transform> ignored)
+        {
+            var children = new List<Transform>();
+
+            for (var i = 0; i < parent.childCount; i++)
+            {
+                var child = parent.GetChild(i);
+                if (ignored.Contains(child)) continue;
+                children.Add(child);
+            }
+
+            return children;
         }
     }
 }

@@ -25,32 +25,34 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
-            var chain = DynamicsChain.Bones(root, wrapper.multiChildType == VRCPhysBoneBase.MultiChildType.Ignore,
-                ignored);
+            var chains = DynamicsChain.Chains(root, wrapper.multiChildType, ignored);
 
             var color = Gizmos.color;
 
-            // The collision radius is what the phys bone checks every bone against, so it is drawn at every bone
-            // rather than once at the root.
-            if (wrapper.allowCollision != VRCPhysBoneBase.AdvancedBool.False && wrapper.radius > 0f)
+            foreach (var chain in chains)
             {
-                Gizmos.color = ColliderColor;
+                // The collision radius is what the phys bone checks every bone against, so it is drawn at every bone
+                // rather than once at the root.
+                if (wrapper.allowCollision != VRCPhysBoneBase.AdvancedBool.False && wrapper.radius > 0f)
+                {
+                    Gizmos.color = ColliderColor;
+
+                    foreach (var bone in chain)
+                        Gizmos.DrawWireSphere(bone.position, wrapper.radius * ScaleOf(bone));
+                }
+
+                Gizmos.color = PhysBoneColor;
 
                 foreach (var bone in chain)
-                    Gizmos.DrawWireSphere(bone.position, wrapper.radius * ScaleOf(bone));
+                    Gizmos.DrawWireSphere(bone.position, SceneViewScale(bone.position) * 0.02f);
+
+                for (var i = 1; i < chain.Count; i++)
+                    Gizmos.DrawLine(chain[i - 1].position, chain[i].position);
+
+                // The last bone falls back to the end point of the chain, which is where the phys bone stops following.
+                if (chain.Count > 0 && wrapper.endpointPosition != Vector3.zero)
+                    Gizmos.DrawLine(chain[^1].position, chain[^1].TransformPoint(wrapper.endpointPosition));
             }
-
-            Gizmos.color = PhysBoneColor;
-
-            foreach (var bone in chain)
-                Gizmos.DrawWireSphere(bone.position, SceneViewScale(bone.position) * 0.02f);
-
-            for (var i = 1; i < chain.Count; i++)
-                Gizmos.DrawLine(chain[i - 1].position, chain[i].position);
-
-            // The last bone falls back to the end point of the chain, which is where the phys bone stops following.
-            if (chain.Count > 0 && wrapper.endpointPosition != Vector3.zero)
-                Gizmos.DrawLine(chain[^1].position, chain[^1].TransformPoint(wrapper.endpointPosition));
 
             Gizmos.color = color;
         }
