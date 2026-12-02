@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
@@ -135,7 +134,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         ///     The avatar every edited component belongs to, or null when they are not all in the same one (a path
         ///     relative to one avatar would not resolve for the others).
         /// </summary>
-        [CanBeNull]
         private static Transform? AvatarRoot(SerializedObject serializedObject)
         {
             Transform? root = null;
