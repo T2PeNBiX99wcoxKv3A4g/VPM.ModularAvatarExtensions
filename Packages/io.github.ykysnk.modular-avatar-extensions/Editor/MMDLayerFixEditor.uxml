@@ -5,7 +5,7 @@
     </ui:VisualElement>
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.mmd_layer_fix.parameters" class="maex-section__title"/>
-        <ui:ListView class="maex-list maex-list--rows" name="parameters" binding-path="parameters"
+        <ui:ListView class="maex-list" name="parameters" binding-path="parameters"
                      show-add-remove-footer="true" reorderable="true" selection-type="Multiple"
                      virtualization-method="DynamicHeight" show-border="true" show-bound-collection-size="false"
                      reorder-mode="Animated"/>
