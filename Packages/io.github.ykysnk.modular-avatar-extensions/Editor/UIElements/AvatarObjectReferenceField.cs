@@ -142,7 +142,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             var avatar = AvatarRoot();
             var path = property.FindPropertyRelative(ReferencePathFieldName)?.stringValue ?? "";
-            var current = avatar == null ? null : AvatarObjectReference.Get(property);
+            var current = avatar == null ? null : Resolve(avatar, property);
 
             var hasAvatar = avatar != null;
             var missing = hasAvatar && current == null && !string.IsNullOrEmpty(path);
@@ -264,6 +264,34 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             serializedObject.ApplyModifiedProperties();
             Refresh();
+        }
+
+        /// <summary>
+        ///     Resolves the object a reference points at, for showing it. An empty path is nothing at all:
+        ///     <see cref="Transform.Find" /> would answer the avatar root itself for it, which is why Modular Avatar's own
+        ///     <c>AvatarObjectReference.Get(SerializedProperty)</c> is not used here.
+        /// </summary>
+        internal static GameObject? Resolve(SerializedProperty reference)
+        {
+            if (reference.serializedObject?.targetObject is not Component component) return null;
+
+            var avatar = RuntimeUtil.FindAvatarInParents(component.transform);
+            return avatar == null ? null : Resolve(avatar, reference);
+        }
+
+        internal static GameObject? Resolve(Transform avatar, SerializedProperty reference)
+        {
+            var target = reference.FindPropertyRelative(TargetObjectFieldName)?.objectReferenceValue as GameObject;
+            var path = reference.FindPropertyRelative(ReferencePathFieldName)?.stringValue ?? "";
+
+            // A target object inside this avatar wins over the path: it is what the reference was last set to.
+            if (target != null && (target.transform == avatar || target.transform.IsChildOf(avatar))) return target;
+
+            if (string.IsNullOrEmpty(path)) return null;
+            if (path == AvatarObjectReference.AVATAR_ROOT) return avatar.gameObject;
+
+            var found = avatar.Find(path);
+            return found == null ? null : found.gameObject;
         }
 
         /// <summary>

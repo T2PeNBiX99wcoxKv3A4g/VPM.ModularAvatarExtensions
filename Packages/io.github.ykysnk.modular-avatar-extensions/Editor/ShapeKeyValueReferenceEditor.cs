@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
-using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -49,7 +49,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             void UpdateShapeDropdown()
             {
-                var targetObject = AvatarObjectReference.Get(property.FindPropertyRelative("reference"));
+                var targetObject = AvatarObjectReferenceField.Resolve(property.FindPropertyRelative("reference"));
                 var shapeNames = new List<string>();
 
                 if (targetObject != null &&
