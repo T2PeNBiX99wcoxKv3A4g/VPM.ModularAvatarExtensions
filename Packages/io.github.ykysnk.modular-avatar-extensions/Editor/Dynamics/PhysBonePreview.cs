@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using nadena.dev.ndmf.runtime;
 using UnityEditor;
 using UnityEngine;
 using VRC.Dynamics;
@@ -43,6 +44,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private double _lastTime;
         private float _accumulator;
         private int _colliderRefresh;
+        private Quaternion _limitOffset = Quaternion.identity;
+        private Vector3 _freezeAxis;
 
         private PhysBonePreview(ModularAvatarExtensionsPhysBone wrapper) => _wrapper = wrapper;
 
@@ -92,6 +95,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             var bones = preview.Bones().Where(bone => bone.Transform != null).ToArray();
             var rotations = bones.Select(bone => bone.Transform.localRotation).ToArray();
+            var positions = bones.Select(bone => bone.Transform.localPosition).ToArray();
 
             // The originals go back on first, so undo captures the pose from before the preview rather than the one
             // the preview produced.
@@ -101,7 +105,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (transforms.Length > 0) Undo.RecordObjects(transforms, "Apply Phys Bone Preview");
 
             for (var i = 0; i < bones.Length; i++)
+            {
                 bones[i].Transform.localRotation = rotations[i];
+                bones[i].Transform.localPosition = positions[i];
+            }
 
             preview.Remove();
         }
@@ -189,17 +196,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 for (var i = 0; i < chain.Count; i++)
                 {
                     var transform = chain[i];
-                    var localEndpoint = EndpointOf(transform, i + 1 < chain.Count ? chain[i + 1] : null);
+                    var child = i + 1 < chain.Count ? chain[i + 1] : null;
+                    var localEndpoint = EndpointOf(transform, child);
+                    var length = Mathf.Max(localEndpoint.magnitude, MinLength);
 
                     bones.Add(new Bone
                     {
                         Transform = transform,
+                        Child = child,
+                        RestChildLocalPosition = child != null ? child.localPosition : localEndpoint,
                         RestLocalPosition = transform.localPosition,
                         RestLocalRotation = transform.localRotation,
                         RestLocalScale = transform.localScale,
                         LocalEndpoint = localEndpoint,
                         LocalAim = localEndpoint.normalized,
-                        Length = Mathf.Max(localEndpoint.magnitude, MinLength),
+                        RestLength = length,
+                        Length = length,
                         Tip = transform.TransformPoint(localEndpoint),
                         PreviousTip = transform.TransformPoint(localEndpoint),
                         // Every bone carries the bones below it, so the ones near the root are pulled down by more
@@ -241,6 +253,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (_wrapper == null || _wrapper.allowCollision == VRCPhysBoneBase.AdvancedBool.False) return;
 
+            var added = new HashSet<Transform>();
+
             foreach (var reference in _wrapper.colliders)
             {
                 var target = reference?.Get(_wrapper);
@@ -249,19 +263,54 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var real = target.GetComponent<VRCPhysBoneColliderBase>();
                 if (real != null)
                 {
-                    var root = real.rootTransform != null ? real.rootTransform : real.transform;
-                    AddShape(root, real.shapeType, real.position, real.radius, real.height, real.insideBounds,
-                        real.bonesAsSpheres);
+                    AddCollider(real, added);
                     continue;
                 }
 
                 var wrapper = target.GetComponent<ModularAvatarExtensionsPhysBoneCollider>();
-                if (wrapper == null) continue;
-
-                var wrapperRoot = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
-                AddShape(wrapperRoot, wrapper.shapeType, wrapper.position, wrapper.radius, wrapper.height,
-                    wrapper.insideBounds, wrapper.bonesAsSpheres);
+                if (wrapper != null) AddCollider(wrapper, added);
             }
+
+            // A collider set to global counts as well, as long as collisions with the avatar itself are allowed. The
+            // colliders of the hands and of the head are made by VRChat at runtime, so they are not part of the preview.
+            if (!_wrapper.collisionFilter.allowSelf) return;
+
+            var avatar = RuntimeUtil.FindAvatarInParents(_wrapper.transform);
+            if (avatar == null) return;
+
+            foreach (var real in avatar.GetComponentsInChildren<VRCPhysBoneColliderBase>(true))
+                if (IsGlobal(real.globalCollision, real.globalCollisionAllowSelf))
+                    AddCollider(real, added);
+
+            foreach (var wrapper in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBoneCollider>(true))
+                if (IsGlobal(wrapper.globalCollision, wrapper.globalCollisionAllowSelf))
+                    AddCollider(wrapper, added);
+        }
+
+        /// <summary>Whether a collider set to this collision mode takes part in every phys bone of the avatar.</summary>
+        private static bool IsGlobal(VRCPhysBoneBase.AdvancedBool collision, bool allowSelf) => collision switch
+        {
+            VRCPhysBoneBase.AdvancedBool.True => true,
+            VRCPhysBoneBase.AdvancedBool.Other => allowSelf,
+            _ => false
+        };
+
+        private void AddCollider(VRCPhysBoneColliderBase collider, HashSet<Transform> added)
+        {
+            var root = collider.rootTransform != null ? collider.rootTransform : collider.transform;
+            if (!added.Add(root)) return;
+
+            AddShape(root, collider.shapeType, collider.position, collider.radius, collider.height,
+                collider.insideBounds, collider.bonesAsSpheres);
+        }
+
+        private void AddCollider(ModularAvatarExtensionsPhysBoneCollider collider, HashSet<Transform> added)
+        {
+            var root = DynamicsChain.Root(collider.rootTransform, collider) ?? collider.transform;
+            if (!added.Add(root)) return;
+
+            AddShape(root, collider.shapeType, collider.position, collider.radius, collider.height,
+                collider.insideBounds, collider.bonesAsSpheres);
         }
 
         private void AddShape(Transform root, VRCPhysBoneColliderBase.ShapeType shapeType, Vector3 position,
@@ -336,6 +385,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var falloff = Mathf.Clamp01(wrapper.gravityFalloff);
             var immobile = Mathf.Clamp01(wrapper.immobile);
 
+            _limitOffset = Quaternion.Euler(wrapper.limitRotation);
+            _freezeAxis = wrapper.staticFreezeAxis;
+
             var pullAccel = 10f + 150f * pull;
 
             // Spring is the wobble of the simplified integration type: the more of it, the less of the motion is lost
@@ -369,19 +421,27 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                            + (target - bone.Tip) * pullAccel * Step * Step
                            + Vector3.down * gravityAccel;
 
+                // A bone that lags behind where it rests pulls itself longer, as far as the stretch settings allow.
+                var lag = (bone.Tip - restTip).magnitude / bone.RestLength;
+                var stretch = Mathf.Clamp01(lag * Mathf.Clamp01(wrapper.stretchMotion)) * wrapper.maxStretch;
+                var desiredLength = bone.RestLength * (1f + stretch);
+
                 // The bone keeps its length and stays out of the colliders at the same time, so the two constraints
                 // are relaxed against each other a few times instead of one after the other.
                 for (var iteration = 0; iteration < 3; iteration++)
                 {
                     var direction = next - pivot;
                     if (direction.sqrMagnitude > 1e-10f)
-                        next = pivot + direction.normalized * bone.Length;
+                        next = pivot + direction.normalized *
+                            Mathf.Clamp(direction.magnitude, bone.RestLength * (1f - wrapper.maxSquish),
+                                Mathf.Max(desiredLength, bone.RestLength));
 
                     var collided = Collide(bone, next);
                     if ((collided - next).sqrMagnitude < 1e-12f) break;
                     next = collided;
                 }
 
+                bone.Length = (next - pivot).magnitude;
                 bone.Tip = next;
             }
 
@@ -403,6 +463,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var local = Quaternion.Inverse(parentRotation) *
                             (Quaternion.FromToRotation(restAim, aim.normalized) * restRotation);
 
+                local = Freeze(local, bone);
                 var target = Limit(local, bone);
                 var current = transform.localRotation;
 
@@ -414,6 +475,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 transform.localRotation = hold > 0f
                     ? Quaternion.Slerp(current, target, 1f - hold)
                     : target;
+
+                // A stretched or squished bone moves the child it carries, so the mesh follows the length as well.
+                if (bone.Child == null || bone.RestLength < 1e-10f) continue;
+
+                var scale = bone.Length / bone.RestLength;
+                if (Mathf.Abs(scale - 1f) < 1e-5f) continue;
+
+                bone.Child.localPosition = bone.RestChildLocalPosition * scale;
             }
 
             foreach (var chain in _chains) SyncTips(chain);
@@ -591,16 +660,39 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         }
 
         /// <summary>
-        ///     Clamps how far a bone is allowed to bend away from its rest rotation. The limit types are the ones of the
-        ///     wrapper: an angle limit is a cone, a hinge only bends on one axis, and a polar limit is that cone swept
-        ///     across the other axis.
+        ///     A static freeze axis keeps the bone from turning around that axis: only the swing is kept, the twist
+        ///     around the axis is removed. The axis is given in the space the bone rotates in.
+        /// </summary>
+        private Quaternion Freeze(Quaternion localRotation, Bone bone)
+        {
+            if (_freezeAxis.sqrMagnitude < 1e-10f) return localRotation;
+
+            var axis = _freezeAxis.normalized;
+            var delta = localRotation * Quaternion.Inverse(bone.RestLocalRotation);
+
+            delta.ToAngleAxis(out var angle, out var deltaAxis);
+            if (angle > 180f)
+            {
+                angle = 360f - angle;
+                deltaAxis = -deltaAxis;
+            }
+
+            var twist = Quaternion.AngleAxis(Vector3.Dot(deltaAxis, axis) * angle, axis);
+            return delta * Quaternion.Inverse(twist) * bone.RestLocalRotation;
+        }
+
+        /// <summary>
+        ///     Clamps how far a bone is allowed to bend away from where its limit is centered. The limit types are the
+        ///     ones of the wrapper: an angle limit is a cone, a hinge only bends on one axis, and a polar limit is that
+        ///     cone swept across the other axis.
         /// </summary>
         private Quaternion Limit(Quaternion localRotation, Bone bone)
         {
             var wrapper = _wrapper;
             if (wrapper == null || wrapper.limitType == VRCPhysBoneBase.LimitType.None) return localRotation;
 
-            var offset = Quaternion.Inverse(bone.RestLocalRotation) * localRotation;
+            var center = bone.RestLocalRotation * _limitOffset;
+            var offset = Quaternion.Inverse(center) * localRotation;
 
             if (wrapper.limitType == VRCPhysBoneBase.LimitType.Angle)
             {
@@ -612,17 +704,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 }
 
                 var maxAngle = Mathf.Clamp(wrapper.maxAngleX, 0f, 180f);
-                return angle <= maxAngle
-                    ? localRotation
-                    : bone.RestLocalRotation * Quaternion.AngleAxis(maxAngle, axis);
+                return angle <= maxAngle ? localRotation : center * Quaternion.AngleAxis(maxAngle, axis);
             }
 
             var euler = offset.eulerAngles;
             var x = Mathf.Clamp(Mathf.DeltaAngle(0f, euler.x), -wrapper.maxAngleX, wrapper.maxAngleX);
 
             return wrapper.limitType == VRCPhysBoneBase.LimitType.Hinge
-                ? bone.RestLocalRotation * Quaternion.Euler(x, 0f, 0f)
-                : bone.RestLocalRotation * Quaternion.Euler(x, 0f,
+                ? center * Quaternion.Euler(x, 0f, 0f)
+                : center * Quaternion.Euler(x, 0f,
                     Mathf.Clamp(Mathf.DeltaAngle(0f, euler.z), -wrapper.maxAngleZ, wrapper.maxAngleZ));
         }
 
@@ -641,11 +731,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private sealed class Bone
         {
             internal Transform Transform = null!;
+
+            /// <summary>The bone this one carries, whose position moves when the bone is stretched or squished.</summary>
+            internal Transform? Child;
+
+            internal Vector3 RestChildLocalPosition;
             internal Vector3 RestLocalPosition;
             internal Quaternion RestLocalRotation;
             internal Vector3 RestLocalScale;
             internal Vector3 LocalEndpoint;
             internal Vector3 LocalAim;
+            internal float RestLength;
             internal float Length;
             internal Vector3 Tip;
             internal Vector3 PreviousTip;
