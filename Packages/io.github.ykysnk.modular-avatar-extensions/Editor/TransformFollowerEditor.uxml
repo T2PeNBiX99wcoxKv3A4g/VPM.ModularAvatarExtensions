@@ -1,4 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-actions maex-actions--top">
+        <ui:Button class="maex-button--primary" text="label.transform_follower.activate_button" name="activate"/>
+        <ui:Button text="label.transform_follower.zero_button" name="zero"/>
+    </ui:VisualElement>
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.references" class="maex-section__title"/>
         <uie:PropertyField name="reference" binding-path="reference" label="label.transform_follower.reference"/>
@@ -6,7 +10,7 @@
                     text="label.transform_follower.bone_proxy_found"/>
     </ui:VisualElement>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.section.settings" name="settings">
+            text="label.section.settings" name="settings" expanded="true">
         <ui:Toggle label="label.transform_follower.is_lock" binding-path="isLock" name="isLock"/>
         <uie:Vector3Field label="label.transform_follower.position_offset" binding-path="positionOffset"
                           class="maex-lockable" name="positionOffset"/>
@@ -26,10 +30,6 @@
                       name="rotationDecimals" low-value="0" high-value="6" show-input-field="true"/>
         <ui:SliderInt label="label.transform_follower.scale_decimals" binding-path="scaleDecimals"
                       name="scaleDecimals" low-value="0" high-value="6" show-input-field="true"/>
-        <ui:VisualElement class="maex-actions">
-            <ui:Button class="maex-button--primary" text="label.transform_follower.activate_button" name="activate"/>
-            <ui:Button text="label.transform_follower.zero_button" name="zero"/>
-        </ui:VisualElement>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Warning" text="label.transform_follower.warning"/>
 </ui:UXML>
