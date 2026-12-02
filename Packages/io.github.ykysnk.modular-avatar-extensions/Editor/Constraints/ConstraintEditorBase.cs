@@ -3,6 +3,7 @@ using System.Linq;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
@@ -11,18 +12,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
     ///     Editor of the constraint wrappers. They all share the same layout of sections and differ only in the tree they
     ///     clone, which the build conversion follows field for field.
     ///     <para>
-    ///         The tree is loaded from a guid rather than from a serialized field with a default reference: a default
-    ///         reference is only applied to the fields of the script itself at import time, which left the field empty
-    ///         for these editors.
+    ///         The tree is the <c>uxml</c> the editor's script asset points at, so each constraint type names its own
+    ///         file from its own meta and nothing here has to know which one it is.
     ///     </para>
     /// </summary>
     internal abstract class ConstraintEditorBase : MaexEditor
     {
-        protected abstract string UxmlGuid { get; }
+        [SerializeField] private VisualTreeAsset? uxml;
 
         protected override VisualElement CreateInnerInspectorGUI()
         {
-            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(AssetDatabase.GUIDToAssetPath(UxmlGuid));
             if (uxml == null) return CreateUxmlImportErrorUI();
 
             var tree = uxml.CloneTree();

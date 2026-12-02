@@ -3,7 +3,8 @@ guid: aa11bb22cc33dd44ee55ff6677889900
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - uxml: {fileID: 9197481963319205126, guid: 5555666677778888999900001111aaaa, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

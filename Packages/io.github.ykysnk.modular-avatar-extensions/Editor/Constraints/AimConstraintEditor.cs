@@ -6,6 +6,5 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
     [CanEditMultipleObjects]
     internal class AimConstraintEditor : ConstraintEditorBase
     {
-        protected override string UxmlGuid => "5555666677778888999900001111aaaa";
     }
 }
