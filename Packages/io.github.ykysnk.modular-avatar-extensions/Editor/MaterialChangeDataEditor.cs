@@ -103,9 +103,30 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
         }
 
+        /// <summary>
+        ///     The prefab override comparison is IMGUI only, so the entry needs a plain form there as well: the slot
+        ///     index and the material it replaces, which is everything the entry stores.
+        /// </summary>
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            EditorGUI.HelpBox(position, "label.only_ui_toolkit".S(), MessageType.Info);
+            var index = property.FindPropertyRelative("materialIndex");
+            var material = property.FindPropertyRelative("material");
+
+            EditorGUI.BeginProperty(position, label, property);
+
+            position.height = EditorGUIUtility.singleLineHeight;
+            position = EditorGUI.PrefixLabel(position, label);
+
+            const float gap = 4f;
+            var width = (position.width - gap) * 0.5f;
+            EditorGUI.PropertyField(new Rect(position.x, position.y, width, position.height), index, GUIContent.none);
+            EditorGUI.PropertyField(new Rect(position.x + width + gap, position.y, width, position.height), material,
+                GUIContent.none);
+
+            EditorGUI.EndProperty();
         }
+
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label) =>
+            EditorGUIUtility.singleLineHeight;
     }
 }

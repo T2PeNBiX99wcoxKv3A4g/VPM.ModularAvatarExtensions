@@ -123,7 +123,6 @@
   "label.icon_generator.non_first": "This component is not the first component, icon generation is disabled.",
   "label.root_transform_path_base.component_not_found": "The required component was not found.",
   "label.icon.help": "This file stores the icon hash values.",
-  "label.only_ui_toolkit": "Unable to display override info in IMGUI.",
   "label.material_change_data.empty_slot": "Empty",
   "error.change_material_in_build.no_renderer": "Renderer Not Found",
   "error.change_material_in_build.no_renderer:description": "The change material in build component has no renderer on its object.",

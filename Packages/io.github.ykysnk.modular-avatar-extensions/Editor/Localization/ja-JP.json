@@ -123,7 +123,6 @@
   "label.icon_generator.non_first": "このコンポーネントは最初のコンポーネントではありません。アイコン生成は無効化されています。",
   "label.root_transform_path_base.component_not_found": "必要なコンポーネントが見つかりません。",
   "label.icon.help": "このファイルはアイコンのハッシュ値を保存するためのものです。",
-  "label.only_ui_toolkit": "IMGUI ではオーバーライド情報を表示できません。",
   "label.material_change_data.empty_slot": "空",
   "error.change_material_in_build.no_renderer": "レンダラーが見つかりません",
   "error.change_material_in_build.no_renderer:description": "Change Material In Build コンポーネントのオブジェクトにレンダラーがありません。",

@@ -348,9 +348,6 @@ msgstr "必要なコンポーネントが見つかりません。"
 msgid "label.icon.help"
 msgstr "このファイルはアイコンのハッシュ値を保存するためのものです。"
 
-msgid "label.only_ui_toolkit"
-msgstr "IMGUI ではオーバーライド情報を表示できません。"
-
 msgid "error.mmd_layer_fix_pass.layers_not_found"
 msgstr "MMD レイヤーが見つかりません"
 

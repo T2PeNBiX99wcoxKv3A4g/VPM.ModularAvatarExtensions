@@ -348,9 +348,6 @@ msgstr "The required component was not found."
 msgid "label.icon.help"
 msgstr "This file stores the icon hash values."
 
-msgid "label.only_ui_toolkit"
-msgstr "Unable to display override info in IMGUI."
-
 msgid "error.mmd_layer_fix_pass.layers_not_found"
 msgstr "MMD Layers Not Found"
 

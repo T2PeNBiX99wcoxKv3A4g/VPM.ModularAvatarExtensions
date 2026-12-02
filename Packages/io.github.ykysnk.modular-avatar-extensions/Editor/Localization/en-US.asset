@@ -526,11 +526,6 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.only_ui_toolkit
-    translate: Unable to display override info in IMGUI.
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
   - key: label.material_change_data.empty_slot
     translate: Empty
     tooltip: 
