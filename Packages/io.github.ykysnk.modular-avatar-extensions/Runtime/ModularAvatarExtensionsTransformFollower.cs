@@ -10,7 +10,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsTransformFollower : AvatarMaexComponent
     {
+        /// <summary>Whether the object follows at all. Turning it off leaves the object where it is.</summary>
+        public bool isActive = true;
+
+        /// <summary>
+        ///     Keeps the offsets as they are, so the follower goes on putting the object where they say. While this is
+        ///     off the offsets follow the object, the way the constraint wrappers behave: moving it in the editor keeps
+        ///     it where it was put instead of being overwritten by the next update.
+        /// </summary>
         public bool isLock;
+
         public AvatarObjectReference? reference;
         public Vector3 positionOffset = Vector3.zero;
         public Vector3 rotationOffset = Vector3.zero;
@@ -22,16 +31,35 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         [SerializeField] [Range(0, 6)] private int rotationDecimals = 4;
         [SerializeField] [Range(0, 6)] private int scaleDecimals = 4;
 
+        private Vector3 _appliedPosition;
+        private Quaternion _appliedRotation;
+        private Vector3 _appliedScale;
+        private bool _hasApplied;
+
         private void Update()
         {
-            if (!gameObject.IsSceneObject() || !isLock || string.IsNullOrEmpty(reference?.referencePath)) return;
+            if (!gameObject.IsSceneObject() || !isActive) return;
 
-            var obj = reference?.Get(this);
-            if (obj == null) return;
+            var target = reference?.Get(this)?.transform;
+            if (target == null) return;
 
+            // Unlocked, the offsets belong to the object: a move made in the editor is kept by baking it into them,
+            // which is what the constraint wrappers do. Locked, the offsets stay and the follower drives the object.
+            if (!isLock && _hasApplied && WasMovedSinceLastApply()) RebakeOffsets(target);
+
+            Apply(target);
+
+            _appliedPosition = transform.position;
+            _appliedRotation = transform.rotation;
+            _appliedScale = transform.lossyScale;
+            _hasApplied = true;
+        }
+
+        private void Apply(Transform target)
+        {
             // Everything is read the way a child of the target would read it: the position offset is turned and scaled
             // by the target, the rotation offset is turned by it, and the scale offset multiplies it.
-            var objPosition = obj.transform.TransformPoint(positionOffset).Round(positionDecimals);
+            var objPosition = target.TransformPoint(positionOffset).Round(positionDecimals);
             var oldPosition = transform.position.Round(positionDecimals);
             var newPosition = oldPosition;
 
@@ -41,8 +69,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             if (!newPosition.Equals(oldPosition)) transform.position = newPosition;
 
-            var objRotation = (obj.transform.rotation * Quaternion.Euler(rotationOffset)).eulerAngles
-                .Round(rotationDecimals);
+            var objRotation = (target.rotation * Quaternion.Euler(rotationOffset)).eulerAngles.Round(rotationDecimals);
             var oldRotation = transform.eulerAngles.Round(rotationDecimals);
             var newRotation = oldRotation;
 
@@ -58,10 +85,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 Mathf.Abs(Mathf.DeltaAngle(oldRotation.z, newRotation.z)) > tolerance)
                 transform.eulerAngles = newRotation;
 
-            // Scale is a world-space ratio (that is what ActivateConstraint stores), so it has to be read and written
-            // through the lossy scale: using the target's local scale here would only be right while both parents have
-            // a scale of one.
-            var objScale = Vector3.Scale(obj.transform.lossyScale, scaleOffset).Round(scaleDecimals);
+            // Scale is a world-space ratio (that is what RebakeOffsets stores), so it has to be read and written through
+            // the lossy scale: using the target's local scale here would only be right while both parents have a scale
+            // of one.
+            var objScale = Vector3.Scale(target.lossyScale, scaleOffset).Round(scaleDecimals);
             var oldScale = transform.lossyScale.Round(scaleDecimals);
             var newScale = oldScale;
 
@@ -70,6 +97,24 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (isLockScale.z) newScale.z = objScale.z;
 
             if (!newScale.Equals(oldScale)) transform.SetLossyScale(newScale);
+        }
+
+        /// <summary>
+        ///     Whether the object was moved by something else since the last update. The thresholds sit above the noise
+        ///     of reading a world transform back after writing it, so an update that writes the same value never counts.
+        /// </summary>
+        private bool WasMovedSinceLastApply() =>
+            (transform.position - _appliedPosition).sqrMagnitude > 1e-8f ||
+            Quaternion.Angle(transform.rotation, _appliedRotation) > 1e-3f ||
+            (transform.lossyScale - _appliedScale).sqrMagnitude > 1e-8f;
+
+        /// <summary>Stores the offsets that put the object where it is now, relative to the target.</summary>
+        private void RebakeOffsets(Transform target)
+        {
+            positionOffset = target.InverseTransformPoint(transform.position).Round(positionDecimals);
+            rotationOffset = (Quaternion.Inverse(target.rotation) * transform.rotation).eulerAngles.DeltaAngle()
+                .Round(rotationDecimals);
+            scaleOffset = transform.lossyScale.Divide(target.lossyScale).Round(scaleDecimals);
         }
 
         protected override void OnChange() => FindBoneProxy();
@@ -89,12 +134,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public void ActivateConstraint()
         {
             FindBoneProxy();
-            var obj = reference?.Get(this);
-            if (obj == null) return;
-            positionOffset = obj.transform.InverseTransformPoint(transform.position).Round(positionDecimals);
-            rotationOffset = (Quaternion.Inverse(obj.transform.rotation) * transform.rotation).eulerAngles.DeltaAngle()
-                .Round(rotationDecimals);
-            scaleOffset = transform.lossyScale.Divide(obj.transform.lossyScale).Round(scaleDecimals);
+            var target = reference?.Get(this)?.transform;
+            if (target == null) return;
+            RebakeOffsets(target);
+            isActive = true;
             isLock = true;
         }
 
@@ -104,6 +147,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             positionOffset = Vector3.zero;
             rotationOffset = Vector3.zero;
             scaleOffset = Vector3.one;
+            isActive = true;
             isLock = true;
         }
     }

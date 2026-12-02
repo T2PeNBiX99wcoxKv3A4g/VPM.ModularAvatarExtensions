@@ -215,6 +215,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_active
+    translate: Active
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.is_lock
     translate: Lock
     tooltip: 

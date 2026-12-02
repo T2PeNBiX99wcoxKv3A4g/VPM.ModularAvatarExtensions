@@ -214,6 +214,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_active
+    translate: "\u6709\u52B9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.transform_follower.is_lock
     translate: "\u30ED\u30C3\u30AF"
     tooltip: 

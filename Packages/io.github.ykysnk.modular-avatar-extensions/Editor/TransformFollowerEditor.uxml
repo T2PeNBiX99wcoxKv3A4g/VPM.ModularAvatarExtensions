@@ -5,6 +5,7 @@
     </ui:VisualElement>
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.references" class="maex-section__title"/>
+        <ui:Toggle label="label.transform_follower.is_active" binding-path="isActive" name="isActive"/>
         <uie:PropertyField name="reference" binding-path="reference" label="label.transform_follower.reference"/>
         <ui:HelpBox class="maex-help" name="boneProxyInfo" message-type="Info"
                     text="label.transform_follower.bone_proxy_found"/>

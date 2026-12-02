@@ -55,6 +55,7 @@
   "label.transform_lock.activate_button": "Activate",
   "label.transform_lock.zero_button": "Zero",
   "label.transform_follower.is_lock": "Lock",
+  "label.transform_follower.is_active": "Active",
   "label.transform_lock.is_lock": "Lock",
   "label.world_scale.info": "The scale of this object follows the world scale.",
   "label.transform_follower.scale_offset": "Scale Offset",

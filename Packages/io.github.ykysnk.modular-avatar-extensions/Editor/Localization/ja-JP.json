@@ -55,6 +55,7 @@
   "label.transform_lock.activate_button": "有効化",
   "label.transform_lock.zero_button": "ゼロ",
   "label.transform_follower.is_lock": "ロック",
+  "label.transform_follower.is_active": "有効",
   "label.transform_lock.is_lock": "ロック",
   "label.world_scale.info": "このオブジェクトのスケールはワールドのスケールに合わせます。",
   "label.transform_follower.scale_offset": "スケールオフセット",
