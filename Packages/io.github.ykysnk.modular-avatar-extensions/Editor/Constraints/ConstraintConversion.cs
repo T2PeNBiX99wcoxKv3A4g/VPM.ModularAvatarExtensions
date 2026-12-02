@@ -4,7 +4,6 @@ using System.Linq;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints;
 using io.github.ykysnk.utils.Extensions;
 using io.github.ykysnk.utils.NonUdon;
-using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
@@ -26,8 +25,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
     internal static class ConstraintConversion
     {
         /// <summary>The wrapper a constraint becomes, or null for a component that is not a constraint.</summary>
-        [CanBeNull]
-        internal static Type? WrapperType([CanBeNull] Component? component) => component switch
+        internal static Type? WrapperType(Component? component) => component switch
         {
             PositionConstraint => typeof(ModularAvatarExtensionsPositionConstraint),
             RotationConstraint => typeof(ModularAvatarExtensionsRotationConstraint),
@@ -46,11 +44,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             _ => null
         };
 
-        internal static bool CanConvert([CanBeNull] Component? component) => WrapperType(component) != null;
+        internal static bool CanConvert(Component? component) => WrapperType(component) != null;
 
         /// <summary>Converts one constraint. Returns why it could not be converted, or null when it was.</summary>
-        [CanBeNull]
-        internal static string? Convert([CanBeNull] Component? constraint)
+        internal static string? Convert(Component? constraint)
         {
             if (constraint == null) return "There is nothing to convert.";
 
@@ -78,6 +75,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             CopyFields(constraint, wrapper);
             if (constraint is Behaviour behaviour) wrapper.enabled = behaviour.enabled;
 
+            // The disabler holds a Unity or VRChat constraint switched off while the avatar is edited, because such a
+            // constraint keeps writing the transform, and the build switches it back on. The wrapper takes over from
+            // both, so the disabler that belongs to this constraint goes with it; one that was doing its job means the
+            // constraint was only off for the editor, and the wrapper starts on.
+            var disablers = gameObject.GetComponents<ModularAvatarExtensionsConstraintDisabler>()
+                .Where(disabler => disabler && (disabler.constraint == null || disabler.constraint == constraint))
+                .ToArray();
+
+            if (disablers.Any(disabler => disabler.isActive && disabler.constraint == constraint))
+                wrapper.isActive = true;
+
+            foreach (var disabler in disablers) Undo.DestroyObjectImmediate(disabler);
+
             Undo.DestroyObjectImmediate(constraint);
             EditorUtility.SetDirty(wrapper);
 
@@ -86,7 +96,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
         }
 
         /// <summary>Checks the object references a constraint points at, beyond the ones its sources use.</summary>
-        private static bool TryValidateTargets(Component constraint, [CanBeNull] out string? error)
+        private static bool TryValidateTargets(Component constraint, out string? error)
         {
             error = null;
 
@@ -114,7 +124,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
         ///     written down as a path, so the whole conversion is refused rather than dropping it silently.
         /// </summary>
         private static bool TryReadSources(Component constraint, out List<ConstraintSource> sources,
-            [CanBeNull] out string? error)
+            out string? error)
         {
             sources = new();
             error = null;
@@ -143,8 +153,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             }
         }
 
-        private static bool FromUnity(Behaviour constraint, [CanBeNull] Vector3[]? positionOffsets,
-            [CanBeNull] Vector3[]? rotationOffsets, List<ConstraintSource> sources, [CanBeNull] out string? error)
+        private static bool FromUnity(Behaviour constraint, Vector3[]? positionOffsets,
+            Vector3[]? rotationOffsets, List<ConstraintSource> sources, out string? error)
         {
             error = null;
             var list = new List<UnityConstraintSource>();
@@ -192,7 +202,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
 #if MAEX_VRCSDK3_BASE
         private static bool FromVrChat(VRCConstraintBase constraint, List<ConstraintSource> sources,
-            [CanBeNull] out string? error)
+            out string? error)
         {
             error = null;
             foreach (var source in constraint.Sources)
@@ -213,8 +223,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 #endif
 
         /// <summary>Writes the object a source or a target field points at, refusing one outside the avatar.</summary>
-        private static bool TryReference([CanBeNull] Transform? target, out AvatarObjectReference? reference,
-            [CanBeNull] out string? error)
+        private static bool TryReference(Transform? target, out AvatarObjectReference? reference,
+            out string? error)
         {
             reference = null;
             error = null;

@@ -26,6 +26,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 using (ErrorReport.WithContextObject(constraintDisabler))
                     try
                     {
+                        // The toggle on the component turns the disabler itself off; the constraint is then left as
+                        // the user set it, in the build too.
+                        if (!constraintDisabler.isActive) continue;
+
                         var constraint = constraintDisabler.constraint;
                         if (constraint == null)
                         {
