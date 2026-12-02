@@ -329,18 +329,28 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             return true;
         }
 
+        /// <summary>
+        ///     How far a written angle may be from the angle that is already there and still count as the same. It only
+        ///     has to absorb the error of reading an angle back out of the stored quaternion (about 1e-6 degrees); the
+        ///     rounding is what keeps a settled constraint from being rewritten every frame. Comparing the quaternions
+        ///     instead does not work: a float dot product cannot tell angles this small apart.
+        /// </summary>
+        private const float RotationEpsilon = 1e-5f;
+
+        /// <summary>Same, for a position or a scale, in meters or in scale units.</summary>
+        private const float PositionEpsilonSqr = 1e-10f;
+
         protected void ApplyPosition(Vector3 value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = (solveInLocalSpace ? driven.localPosition : driven.position).Round(decimals);
+            var current = solveInLocalSpace ? driven.localPosition : driven.position;
             var target = current;
 
-            if (affects.x) target.x = value.x;
-            if (affects.y) target.y = value.y;
-            if (affects.z) target.z = value.z;
+            if (affects.x) target.x = value.x.Round(decimals);
+            if (affects.y) target.y = value.y.Round(decimals);
+            if (affects.z) target.z = value.z.Round(decimals);
 
-            target = target.Round(decimals);
-            if (target.Equals(current)) return;
+            if ((target - current).sqrMagnitude <= PositionEpsilonSqr) return;
 
             if (solveInLocalSpace) driven.localPosition = target;
             else driven.position = target;
@@ -366,34 +376,29 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var target = current;
             var euler = blended.eulerAngles;
 
-            if (affects.x) target.x = euler.x;
-            if (affects.y) target.y = euler.y;
-            if (affects.z) target.z = euler.z;
+            if (affects.x) target.x = euler.x.Round(decimals);
+            if (affects.y) target.y = euler.y.Round(decimals);
+            if (affects.z) target.z = euler.z.Round(decimals);
 
-            target = target.Round(decimals);
 
-            // Euler angles wrap at 360, so 359.9999 and 0.0001 are the same rotation; comparing the numbers directly
-            // would rewrite the transform forever and keep the object (and its prefab instance) dirty.
-            var tolerance = Mathf.Pow(10f, -decimals) * 0.5f;
-            if (Mathf.Abs(Mathf.DeltaAngle(current.x, target.x)) <= tolerance &&
-                Mathf.Abs(Mathf.DeltaAngle(current.y, target.y)) <= tolerance &&
-                Mathf.Abs(Mathf.DeltaAngle(current.z, target.z)) <= tolerance) return;
+            if (Mathf.Abs(Mathf.DeltaAngle(current.x, target.x)) <= RotationEpsilon &&
+                Mathf.Abs(Mathf.DeltaAngle(current.y, target.y)) <= RotationEpsilon &&
+                Mathf.Abs(Mathf.DeltaAngle(current.z, target.z)) <= RotationEpsilon) return;
 
-            driven.localEulerAngles = target;
+            driven.localRotation = Quaternion.Euler(target);
         }
 
         protected void ApplyScale(Vector3 value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = (solveInLocalSpace ? driven.localScale : driven.lossyScale).Round(decimals);
+            var current = solveInLocalSpace ? driven.localScale : driven.lossyScale;
             var target = current;
 
-            if (affects.x) target.x = value.x;
-            if (affects.y) target.y = value.y;
-            if (affects.z) target.z = value.z;
+            if (affects.x) target.x = value.x.Round(decimals);
+            if (affects.y) target.y = value.y.Round(decimals);
+            if (affects.z) target.z = value.z.Round(decimals);
 
-            target = target.Round(decimals);
-            if (target.Equals(current)) return;
+            if ((target - current).sqrMagnitude <= PositionEpsilonSqr) return;
 
             if (solveInLocalSpace) driven.localScale = target;
             else driven.SetLossyScale(target);
