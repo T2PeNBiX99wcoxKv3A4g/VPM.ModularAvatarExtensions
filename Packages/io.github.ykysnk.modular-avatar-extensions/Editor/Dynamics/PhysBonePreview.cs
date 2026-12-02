@@ -514,7 +514,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var delta = _grabTarget - transform.position;
                 if (parent != null) delta = parent.InverseTransformVector(delta);
 
-                _grabBone.PositionOffset += delta;
+                var rest = _grabBone.RestLocalPosition * _grabBone.StretchScale;
+                var local = rest + _grabBone.PositionOffset + delta;
+
+                // The bone can be pulled away from the one above it only as far as the stretch settings allow, the
+                // same way a grabbed bone cannot be stretched past its maximum in VRChat.
+                var restDistance = _grabBone.RestLocalPosition.magnitude;
+                if (local.sqrMagnitude > 1e-12f && restDistance > 1e-6f)
+                {
+                    local = local.normalized * Mathf.Clamp(local.magnitude,
+                        restDistance * (1f - Mathf.Clamp01(wrapper.maxSquish)),
+                        restDistance * (1f + wrapper.maxStretch));
+                }
+
+                _grabBone.PositionOffset = local - rest;
             }
             else
             {
