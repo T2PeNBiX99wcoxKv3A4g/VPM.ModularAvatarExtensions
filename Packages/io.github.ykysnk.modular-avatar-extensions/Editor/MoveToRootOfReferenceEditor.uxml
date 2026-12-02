@@ -1,9 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.references" class="maex-section__title"/>
-    <uie:PropertyField name="reference" binding-path="reference" label="label.move_to_root_of_reference.reference"/>
-    <ui:TextField class="maex-readonly" picking-mode="Ignore" label="label.move_to_root.new_path" readonly="true"
-                          name="newPath"/>
-    <ui:HelpBox class="maex-help" name="info" message-type="Info"/>
+        <uie:PropertyField name="reference" binding-path="reference" label="label.move_to_root_of_reference.reference"/>
+        <ui:TextField class="maex-readonly" picking-mode="Ignore" label="label.move_to_root.new_path" readonly="true"
+                      name="newPath"/>
+        <ui:HelpBox class="maex-help" name="info" message-type="Info"/>
     </ui:VisualElement>
 </ui:UXML>

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using nadena.dev.ndmf.animator;
-using UnityEditor;
 using UnityEngine.Animations;
 #if MAEX_VRCSDK3_BASE
 using VRC.Dynamics;
@@ -60,7 +59,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 if (type == binding.type && property == binding.propertyName) continue;
 
                 var curve = clip.GetFloatCurve(binding);
-                clip.SetFloatCurve(new EditorCurveBinding
+                clip.SetFloatCurve(new()
                 {
                     path = binding.path,
                     type = type,
@@ -240,7 +239,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
         /// <summary>Adds the three components of a vector property, which a curve animates one at a time.</summary>
         private static void Vectors(Dictionary<string, string> map, string property, string unityProperty)
         {
-            foreach (var axis in new[] { "x", "y", "z" })
+            foreach (var axis in new[]
+                     {
+                         "x", "y", "z"
+                     })
                 map[$"{property}.{axis}"] = $"{unityProperty}.{axis}";
         }
 

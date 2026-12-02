@@ -40,35 +40,35 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private readonly Button _edit;
         private readonly Label _hint;
         private readonly Label _label;
-        private string _labelKey = "";
         private readonly Label _missing;
         private readonly ObjectField _objectField;
         private readonly TextField _path;
         private bool _editing;
+        private string _labelKey = "";
         private SerializedProperty? _property;
-
-        /// <summary>The property path the row was bound to, so a list menu can tell which entry it shows.</summary>
-        internal string? boundPropertyPath => _property?.propertyPath;
-
-        /// <summary>Raised after the field wrote a reference, for the drawers that need to react to the new object.</summary>
-        internal event Action? changed;
 
         internal AvatarObjectReferenceField()
         {
             AddToClassList(ClassName);
 
-            var row = new VisualElement { name = "row" };
+            var row = new VisualElement
+            {
+                name = "row"
+            };
             row.AddToClassList(RowClassName);
 
             // The label is ours so it stays in place when the object field is swapped for the path or for the hint.
-            _label = new Label { name = "label" };
+            _label = new()
+            {
+                name = "label"
+            };
             _label.AddToClassList("unity-base-field__label");
             _label.AddToClassList(ClassName + "__label");
 
             // Nothing sets a label on a field that is a list row, and the label would otherwise reserve its width.
             _label.style.display = DisplayStyle.None;
 
-            _objectField = new ObjectField
+            _objectField = new()
             {
                 objectType = typeof(GameObject),
                 allowSceneObjects = true
@@ -77,11 +77,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _objectField.labelElement.style.display = DisplayStyle.None;
             _objectField.RegisterValueChangedCallback(OnObjectChanged);
 
-            _missing = new Label { name = "missing" };
+            _missing = new()
+            {
+                name = "missing"
+            };
             _missing.AddToClassList("maex-grow");
             _missing.AddToClassList(ClassName + "__missing");
 
-            _path = new TextField { name = "path" };
+            _path = new()
+            {
+                name = "path"
+            };
             _path.AddToClassList("maex-grow");
             _path.RegisterCallback<KeyDownEvent>(evt =>
             {
@@ -92,14 +98,24 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             // Leaving the field, or clicking anywhere else, keeps what was typed.
             _path.RegisterCallback<FocusOutEvent>(_ => CommitPath());
 
-            _hint = new Label { name = "hint" };
+            _hint = new()
+            {
+                name = "hint"
+            };
             _hint.AddToClassList("maex-grow");
             _hint.AddToClassList("maex-hint");
 
-            _edit = new Button(ToggleEdit) { text = "...", tooltip = S(EditPathKey) };
+            _edit = new(ToggleEdit)
+            {
+                text = "...",
+                tooltip = S(EditPathKey)
+            };
             _edit.AddToClassList(ClassName + "__button");
 
-            _clear = new Button(Clear) { text = "x" };
+            _clear = new(Clear)
+            {
+                text = "x"
+            };
             _clear.AddToClassList(ClassName + "__button");
 
             row.Add(_label);
@@ -119,6 +135,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             schedule.Execute(Refresh).Every(250);
         }
 
+        /// <summary>The property path the row was bound to, so a list menu can tell which entry it shows.</summary>
+        internal string? boundPropertyPath => _property?.propertyPath;
+
         /// <summary>Label of the field. Holds the localization key, so switching the language updates it.</summary>
         internal string label
         {
@@ -133,6 +152,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 _label.style.display = string.IsNullOrEmpty(_labelKey) ? DisplayStyle.None : DisplayStyle.Flex;
             }
         }
+
+        /// <summary>Raised after the field wrote a reference, for the drawers that need to react to the new object.</summary>
+        internal event Action? changed;
 
         private static string S(string key) => L10n.For(typeof(MaexEditor)).S(key);
 

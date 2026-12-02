@@ -17,8 +17,10 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.constraint.section_settings" name="settings">
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
-        <uie:Vector3Field label="label.constraint.rotation_at_rest" binding-path="rotationAtRest" class="maex-lockable" name="rotationAtRest"/>
-        <uie:Vector3Field label="label.constraint.rotation_offset" binding-path="rotationOffset" class="maex-lockable" name="rotationOffset"/>
+        <uie:Vector3Field label="label.constraint.rotation_at_rest" binding-path="rotationAtRest" class="maex-lockable"
+                          name="rotationAtRest"/>
+        <uie:Vector3Field label="label.constraint.rotation_offset" binding-path="rotationOffset" class="maex-lockable"
+                          name="rotationOffset"/>
         <ui:Slider label="label.constraint.roll" binding-path="roll" low-value="-180" high-value="180"
                    show-input-field="true" class="maex-lockable" name="roll"/>
         <ui:Toggle label="label.constraint.use_up_transform" binding-path="useUpTransform" name="useUpTransform"/>
@@ -48,7 +50,8 @@
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.build" class="maex-section__title"/>
         <ui:Toggle label="label.constraint.editor_only" binding-path="editorOnly" name="editorOnly"/>
-        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning" text="label.constraint.editor_only.info" style="display: none"/>
+        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning"
+                    text="label.constraint.editor_only.info" style="display: none"/>
     </ui:VisualElement>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
 </ui:UXML>

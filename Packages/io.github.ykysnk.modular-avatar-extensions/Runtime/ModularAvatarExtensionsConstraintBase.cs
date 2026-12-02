@@ -81,10 +81,46 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public List<ConstraintSource> sources = new();
 
         private bool _hasSolved;
-        private bool _wasFrozen;
         private Vector3 _solvedPosition;
         private Quaternion _solvedRotation;
         private Vector3 _solvedScale;
+        private bool _wasFrozen;
+
+        /// <summary>
+        ///     Transform the constraint drives. Empty <see cref="targetTransform" /> means the object this component sits
+        ///     on, which is also what VRChat does with an empty target.
+        /// </summary>
+        protected Transform Target => targetTransform?.Get(this)?.transform ?? transform;
+
+        /// <summary>Position of the driven object in the space the constraint solves in.</summary>
+        protected Vector3 TargetPosition
+        {
+            get
+            {
+                var target = Target;
+                return solveInLocalSpace ? target.localPosition : target.position;
+            }
+        }
+
+        /// <summary>Rotation of the driven object in the space the constraint solves in.</summary>
+        protected Quaternion TargetRotation
+        {
+            get
+            {
+                var target = Target;
+                return solveInLocalSpace ? target.localRotation : target.rotation;
+            }
+        }
+
+        /// <summary>Scale of the driven object in the space the constraint solves in.</summary>
+        protected Vector3 TargetScale
+        {
+            get
+            {
+                var target = Target;
+                return solveInLocalSpace ? target.localScale : target.lossyScale;
+            }
+        }
 
         /// <summary>
         ///     Solves the constraint while the avatar is edited. Only the values that actually change are written: a
@@ -133,12 +169,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             Quaternion.Angle(TargetRotation, _solvedRotation) > 1e-3f ||
             (TargetScale - _solvedScale).sqrMagnitude > 1e-8f;
 
-        /// <summary>
-        ///     Transform the constraint drives. Empty <see cref="targetTransform" /> means the object this component sits
-        ///     on, which is also what VRChat does with an empty target.
-        /// </summary>
-        protected Transform Target => targetTransform?.Get(this)?.transform ?? transform;
-
         protected abstract void Solve();
 
         /// <summary>Recomputes the offsets so the constraint keeps the transform it was left at.</summary>
@@ -154,20 +184,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         {
         }
 
-        protected readonly struct ResolvedSource
-        {
-            internal readonly Transform Transform;
-            internal readonly float Weight;
-            internal readonly ConstraintSource Source;
-
-            internal ResolvedSource(Transform transform, ConstraintSource source)
-            {
-                Transform = transform;
-                Weight = source.weight;
-                Source = source;
-            }
-        }
-
         /// <summary>The sources that resolve to an object and carry a weight.</summary>
         protected List<ResolvedSource> ResolveSources()
         {
@@ -178,7 +194,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 if (source == null || source.weight <= 0f) continue;
                 var obj = source.source?.Get(this);
                 if (obj == null) continue;
-                resolved.Add(new ResolvedSource(obj.transform, source));
+                resolved.Add(new(obj.transform, source));
             }
 
             return resolved;
@@ -198,36 +214,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// <summary>Scale a source contributes, in the space the constraint solves in.</summary>
         protected Vector3 SourceScale(ResolvedSource source) =>
             solveInLocalSpace ? source.Transform.localScale : source.Transform.lossyScale;
-
-        /// <summary>Position of the driven object in the space the constraint solves in.</summary>
-        protected Vector3 TargetPosition
-        {
-            get
-            {
-                var target = Target;
-                return solveInLocalSpace ? target.localPosition : target.position;
-            }
-        }
-
-        /// <summary>Rotation of the driven object in the space the constraint solves in.</summary>
-        protected Quaternion TargetRotation
-        {
-            get
-            {
-                var target = Target;
-                return solveInLocalSpace ? target.localRotation : target.rotation;
-            }
-        }
-
-        /// <summary>Scale of the driven object in the space the constraint solves in.</summary>
-        protected Vector3 TargetScale
-        {
-            get
-            {
-                var target = Target;
-                return solveInLocalSpace ? target.localScale : target.lossyScale;
-            }
-        }
 
         protected bool TryAveragePosition(IReadOnlyList<ResolvedSource> sources, out Vector3 value) =>
             TryAveragePosition(sources, source => SourcePosition(source), out value);
@@ -273,9 +259,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 // q and -q are the same rotation. Taking the one on the same side as the first source keeps the blend
                 // on the short way around, which is what a normalized lerp needs.
                 else if (Quaternion.Dot(reference, rotation) < 0f)
-                {
-                    rotation = new Quaternion(-rotation.x, -rotation.y, -rotation.z, -rotation.w);
-                }
+                    rotation = new(-rotation.x, -rotation.y, -rotation.z, -rotation.w);
 
                 sum += new Vector4(rotation.x, rotation.y, rotation.z, rotation.w) * weight;
                 total += weight;
@@ -298,7 +282,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
             value = magnitude < 1e-6f
                 ? reference
-                : new Quaternion(blended.x / magnitude, blended.y / magnitude, blended.z / magnitude,
+                : new(blended.x / magnitude, blended.y / magnitude, blended.z / magnitude,
                     blended.w / magnitude);
 
             return true;
@@ -339,7 +323,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             }
 
             value = geometric
-                ? new Vector3(Mathf.Exp(logSum.x / total), Mathf.Exp(logSum.y / total), Mathf.Exp(logSum.z / total))
+                ? new(Mathf.Exp(logSum.x / total), Mathf.Exp(logSum.y / total), Mathf.Exp(logSum.z / total))
                 : sum / total;
 
             return true;
@@ -412,6 +396,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var upPosition = solveInLocalSpace ? up.transform.localPosition : up.transform.position;
             var direction = upPosition - TargetPosition;
             return direction.sqrMagnitude < 1e-8f ? fallback : direction.normalized;
+        }
+
+        protected readonly struct ResolvedSource
+        {
+            internal readonly Transform Transform;
+            internal readonly float Weight;
+            internal readonly ConstraintSource Source;
+
+            internal ResolvedSource(Transform transform, ConstraintSource source)
+            {
+                Transform = transform;
+                Weight = source.weight;
+                Source = source;
+            }
         }
     }
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.NonUdon;
 using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
@@ -44,6 +43,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public ModularAvatarExtensionsIconGeneratorBase? First =>
             this == null ? null : GetComponents<ModularAvatarExtensionsIconGeneratorBase>().First();
 
+        private void OnEnable() => IconGeneratorEditorBridge.RaiseEnabled(this);
+
+        private void OnDisable() => IconGeneratorEditorBridge.RaiseDisabled(this);
+
+        protected override void OnDestroy() => IconGeneratorEditorBridge.RaiseDisabled(this);
+
         public static string ListHash<T>(IEnumerable<T> enumerable) =>
             HashUtils.ComputeHash(enumerable, HashUtils.HashType.SHA1);
 
@@ -65,12 +70,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         }
 
         protected override void OnChange() => IconGeneratorEditorBridge.RaiseChanged(this);
-
-        private void OnEnable() => IconGeneratorEditorBridge.RaiseEnabled(this);
-
-        private void OnDisable() => IconGeneratorEditorBridge.RaiseDisabled(this);
-
-        protected override void OnDestroy() => IconGeneratorEditorBridge.RaiseDisabled(this);
     }
 
     /// <summary>

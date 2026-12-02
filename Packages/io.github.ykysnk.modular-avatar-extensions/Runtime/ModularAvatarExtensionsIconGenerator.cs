@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using io.github.ykysnk.utils.Extensions;
 using nadena.dev.modular_avatar.core;
 using nadena.dev.ndmf.runtime;
 using UnityEngine;

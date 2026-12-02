@@ -94,7 +94,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                          property.serializedObject.targetObject is ModularAvatarExtensionsParentConstraint;
             var display = parent ? DisplayStyle.Flex : DisplayStyle.None;
 
-            foreach (var name in new[] { "positionOffset", "rotationOffset" })
+            foreach (var name in new[]
+                     {
+                         "positionOffset", "rotationOffset"
+                     })
             {
                 var element = tree.Q<VisualElement>(name);
                 if (element != null) element.style.display = display;

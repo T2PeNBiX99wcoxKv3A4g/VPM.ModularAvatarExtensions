@@ -17,10 +17,12 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.constraint.section_settings" name="settings">
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
-        <uie:Vector3Field label="label.constraint.scale_at_rest" binding-path="scaleAtRest" class="maex-lockable" name="scaleAtRest"/>
-        <uie:Vector3Field label="label.constraint.scale_offset" binding-path="scaleOffset" class="maex-lockable" name="scaleOffset"/>
+        <uie:Vector3Field label="label.constraint.scale_at_rest" binding-path="scaleAtRest" class="maex-lockable"
+                          name="scaleAtRest"/>
+        <uie:Vector3Field label="label.constraint.scale_offset" binding-path="scaleOffset" class="maex-lockable"
+                          name="scaleOffset"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field label="label.constraint.freeze_scale_axes"
-                                                                     binding-path="affectsScale" name="affectsScale"/>
+                                                                      binding-path="affectsScale" name="affectsScale"/>
         <ui:SliderInt label="label.constraint.scale_decimals" binding-path="scaleDecimals" low-value="0"
                       high-value="6" show-input-field="true" name="scaleDecimals"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
@@ -46,7 +48,8 @@
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.build" class="maex-section__title"/>
         <ui:Toggle label="label.constraint.editor_only" binding-path="editorOnly" name="editorOnly"/>
-        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning" text="label.constraint.editor_only.info" style="display: none"/>
+        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning"
+                    text="label.constraint.editor_only.info" style="display: none"/>
     </ui:VisualElement>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
 </ui:UXML>

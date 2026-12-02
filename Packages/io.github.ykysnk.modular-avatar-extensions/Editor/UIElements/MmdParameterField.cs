@@ -1,3 +1,4 @@
+using System;
 using UnityEditor;
 using UnityEngine.UIElements;
 
@@ -21,17 +22,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             AddToClassList("maex-row");
             AddToClassList("maex-grow");
 
-            _name = new MaexStringField();
+            _name = new();
             _name.AddToClassList("maex-grow");
 
-            _type = new EnumField(ParamData.Type.Float) { label = "" };
+            _type = new(ParamData.Type.Float)
+            {
+                label = ""
+            };
             _type.style.width = Length.Percent(22);
             _type.style.marginLeft = 4;
-            _type.RegisterCallback<ChangeEvent<System.Enum>>(OnTypeChanged);
+            _type.RegisterCallback<ChangeEvent<Enum>>(OnTypeChanged);
 
             Add(_name);
             Add(_type);
         }
+
+        /// <summary>The property path of the entry the row shows, so a list menu can tell which one it is.</summary>
+        internal string? boundPropertyPath => _property?.propertyPath;
 
         /// <summary>Binds the row to one entry of the parameter list.</summary>
         internal void BindProperty(SerializedProperty property)
@@ -45,10 +52,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             if (type != null) _type.SetValueWithoutNotify((ParamData.Type)type.intValue);
         }
 
-        /// <summary>The property path of the entry the row shows, so a list menu can tell which one it is.</summary>
-        internal string? boundPropertyPath => _property?.propertyPath;
-
-        private void OnTypeChanged(ChangeEvent<System.Enum> evt)
+        private void OnTypeChanged(ChangeEvent<Enum> evt)
         {
             var property = _property;
             if (property == null || evt.newValue is not ParamData.Type type) return;

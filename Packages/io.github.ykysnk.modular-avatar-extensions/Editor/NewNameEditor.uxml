@@ -1,18 +1,18 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.settings" class="maex-section__title"/>
-    <ui:VisualElement class="maex-row">
-                <ui:Label tabindex="-1" text="label.new_name.new_name" parse-escape-sequences="true"
-                          display-tooltip-when-elided="true"/>
-                <ui:Toggle name="changeOnInspector" binding-path="changeOnInspector"
-                           text="label.new_name.change_on_inspector"/>
-            </ui:VisualElement>
-    <ui:TextField picking-mode="Ignore" value="filler text" binding-path="newName" name="newName"/>
-    <ui:VisualElement class="maex-row">
-                <uie:ObjectField name="oldNameObject" style="width: 45%;"/>
-                <ui:Label tabindex="-1" text="→" parse-escape-sequences="true" display-tooltip-when-elided="true"
-                          style="align-self: stretch; -unity-text-align: middle-center; justify-content: space-around;"/>
-                <uie:ObjectField name="newNameObject" style="width: 45%;"/>
-            </ui:VisualElement>
+        <ui:VisualElement class="maex-row">
+            <ui:Label tabindex="-1" text="label.new_name.new_name" parse-escape-sequences="true"
+                      display-tooltip-when-elided="true"/>
+            <ui:Toggle name="changeOnInspector" binding-path="changeOnInspector"
+                       text="label.new_name.change_on_inspector"/>
+        </ui:VisualElement>
+        <ui:TextField picking-mode="Ignore" value="filler text" binding-path="newName" name="newName"/>
+        <ui:VisualElement class="maex-row">
+            <uie:ObjectField name="oldNameObject" style="width: 45%;"/>
+            <ui:Label tabindex="-1" text="→" parse-escape-sequences="true" display-tooltip-when-elided="true"
+                      style="align-self: stretch; -unity-text-align: middle-center; justify-content: space-around;"/>
+            <uie:ObjectField name="newNameObject" style="width: 45%;"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

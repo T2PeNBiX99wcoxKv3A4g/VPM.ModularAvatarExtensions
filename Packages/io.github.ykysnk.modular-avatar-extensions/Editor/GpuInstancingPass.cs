@@ -41,7 +41,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     return material;
                 }
 
-                var copy = new Material(material) { enableInstancing = true };
+                var copy = new Material(material)
+                {
+                    enableInstancing = true
+                };
                 ctx.AssetSaver.SaveAsset(copy);
                 replacements[material] = copy;
                 return copy;

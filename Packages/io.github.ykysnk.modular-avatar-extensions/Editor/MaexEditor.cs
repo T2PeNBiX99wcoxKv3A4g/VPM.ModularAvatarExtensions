@@ -4,7 +4,6 @@ using io.github.ykysnk.utils.Editor;
 using JetBrains.Annotations;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
@@ -25,15 +24,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var tree = CreateInnerInspectorGUI();
             if (tree == null) return null;
 
-            var root = new VisualElement { name = "maex-inspector" };
+            var root = new VisualElement
+            {
+                name = "maex-inspector"
+            };
             root.AddToClassList("maex-inspector");
             MaexStyles.Apply(root);
 
-            var accent = new VisualElement { name = "maex-accent", pickingMode = PickingMode.Ignore };
+            var accent = new VisualElement
+            {
+                name = "maex-accent",
+                pickingMode = PickingMode.Ignore
+            };
             accent.AddToClassList("maex-accent");
             root.Add(accent);
 
-            var frame = new VisualElement { name = "maex-frame" };
+            var frame = new VisualElement
+            {
+                name = "maex-frame"
+            };
             frame.AddToClassList("maex-frame");
             frame.Add(tree);
             root.Add(frame);

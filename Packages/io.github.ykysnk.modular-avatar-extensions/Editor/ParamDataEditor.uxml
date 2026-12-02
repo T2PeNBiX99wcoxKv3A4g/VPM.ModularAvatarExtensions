@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-property">
         <ui:VisualElement class="maex-row">
             <ui:TextField class="maex-grow" picking-mode="Ignore" value="filler text" binding-path="paramName"

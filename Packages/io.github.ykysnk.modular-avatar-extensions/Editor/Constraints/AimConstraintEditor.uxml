@@ -17,8 +17,10 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.constraint.section_settings" name="settings">
         <ui:Toggle label="label.constraint.locked" binding-path="locked" name="locked"/>
-        <uie:Vector3Field label="label.constraint.rotation_at_rest" binding-path="rotationAtRest" class="maex-lockable" name="rotationAtRest"/>
-        <uie:Vector3Field label="label.constraint.rotation_offset" binding-path="rotationOffset" class="maex-lockable" name="rotationOffset"/>
+        <uie:Vector3Field label="label.constraint.rotation_at_rest" binding-path="rotationAtRest" class="maex-lockable"
+                          name="rotationAtRest"/>
+        <uie:Vector3Field label="label.constraint.rotation_offset" binding-path="rotationOffset" class="maex-lockable"
+                          name="rotationOffset"/>
         <uie:Vector3Field label="label.constraint.aim_axis" binding-path="aimAxis" name="aimAxis"/>
         <uie:Vector3Field label="label.constraint.up_axis" binding-path="upAxis" name="upAxis"/>
         <ui:EnumField label="label.constraint.world_up"
@@ -28,7 +30,8 @@
         <uie:PropertyField label="label.constraint.world_up_transform" binding-path="worldUpTransform"
                            name="worldUpTransform"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field label="label.constraint.freeze_rotation_axes"
-                                                                     binding-path="affectsRotation" name="affectsRotation"/>
+                                                                      binding-path="affectsRotation"
+                                                                      name="affectsRotation"/>
         <ui:SliderInt label="label.constraint.rotation_decimals" binding-path="rotationDecimals" low-value="0"
                       high-value="6" show-input-field="true" name="rotationDecimals"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
@@ -54,7 +57,8 @@
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.build" class="maex-section__title"/>
         <ui:Toggle label="label.constraint.editor_only" binding-path="editorOnly" name="editorOnly"/>
-        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning" text="label.constraint.editor_only.info" style="display: none"/>
+        <ui:HelpBox class="maex-help" name="editorOnlyInfo" message-type="Warning"
+                    text="label.constraint.editor_only.info" style="display: none"/>
     </ui:VisualElement>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.constraint.info"/>
 </ui:UXML>

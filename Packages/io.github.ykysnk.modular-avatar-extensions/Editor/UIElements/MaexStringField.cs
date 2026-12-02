@@ -15,15 +15,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
     {
         private SerializedProperty? _property;
 
-        /// <summary>The property path the row was bound to, so a list menu can tell which entry it shows.</summary>
-        internal string? boundPropertyPath => _property?.propertyPath;
-
         internal MaexStringField()
         {
             label = "";
             AddToClassList("maex-grow");
             RegisterCallback<ChangeEvent<string>>(OnChanged);
         }
+
+        /// <summary>The property path the row was bound to, so a list menu can tell which entry it shows.</summary>
+        internal string? boundPropertyPath => _property?.propertyPath;
 
         /// <summary>Binds the field to a string property of the list, taking the value it already has.</summary>
         internal void BindProperty(SerializedProperty property)

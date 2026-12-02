@@ -1,9 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.references" class="maex-section__title"/>
-    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.ValidatedObjectField name="component"
-            binding-path="component" label="label.root_transform_path_base.contact_receiver.component"
-            error-message="label.root_transform_path_base.component_not_found" type="VRC.Dynamics.ContactReceiver, VRC.Dynamics"/>
-    <uie:PropertyField name="reference" binding-path="reference" label="label.root_transform_path_base.root_transform"/>
+        <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.ValidatedObjectField name="component"
+                                                                                         binding-path="component"
+                                                                                         label="label.root_transform_path_base.contact_receiver.component"
+                                                                                         error-message="label.root_transform_path_base.component_not_found"
+                                                                                         type="VRC.Dynamics.ContactReceiver, VRC.Dynamics"/>
+        <uie:PropertyField name="reference" binding-path="reference"
+                           label="label.root_transform_path_base.root_transform"/>
     </ui:VisualElement>
 </ui:UXML>

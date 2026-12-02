@@ -168,7 +168,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             if (parameters.Count == 0) return;
 
             var motions = mmdLayer.StateMachine == null
-                ? new List<VirtualClip>()
+                ? new()
                 : mmdLayer.StateMachine.AllStates()
                     .Select(state => state.Motion)
                     .OfType<VirtualClip>()
@@ -189,7 +189,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                 // The state is written with a float curve, so the parameter is a float whatever type the entry names:
                 // a curve cannot drive a bool or an int parameter. An existing one is turned into a float as well, so
                 // the parameter the avatar ends up with is the one the detection writes.
-                fx.SetParameter(name, new AnimatorControllerParameter
+                fx.SetParameter(name, new()
                 {
                     name = name,
                     type = AnimatorControllerParameterType.Float,

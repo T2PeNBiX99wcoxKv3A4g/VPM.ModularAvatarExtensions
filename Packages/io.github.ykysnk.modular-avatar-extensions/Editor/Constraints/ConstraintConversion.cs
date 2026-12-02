@@ -1,17 +1,16 @@
+#if MAEX_VRCSDK3_BASE
+using VRC.Dynamics;
+using VRC.SDK3.Dynamics.Constraint.Components;
+#endif
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints;
 using io.github.ykysnk.utils.Extensions;
 using io.github.ykysnk.utils.NonUdon;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Animations;
-#if MAEX_VRCSDK3_BASE
-using VRC.Dynamics;
-using VRC.SDK3.Dynamics.Constraint.Components;
-#endif
 using RuntimeUtil = nadena.dev.ndmf.runtime.RuntimeUtil;
 using UnityConstraintSource = UnityEngine.Animations.ConstraintSource;
 

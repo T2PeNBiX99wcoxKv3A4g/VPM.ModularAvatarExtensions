@@ -1,10 +1,10 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.settings" class="maex-section__title"/>
-    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.ValidatedObjectField
-            label="label.constraint_disabler.constraint" error-message="label.constraint_disabler.constraint_error"
-            binding-path="constraint" type="UnityEngine.Component, UnityEngine.CoreModule" name="constraint"/>
-    <ui:Toggle label="label.constraint_disabler.is_active" binding-path="isActive" name="stopDisable"/>
+        <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.ValidatedObjectField
+                label="label.constraint_disabler.constraint" error-message="label.constraint_disabler.constraint_error"
+                binding-path="constraint" type="UnityEngine.Component, UnityEngine.CoreModule" name="constraint"/>
+        <ui:Toggle label="label.constraint_disabler.is_active" binding-path="isActive" name="stopDisable"/>
     </ui:VisualElement>
     <ui:HelpBox class="maex-help" message-type="Info" name="info" text="label.constraint_disabler.info"/>
 </ui:UXML>

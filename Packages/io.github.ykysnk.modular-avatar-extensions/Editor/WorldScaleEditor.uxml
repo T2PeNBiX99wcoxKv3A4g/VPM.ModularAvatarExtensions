@@ -1,7 +1,7 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.settings" class="maex-section__title"/>
-    <ui:Toggle label="label.world_scale.editor_only" binding-path="editorOnly" name="editorOnly"/>
+        <ui:Toggle label="label.world_scale.editor_only" binding-path="editorOnly" name="editorOnly"/>
     </ui:VisualElement>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.world_scale.info"/>
 </ui:UXML>

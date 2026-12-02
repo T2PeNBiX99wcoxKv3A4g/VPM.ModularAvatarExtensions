@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints;
-using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -94,7 +93,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         private static Component[] Constraints(MenuCommand command)
         {
             var roots = Selection.gameObjects;
-            if (roots.Length == 0 && command.context is GameObject context) roots = new[] { context };
+            if (roots.Length == 0 && command.context is GameObject context)
+                roots = new[]
+                {
+                    context
+                };
 
             return roots
                 .SelectMany(root => root == null ? new Component[0] : root.GetComponentsInChildren<Component>(true))

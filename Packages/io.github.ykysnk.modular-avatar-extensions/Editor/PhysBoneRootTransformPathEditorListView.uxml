@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
     <ui:VisualElement name="VisualElement" class="maex-list-section">
         <ui:VisualElement class="maex-list-section__header">
             <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true"

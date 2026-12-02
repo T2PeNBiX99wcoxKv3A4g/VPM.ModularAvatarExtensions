@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using io.github.ykysnk.Localization.Editor;
@@ -84,7 +83,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             if (content == null) return null;
 
             foreach (var row in content.Children())
-                if (row.worldBound.Contains(panelPosition)) return row;
+                if (row.worldBound.Contains(panelPosition))
+                    return row;
 
             return null;
         }
@@ -141,7 +141,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private static bool IsTextInput(VisualElement? target, VisualElement list)
         {
             for (var element = target; element != null && element != list; element = element.parent)
-                if (element is TextInputBaseField<string>) return true;
+                if (element is TextInputBaseField<string>)
+                    return true;
 
             return false;
         }
