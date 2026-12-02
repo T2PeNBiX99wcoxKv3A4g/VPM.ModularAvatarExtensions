@@ -826,6 +826,16 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.constraint.editor_only
+    translate: Editor Only
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.editor_only.info
+    translate: "Editor only: nothing is built from this constraint, and this component is removed when the avatar is built. The object keeps the transform the preview gave it."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.reference_field.no_avatar
     translate: Place this object under an avatar to use this field.
     tooltip: 

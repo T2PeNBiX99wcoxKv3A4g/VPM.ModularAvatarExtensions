@@ -35,10 +35,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             // row is kept in sync on a timer instead of only when the toggle is clicked.
             SetWeightRow(tree);
             SetLockedRows(tree);
+            SetEditorOnlyInfo(tree);
             tree.schedule.Execute(() =>
             {
                 SetWeightRow(tree);
                 SetLockedRows(tree);
+                SetEditorOnlyInfo(tree);
             }).Every(100);
 
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
@@ -71,6 +73,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
             foreach (var element in tree.Query<VisualElement>(className: "maex-lockable").ToList())
                 element.SetEnabled(!locked);
+        }
+
+        /// <summary>
+        ///     Shows the warning that says the component is thrown away by the build, which is only true while the
+        ///     editor-only flag is on.
+        /// </summary>
+        private void SetEditorOnlyInfo(VisualElement tree)
+        {
+            var info = tree.Q<HelpBox>("editorOnlyInfo");
+            if (info == null) return;
+
+            var editorOnly = targets.OfType<ModularAvatarExtensionsConstraintBase>().Any(c => c.editorOnly);
+            info.style.display = editorOnly ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void Run(string undoName, Action<ModularAvatarExtensionsConstraintBase> action, VisualElement tree)

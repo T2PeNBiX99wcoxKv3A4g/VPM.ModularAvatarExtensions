@@ -70,6 +70,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// </summary>
         public AvatarObjectReference? targetTransform;
 
+        /// <summary>
+        ///     Keeps the constraint out of the build: nothing is converted from it, and the component itself goes with
+        ///     the other editor-only components. The object keeps whatever the preview moved it to, which is what makes
+        ///     a constraint that only exists to place something while the avatar is assembled worth having.
+        /// </summary>
+        public bool editorOnly;
+
         /// <summary>Objects the constrained value is taken from.</summary>
         public List<ConstraintSource> sources = new();
 

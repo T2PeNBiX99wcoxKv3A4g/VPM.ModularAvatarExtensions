@@ -42,6 +42,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
         private static void Convert(ModularAvatarExtensionsConstraintBase wrapper)
         {
+            // An editor-only constraint builds nothing: the preview already put the object where it belongs, and the
+            // component goes with the other editor-only components at the end of the build.
+            if (wrapper.editorOnly)
+            {
+                Object.DestroyImmediate(wrapper);
+                return;
+            }
+
             var sources = wrapper.sources
                 .Where(source => source != null)
                 .Select(source => new ResolvedSource(source.source?.Get(wrapper)?.transform, source.weight,

@@ -829,6 +829,16 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.constraint.editor_only
+    translate: "\u30A8\u30C7\u30A3\u30BF\u30FC\u5C02\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.editor_only.info
+    translate: "エディター専用: ビルド時に何も変換されず、このコンポーネントはビルド後に削除されます。オブジェクトはプレビューで動かした位置のまま残ります。"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.reference_field.no_avatar
     translate: "\u3053\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3092\u30A2\u30D0\u30BF\u30FC\u306E\u4E0B\u306B\u7F6E\u3044\u3066\u304F\u3060\u3055\u3044\u3002"
     tooltip: 
