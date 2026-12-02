@@ -6,7 +6,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Look At Constraint")]
+    [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Look At Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsLookAtConstraint : ModularAvatarExtensionsConstraintBase
     {

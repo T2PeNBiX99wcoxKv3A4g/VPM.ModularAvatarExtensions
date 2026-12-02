@@ -5,7 +5,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Rotation Constraint")]
+    [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Rotation Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsRotationConstraint : ModularAvatarExtensionsConstraintBase
     {

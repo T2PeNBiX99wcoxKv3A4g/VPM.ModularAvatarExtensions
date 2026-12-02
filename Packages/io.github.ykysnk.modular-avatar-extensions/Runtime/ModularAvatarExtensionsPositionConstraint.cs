@@ -4,7 +4,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Position Constraint")]
+    [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Position Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsPositionConstraint : ModularAvatarExtensionsConstraintBase
     {

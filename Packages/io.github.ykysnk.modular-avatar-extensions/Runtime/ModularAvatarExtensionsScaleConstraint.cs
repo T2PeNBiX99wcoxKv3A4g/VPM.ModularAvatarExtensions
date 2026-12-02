@@ -5,7 +5,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Scale Constraint")]
+    [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Scale Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsScaleConstraint : ModularAvatarExtensionsConstraintBase
     {

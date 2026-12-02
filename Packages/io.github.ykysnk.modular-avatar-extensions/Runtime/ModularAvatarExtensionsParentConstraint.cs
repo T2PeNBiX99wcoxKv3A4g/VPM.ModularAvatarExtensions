@@ -5,7 +5,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Parent Constraint")]
+    [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Parent Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsParentConstraint : ModularAvatarExtensionsConstraintBase
     {

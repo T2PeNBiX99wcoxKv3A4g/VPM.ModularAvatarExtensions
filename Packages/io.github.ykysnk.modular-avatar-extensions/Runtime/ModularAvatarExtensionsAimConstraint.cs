@@ -6,7 +6,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Aim Constraint")]
+    [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Aim Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsAimConstraint : ModularAvatarExtensionsConstraintBase
     {
