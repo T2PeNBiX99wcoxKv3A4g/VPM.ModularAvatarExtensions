@@ -48,7 +48,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (isLockRotation.y) newRotation.y = objRotation.y;
             if (isLockRotation.z) newRotation.z = objRotation.z;
 
-            if (!newRotation.Equals(oldRotation)) transform.eulerAngles = newRotation;
+            // Euler angles wrap at 360, so 359.9999 and 0.0001 are the same rotation; comparing the numbers directly
+            // would write the transform on every update and keep the object dirty.
+            var tolerance = Mathf.Pow(10f, -rotationDecimals) * 0.5f;
+            if (Mathf.Abs(Mathf.DeltaAngle(oldRotation.x, newRotation.x)) > tolerance ||
+                Mathf.Abs(Mathf.DeltaAngle(oldRotation.y, newRotation.y)) > tolerance ||
+                Mathf.Abs(Mathf.DeltaAngle(oldRotation.z, newRotation.z)) > tolerance)
+                transform.eulerAngles = newRotation;
 
             // Scale is a world-space ratio (that is what ActivateConstraint stores), so it has to be read and written
             // through the lossy scale: using the target's local scale here would only be right while both parents have

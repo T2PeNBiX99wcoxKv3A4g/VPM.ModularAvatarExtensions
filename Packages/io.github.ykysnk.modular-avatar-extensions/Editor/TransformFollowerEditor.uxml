@@ -1,18 +1,19 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.section.references" name="references">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.references" class="maex-section__title"/>
         <uie:PropertyField name="reference" binding-path="reference" label="label.transform_follower.reference"/>
         <ui:HelpBox class="maex-help" name="boneProxyInfo" message-type="Info"
                     text="label.transform_follower.bone_proxy_found"/>
-    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    </ui:VisualElement>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.section.settings" name="settings">
         <ui:Toggle label="label.transform_follower.is_lock" binding-path="isLock" name="isLock"/>
         <uie:Vector3Field label="label.transform_follower.position_offset" binding-path="positionOffset"
-                          name="positionOffset"/>
+                          class="maex-lockable" name="positionOffset"/>
         <uie:Vector3Field label="label.transform_follower.rotation_offset" binding-path="rotationOffset"
-                          name="rotationOffset"/>
-        <uie:Vector3Field label="label.transform_follower.scale_offset" binding-path="scaleOffset" name="scaleOffset"/>
+                          class="maex-lockable" name="rotationOffset"/>
+        <uie:Vector3Field label="label.transform_follower.scale_offset" binding-path="scaleOffset"
+                          class="maex-lockable" name="scaleOffset"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field
                 label="label.transform_follower.is_lock_position" binding-path="isLockPosition" name="isLockPosition"/>
         <io.github.ykysnk.utils.Editor.UIElements.BooleanVector3Field

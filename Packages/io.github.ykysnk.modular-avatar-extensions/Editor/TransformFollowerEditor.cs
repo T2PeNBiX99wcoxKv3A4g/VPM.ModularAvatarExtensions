@@ -24,9 +24,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             tree.Q<Button>("zero").clicked += () => ApplyFromButton("Zero Transform Follower",
                 follower => follower.ZeroConstraint(), tree);
 
-            // The Bone Proxy can be added or removed while the inspector stays open.
-            tree.schedule.Execute(() => SetBoneProxyInfo(tree)).Every(100);
-            SetBoneProxyInfo(tree);
+            // The Bone Proxy can be added or removed while the inspector stays open, and the lock can be toggled from
+            // another inspector of the same component.
+            void Refresh()
+            {
+                SetBoneProxyInfo(tree);
+                SetLockedRows(tree);
+            }
+
+            tree.schedule.Execute(Refresh).Every(100);
+            Refresh();
 
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
 
@@ -43,6 +50,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             serializedObject.Update();
             tree.Bind(serializedObject);
             SetBoneProxyInfo(tree);
+            SetLockedRows(tree);
         }
 
         private void ApplyToTargets(string undoName, Action<ModularAvatarExtensionsTransformFollower> action)
@@ -74,6 +82,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             var info = tree.Q<HelpBox>("boneProxyInfo");
             if (info != null)
                 info.style.display = hasBoneProxy ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>
+        ///     While it is locked the component keeps putting the object at the offsets, so editing them would move the
+        ///     object away from where it was placed. The axes and the decimals stay editable, they are not offsets.
+        /// </summary>
+        private void SetLockedRows(VisualElement tree)
+        {
+            var locked = targets.OfType<ModularAvatarExtensionsTransformFollower>().Any(follower => follower.isLock);
+
+            foreach (var element in tree.Query<VisualElement>(className: "maex-lockable").ToList())
+                element.SetEnabled(!locked);
         }
     }
 }
