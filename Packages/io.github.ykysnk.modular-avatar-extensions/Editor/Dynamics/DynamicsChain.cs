@@ -30,8 +30,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>
         ///     The chains the phys bone moves. A single child continues the chain the root starts; several children split
         ///     it the way the multi-child type says: Ignore leaves the root where it is and moves every child as its own
-        ///     chain, First joins the root to the first child and starts the other chains at the children, and Average
-        ///     (which VRChat moves as an average of the chains) is treated as First for the preview.
+        ///     chain, and First joins the root to the first child and starts the other chains at the children. Average
+        ///     is handled as First: a root that follows the average of its chains made the preview swing instead of
+        ///     settling, so the approximation stays.
         /// </summary>
         internal static List<List<Transform>> Chains(Transform root, VRCPhysBoneBase.MultiChildType multiChildType,
             HashSet<Transform> ignored)

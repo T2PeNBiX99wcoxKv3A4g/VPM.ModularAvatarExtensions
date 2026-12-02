@@ -47,6 +47,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private Quaternion _limitOffset = Quaternion.identity;
         private Vector3 _freezeAxis;
 
+
+
         private Bone? _grabBone;
         private Vector3 _grabTarget;
 
@@ -341,18 +343,54 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             // A collider set to global counts as well, as long as collisions with the avatar itself are allowed. The
             // colliders of the hands and of the head are made by VRChat at runtime, so they are not part of the preview.
-            if (!_wrapper.collisionFilter.allowSelf) return;
-
             var avatar = RuntimeUtil.FindAvatarInParents(_wrapper.transform);
             if (avatar == null) return;
 
-            foreach (var real in avatar.GetComponentsInChildren<VRCPhysBoneColliderBase>(true))
-                if (IsGlobal(real.globalCollision, real.globalCollisionAllowSelf))
-                    AddCollider(real, added);
+            if (_wrapper.collisionFilter.allowSelf)
+            {
+                foreach (var real in avatar.GetComponentsInChildren<VRCPhysBoneColliderBase>(true))
+                    if (IsGlobal(real.globalCollision, real.globalCollisionAllowSelf))
+                        AddCollider(real, added);
 
-            foreach (var wrapper in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBoneCollider>(true))
-                if (IsGlobal(wrapper.globalCollision, wrapper.globalCollisionAllowSelf))
-                    AddCollider(wrapper, added);
+                foreach (var wrapper in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBoneCollider>(true))
+                    if (IsGlobal(wrapper.globalCollision, wrapper.globalCollisionAllowSelf))
+                        AddCollider(wrapper, added);
+            }
+
+            // Other phys bones of the avatar collide with this one unless it was told to ignore them. Their bones are
+            // taken as they are now, so a preview of another one is collided against where it is being held.
+            if (!_wrapper.ignoreOtherPhysBones) AddOtherPhysBones(avatar, added);
+        }
+
+        private void AddOtherPhysBones(Transform avatar, HashSet<Transform> added)
+        {
+            foreach (var other in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBone>(true))
+            {
+                if (other == _wrapper || other.radius <= 0f) continue;
+
+                var root = DynamicsChain.Root(other.rootTransform, other) ?? other.transform;
+                var ignored = DynamicsChain.ResolveAll(other.ignoreTransforms, other);
+
+                foreach (var chain in DynamicsChain.Chains(root, other.multiChildType, ignored))
+                {
+                    for (var i = 0; i < chain.Count; i++)
+                    {
+                        var bone = chain[i];
+                        if (bone == null || !added.Add(bone)) continue;
+
+                        var radius = other.radius * Mathf.Abs(bone.lossyScale.x);
+                        if (radius <= 0f) continue;
+
+                        _colliders.Add(new ColliderShape
+                        {
+                            A = bone.position,
+                            B = i + 1 < chain.Count ? chain[i + 1].position : bone.position,
+                            Radius = radius,
+                            IsCapsule = true
+                        });
+                    }
+                }
+            }
         }
 
         /// <summary>Whether a collider set to this collision mode takes part in every phys bone of the avatar.</summary>
