@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.contact.section_shape" name="shape" expanded="true">
+        <uie:PropertyField label="label.contact.root_transform" binding-path="rootTransform" name="rootTransform"/>
+        <uie:PropertyField label="label.contact.shape_type" binding-path="shapeType" name="shapeType"/>
+        <ui:FloatField label="label.contact.radius" binding-path="radius" name="radius"/>
+        <ui:FloatField label="label.contact.height" binding-path="height" name="height"/>
+        <uie:Vector3Field label="label.contact.size" binding-path="size" name="size"/>
+        <uie:Vector3Field label="label.contact.position" binding-path="position" name="position"/>
+        <uie:PropertyField label="label.contact.rotation" binding-path="rotation" name="rotation"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.contact.section_options" name="options" expanded="true">
+        <ui:Toggle label="label.contact.local_only" binding-path="localOnly" name="localOnly"/>
+        <uie:PropertyField label="label.contact.content_types" binding-path="contentTypes" name="contentTypes"/>
+        <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
+                     binding-path="collisionTags" reorderable="true" reorder-mode="Animated"
+                     show-add-remove-footer="true" selection-type="Multiple"
+                     show-alternating-row-backgrounds="ContentOnly" show-border="true"
+                     name="collisionTags" show-bound-collection-size="false"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <ui:HelpBox class="maex-help" message-type="Info" text="label.contact.sender.info"/>
+</ui:UXML>

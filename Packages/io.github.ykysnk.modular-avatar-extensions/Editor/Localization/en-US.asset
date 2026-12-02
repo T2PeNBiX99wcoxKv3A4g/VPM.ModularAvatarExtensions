@@ -542,7 +542,8 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.change_material_in_build.no_renderer:hint
-    translate: Put the component on the object that has the renderer you want to change.
+    translate: Put the component on the object that has the renderer you want to
+      change.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -552,7 +553,8 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.change_material_in_build.index_out_of_range:description
-    translate: "Material index {0} is out of range: the renderer has {1} material slots."
+    translate: 'Material index {0} is out of range: the renderer has {1} material
+      slots.'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -583,7 +585,8 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.mmd_layer_fix_pass.no_mmd_layer:description
-    translate: The parameters cannot be written because Modular Avatar did not create its MMD control layer.
+    translate: The parameters cannot be written because Modular Avatar did not create
+      its MMD control layer.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -598,7 +601,8 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: error.mmd_layer_fix_pass.no_detection_clip:description
-    translate: The MMD control layer has no motion clip, so the parameters cannot be written into it.
+    translate: The MMD control layer has no motion clip, so the parameters cannot
+      be written into it.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -676,7 +680,9 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.gpu_instancing.info
-    translate: "When the avatar is built, every material it uses is replaced by a copy with GPU instancing on. Materials an animation switches to are covered too, and materials that already have instancing are left as they are."
+    translate: When the avatar is built, every material it uses is replaced by a
+      copy with GPU instancing on. Materials an animation switches to are covered
+      too, and materials that already have instancing are left as they are.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -691,7 +697,9 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.mmd_layer_fix.parameters.info
-    translate: Each parameter is 1 while the avatar is not in an MMD world and 0 in one. It is added to the FX controller as a float, whatever type it is set to, because the state is written as a float curve.
+    translate: Each parameter is 1 while the avatar is not in an MMD world and 0
+      in one. It is added to the FX controller as a float, whatever type it is set
+      to, because the state is written as a float curve.
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -917,7 +925,9 @@ MonoBehaviour:
     useTooltip: 0
     tooltipSuffix: :tooltip
   - key: label.constraint.editor_only.info
-    translate: "Editor only: nothing is built from this constraint, and this component is removed when the avatar is built. The object keeps the transform the preview gave it."
+    translate: 'Editor only: nothing is built from this constraint, and this component
+      is removed when the avatar is built. The object keeps the transform the preview
+      gave it.'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
@@ -948,6 +958,407 @@ MonoBehaviour:
     tooltipSuffix: :tooltip
   - key: label.list.move_down
     translate: Move Down
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_transforms
+    translate: Transforms
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.root_transform
+    translate: Root Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.ignore_transforms
+    translate: Ignore Transforms
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.ignore_other_phys_bones
+    translate: Ignore Other Phys Bones
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_forces
+    translate: Forces
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.integration_type
+    translate: Integration Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.pull
+    translate: Pull
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.spring
+    translate: Spring
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.stiffness
+    translate: Stiffness
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.gravity
+    translate: Gravity
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.gravity_falloff
+    translate: Gravity Falloff
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.immobile_type
+    translate: Immobile Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.immobile
+    translate: Immobile
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_collision
+    translate: Collision
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_collision
+    translate: Allow Collision
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.collision_filter
+    translate: Collision Filter
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.radius
+    translate: Radius
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.colliders
+    translate: Colliders
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_limits
+    translate: Limits
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_type
+    translate: Limit Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_angle_x
+    translate: Max Angle X
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_angle_z
+    translate: Max Angle Z
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_rotation
+    translate: Limit Rotation
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.static_freeze_axis
+    translate: Static Freeze Axis
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_stretch
+    translate: Max Stretch
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_squish
+    translate: Max Squish
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.stretch_motion
+    translate: Stretch Motion
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_grab_pose
+    translate: Grab & Pose
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_grabbing
+    translate: Allow Grabbing
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.grab_filter
+    translate: Grab Filter
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.grab_movement
+    translate: Grab Movement
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_posing
+    translate: Allow Posing
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.pose_filter
+    translate: Pose Filter
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.snap_to_hand
+    translate: Snap To Hand
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_options
+    translate: Options
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.endpoint_position
+    translate: Endpoint Position
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.multi_child_type
+    translate: Multi-Child Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.parameter
+    translate: Parameter
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.is_animated
+    translate: Is Animated
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.reset_when_disabled
+    translate: Reset When Disabled
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.show_gizmos
+    translate: Show Gizmos
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.info
+    translate: Built into a VRChat Phys Bone when the avatar is built. The transforms
+      are references, so they follow the objects they name.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.section_shape
+    translate: Shape
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.root_transform
+    translate: Root Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.shape_type
+    translate: Shape Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.radius
+    translate: Radius
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.height
+    translate: Height
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.position
+    translate: Position
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.rotation
+    translate: Rotation
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.inside_bounds
+    translate: Inside Bounds
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.bones_as_spheres
+    translate: Bones As Spheres
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.section_global_collision
+    translate: Global Collision
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.global_collision
+    translate: Global Collision
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.allow_self
+    translate: Allow Self
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.allow_others
+    translate: Allow Others
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.content_types
+    translate: Content Types
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.info
+    translate: Built into a VRChat Phys Bone Collider when the avatar is built.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_shape
+    translate: Shape
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.root_transform
+    translate: Root Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.shape_type
+    translate: Shape Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.radius
+    translate: Radius
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.height
+    translate: Height
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.size
+    translate: Size
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.position
+    translate: Position
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.rotation
+    translate: Rotation
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_options
+    translate: Options
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.local_only
+    translate: Local Only
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.content_types
+    translate: Content Types
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.collision_tags
+    translate: Collision Tags
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_receiver
+    translate: Receiver
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.receiver_type
+    translate: Receiver Type
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.parameter
+    translate: Parameter
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.min_velocity
+    translate: Min Velocity
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.use_face_proximity
+    translate: Use Face Proximity
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.allow_self
+    translate: Allow Self
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.allow_others
+    translate: Allow Others
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.advanced_parameters
+    translate: Advanced Parameters
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.sender.info
+    translate: Built into a VRChat Contact Sender when the avatar is built.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.receiver.info
+    translate: Built into a VRChat Contact Receiver when the avatar is built.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.dynamics_pass.unknown_contact
+    translate: 'Unknown contact wrapper: {0}'
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip

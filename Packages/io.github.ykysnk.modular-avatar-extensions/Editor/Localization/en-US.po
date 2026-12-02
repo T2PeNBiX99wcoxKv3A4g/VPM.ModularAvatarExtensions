@@ -525,3 +525,243 @@ msgstr "Freeze Rotation Axes"
 msgid "label.constraint.freeze_scale_axes"
 msgstr "Freeze Scale Axes"
 
+msgid "label.phys_bone.section_transforms"
+msgstr "Transforms"
+
+msgid "label.phys_bone.root_transform"
+msgstr "Root Transform"
+
+msgid "label.phys_bone.ignore_transforms"
+msgstr "Ignore Transforms"
+
+msgid "label.phys_bone.ignore_other_phys_bones"
+msgstr "Ignore Other Phys Bones"
+
+msgid "label.phys_bone.section_forces"
+msgstr "Forces"
+
+msgid "label.phys_bone.integration_type"
+msgstr "Integration Type"
+
+msgid "label.phys_bone.pull"
+msgstr "Pull"
+
+msgid "label.phys_bone.spring"
+msgstr "Spring"
+
+msgid "label.phys_bone.stiffness"
+msgstr "Stiffness"
+
+msgid "label.phys_bone.gravity"
+msgstr "Gravity"
+
+msgid "label.phys_bone.gravity_falloff"
+msgstr "Gravity Falloff"
+
+msgid "label.phys_bone.immobile_type"
+msgstr "Immobile Type"
+
+msgid "label.phys_bone.immobile"
+msgstr "Immobile"
+
+msgid "label.phys_bone.section_collision"
+msgstr "Collision"
+
+msgid "label.phys_bone.allow_collision"
+msgstr "Allow Collision"
+
+msgid "label.phys_bone.collision_filter"
+msgstr "Collision Filter"
+
+msgid "label.phys_bone.radius"
+msgstr "Radius"
+
+msgid "label.phys_bone.colliders"
+msgstr "Colliders"
+
+msgid "label.phys_bone.section_limits"
+msgstr "Limits"
+
+msgid "label.phys_bone.limit_type"
+msgstr "Limit Type"
+
+msgid "label.phys_bone.max_angle_x"
+msgstr "Max Angle X"
+
+msgid "label.phys_bone.max_angle_z"
+msgstr "Max Angle Z"
+
+msgid "label.phys_bone.limit_rotation"
+msgstr "Limit Rotation"
+
+msgid "label.phys_bone.static_freeze_axis"
+msgstr "Static Freeze Axis"
+
+msgid "label.phys_bone.max_stretch"
+msgstr "Max Stretch"
+
+msgid "label.phys_bone.max_squish"
+msgstr "Max Squish"
+
+msgid "label.phys_bone.stretch_motion"
+msgstr "Stretch Motion"
+
+msgid "label.phys_bone.section_grab_pose"
+msgstr "Grab & Pose"
+
+msgid "label.phys_bone.allow_grabbing"
+msgstr "Allow Grabbing"
+
+msgid "label.phys_bone.grab_filter"
+msgstr "Grab Filter"
+
+msgid "label.phys_bone.grab_movement"
+msgstr "Grab Movement"
+
+msgid "label.phys_bone.allow_posing"
+msgstr "Allow Posing"
+
+msgid "label.phys_bone.pose_filter"
+msgstr "Pose Filter"
+
+msgid "label.phys_bone.snap_to_hand"
+msgstr "Snap To Hand"
+
+msgid "label.phys_bone.section_options"
+msgstr "Options"
+
+msgid "label.phys_bone.endpoint_position"
+msgstr "Endpoint Position"
+
+msgid "label.phys_bone.multi_child_type"
+msgstr "Multi-Child Type"
+
+msgid "label.phys_bone.parameter"
+msgstr "Parameter"
+
+msgid "label.phys_bone.is_animated"
+msgstr "Is Animated"
+
+msgid "label.phys_bone.reset_when_disabled"
+msgstr "Reset When Disabled"
+
+msgid "label.phys_bone.show_gizmos"
+msgstr "Show Gizmos"
+
+msgid "label.phys_bone.info"
+msgstr "Built into a VRChat Phys Bone when the avatar is built. The transforms are references, so they follow the objects they name."
+
+msgid "label.phys_bone_collider.section_shape"
+msgstr "Shape"
+
+msgid "label.phys_bone_collider.root_transform"
+msgstr "Root Transform"
+
+msgid "label.phys_bone_collider.shape_type"
+msgstr "Shape Type"
+
+msgid "label.phys_bone_collider.radius"
+msgstr "Radius"
+
+msgid "label.phys_bone_collider.height"
+msgstr "Height"
+
+msgid "label.phys_bone_collider.position"
+msgstr "Position"
+
+msgid "label.phys_bone_collider.rotation"
+msgstr "Rotation"
+
+msgid "label.phys_bone_collider.inside_bounds"
+msgstr "Inside Bounds"
+
+msgid "label.phys_bone_collider.bones_as_spheres"
+msgstr "Bones As Spheres"
+
+msgid "label.phys_bone_collider.section_global_collision"
+msgstr "Global Collision"
+
+msgid "label.phys_bone_collider.global_collision"
+msgstr "Global Collision"
+
+msgid "label.phys_bone_collider.allow_self"
+msgstr "Allow Self"
+
+msgid "label.phys_bone_collider.allow_others"
+msgstr "Allow Others"
+
+msgid "label.phys_bone_collider.content_types"
+msgstr "Content Types"
+
+msgid "label.phys_bone_collider.info"
+msgstr "Built into a VRChat Phys Bone Collider when the avatar is built."
+
+msgid "label.contact.section_shape"
+msgstr "Shape"
+
+msgid "label.contact.root_transform"
+msgstr "Root Transform"
+
+msgid "label.contact.shape_type"
+msgstr "Shape Type"
+
+msgid "label.contact.radius"
+msgstr "Radius"
+
+msgid "label.contact.height"
+msgstr "Height"
+
+msgid "label.contact.size"
+msgstr "Size"
+
+msgid "label.contact.position"
+msgstr "Position"
+
+msgid "label.contact.rotation"
+msgstr "Rotation"
+
+msgid "label.contact.section_options"
+msgstr "Options"
+
+msgid "label.contact.local_only"
+msgstr "Local Only"
+
+msgid "label.contact.content_types"
+msgstr "Content Types"
+
+msgid "label.contact.collision_tags"
+msgstr "Collision Tags"
+
+msgid "label.contact.section_receiver"
+msgstr "Receiver"
+
+msgid "label.contact.receiver_type"
+msgstr "Receiver Type"
+
+msgid "label.contact.parameter"
+msgstr "Parameter"
+
+msgid "label.contact.min_velocity"
+msgstr "Min Velocity"
+
+msgid "label.contact.use_face_proximity"
+msgstr "Use Face Proximity"
+
+msgid "label.contact.allow_self"
+msgstr "Allow Self"
+
+msgid "label.contact.allow_others"
+msgstr "Allow Others"
+
+msgid "label.contact.advanced_parameters"
+msgstr "Advanced Parameters"
+
+msgid "label.contact.sender.info"
+msgstr "Built into a VRChat Contact Sender when the avatar is built."
+
+msgid "label.contact.receiver.info"
+msgstr "Built into a VRChat Contact Receiver when the avatar is built."
+
+msgid "error.dynamics_pass.unknown_contact"
+msgstr "Unknown contact wrapper: {0}"
+

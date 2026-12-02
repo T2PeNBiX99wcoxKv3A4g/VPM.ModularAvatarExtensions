@@ -1,5 +1,8 @@
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Animation;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints;
+#if MAEX_VRCSDK3_BASE
+using io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics;
+#endif
 using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.ReactiveObjects;
 using nadena.dev.ndmf;
@@ -39,6 +42,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
                 s.Run(ConstraintDisablerPass.Instance);
+                // The dynamics wrappers become the VRChat components they stand for first: the passes below look for
+                // those components, and Modular Avatar has to see them as components the user placed.
+#if MAEX_VRCSDK3_BASE
+                s.Run(DynamicsConvertPass.Instance);
+#endif
                 s.Run(RootTransformPathPass.Instance);
                 s.Run(TurnInBuildEarlyPass.Instance).PreviewingWith(new TurnOnOffPreview());
                 s.Run(EditorOnlyPass.Instance);

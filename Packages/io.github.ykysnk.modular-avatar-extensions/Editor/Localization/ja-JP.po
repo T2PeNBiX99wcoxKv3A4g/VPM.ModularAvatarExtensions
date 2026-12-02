@@ -525,3 +525,243 @@ msgstr "回転の軸を固定"
 msgid "label.constraint.freeze_scale_axes"
 msgstr "スケールの軸を固定"
 
+msgid "label.phys_bone.section_transforms"
+msgstr "トランスフォーム"
+
+msgid "label.phys_bone.root_transform"
+msgstr "ルートトランスフォーム"
+
+msgid "label.phys_bone.ignore_transforms"
+msgstr "除外トランスフォーム"
+
+msgid "label.phys_bone.ignore_other_phys_bones"
+msgstr "他の Phys Bone を無視"
+
+msgid "label.phys_bone.section_forces"
+msgstr "力"
+
+msgid "label.phys_bone.integration_type"
+msgstr "積分方式"
+
+msgid "label.phys_bone.pull"
+msgstr "引っ張り"
+
+msgid "label.phys_bone.spring"
+msgstr "ばね"
+
+msgid "label.phys_bone.stiffness"
+msgstr "硬さ"
+
+msgid "label.phys_bone.gravity"
+msgstr "重力"
+
+msgid "label.phys_bone.gravity_falloff"
+msgstr "重力の減衰"
+
+msgid "label.phys_bone.immobile_type"
+msgstr "固定の種類"
+
+msgid "label.phys_bone.immobile"
+msgstr "固定"
+
+msgid "label.phys_bone.section_collision"
+msgstr "コリジョン"
+
+msgid "label.phys_bone.allow_collision"
+msgstr "コリジョンを許可"
+
+msgid "label.phys_bone.collision_filter"
+msgstr "コリジョンフィルター"
+
+msgid "label.phys_bone.radius"
+msgstr "半径"
+
+msgid "label.phys_bone.colliders"
+msgstr "コライダー"
+
+msgid "label.phys_bone.section_limits"
+msgstr "制限"
+
+msgid "label.phys_bone.limit_type"
+msgstr "制限の種類"
+
+msgid "label.phys_bone.max_angle_x"
+msgstr "最大角度 X"
+
+msgid "label.phys_bone.max_angle_z"
+msgstr "最大角度 Z"
+
+msgid "label.phys_bone.limit_rotation"
+msgstr "回転制限"
+
+msgid "label.phys_bone.static_freeze_axis"
+msgstr "固定軸"
+
+msgid "label.phys_bone.max_stretch"
+msgstr "最大の伸び"
+
+msgid "label.phys_bone.max_squish"
+msgstr "最大の縮み"
+
+msgid "label.phys_bone.stretch_motion"
+msgstr "伸縮の動き"
+
+msgid "label.phys_bone.section_grab_pose"
+msgstr "グラブとポーズ"
+
+msgid "label.phys_bone.allow_grabbing"
+msgstr "グラブを許可"
+
+msgid "label.phys_bone.grab_filter"
+msgstr "グラブフィルター"
+
+msgid "label.phys_bone.grab_movement"
+msgstr "グラブの移動"
+
+msgid "label.phys_bone.allow_posing"
+msgstr "ポーズを許可"
+
+msgid "label.phys_bone.pose_filter"
+msgstr "ポーズフィルター"
+
+msgid "label.phys_bone.snap_to_hand"
+msgstr "手にスナップ"
+
+msgid "label.phys_bone.section_options"
+msgstr "オプション"
+
+msgid "label.phys_bone.endpoint_position"
+msgstr "終点の位置"
+
+msgid "label.phys_bone.multi_child_type"
+msgstr "複数の子の扱い"
+
+msgid "label.phys_bone.parameter"
+msgstr "パラメーター"
+
+msgid "label.phys_bone.is_animated"
+msgstr "アニメーション対象"
+
+msgid "label.phys_bone.reset_when_disabled"
+msgstr "無効時にリセット"
+
+msgid "label.phys_bone.show_gizmos"
+msgstr "ギズモを表示"
+
+msgid "label.phys_bone.info"
+msgstr "ビルド時に VRChat の Phys Bone に変換されます。トランスフォームは参照なので、指定したオブジェクトに追従します。"
+
+msgid "label.phys_bone_collider.section_shape"
+msgstr "形状"
+
+msgid "label.phys_bone_collider.root_transform"
+msgstr "ルートトランスフォーム"
+
+msgid "label.phys_bone_collider.shape_type"
+msgstr "形状"
+
+msgid "label.phys_bone_collider.radius"
+msgstr "半径"
+
+msgid "label.phys_bone_collider.height"
+msgstr "高さ"
+
+msgid "label.phys_bone_collider.position"
+msgstr "位置"
+
+msgid "label.phys_bone_collider.rotation"
+msgstr "回転"
+
+msgid "label.phys_bone_collider.inside_bounds"
+msgstr "内側に限定"
+
+msgid "label.phys_bone_collider.bones_as_spheres"
+msgstr "ボーンを球として扱う"
+
+msgid "label.phys_bone_collider.section_global_collision"
+msgstr "グローバルコリジョン"
+
+msgid "label.phys_bone_collider.global_collision"
+msgstr "グローバルコリジョン"
+
+msgid "label.phys_bone_collider.allow_self"
+msgstr "自分を許可"
+
+msgid "label.phys_bone_collider.allow_others"
+msgstr "他人を許可"
+
+msgid "label.phys_bone_collider.content_types"
+msgstr "コンテンツ種別"
+
+msgid "label.phys_bone_collider.info"
+msgstr "ビルド時に VRChat の Phys Bone Collider に変換されます。"
+
+msgid "label.contact.section_shape"
+msgstr "形状"
+
+msgid "label.contact.root_transform"
+msgstr "ルートトランスフォーム"
+
+msgid "label.contact.shape_type"
+msgstr "形状"
+
+msgid "label.contact.radius"
+msgstr "半径"
+
+msgid "label.contact.height"
+msgstr "高さ"
+
+msgid "label.contact.size"
+msgstr "サイズ"
+
+msgid "label.contact.position"
+msgstr "位置"
+
+msgid "label.contact.rotation"
+msgstr "回転"
+
+msgid "label.contact.section_options"
+msgstr "オプション"
+
+msgid "label.contact.local_only"
+msgstr "ローカルのみ"
+
+msgid "label.contact.content_types"
+msgstr "コンテンツ種別"
+
+msgid "label.contact.collision_tags"
+msgstr "コリジョンタグ"
+
+msgid "label.contact.section_receiver"
+msgstr "レシーバー"
+
+msgid "label.contact.receiver_type"
+msgstr "レシーバー種別"
+
+msgid "label.contact.parameter"
+msgstr "パラメーター"
+
+msgid "label.contact.min_velocity"
+msgstr "最小速度"
+
+msgid "label.contact.use_face_proximity"
+msgstr "顔の近接を使用"
+
+msgid "label.contact.allow_self"
+msgstr "自分を許可"
+
+msgid "label.contact.allow_others"
+msgstr "他人を許可"
+
+msgid "label.contact.advanced_parameters"
+msgstr "高度なパラメーター"
+
+msgid "label.contact.sender.info"
+msgstr "ビルド時に VRChat の Contact Sender に変換されます。"
+
+msgid "label.contact.receiver.info"
+msgstr "ビルド時に VRChat の Contact Receiver に変換されます。"
+
+msgid "error.dynamics_pass.unknown_contact"
+msgstr "不明なコンタクトラッパー: {0}"
+
