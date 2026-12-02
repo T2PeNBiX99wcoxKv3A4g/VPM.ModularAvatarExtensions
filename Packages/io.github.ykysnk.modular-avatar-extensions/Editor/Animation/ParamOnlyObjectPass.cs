@@ -77,6 +77,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
+                        throw;
                     }
 
             // The animation can only hide an object, so every target has to be active in the built avatar. This runs
@@ -90,6 +91,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
+                        throw;
                     }
 
             var asc = ctx.Extension<AnimatorServicesContext>();
@@ -129,7 +131,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
                         catch (Exception e)
                         {
                             ErrorReport.ReportException(e);
-                            return Array.Empty<VirtualBlendTree.VirtualChildMotion>();
+                            throw;
                         }
                 })
                 .ToImmutableList();

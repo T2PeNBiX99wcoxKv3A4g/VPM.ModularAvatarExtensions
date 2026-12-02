@@ -28,6 +28,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
+                        throw;
                     }
 
             var iconGeneratorOfReferences = avatar
@@ -44,6 +45,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     catch (Exception e)
                     {
                         ErrorReport.ReportException(e);
+                        throw;
                     }
         }
     }
