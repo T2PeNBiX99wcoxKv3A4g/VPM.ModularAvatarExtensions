@@ -1,7 +1,7 @@
 using System;
+using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using UnityEditor;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
@@ -105,8 +105,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             // A UI Toolkit menu is placed in the panel, so it opens under the button without any screen conversion.
             // It has no submenus, so the two groups the VRChat menu nests are headers here.
-            AddGroup(menu, "Body Parts", current);
-            AddGroup(menu, "Object Traits", current);
+            foreach (var group in SuggestedTags.Select(path => path[..path.IndexOf('/')]).Distinct())
+                AddGroup(menu, group, current);
 
             menu.DropDown(_picker.worldBound, this, true);
         }
@@ -123,8 +123,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 var tag = TagOf(path);
 
                 // The item reads the way VRChat lists it, with the spaces the tag itself does not have.
-                var label = path[(path.LastIndexOf('/') + 1)..];
-                menu.AddItem(label, string.Equals(current, tag, StringComparison.Ordinal), () => Apply(tag));
+                menu.AddItem(NameOf(path), string.Equals(current, tag, StringComparison.Ordinal), () => Apply(tag));
             }
         }
 
@@ -140,11 +139,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             return null;
         }
 
+        /// <summary>The last part of a suggested path, which is what the menu lists it as.</summary>
+        private static string NameOf(string path) => path[(path.LastIndexOf('/') + 1)..];
+
         /// <summary>The tag a suggested path names, which is its last part with the spaces taken out.</summary>
-        private static string TagOf(string path)
-        {
-            var slash = path.LastIndexOf('/');
-            return (slash < 0 ? path : path[(slash + 1)..]).Replace(" ", "");
-        }
+        private static string TagOf(string path) => NameOf(path).Replace(" ", "");
     }
 }

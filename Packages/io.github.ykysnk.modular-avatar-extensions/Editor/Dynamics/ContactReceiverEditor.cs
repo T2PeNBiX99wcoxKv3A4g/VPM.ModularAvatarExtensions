@@ -104,9 +104,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             string Declaration()
             {
-                var name = string.IsNullOrEmpty(separate?.stringValue)
-                    ? parameter?.stringValue
-                    : separate.stringValue;
+                var name = separate?.stringValue;
+                if (string.IsNullOrEmpty(name)) name = parameter?.stringValue;
                 if (string.IsNullOrEmpty(name)) name = "parameter";
 
                 return "#include \"Packages/com.vrchat.base/ShaderLibrary/VRCContacts.cginc\"\n\n" +
