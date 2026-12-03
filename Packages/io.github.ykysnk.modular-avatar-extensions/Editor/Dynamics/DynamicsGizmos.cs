@@ -11,155 +11,249 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        // VRChat draws the whole phys bone in one light colour: the chain and the limit shape are the same lines.
-        private static readonly Color PhysBoneColor = new(0.86f, 0.86f, 0.86f, 1f);
+        // The chain, its collision volume and its limit shape are drawn in one light colour, like the VRChat component.
+        private static readonly Color PhysBoneColor = new(1f, 1f, 1f, 1f);
         private static readonly Color ColliderColor = new(1f, 0.85f, 0.2f, 1f);
         private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
         private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
 
-        private const int MaxBones = 64;
-
+        /// <summary>
+        ///     Draws the phys bone the way the VRChat component draws itself: a circle at every bone, sized by the radius
+        ///     the bone collides with, the circles of two bones joined by four sides and the bone line through the middle,
+        ///     which together is the collision volume of the chain, and the shape the chain may move in.
+        /// </summary>
         [DrawGizmo(GizmoType.Selected | GizmoType.InSelectionHierarchy | GizmoType.NonSelected)]
         private static void DrawPhysBone(ModularAvatarExtensionsPhysBone wrapper, GizmoType gizmoType)
         {
             if (!wrapper.showGizmos || !wrapper.isActiveAndEnabled) return;
 
+            // VRChat draws the bone at half its opacity, and fades the whole component when it is not selected.
+            var fade = (gizmoType & (GizmoType.Selected | GizmoType.InSelectionHierarchy)) != 0 ? 1f : 0.5f;
+
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
             var chains = DynamicsChain.Chains(root, wrapper.multiChildType, ignored);
 
-            var color = Gizmos.color;
-            Gizmos.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity);
+            var matrix = Handles.matrix;
+            var color = Handles.color;
+
+            Handles.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity * 0.5f * fade);
 
             foreach (var chain in chains)
             {
                 if (chain.Count == 0) continue;
 
-                // A chain that starts at a child, which is what ignoring the multi-child type does, is joined to the
-                // root, so the whole phys bone reads as one connected shape instead of loose pieces.
-                if (chain[0] != root) Gizmos.DrawLine(root.position, chain[0].position);
+                // The root transform is the first bone of the phys bone, so a chain that starts at one of its children
+                // is joined to it: the root gets its circle and the collision volume runs on into the chain, which makes
+                // the whole component read as one connected shape instead of loose pieces.
+                var bones = new System.Collections.Generic.List<Transform>(chain.Count + 1);
+                if (chain[0] != root) bones.Add(root);
+                bones.AddRange(chain);
 
-                foreach (var bone in chain)
-                    Gizmos.DrawWireSphere(bone.position, SceneViewScale(bone.position) * 0.02f);
-
-                for (var i = 1; i < chain.Count; i++)
-                    Gizmos.DrawLine(chain[i - 1].position, chain[i].position);
-
-                // The last bone falls back to the end point of the chain, which is where the phys bone stops following.
-                if (wrapper.endpointPosition != Vector3.zero)
-                    Gizmos.DrawLine(chain[^1].position, chain[^1].TransformPoint(wrapper.endpointPosition));
-
-                DrawLimits(chain, wrapper);
-            }
-
-            // The collision radius is what the phys bone checks every bone against, so it is drawn at every bone rather
-            // than once at the root. It only shows once the component actually collides with something.
-            if (wrapper.allowCollision != VRCPhysBoneBase.AdvancedBool.False && wrapper.radius > 0f)
-                foreach (var chain in chains)
-                foreach (var bone in chain)
-                    Gizmos.DrawWireSphere(bone.position, wrapper.radius * ScaleOf(bone));
-
-            Gizmos.color = color;
-        }
-
-        /// <summary>
-        ///     The shape the chain may move in, drawn the way VRChat draws it: a cone for an angle limit, a slice of one
-        ///     for a hinge, and the cone swept across the other axis for a polar limit.
-        /// </summary>
-        private static void DrawLimits(System.Collections.Generic.List<Transform> chain,
-            ModularAvatarExtensionsPhysBone wrapper)
-        {
-            if (wrapper.limitType == VRCPhysBoneBase.LimitType.None) return;
-
-            var color = Gizmos.color;
-            Gizmos.color = WithAlpha(PhysBoneColor, wrapper.limitOpacity);
-
-            var center = Quaternion.Euler(wrapper.limitRotation);
-
-            for (var i = 0; i < chain.Count; i++)
-            {
-                var bone = chain[i];
-                if (bone == null) continue;
-
-                var next = i + 1 < chain.Count ? chain[i + 1].position : bone.position + bone.forward * 0.05f;
-                var aim = next - bone.position;
-                var length = aim.magnitude;
-
-                if (length < 1e-4f) continue;
-
-                aim /= length;
-
-                switch (wrapper.limitType)
+                for (var i = 0; i < bones.Count; i++)
                 {
-                    case VRCPhysBoneBase.LimitType.Angle:
-                    case VRCPhysBoneBase.LimitType.Polar:
-                        DrawCone(bone.position, center * aim, wrapper.maxAngleX, length);
-                        break;
-                    case VRCPhysBoneBase.LimitType.Hinge:
-                        DrawHingeArc(bone.position, center * aim, wrapper.maxAngleX, length);
-                        break;
+                    var bone = bones[i];
+                    if (bone == null) continue;
+                    if (!NextPoint(bones, i, wrapper, out var next, out var nextScale)) continue;
+
+                    var direction = next - bone.position;
+                    var length = direction.magnitude;
+                    if (length < 1e-4f) continue;
+
+                    direction /= length;
+
+                    // The line through the middle of the collision volume, which is the bone itself.
+                    Handles.DrawLine(bone.position, next);
+
+                    var radius = wrapper.radius * ScaleOf(bone);
+                    var nextRadius = wrapper.radius * nextScale;
+
+                    if (radius > 0f && nextRadius > 0f)
+                        DrawWireCapsule((bone.position + next) * 0.5f,
+                            Quaternion.FromToRotation(Vector3.up, direction), length, radius, nextRadius);
+                    else if (nextRadius > 0f) DrawWireBall(next, nextRadius);
+                    else if (radius > 0f) DrawWireBall(bone.position, radius);
+
+                    // The limit shape uses the bone length, so a short bone has a short cone, the way VRChat draws it.
+                    if (wrapper.limitType != VRCPhysBoneBase.LimitType.None && wrapper.limitOpacity > 0f)
+                        DrawLimit(bone, direction, length, wrapper, fade);
                 }
             }
 
-            Gizmos.color = color;
+            Handles.matrix = matrix;
+            Handles.color = color;
         }
 
-        /// <summary>A cone of <paramref name="maxAngle" /> around <paramref name="axis" />, as thick as the bone.</summary>
-        private static void DrawCone(Vector3 origin, Vector3 axis, float maxAngle, float length)
+        /// <summary>Where the bone ends: the next bone of the chain, or the end point of the last bone.</summary>
+        private static bool NextPoint(System.Collections.Generic.List<Transform> chain, int index,
+            ModularAvatarExtensionsPhysBone wrapper, out Vector3 position, out float scale)
         {
-            if (maxAngle <= 0.01f || maxAngle >= 90f) return;
-
-            var radius = Mathf.Tan(maxAngle * Mathf.Deg2Rad) * length;
-            var tip = origin + axis * length;
-
-            Orthonormal(axis, out var right, out var forward);
-
-            const int segments = 24;
-            var previous = tip + right * radius;
-
-            for (var i = 1; i <= segments; i++)
+            if (index + 1 < chain.Count)
             {
-                var angle = i * Mathf.PI * 2f / segments;
-                var point = tip + (right * Mathf.Cos(angle) + forward * Mathf.Sin(angle)) * radius;
-                Gizmos.DrawLine(previous, point);
-                previous = point;
+                position = chain[index + 1].position;
+                scale = ScaleOf(chain[index + 1]);
+                return true;
             }
 
-            Gizmos.DrawLine(origin, tip + right * radius);
-            Gizmos.DrawLine(origin, tip - right * radius);
-            Gizmos.DrawLine(origin, tip + forward * radius);
-            Gizmos.DrawLine(origin, tip - forward * radius);
-        }
+            var bone = chain[index];
 
-        /// <summary>A slice of a circle from minus to plus the limit angle, which is what a hinge allows.</summary>
-        private static void DrawHingeArc(Vector3 origin, Vector3 axis, float maxAngle, float length)
-        {
-            if (maxAngle <= 0.01f || maxAngle >= 90f) return;
-
-            Orthonormal(axis, out var right, out _);
-            var hinge = Vector3.Cross(axis, right);
-
-            const int segments = 24;
-            var previous = origin + Quaternion.AngleAxis(-maxAngle, hinge) * axis * length;
-
-            for (var i = 1; i <= segments; i++)
+            // Without an end point the last bone has nothing to draw towards, which is what VRChat skips as well.
+            if (wrapper.endpointPosition == Vector3.zero)
             {
-                var angle = Mathf.Lerp(-maxAngle, maxAngle, i / (float)segments);
-                var point = origin + Quaternion.AngleAxis(angle, hinge) * axis * length;
-                Gizmos.DrawLine(previous, point);
-                previous = point;
+                position = default;
+                scale = 1f;
+                return false;
             }
 
-            Gizmos.DrawLine(origin, origin + Quaternion.AngleAxis(-maxAngle, hinge) * axis * length);
-            Gizmos.DrawLine(origin, origin + Quaternion.AngleAxis(maxAngle, hinge) * axis * length);
+            position = bone.TransformPoint(wrapper.endpointPosition);
+            scale = ScaleOf(bone);
+            return true;
         }
 
-        /// <summary>Two directions perpendicular to <paramref name="axis" /> that form a frame with it.</summary>
-        private static void Orthonormal(Vector3 axis, out Vector3 right, out Vector3 forward)
+        /// <summary>
+        ///     The shape the chain may move in, drawn the way VRChat draws it: a cone for an angle limit, a disc with the
+        ///     allowed slice for a polar limit, and the slice between two arcs for a hinge.
+        /// </summary>
+        private static void DrawLimit(Transform bone, Vector3 direction, float length,
+            ModularAvatarExtensionsPhysBone wrapper, float fade)
         {
-            var up = Mathf.Abs(Vector3.Dot(axis, Vector3.up)) > 0.99f ? Vector3.right : Vector3.up;
-            right = Vector3.Cross(axis, up).normalized;
-            forward = Vector3.Cross(right, axis);
+            var local = bone.InverseTransformDirection(direction);
+            var frame = Quaternion.FromToRotation(Vector3.up, local) * Quaternion.Euler(wrapper.limitRotation);
+            var axisX = frame * Vector3.right;
+            var axisY = frame * Vector3.up;
+
+            var parent = bone.parent != null ? bone.parent.rotation : Quaternion.identity;
+            var rest = bone.localRotation;
+            var maxAngleX = Mathf.Max(0f, wrapper.maxAngleX);
+            var maxAngleZ = Mathf.Max(0f, wrapper.maxAngleZ);
+            var alpha = wrapper.limitOpacity * fade;
+
+            var matrix = Handles.matrix;
+            var color = Handles.color;
+
+            switch (wrapper.limitType)
+            {
+                case VRCPhysBoneBase.LimitType.Angle:
+                {
+                    var radius = length * 0.5f;
+                    var rotation = parent * rest * Quaternion.FromToRotation(Vector3.up, axisY);
+
+                    Handles.color = WithAlpha(PhysBoneColor, alpha);
+                    DrawWireAngleCone(bone.position, rotation, radius, maxAngleX, 4);
+                    break;
+                }
+
+                case VRCPhysBoneBase.LimitType.Polar:
+                {
+                    var radius = length * 0.4f;
+
+                    Handles.matrix = Matrix4x4.TRS(bone.position, parent * rest, Vector3.one);
+                    Handles.color = WithAlpha(PhysBoneColor, alpha);
+                    Handles.DrawWireDisc(Vector3.zero, axisX, radius);
+                    Handles.DrawWireArc(Vector3.zero, axisX, axisY, maxAngleX, radius);
+                    Handles.DrawWireArc(Vector3.zero, axisX, axisY, -maxAngleX, radius);
+                    break;
+                }
+
+                case VRCPhysBoneBase.LimitType.Hinge:
+                {
+                    var radius = length * 0.4f;
+                    var rotation = parent * rest;
+                    var hinge = Vector3.Cross(axisX, axisY);
+
+                    Handles.matrix = Matrix4x4.TRS(bone.position, rotation, Vector3.one);
+                    Handles.color = WithAlpha(PhysBoneColor, alpha);
+                    Handles.DrawWireDisc(Vector3.zero, axisX, radius);
+                    Handles.DrawWireArc(Vector3.zero, axisX,
+                        Quaternion.AngleAxis(-maxAngleX, axisX) * axisY, maxAngleX * 2f, radius);
+
+                    Handles.DrawWireArc(Vector3.zero, axisX,
+                        Quaternion.AngleAxis(-maxAngleX, axisX) * Quaternion.AngleAxis(90f - maxAngleZ, hinge) *
+                        axisX, maxAngleX * 2f, radius);
+                    Handles.DrawWireArc(Vector3.zero, axisX,
+                        Quaternion.AngleAxis(-maxAngleX, axisX) * Quaternion.AngleAxis(90f - maxAngleZ, -hinge) *
+                        -axisX, maxAngleX * 2f, radius);
+
+                    Handles.matrix = Matrix4x4.TRS(bone.position,
+                        rotation * Quaternion.AngleAxis(maxAngleX, axisX), Vector3.one);
+                    Handles.DrawWireArc(Vector3.zero, hinge,
+                        Quaternion.AngleAxis(-maxAngleZ, hinge) * axisY, maxAngleZ * 2f, radius);
+
+                    Handles.matrix = Matrix4x4.TRS(bone.position,
+                        rotation * Quaternion.AngleAxis(-maxAngleX, axisX), Vector3.one);
+                    Handles.DrawWireArc(Vector3.zero, hinge,
+                        Quaternion.AngleAxis(-maxAngleZ, hinge) * axisY, maxAngleZ * 2f, radius);
+                    break;
+                }
+            }
+
+            Handles.matrix = matrix;
+            Handles.color = color;
+        }
+
+        /// <summary>
+        ///     A circle at each end, the four sides between them, and the half circle that closes each end: the collision
+        ///     volume of one bone, which together with the next one reads as one capsule along the chain.
+        /// </summary>
+        private static void DrawWireCapsule(Vector3 center, Quaternion rotation, float height, float radiusStart,
+            float radiusEnd)
+        {
+            var matrix = Handles.matrix;
+
+            Handles.matrix = Matrix4x4.TRS(center, rotation, Vector3.one);
+
+            var half = height * 0.5f;
+            var bottom = Vector3.right * radiusStart - Vector3.up * half;
+            var top = Vector3.right * radiusEnd + Vector3.up * half;
+
+            for (var i = 0; i < 4; i++)
+            {
+                var turn = Quaternion.AngleAxis(i * 90f, Vector3.up);
+                Handles.DrawLine(turn * bottom, turn * top);
+            }
+
+            Handles.DrawWireDisc(Vector3.down * half, Vector3.up, radiusStart);
+            Handles.DrawWireDisc(Vector3.up * half, Vector3.up, radiusEnd);
+
+            Handles.matrix = matrix;
+
+            DrawCapsuleEnd(center, rotation, half, radiusStart, false);
+            DrawCapsuleEnd(center, rotation, half, radiusEnd, true);
+        }
+
+        /// <summary>The half circle that rounds off one end of a capsule.</summary>
+        private static void DrawCapsuleEnd(Vector3 center, Quaternion rotation, float half, float radius, bool up)
+        {
+            center += rotation * (up ? Vector3.up : Vector3.down) * half;
+
+            var degrees = up ? 180f : -180f;
+
+            Handles.DrawWireArc(center, rotation * Vector3.forward, rotation * Vector3.right, degrees, radius);
+            Handles.DrawWireArc(center, rotation * Vector3.left, rotation * Vector3.forward, degrees, radius);
+        }
+
+        /// <summary>A cone of <paramref name="angle" /> with its tip at <paramref name="tip" />, as VRChat draws it.</summary>
+        private static void DrawWireAngleCone(Vector3 tip, Quaternion rotation, float radius, float angle, int segments)
+        {
+            var rim = Quaternion.AngleAxis(angle, Vector3.forward) * new Vector3(0f, radius, 0f);
+
+            for (var i = 0; i < segments; i++)
+            {
+                var point = Quaternion.AngleAxis(i * 360f / segments, Vector3.up) * rim;
+                Handles.DrawLine(tip, tip + rotation * point);
+            }
+
+            Handles.DrawWireDisc(tip + rotation * new Vector3(0f, rim.y, 0f), rotation * Vector3.up, rim.x);
+        }
+
+        /// <summary>The three circles that read as a wire sphere, for a bone whose radius starts at nothing.</summary>
+        private static void DrawWireBall(Vector3 center, float radius)
+        {
+            if (radius <= 0f) return;
+
+            Handles.DrawWireDisc(center, Vector3.up, radius);
+            Handles.DrawWireDisc(center, Vector3.right, radius);
+            Handles.DrawWireDisc(center, Vector3.forward, radius);
         }
 
         private static Color WithAlpha(Color color, float alpha) => new(color.r, color.g, color.b,
@@ -249,18 +343,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
         }
 
-        /// <summary>Keeps the handles a visible size at any distance, the way the scene view does for its own gizmos.</summary>
-        private static float SceneViewScale(Vector3 position)
+        /// <summary>
+        ///     The scale of a bone, which is the space its phys bone radius is measured in: the largest axis, the way
+        ///     VRChat measures it.
+        /// </summary>
+        private static float ScaleOf(Transform bone)
         {
-            var sceneView = SceneView.currentDrawingSceneView;
-            if (sceneView == null) return 1f;
-
-            var distance = Vector3.Distance(sceneView.camera.transform.position, position);
-            return Mathf.Max(distance, 1f);
+            var scale = bone.lossyScale;
+            return Mathf.Max(Mathf.Max(scale.x, scale.y), scale.z);
         }
-
-        /// <summary>The uniform scale of a bone, which is the space its phys bone radius is measured in.</summary>
-        private static float ScaleOf(Transform bone) => bone.lossyScale.x;
     }
 }
 #endif
