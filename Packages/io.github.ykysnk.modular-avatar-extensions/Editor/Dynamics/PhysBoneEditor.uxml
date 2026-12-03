@@ -45,7 +45,7 @@
                    show-input-field="true" name="immobile"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone.section_limits" name="limits">
+            text="label.phys_bone.section_limits" name="limits" expanded="true">
         <uie:PropertyField label="label.phys_bone.limit_type" binding-path="limitType" name="limitType"/>
         <ui:Slider label="label.phys_bone.max_angle_x" binding-path="maxAngleX" low-value="0" high-value="180"
                    show-input-field="true" name="maxAngleX"/>
@@ -57,7 +57,7 @@
                           name="staticFreezeAxis"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone.section_collision" name="collision">
+            text="label.phys_bone.section_collision" name="collision" expanded="true">
         <ui:FloatField label="label.phys_bone.radius" binding-path="radius" name="radius"/>
         <uie:PropertyField label="label.phys_bone.allow_collision" binding-path="allowCollision"
                            name="allowCollision"/>
@@ -79,16 +79,15 @@
                      name="colliders" show-bound-collection-size="false"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone.section_stretch" name="stretch">
+            text="label.phys_bone.section_stretch" name="stretch" expanded="true">
         <ui:Slider label="label.phys_bone.stretch_motion" binding-path="stretchMotion" low-value="0" high-value="1"
                    show-input-field="true" name="stretchMotion"/>
-        <ui:Slider label="label.phys_bone.max_stretch" binding-path="maxStretch" low-value="0" high-value="1"
-                   show-input-field="true" name="maxStretch"/>
+        <ui:FloatField label="label.phys_bone.max_stretch" binding-path="maxStretch" name="maxStretch"/>
         <ui:Slider label="label.phys_bone.max_squish" binding-path="maxSquish" low-value="0" high-value="1"
                    show-input-field="true" name="maxSquish"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone.section_grab_pose" name="grabPose">
+            text="label.phys_bone.section_grab_pose" name="grabPose" expanded="true">
         <uie:PropertyField label="label.phys_bone.allow_grabbing" binding-path="allowGrabbing"
                            name="allowGrabbing"/>
         <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
@@ -97,8 +96,6 @@
                                name="grabFilter.allowSelf"/>
             <uie:PropertyField label="label.phys_bone.allow_others" binding-path="grabFilter.allowOthers"
                                name="grabFilter.allowOthers"/>
-            <uie:PropertyField label="label.phys_bone.content_types" binding-path="grabFilter.contentTypes"
-                               name="grabFilter.contentTypes"/>
         </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
         <ui:Slider label="label.phys_bone.grab_movement" binding-path="grabMovement" low-value="0" high-value="1"
                    show-input-field="true" name="grabMovement"/>
@@ -109,13 +106,11 @@
                                name="poseFilter.allowSelf"/>
             <uie:PropertyField label="label.phys_bone.allow_others" binding-path="poseFilter.allowOthers"
                                name="poseFilter.allowOthers"/>
-            <uie:PropertyField label="label.phys_bone.content_types" binding-path="poseFilter.contentTypes"
-                               name="poseFilter.contentTypes"/>
         </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
         <ui:Toggle label="label.phys_bone.snap_to_hand" binding-path="snapToHand" name="snapToHand"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone.section_options" name="options">
+            text="label.phys_bone.section_options" name="options" expanded="true">
         <ui:TextField label="label.phys_bone.parameter" binding-path="parameter" name="parameter"/>
         <ui:Toggle label="label.phys_bone.is_animated" binding-path="isAnimated" name="isAnimated"/>
         <ui:Toggle label="label.phys_bone.reset_when_disabled" binding-path="resetWhenDisabled"

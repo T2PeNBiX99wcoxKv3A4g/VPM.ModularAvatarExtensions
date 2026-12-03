@@ -29,6 +29,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             BindHelp(tree);
             BindVersion(tree);
             BindEnums(tree);
+            BindPermissions(tree);
 
             return tree;
         }
@@ -187,6 +188,44 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             BindContentTypes(tree, "collisionFilter.contentTypes");
             BindContentTypes(tree, "grabFilter.contentTypes");
             BindContentTypes(tree, "poseFilter.contentTypes");
+        }
+
+        /// <summary>
+        ///     The permissions: a filter only says something while its permission is set to Other, and the content types
+        ///     of the collision filter decide whether the two flags are offered at all, since only an avatar has a self
+        ///     to tell from the others.
+        /// </summary>
+        private void BindPermissions(VisualElement tree)
+        {
+            BindPermission(tree, "allowGrabbing", "grabFilter", false);
+            BindPermission(tree, "allowPosing", "poseFilter", false);
+            BindPermission(tree, "allowCollision", "collisionFilter", true);
+        }
+
+        private void BindPermission(VisualElement tree, string permission, string filter, bool contentTypes)
+        {
+            var permissionProperty = serializedObject.FindProperty(permission);
+            var filterElement = tree.Q<VisualElement>(filter);
+            if (permissionProperty == null || filterElement == null) return;
+
+            var contentTypesProperty = contentTypes ? serializedObject.FindProperty(filter + ".contentTypes") : null;
+            var allowSelf = tree.Q<VisualElement>(filter + ".allowSelf");
+            var allowOthers = tree.Q<VisualElement>(filter + ".allowOthers");
+
+            void Refresh()
+            {
+                var other = permissionProperty.enumValueIndex == (int)VRCPhysBoneBase.AdvancedBool.Other;
+                MaexVisibility.Show(filterElement, other);
+
+                var avatar = contentTypesProperty == null ||
+                             (contentTypesProperty.intValue & (int)DynamicsUsageFlags.Avatar) != 0;
+                MaexVisibility.Show(allowSelf, other && avatar);
+                MaexVisibility.Show(allowOthers, other && avatar);
+            }
+
+            tree.TrackPropertyValue(permissionProperty, _ => Refresh());
+            if (contentTypesProperty != null) tree.TrackPropertyValue(contentTypesProperty, _ => Refresh());
+            Refresh();
         }
 
         private void BindEnum(VisualElement tree, string control, string enumName)
