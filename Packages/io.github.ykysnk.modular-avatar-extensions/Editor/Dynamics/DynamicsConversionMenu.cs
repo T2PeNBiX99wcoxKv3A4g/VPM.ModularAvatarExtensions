@@ -1,17 +1,20 @@
 #if MAEX_VRCSDK3_BASE
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEngine;
+using VRC.SDK3.Dynamics.Contact.Components;
+using VRC.SDK3.Dynamics.PhysBone.Components;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 {
     /// <summary>
-    ///     The two ways into <see cref="DynamicsConversion" />: one component from the menu in its own header, and every
-    ///     component under the selected objects at once. Both stay in the menu and are greyed out when there is nothing
-    ///     they could convert.
+    ///     The ways into <see cref="DynamicsConversion" />: one component from the menu in its own header, and one item
+    ///     per component type for everything under the selected objects. The four types are separate items, because a
+    ///     single "convert dynamics" item says nothing about what it would convert.
     /// </summary>
     internal static class DynamicsConversionMenu
     {
@@ -19,7 +22,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private const string PhysBoneCollider = "Convert To MAEX Phys Bone Collider";
         private const string ContactSender = "Convert To MAEX Contact Sender";
         private const string ContactReceiver = "Convert To MAEX Contact Receiver";
-        private const string ConvertSelection = "Convert Dynamics To MAEX";
+
+        private const string PhysBones = "Convert Phys Bones To MAEX";
+        private const string PhysBoneColliders = "Convert Phys Bone Colliders To MAEX";
+        private const string ContactSenders = "Convert Contact Senders To MAEX";
+        private const string ContactReceivers = "Convert Contact Receivers To MAEX";
 
         [MenuItem("CONTEXT/VRCPhysBone/" + PhysBone, false)]
         [MenuItem("CONTEXT/VRCPhysBoneCollider/" + PhysBoneCollider, false)]
@@ -40,19 +47,37 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private static bool ValidateConvertOne(MenuCommand command) =>
             command.context is Component component && DynamicsConversion.Validate(component) == null;
 
-        [MenuItem("GameObject/Modular Avatar EX/" + ConvertSelection, false, Util.GameObjectMenuPriority)]
-        private static void ConvertUnderSelection(MenuCommand command) => ConvertUnderSelectionAsync(command).Forget();
+        [MenuItem("GameObject/Modular Avatar EX/" + PhysBones, false, Util.GameObjectMenuPriority)]
+        private static void ConvertPhysBones(MenuCommand command) =>
+            ConvertUnderSelectionAsync(command, typeof(VRCPhysBone), PhysBones,
+                "There are no phys bones to convert under the selection.").Forget();
+
+        [MenuItem("GameObject/Modular Avatar EX/" + PhysBoneColliders, false, Util.GameObjectMenuPriority + 1)]
+        private static void ConvertPhysBoneColliders(MenuCommand command) =>
+            ConvertUnderSelectionAsync(command, typeof(VRCPhysBoneCollider), PhysBoneColliders,
+                "There are no phys bone colliders to convert under the selection.").Forget();
+
+        [MenuItem("GameObject/Modular Avatar EX/" + ContactSenders, false, Util.GameObjectMenuPriority + 2)]
+        private static void ConvertContactSenders(MenuCommand command) =>
+            ConvertUnderSelectionAsync(command, typeof(VRCContactSender), ContactSenders,
+                "There are no contact senders to convert under the selection.").Forget();
+
+        [MenuItem("GameObject/Modular Avatar EX/" + ContactReceivers, false, Util.GameObjectMenuPriority + 3)]
+        private static void ConvertContactReceivers(MenuCommand command) =>
+            ConvertUnderSelectionAsync(command, typeof(VRCContactReceiver), ContactReceivers,
+                "There are no contact receivers to convert under the selection.").Forget();
 
         /// <summary>
         ///     Converts one component per frame, so a large hierarchy does not freeze the editor, and as one undo step so
         ///     the whole batch can be taken back at once.
         /// </summary>
-        private static async UniTask ConvertUnderSelectionAsync(MenuCommand command)
+        private static async UniTask ConvertUnderSelectionAsync(MenuCommand command, Type componentType, string title,
+            string emptyMessage)
         {
-            var components = Components(command);
+            var components = Components(command, componentType);
             if (components.Length == 0)
             {
-                Show(ConvertSelection, "There are no dynamics components to convert under the selection.");
+                Show(title, emptyMessage);
                 return;
             }
 
@@ -78,18 +103,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             if (problems.Count == 0)
             {
-                Debug.Log($"[Modular Avatar EX] Converted {converted} dynamics components to MAEX components.");
+                Debug.Log($"[Modular Avatar EX] Converted {converted} components to MAEX components.");
                 return;
             }
 
-            Show(ConvertSelection,
+            Show(title,
                 $"Converted {converted} components, {problems.Count} were skipped:\n\n" +
                 string.Join("\n", problems.Take(10)) +
                 (problems.Count > 10 ? $"\n… and {problems.Count - 10} more (see the console)." : ""));
             foreach (var problem in problems) Debug.LogWarning("[Modular Avatar EX] " + problem);
         }
 
-        private static Component[] Components(MenuCommand command)
+        private static Component[] Components(MenuCommand command, Type componentType)
         {
             var roots = Selection.gameObjects;
             if (roots.Length == 0 && command.context is GameObject context)
@@ -99,8 +124,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 };
 
             return roots
-                .SelectMany(root => root == null ? new Component[0] : root.GetComponentsInChildren<Component>(true))
-                .Where(DynamicsConversion.CanConvert)
+                .SelectMany(root => root == null ? new Component[0] : root.GetComponentsInChildren(componentType, true))
+                .Where(component => component != null && DynamicsConversion.CanConvert(component))
                 .Distinct()
                 .ToArray();
         }
