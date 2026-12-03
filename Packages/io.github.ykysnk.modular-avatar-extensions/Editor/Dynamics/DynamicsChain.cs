@@ -14,7 +14,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     internal static class DynamicsChain
     {
         internal const int MaxBones = 64;
-        private const int MaxChains = 32;
 
         /// <summary>The transform a reference names, or null when it names nothing or nothing inside the avatar.</summary>
         internal static Transform? Root(AvatarObjectReference? reference, Component wrapper) =>
@@ -28,43 +27,55 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     .ToHashSet()!;
 
         /// <summary>
-        ///     The chains the phys bone moves. A single child continues the chain the root starts; several children split
-        ///     it the way the multi-child type says: Ignore leaves the root where it is and moves every child as its own
-        ///     chain, First joins the root to the first child and starts the other chains at the children. Average is
-        ///     handled as First: a root that follows the chains fed its own motion back into them, so the preview never
-        ///     settled and the stable approximation stays.
+        ///     The bones the phys bone moves, which are the whole subtree of its root transform. A bone with several
+        ///     children is a branch, not the end of anything: every branch is followed, which is how the component
+        ///     collects them and how the preview moves them.
         /// </summary>
-        internal static List<List<Transform>> Chains(Transform root, VRCPhysBoneBase.MultiChildType multiChildType,
-            HashSet<Transform> ignored)
+        internal static List<Bone> Tree(Transform root, HashSet<Transform> ignored)
         {
-            var chains = new List<List<Transform>>();
-            var children = Children(root, ignored);
+            var bones = new List<Bone>();
+            Add(root, -1, 0, ignored, bones);
+            return bones;
+        }
 
-            if (children.Count <= 1)
+        private static void Add(Transform transform, int parent, int depth, HashSet<Transform> ignored,
+            List<Bone> bones)
+        {
+            if (bones.Count >= MaxBones) return;
+
+            var index = bones.Count;
+            bones.Add(new Bone(transform, parent, depth));
+
+            for (var i = 0; i < transform.childCount; i++)
             {
-                chains.Add(Follow(root, ignored));
-                return chains;
+                var child = transform.GetChild(i);
+                if (ignored.Contains(child)) continue;
+
+                Add(child, index, depth + 1, ignored, bones);
+            }
+        }
+
+        /// <summary>One bone of the subtree: the transform, the bone it hangs from, and how deep it sits.</summary>
+        internal readonly struct Bone
+        {
+            internal Bone(Transform transform, int parent, int depth)
+            {
+                Transform = transform;
+                Parent = parent;
+                Depth = depth;
             }
 
-            if (multiChildType == VRCPhysBoneBase.MultiChildType.Ignore)
-            {
-                foreach (var child in children.Take(MaxChains))
-                    chains.Add(Follow(child, ignored));
+            internal Transform Transform { get; }
 
-                return chains;
-            }
+            /// <summary>The index of the bone it hangs from, or -1 for the root of the component.</summary>
+            internal int Parent { get; }
 
-            chains.Add(Follow(root, ignored));
-
-            foreach (var child in children.Skip(1).Take(MaxChains - 1))
-                chains.Add(Follow(child, ignored));
-
-            return chains;
+            internal int Depth { get; }
         }
 
         /// <summary>
         ///     The transforms the root of another phys bone of the same avatar starts at. VRChat leaves them out of the
-        ///     chains of this component when it is told to ignore other phys bones, so their bones are not moved twice.
+        ///     bones of this component when it is told to ignore other phys bones, so their bones are not moved twice.
         /// </summary>
         internal static HashSet<Transform> OtherRoots(Component wrapper)
         {
@@ -89,55 +100,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
 
             return roots;
-        }
-
-        /// <summary>Draws all the chains of a phys bone, in one flat list, for the callers that do not split them.</summary>
-        internal static List<Transform> Bones(Transform root, VRCPhysBoneBase.MultiChildType multiChildType,
-            HashSet<Transform> ignored) =>
-            Chains(root, multiChildType, ignored).SelectMany(chain => chain).ToList();
-
-        private static List<Transform> Follow(Transform first, HashSet<Transform> ignored)
-        {
-            var bones = new List<Transform> { first };
-            var current = SingleChild(first, ignored);
-
-            while (current != null && bones.Count < MaxBones)
-            {
-                bones.Add(current);
-                current = SingleChild(current, ignored);
-            }
-
-            return bones;
-        }
-
-        /// <summary>The only child of a bone, or null when it has none or several: a branch ends the chain.</summary>
-        private static Transform? SingleChild(Transform parent, HashSet<Transform> ignored)
-        {
-            Transform? only = null;
-
-            for (var i = 0; i < parent.childCount; i++)
-            {
-                var child = parent.GetChild(i);
-                if (ignored.Contains(child)) continue;
-                if (only != null) return null;
-                only = child;
-            }
-
-            return only;
-        }
-
-        private static List<Transform> Children(Transform parent, HashSet<Transform> ignored)
-        {
-            var children = new List<Transform>();
-
-            for (var i = 0; i < parent.childCount; i++)
-            {
-                var child = parent.GetChild(i);
-                if (ignored.Contains(child)) continue;
-                children.Add(child);
-            }
-
-            return children;
         }
     }
 }

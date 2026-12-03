@@ -32,66 +32,49 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
             if (wrapper.ignoreOtherPhysBones) ignored.UnionWith(DynamicsChain.OtherRoots(wrapper));
-            var chains = DynamicsChain.Chains(root, wrapper.multiChildType, ignored);
+            var bones = DynamicsChain.Tree(root, ignored);
+            if (bones.Count == 0) return;
 
-            // The radius, the limit angle and the limit rotation are curves over how deep a bone sits in the chain, so
+            // The radius, the limit angle and the limit rotation are curves over how deep a bone sits in the tree, so
             // the root and the tip of a hair can be thinner than its middle, the way the VRChat component has them.
-            var drawn = new System.Collections.Generic.List<System.Collections.Generic.List<Transform>>(chains.Count);
             var maxDepth = 0;
-
-            foreach (var chain in chains)
-            {
-                if (chain.Count == 0) continue;
-
-                // The root transform is the first bone of the phys bone, so a chain that starts at one of its children
-                // is joined to it: the root gets its circle and the collision volume runs on into the chain, which makes
-                // the whole component read as one connected shape instead of loose pieces.
-                var bones = new System.Collections.Generic.List<Transform>(chain.Count + 1);
-                if (chain[0] != root) bones.Add(root);
-                bones.AddRange(chain);
-
-                drawn.Add(bones);
-                maxDepth = Mathf.Max(maxDepth, bones.Count - 1);
-            }
+            foreach (var bone in bones) maxDepth = Mathf.Max(maxDepth, bone.Depth);
 
             var span = maxDepth + (wrapper.endpointPosition != Vector3.zero ? 1 : 0);
-            var limitSpan = span - 1;
 
             var matrix = Handles.matrix;
             var color = Handles.color;
 
             Handles.color = WithAlpha(wrapper.gizmoColor, wrapper.boneOpacity * 0.5f * fade);
 
-            foreach (var bones in drawn)
+            // The volume of a bone runs to each of its children, so a bone with several of them is a branch the
+            // volume continues into instead of an end, which is where the VRChat component puts its circles as well.
+            for (var i = 0; i < bones.Count; i++)
             {
-                for (var i = 0; i < bones.Count; i++)
+                var bone = bones[i];
+                if (bone.Transform == null) continue;
+
+                var radius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(bone.Depth, span)) *
+                             ScaleOf(bone.Transform);
+
+                // The limit shape belongs to the bone, so it is drawn once even when the bone branches.
+                var first = true;
+
+                for (var j = i + 1; j < bones.Count; j++)
                 {
-                    var bone = bones[i];
-                    if (bone == null) continue;
-                    if (!NextPoint(bones, i, wrapper, out var next, out var nextScale)) continue;
+                    var child = bones[j];
+                    if (child.Parent != i || child.Transform == null) continue;
 
-                    var direction = next - bone.position;
-                    var length = direction.magnitude;
-                    if (length < 1e-4f) continue;
-
-                    direction /= length;
-
-                    // The line through the middle of the collision volume, which is the bone itself.
-                    Handles.DrawLine(bone.position, next);
-
-                    var radius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(i, span)) * ScaleOf(bone);
-                    var nextRadius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(i + 1, span)) * nextScale;
-
-                    if (radius > 0f && nextRadius > 0f)
-                        DrawWireCapsule((bone.position + next) * 0.5f, CapsuleRotation(bone, direction), length,
-                            radius, nextRadius);
-                    else if (nextRadius > 0f) DrawWireBall(next, nextRadius);
-                    else if (radius > 0f) DrawWireBall(bone.position, radius);
-
-                    // The limit shape uses the bone length, so a short bone has a short cone, the way VRChat draws it.
-                    if (wrapper.limitType != VRCPhysBoneBase.LimitType.None && wrapper.limitOpacity > 0f)
-                        DrawLimit(bone, direction, length, wrapper, fade, Ratio(i, limitSpan));
+                    DrawBoneSegment(bone.Transform, child.Transform.position, ScaleOf(child.Transform), radius,
+                        bone.Depth, span, wrapper, fade, first);
+                    first = false;
                 }
+
+                // A bone that ends the tree has nothing to draw towards unless the component names an end point.
+                if (!first || wrapper.endpointPosition == Vector3.zero) continue;
+
+                DrawBoneSegment(bone.Transform, bone.Transform.TransformPoint(wrapper.endpointPosition),
+                    ScaleOf(bone.Transform), radius, bone.Depth, span, wrapper, fade, true);
             }
 
             Handles.matrix = matrix;
@@ -102,6 +85,35 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if ((gizmoType & GizmoType.Selected) != 0) DrawUsedColliders(wrapper);
 
             Handles.color = color;
+        }
+
+        /// <summary>
+        ///     One bone of the volume: the line through its middle, the capsule around it and, for the first of its
+        ///     segments, the shape it may move in.
+        /// </summary>
+        private static void DrawBoneSegment(Transform bone, Vector3 next, float nextScale, float radius, int depth,
+            int span, ModularAvatarExtensionsPhysBone wrapper, float fade, bool limit)
+        {
+            var direction = next - bone.position;
+            var length = direction.magnitude;
+            if (length < 1e-4f) return;
+
+            direction /= length;
+
+            // The line through the middle of the collision volume, which is the bone itself.
+            Handles.DrawLine(bone.position, next);
+
+            var nextRadius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(depth + 1, span)) * nextScale;
+
+            if (radius > 0f && nextRadius > 0f)
+                DrawWireCapsule((bone.position + next) * 0.5f, CapsuleRotation(bone, direction), length,
+                    radius, nextRadius);
+            else if (nextRadius > 0f) DrawWireBall(next, nextRadius);
+            else if (radius > 0f) DrawWireBall(bone.position, radius);
+
+            // The limit shape uses the bone length, so a short bone has a short cone, the way VRChat draws it.
+            if (limit && wrapper.limitType != VRCPhysBoneBase.LimitType.None && wrapper.limitOpacity > 0f)
+                DrawLimit(bone, direction, length, wrapper, fade, Ratio(depth, span - 1));
         }
 
         /// <summary>The colliders a phys bone names, drawn where their own component would draw them.</summary>
@@ -142,32 +154,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>A curve of the component, or 1 where the curve is empty, which is what VRChat does as well.</summary>
         private static float Evaluate(AnimationCurve? curve, float t) =>
             curve != null && curve.length > 0 ? curve.Evaluate(t) : 1f;
-
-        /// <summary>Where the bone ends: the next bone of the chain, or the end point of the last bone.</summary>
-        private static bool NextPoint(System.Collections.Generic.List<Transform> chain, int index,
-            ModularAvatarExtensionsPhysBone wrapper, out Vector3 position, out float scale)
-        {
-            if (index + 1 < chain.Count)
-            {
-                position = chain[index + 1].position;
-                scale = ScaleOf(chain[index + 1]);
-                return true;
-            }
-
-            var bone = chain[index];
-
-            // Without an end point the last bone has nothing to draw towards, which is what VRChat skips as well.
-            if (wrapper.endpointPosition == Vector3.zero)
-            {
-                position = default;
-                scale = 1f;
-                return false;
-            }
-
-            position = bone.TransformPoint(wrapper.endpointPosition);
-            scale = ScaleOf(bone);
-            return true;
-        }
 
         /// <summary>
         ///     The shape the chain may move in, drawn the way VRChat draws it: a cone for an angle limit, a disc with the
