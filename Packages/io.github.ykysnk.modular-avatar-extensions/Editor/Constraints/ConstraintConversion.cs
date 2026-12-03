@@ -45,20 +45,31 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
         internal static bool CanConvert(Component? component) => WrapperType(component) != null;
 
-        /// <summary>Converts one constraint. Returns why it could not be converted, or null when it was.</summary>
-        internal static string? Convert(Component? constraint)
+        /// <summary>Why <paramref name="constraint" /> cannot be converted, or null when it can.</summary>
+        internal static string? Validate(Component? constraint)
         {
             if (constraint == null) return "There is nothing to convert.";
 
             var wrapperType = WrapperType(constraint);
             if (wrapperType == null) return $"{constraint.GetType().Name} is not a constraint this package wraps.";
 
-            var gameObject = constraint.gameObject;
-            if (gameObject.GetComponent(wrapperType) != null)
+            if (constraint.gameObject.GetComponent(wrapperType) != null)
                 return $"{constraint.FullName()} already has a {wrapperType.Name}.";
 
             if (RuntimeUtil.FindAvatarInParents(constraint.transform) == null)
                 return $"{constraint.FullName()} is not under an avatar.";
+
+            return null;
+        }
+
+        /// <summary>Converts one constraint. Returns why it could not be converted, or null when it was.</summary>
+        internal static string? Convert(Component? constraint)
+        {
+            var invalid = Validate(constraint);
+            if (invalid != null) return invalid;
+
+            var gameObject = constraint!.gameObject;
+            var wrapperType = WrapperType(constraint)!;
 
             if (!TryReadSources(constraint, out var sources, out var sourceError))
                 return $"{constraint.FullName()}: {sourceError}";

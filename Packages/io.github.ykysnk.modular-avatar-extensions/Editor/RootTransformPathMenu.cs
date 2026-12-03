@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using io.github.ykysnk.utils;
@@ -13,6 +15,37 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         [MenuItem("GameObject/Modular Avatar EX/Add Root Transform Path", false, Util.GameObjectMenuPriority)]
         private static void Menu(MenuCommand menuCommand) => MenuAsync(menuCommand.context as GameObject).Forget();
 
+        [MenuItem("GameObject/Modular Avatar EX/Add Root Transform Path", true)]
+        private static bool Validate(MenuCommand menuCommand)
+        {
+            var obj = menuCommand.context as GameObject ?? Selection.activeGameObject;
+            if (obj == null) return false;
+
+            foreach (var type in PathTypes())
+            {
+                var target = type.BaseType?.GetGenericArguments().FirstOrDefault();
+                if (target == null) continue;
+
+                foreach (var component in obj.GetComponentsInChildren(target, true))
+                    if (!component.TryGetComponent(type, out _))
+                        return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>The root transform path wrappers of the package, one per component type they point at.</summary>
+        private static List<Type> PathTypes()
+        {
+            var baseType = typeof(RootTransformPathBase<>);
+            var assembly = baseType.Assembly;
+
+            return assembly.GetTypes()
+                .Where(t => t.IsClass && t is { IsAbstract: false, IsInterface: false })
+                .Where(t => t.BaseType is { IsGenericType: true } && t.BaseType.GetGenericTypeDefinition() == baseType)
+                .ToList();
+        }
+
         /// <summary>
         ///     Adds one component per matching base type component, a frame apart, so that running this over a large
         ///     hierarchy keeps the editor responsive instead of blocking it for the whole walk.
@@ -25,12 +58,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 return;
             }
 
-            var baseType = typeof(RootTransformPathBase<>);
-            var assembly = baseType.Assembly;
-            var types = assembly.GetTypes()
-                .Where(t => t.IsClass && t is { IsAbstract: false, IsInterface: false })
-                .Where(t => t.BaseType is { IsGenericType: true } && t.BaseType.GetGenericTypeDefinition() == baseType)
-                .ToList();
+            var types = PathTypes();
 
             foreach (var type in types)
             {

@@ -41,6 +41,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         [MenuItem("GameObject/Modular Avatar EX/" + ConvertSelection, false, Util.GameObjectMenuPriority)]
         private static void ConvertUnderSelection(MenuCommand command) => ConvertUnderSelectionAsync(command).Forget();
 
+        [MenuItem("CONTEXT/PositionConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/RotationConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/ScaleConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/ParentConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/LookAtConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/AimConstraint/" + ConvertToWrapper, true)]
+#if MAEX_VRCSDK3_BASE
+        [MenuItem("CONTEXT/VRCPositionConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/VRCRotationConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/VRCScaleConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/VRCParentConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/VRCLookAtConstraint/" + ConvertToWrapper, true)]
+        [MenuItem("CONTEXT/VRCAimConstraint/" + ConvertToWrapper, true)]
+#endif
+        private static bool ValidateConvertOne(MenuCommand command) =>
+            command.context is Component constraint && ConstraintConversion.Validate(constraint) == null;
+
         [MenuItem("GameObject/Modular Avatar EX/" + ConvertSelection, true)]
         private static bool ValidateConvertUnderSelection(MenuCommand command) => Constraints(command).Length > 0;
 

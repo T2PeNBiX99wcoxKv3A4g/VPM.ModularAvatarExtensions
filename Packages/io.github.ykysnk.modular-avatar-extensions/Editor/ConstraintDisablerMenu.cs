@@ -20,6 +20,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             MenuAsync(obj).Forget();
         }
 
+        [MenuItem("GameObject/Modular Avatar EX/Add Constraint Disabler", true)]
+        private static bool Validate(MenuCommand menuCommand)
+        {
+            var obj = menuCommand.context as GameObject ?? Selection.activeGameObject;
+            if (obj == null) return false;
+
+            return Constraints(obj).Any(c => !c.TryGetComponent<ModularAvatarExtensionsConstraintDisabler>(out _));
+        }
+
+        private static Component[] Constraints(GameObject obj) => obj.GetComponentsInChildren<Component>(true)
+            .Where(IsConstraint)
+            .ToArray();
+
+        private static bool IsConstraint(Component component) => component is
+#if MAEX_VRCSDK3_BASE
+            VRCConstraintBase or
+#endif
+            IConstraint;
+
         private static async UniTask MenuAsync(GameObject? obj)
         {
             if (obj == null)
@@ -28,16 +47,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 return;
             }
 
-            var components = obj.GetComponentsInChildren<Component>(true)
-                .Where(c => c is
-#if MAEX_VRCSDK3_BASE
-                                VRCConstraintBase or
-#endif
-                                IConstraint
-#if MAEX_VRCSDK3_BASE
-                            && c != null
-#endif
-                ).ToArray();
+            var components = Constraints(obj);
 
             foreach (var component in components)
             {
