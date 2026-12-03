@@ -48,6 +48,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private Vector3 _freezeAxis;
 
         private Bone? _grabBone;
+        private List<Bone>? _grabChain;
+        private int _grabIndex = -1;
         private Vector3 _grabTarget;
 
         /// <summary>The preview the grab tool works on: the only one running, or the first of several.</summary>
@@ -70,21 +72,31 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             Bone? closest = null;
             var best = float.MaxValue;
+            List<Bone>? chainOfClosest = null;
+            var indexOfClosest = -1;
 
-            foreach (var bone in Bones())
+            foreach (var chain in _chains)
             {
-                if (bone.Transform == null || bone.IsChainRoot) continue;
+                for (var i = 1; i < chain.Count; i++)
+                {
+                    var bone = chain[i];
+                    if (bone.Transform == null) continue;
 
-                var distance = Vector3.Distance(bone.Transform.position, point);
-                if (distance >= best) continue;
+                    var distance = Vector3.Distance(bone.Transform.position, point);
+                    if (distance >= best) continue;
 
-                best = distance;
-                closest = bone;
+                    best = distance;
+                    closest = bone;
+                    chainOfClosest = chain;
+                    indexOfClosest = i;
+                }
             }
 
             if (closest == null) return;
 
             _grabBone = closest;
+            _grabChain = chainOfClosest;
+            _grabIndex = indexOfClosest;
             _grabTarget = point;
         }
 
@@ -112,6 +124,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
 
             _grabBone = null;
+            _grabChain = null;
+            _grabIndex = -1;
         }
 
         private PhysBonePreview(ModularAvatarExtensionsPhysBone wrapper) => _wrapper = wrapper;
@@ -455,6 +469,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             var span = maxDepth + (wrapper.endpointPosition != Vector3.zero ? 1 : 0);
 
+            // A grabbed chain is pulled towards the mouse as a whole, from its root down to the grabbed bone, so the
+            // bones above it turn along instead of the grabbed one swinging on its own.
+            var grabPoints = _grabChain != null ? GrabPointsFor(_grabChain, _grabIndex) : null;
+
             foreach (var chain in _chains)
             {
                 for (var i = 0; i < chain.Count; i++)
@@ -462,6 +480,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var bone = chain[i];
                     var transform = bone.Transform;
                     if (transform == null) continue;
+
+                    if (grabPoints != null && chain == _grabChain && i < _grabIndex)
+                    {
+                        ApplyAim(bone, grabPoints[i + 1]);
+                        continue;
+                    }
 
                     var ratio = Ratio(i, span);
 
@@ -601,33 +625,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 }
             }
 
-            // A grabbed bone follows the mouse itself: it is moved away from where it rests, and the bones below come
-            // with it. The bones above keep their own physics, so the rest of the chain stays where it hangs.
-            if (_grabBone is { Transform: not null } grabbed && _wrapper != null)
-            {
-                grabbed.Posed = false;
-
-                var parent = grabbed.Transform.parent;
-                var delta = _grabTarget - grabbed.Transform.position;
-
-                if (parent != null) delta = parent.InverseTransformVector(delta);
-
-                // A low grab movement lets the bone reach the mouse the way pull and spring would, instead of moving
-                // with it one to one.
-                delta *= Mathf.Clamp01(0.05f + Mathf.Clamp01(_wrapper.grabMovement) * 0.95f);
-
-                var local = grabbed.RestLocalPosition + grabbed.PositionOffset + delta;
-                var restDistance = grabbed.RestLocalPosition.magnitude;
-
-                // The bone can be pulled away from the one above it only as far as the stretch settings allow.
-                if (local.sqrMagnitude > 1e-12f && restDistance > 1e-6f)
-                    local = local.normalized * Mathf.Clamp(local.magnitude,
-                        restDistance * (1f - Mathf.Clamp01(_wrapper.maxSquish)),
-                        restDistance * (1f + _wrapper.maxStretch));
-
-                grabbed.PositionOffset = local - grabbed.RestLocalPosition;
-            }
-
             // A bone that was let go drifts back to where it rests; a posed one stays where it was put, even while the
             // bones above it keep moving.
             foreach (var bone in Bones())
@@ -651,6 +648,95 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         /// <summary>How deep a bone sits in its chain, from 0 at the root to 1 at the tip, which is where the curves are read.</summary>
         private static float Ratio(int index, int span) => span > 0 ? Mathf.Clamp01(index / (float)span) : 0f;
+
+        /// <summary>
+        ///     Where every joint of a chain sits while it is held by the mouse: from the root, which does not move, down to
+        ///     the grabbed bone, with the hand at its tip. The bones keep their length, so the chain turns towards the
+        ///     hand as a whole instead of one bone swinging away from the rest.
+        /// </summary>
+        private Vector3[]? GrabPointsFor(List<Bone> chain, int index)
+        {
+            if (index < 0 || index >= chain.Count || chain[0].Transform == null) return null;
+
+            // The joints are the bones' own origins, down to the one that was grabbed, and the hand is where that one
+            // has to go. The bone below it keeps hanging from there.
+            var count = index + 1;
+            var points = new Vector3[count];
+            var lengths = new float[count - 1];
+
+            for (var i = 0; i < count; i++)
+            {
+                points[i] = chain[i].Transform.position;
+
+                if (i > 0) lengths[i - 1] = Mathf.Max((points[i] - points[i - 1]).magnitude, MinLength);
+            }
+
+            var root = points[0];
+            var total = 0f;
+            foreach (var length in lengths) total += length;
+
+            var toHand = _grabTarget - root;
+            var reach = toHand.magnitude;
+            if (reach < 1e-6f) return null;
+
+            // The chain can only reach as far as it is long.
+            points[count - 1] = reach > total ? root + toHand / reach * total : _grabTarget;
+
+            // Pull the joints towards the hand and then back to the root a few times, which straightens the chain out
+            // towards where it is held while keeping every bone its own length.
+            for (var iteration = 0; iteration < 8; iteration++)
+            {
+                for (var i = count - 2; i >= 0; i--)
+                {
+                    var direction = points[i] - points[i + 1];
+                    points[i] = points[i + 1] +
+                                (direction.sqrMagnitude > 1e-12f ? direction.normalized : Vector3.down) * lengths[i];
+                }
+
+                points[0] = root;
+
+                for (var i = 1; i < count; i++)
+                {
+                    var direction = points[i] - points[i - 1];
+                    points[i] = points[i - 1] +
+                                (direction.sqrMagnitude > 1e-12f ? direction.normalized : Vector3.down) * lengths[i - 1];
+                }
+            }
+
+            return points;
+        }
+
+        /// <summary>Turns a bone so it points at <paramref name="tip" />, and puts the bone below it there.</summary>
+        private void ApplyAim(Bone bone, Vector3 tip)
+        {
+            var transform = bone.Transform;
+            var begin = transform.position;
+            var parentRotation = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
+            var restRotation = parentRotation * bone.RestLocalRotation;
+            var aim = tip - begin;
+
+            if (aim.sqrMagnitude > 1e-10f)
+            {
+                var local = Quaternion.Inverse(parentRotation) *
+                            (Quaternion.FromToRotation(restRotation * bone.LocalAim, aim.normalized) * restRotation);
+
+                local = Freeze(local, bone);
+
+                var limited = Limit(local, bone);
+                var angle = Quaternion.Angle(transform.localRotation, limited);
+
+                if (angle > MaxStepAngle)
+                    limited = Quaternion.Slerp(transform.localRotation, limited, MaxStepAngle / angle);
+
+                transform.localRotation = limited;
+            }
+
+            if (bone.Child?.Transform != null)
+                bone.Child.Transform.localPosition = transform.InverseTransformVector(tip - begin);
+
+            bone.TipLocal = transform.InverseTransformPoint(tip);
+            bone.PreviousVector = tip - begin;
+        }
 
         /// <summary>A curve of the component, or 1 where it is empty, which is what VRChat does as well.</summary>
         private static float Evaluate(AnimationCurve? curve, float t) =>
