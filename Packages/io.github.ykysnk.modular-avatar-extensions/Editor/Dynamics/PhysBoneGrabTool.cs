@@ -21,6 +21,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     {
         private const float PickRadius = 20f;
 
+        /// <summary>The points a bone can be picked at, and the ones of a component that cannot be grabbed.</summary>
+        private static readonly Color GrabbableColor = new(0.15f, 0.95f, 1f, 0.95f);
+
+        private static readonly Color FixedColor = new(0.62f, 0.62f, 0.66f, 0.55f);
+        private static readonly Color OutlineColor = new(0f, 0f, 0f, 0.75f);
+
         private static bool _dragging;
         private static Plane _plane;
         private static PhysBonePreview? _held;
@@ -39,7 +45,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 return;
             }
 
-            DrawPoints(previews);
+            DrawPoints(view, previews);
 
             if (current.alt) return;
 
@@ -73,16 +79,33 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
         }
 
-        /// <summary>The joints of every preview, drawn so it is visible where the mouse can take hold.</summary>
-        private static void DrawPoints(IEnumerable<PhysBonePreview> previews)
+        /// <summary>
+        ///     The joints of every preview, drawn as filled circles so it is visible where the mouse can take hold. A
+        ///     component that cannot be grabbed keeps its joints visible in a dull colour: the chain is still running,
+        ///     it just cannot be pulled.
+        /// </summary>
+        private static void DrawPoints(SceneView view, IEnumerable<PhysBonePreview> previews)
         {
+            var normal = view.camera.transform.forward;
             var previous = Handles.color;
-            Handles.color = new Color(0.2f, 0.9f, 0.9f, 0.9f);
 
             foreach (var preview in previews)
-            foreach (var point in preview.GrabPoints)
-                Handles.DotHandleCap(0, point, Quaternion.identity, HandleUtility.GetHandleSize(point) * 0.05f,
-                    EventType.Repaint);
+            {
+                var grabbable = preview.CanGrab;
+                Handles.color = grabbable ? GrabbableColor : FixedColor;
+
+                foreach (var point in preview.GrabPoints)
+                {
+                    // The radius follows the size Unity gives a handle, so a point is the same size on screen however
+                    // far the camera is from it.
+                    var radius = HandleUtility.GetHandleSize(point) * 0.07f;
+
+                    Handles.DrawSolidDisc(point, normal, radius);
+                    Handles.color = OutlineColor;
+                    Handles.DrawWireDisc(point, normal, radius);
+                    Handles.color = grabbable ? GrabbableColor : FixedColor;
+                }
+            }
 
             Handles.color = previous;
         }
@@ -95,14 +118,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var best = PickRadius;
 
             foreach (var candidate in previews)
-            foreach (var joint in candidate.GrabPoints)
             {
-                var distance = Vector2.Distance(HandleUtility.WorldToGUIPoint(joint), mousePosition);
-                if (distance >= best) continue;
+                // A component that cannot be grabbed keeps its points drawn, but the mouse goes through them so a
+                // grabbable chain behind it can still be taken hold of.
+                if (!candidate.CanGrab) continue;
 
-                best = distance;
-                point = joint;
-                preview = candidate;
+                foreach (var joint in candidate.GrabPoints)
+                {
+                    var distance = Vector2.Distance(HandleUtility.WorldToGUIPoint(joint), mousePosition);
+                    if (distance >= best) continue;
+
+                    best = distance;
+                    point = joint;
+                    preview = candidate;
+                }
             }
 
             return preview != null;
