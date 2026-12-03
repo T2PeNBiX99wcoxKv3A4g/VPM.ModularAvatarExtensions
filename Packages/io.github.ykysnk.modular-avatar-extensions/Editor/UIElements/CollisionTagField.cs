@@ -103,9 +103,29 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                     () => Apply(tag));
             }
 
-            // A menu drops in screen coordinates, and the row lives in the window.
-            var corner = GUIUtility.GUIToScreenPoint(_picker.worldBound.position);
-            menu.DropDown(new Rect(corner, _picker.worldBound.size));
+            // A menu drops in screen coordinates. The element lives in a window, and the GUI conversion does not know
+            // which one here, so the window that holds the panel supplies the corner the element sits at.
+            var bounds = _picker.worldBound;
+            var window = WindowOf(_picker);
+            var scale = EditorGUIUtility.pixelsPerPoint;
+            var corner = window != null
+                ? (Vector2)window.position.position + bounds.position * scale
+                : GUIUtility.GUIToScreenPoint(bounds.position);
+
+            menu.DropDown(new Rect(corner, bounds.size * scale));
+        }
+
+        /// <summary>The window whose panel holds the element, which is the one that knows where it sits on the screen.</summary>
+        private static EditorWindow? WindowOf(VisualElement element)
+        {
+            var panel = element.panel;
+            if (panel == null) return null;
+
+            foreach (var window in Resources.FindObjectsOfTypeAll<EditorWindow>())
+                if (window != null && window.rootVisualElement?.panel == panel)
+                    return window;
+
+            return null;
         }
 
         /// <summary>The tag a suggested path names, which is its last part with the spaces taken out.</summary>
