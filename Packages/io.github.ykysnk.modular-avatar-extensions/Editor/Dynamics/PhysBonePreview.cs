@@ -277,14 +277,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         RestLocalScale = transform.localScale,
                         LocalEndpoint = localEndpoint,
                         LocalAim = localEndpoint.normalized,
+                        LocalGravity = transform.InverseTransformDirection(Vector3.down),
                         RestLength = length,
-                        Length = length,
                         Tip = transform.TransformPoint(localEndpoint),
-                        PreviousTip = transform.TransformPoint(localEndpoint),
-                        // Every bone carries the bones below it, so the ones near the root are pulled down by more
-                        // weight than the ones at the tip. The weights average one, so the droop of a chain does not
-                        // depend on how many bones it has.
-                        Weight = 2f * (chain.Count - i) / (chain.Count + 1)
+                        PreviousVector = transform.TransformPoint(localEndpoint) - transform.position
                     });
                 }
 
@@ -447,210 +443,213 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var wrapper = _wrapper;
             if (wrapper == null) return;
 
-            var pull = Mathf.Clamp01(wrapper.pull);
-            var spring = Mathf.Clamp01(wrapper.spring);
-            var stiffness = Mathf.Clamp01(wrapper.stiffness);
-            var advanced = wrapper.integrationType == VRCPhysBoneBase.IntegrationType.Advanced;
-            var gravity = wrapper.gravity;
-            var falloff = Mathf.Clamp01(wrapper.gravityFalloff);
-            var immobile = Mathf.Clamp01(wrapper.immobile);
-
             _limitOffset = Quaternion.Euler(wrapper.limitRotation);
             _freezeAxis = wrapper.staticFreezeAxis;
 
-            var pullAccel = 10f + 150f * pull;
+            var advanced = wrapper.integrationType == VRCPhysBoneBase.IntegrationType.Advanced;
 
-            // Spring is the wobble of the simplified integration type: the more of it, the less of the motion is lost
-            // between steps. Stiffness belongs to the advanced one, where it holds a bone at the orientation it had.
-            var damping = Mathf.Clamp(1f - 0.02f - spring * 0.12f, 0.5f, 0.99f);
-            var hold = advanced ? stiffness * 0.85f : 0f;
+            // The curves of the component scale a value over how deep a bone sits in its chain, so every bone reads its
+            // own share of pull, spring, stiffness, gravity and the rest.
+            var maxDepth = 0;
+            foreach (var chain in _chains) maxDepth = Mathf.Max(maxDepth, chain.Count - 1);
 
-            // Move the tip of every bone: what it did last step carries over, the rest pose pulls it back, gravity
-            // pushes it down, and the bone keeps the length it has at rest.
+            var span = maxDepth + (wrapper.endpointPosition != Vector3.zero ? 1 : 0);
+
             foreach (var chain in _chains)
-            foreach (var bone in chain)
             {
-                var transform = bone.Transform;
-                if (transform == null) continue;
-
-                // The bone turns around its own origin; its tip is the child that it moves.
-                var pivot = transform.position;
-                var restTip = RestTip(bone);
-                bone.StartTip = bone.Tip;
-
-                // A bone that already sits where it rests is not pulled down by gravity when the falloff is on.
-                var restness = Alignment(bone.Tip - pivot, restTip - pivot);
-                var gravityScale = Mathf.Clamp01(1f - falloff * restness);
-
-                // Immobile bones would rather stay where they are in the world than be dragged along by the parent.
-                var target = Vector3.Lerp(restTip, bone.Tip, immobile);
-                var velocity = (bone.Tip - bone.PreviousTip) * (1f - immobile) * damping;
-                var gravityAccel = gravity * gravityScale * pull * bone.Weight * 9.81f * Step * Step;
-
-                var next = bone.Tip + velocity
-                           + (target - bone.Tip) * pullAccel * Step * Step
-                           + Vector3.down * gravityAccel;
-
-                // A bone that lags behind where it rests pulls itself longer, as far as the stretch settings allow.
-                var lag = (bone.Tip - restTip).magnitude / bone.RestLength;
-                var stretch = Mathf.Clamp01(lag * Mathf.Clamp01(wrapper.stretchMotion)) * wrapper.maxStretch;
-                var desiredLength = bone.RestLength * (1f + stretch);
-
-                // The bone keeps its length and stays out of the colliders at the same time, so the two constraints
-                // are relaxed against each other a few times instead of one after the other.
-                for (var iteration = 0; iteration < 3; iteration++)
+                for (var i = 0; i < chain.Count; i++)
                 {
-                    var direction = next - pivot;
-                    if (direction.sqrMagnitude > 1e-10f)
-                        next = pivot + direction.normalized *
-                            Mathf.Clamp(direction.magnitude, bone.RestLength * (1f - wrapper.maxSquish),
-                                Mathf.Max(desiredLength, bone.RestLength));
+                    var bone = chain[i];
+                    var transform = bone.Transform;
+                    if (transform == null) continue;
 
-                    var collided = Collide(bone, next);
-                    if ((collided - next).sqrMagnitude < 1e-12f) break;
-                    next = collided;
-                }
+                    var ratio = Ratio(i, span);
 
-                bone.Length = (next - pivot).magnitude;
-                bone.Tip = next;
-            }
+                    var pull = Mathf.Clamp01(Evaluate(wrapper.pullCurve, ratio) * wrapper.pull);
+                    var spring = Mathf.Clamp01(Evaluate(wrapper.springCurve, ratio) * wrapper.spring);
+                    var stiffness = Mathf.Clamp01(Evaluate(wrapper.stiffnessCurve, ratio) * wrapper.stiffness);
+                    var gravity = Evaluate(wrapper.gravityCurve, ratio) * wrapper.gravity;
+                    var falloff = Mathf.Clamp01(Evaluate(wrapper.gravityFalloffCurve, ratio) * wrapper.gravityFalloff);
+                    var stretchMotion = Mathf.Clamp01(Evaluate(wrapper.stretchMotionCurve, ratio) * wrapper.stretchMotion);
 
-            // A grabbed bone follows the mouse itself: its position is moved, and the chain below is carried along. The
-            // bone above keeps its own physics, so the rest of the chain stays where it hangs.
-            if (_grabBone is { Transform: not null })
-            {
-                _grabBone.Posed = false;
+                    var begin = transform.position;
+                    var parentRotation = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
+                    var restRotation = parentRotation * bone.RestLocalRotation;
 
-                var transform = _grabBone.Transform;
-                var parent = transform.parent;
-                var delta = _grabTarget - transform.position;
-                if (parent != null) delta = parent.InverseTransformVector(delta);
+                    // Where the tip sits when the bone follows its rest pose, in world units.
+                    var restTip = begin + restRotation * Vector3.Scale(transform.lossyScale, bone.LocalEndpoint);
+                    var restLength = Mathf.Max((restTip - begin).magnitude, MinLength);
+                    bone.RestLength = restLength;
 
-                // A low grab movement lets the bone reach the mouse the way pull and spring would, instead of moving
-                // with it one to one.
-                delta *= Mathf.Clamp01(0.05f + Mathf.Clamp01(wrapper.grabMovement) * 0.95f);
+                    var tip = bone.Tip;
+                    var tipBefore = tip;
+                    var previousVector = bone.PreviousVector;
+                    var previousVelocity = bone.PreviousVelocity;
 
-                var rest = _grabBone.RestLocalPosition * _grabBone.StretchScale;
-                var local = rest + _grabBone.PositionOffset + delta;
+                    // Gravity turns the place the bone wants to rest towards the ground rather than pushing the bone
+                    // down: 0 keeps the rest pose and 1 rests straight down, which is what the VRChat component does.
+                    var target = restTip;
 
-                // The bone can be pulled away from the one above it only as far as the stretch settings allow, the
-                // same way a grabbed bone cannot be stretched past its maximum in VRChat.
-                var restDistance = _grabBone.RestLocalPosition.magnitude;
-                if (local.sqrMagnitude > 1e-12f && restDistance > 1e-6f)
-                {
-                    local = local.normalized * Mathf.Clamp(local.magnitude,
-                        restDistance * (1f - Mathf.Clamp01(wrapper.maxSquish)),
-                        restDistance * (1f + wrapper.maxStretch));
-                }
+                    if (gravity != 0f && !bone.Posed && _grabBone != bone)
+                    {
+                        var amount = Mathf.Abs(gravity);
 
-                _grabBone.PositionOffset = local - rest;
-            }
-            else
-            {
-                // A bone that was let go drifts back to where it rests; a posed one stays where it was put, even while
-                // the bone above keeps moving.
-                foreach (var bone in Bones())
-                {
-                    if (bone.Transform == null) continue;
+                        if (falloff > 0f)
+                        {
+                            var downInBone = restRotation * bone.LocalGravity;
+                            var alignment = Mathf.Clamp(Vector3.Dot(downInBone, Vector3.down), -1f, 1f);
+                            amount *= Mathf.Lerp(1f - falloff, 1f, Mathf.Min(1f, 1f - alignment));
+                        }
+
+                        var restDirection = restTip - begin;
+                        var down = Vector3.down * Mathf.Sign(gravity) * restLength;
+                        var blended = Vector3.Lerp(restDirection, down, Mathf.Clamp01(amount));
+
+                        if (blended.sqrMagnitude > 1e-10f) target = begin + blended.normalized * restLength;
+                    }
+
+                    Vector3 force;
+
+                    if (bone.Posed)
+                    {
+                        force = Vector3.zero;
+                    }
+                    else if (advanced)
+                    {
+                        // Momentum carries the bone, pull brings it back, stiffness holds the turn it had.
+                        force = previousVelocity * spring;
+                        force += (target - (tip + force)) * pull;
+                        if (stiffness > 0f) force += (previousVector - (tip + force - begin)) * stiffness;
+                    }
+                    else
+                    {
+                        // The simplified integration is a pull with the wobble of the spring mixed into it.
+                        force = (target - tip) * pull;
+                        force = Vector3.Lerp(force, previousVelocity, Mathf.Min(1f, Mathf.Lerp(0f, 0.99f, spring)));
+                    }
+
+                    // The stretch motion keeps a step from changing the length by more than the previous step did, so a
+                    // chain does not jump to its full stretch at once.
+                    if (!bone.Posed && stretchMotion < 1f)
+                    {
+                        var vector = tip + force - begin;
+                        var length = vector.magnitude;
+                        var previousLength = previousVector.magnitude;
+
+                        if (length > 1e-10f && previousLength > 1e-10f)
+                        {
+                            var limited = length < restLength
+                                ? Mathf.Clamp(length, previousLength, restLength)
+                                : Mathf.Clamp(length, restLength, previousLength);
+
+                            force = begin + vector.normalized * Mathf.Lerp(limited, length, stretchMotion) - tip;
+                        }
+                    }
+
+                    // A grabbed bone reaches for the hand instead of following its physics.
+                    if (_grabBone == bone)
+                    {
+                        var toHand = _grabTarget - begin;
+                        var squish = Mathf.Clamp01(wrapper.maxSquish);
+                        var reach = Mathf.Clamp(toHand.magnitude, restLength * (1f - squish),
+                            restLength * (1f + wrapper.maxStretch));
+
+                        if (toHand.sqrMagnitude > 1e-10f)
+                            tip = Vector3.Lerp(tip, begin + toHand.normalized * reach,
+                                Mathf.Clamp01(0.05f + Mathf.Clamp01(wrapper.grabMovement) * 0.95f));
+                    }
+
+                    tip += force;
+
+                    var minLength = restLength * (1f - Mathf.Clamp01(wrapper.maxSquish));
+                    var maxLength = restLength * (1f + wrapper.maxStretch);
+
+                    tip = ClampLength(begin, tip, minLength, maxLength);
 
                     if (!bone.Posed)
                     {
-                        bone.PositionOffset = Vector3.Lerp(bone.PositionOffset, Vector3.zero, 0.15f);
-                        continue;
+                        var collided = Collide(bone, tip);
+                        if ((collided - tip).sqrMagnitude > 1e-12f) tip = ClampLength(begin, collided, minLength, maxLength);
                     }
 
-                    var parent = bone.Transform.parent;
-                    var delta = bone.PosedPosition - bone.Transform.position;
-                    if (parent != null) delta = parent.InverseTransformVector(delta);
+                    bone.Tip = tip;
 
-                    bone.PositionOffset += delta;
+                    if (!bone.Posed)
+                    {
+                        // The simplified integration carries the force it applied, the advanced one the motion it made.
+                        bone.PreviousVelocity = advanced ? tip - tipBefore : force;
+                    }
+
+                    bone.PreviousVector = tip - begin;
+
+                    // Turn the bone so its rest direction points at the tip, as far as its limits allow.
+                    var aim = tip - begin;
+
+                    if (aim.sqrMagnitude > 1e-10f)
+                    {
+                        var local = Quaternion.Inverse(parentRotation) *
+                                    (Quaternion.FromToRotation(restRotation * bone.LocalAim, aim.normalized) *
+                                     restRotation);
+
+                        local = Freeze(local, bone);
+
+                        var limited = Limit(local, bone);
+                        var angle = Quaternion.Angle(transform.localRotation, limited);
+
+                        if (angle > MaxStepAngle)
+                            limited = Quaternion.Slerp(transform.localRotation, limited, MaxStepAngle / angle);
+
+                        transform.localRotation = limited;
+                    }
+
+                    // The bone carries the one below it along, scaled by how far it was stretched or squished.
+                    if (bone.Child?.Transform != null)
+                    {
+                        var lengthRatio = (tip - begin).magnitude / restLength;
+                        bone.Child.Transform.localPosition = bone.LocalEndpoint * lengthRatio + bone.Child.PositionOffset;
+                    }
+
+                    if (bone.IsChainRoot) transform.localPosition = bone.RestLocalPosition + bone.PositionOffset;
                 }
             }
 
-            // Turn every bone so it points at the tip that was just found, and let the limits decide how far it may
-            // bend away from where it rests.
-            foreach (var chain in _chains)
-            foreach (var bone in chain)
-            {
-                var transform = bone.Transform;
-                if (transform == null) continue;
-
-                var parentRotation = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
-                var restRotation = parentRotation * bone.RestLocalRotation;
-                var restAim = restRotation * bone.LocalAim;
-
-                var aim = bone.Tip - transform.position;
-                if (aim.sqrMagnitude < 1e-10f) continue;
-
-                var local = Quaternion.Inverse(parentRotation) *
-                            (Quaternion.FromToRotation(restAim, aim.normalized) * restRotation);
-
-                local = Freeze(local, bone);
-                var target = Limit(local, bone);
-                var current = transform.localRotation;
-
-                // One step may only turn a bone so far, so a collision that suddenly pushes a tip across the bone
-                // cannot make the chain jump to the other side.
-                var angle = Quaternion.Angle(current, target);
-                if (angle > MaxStepAngle) target = Quaternion.Slerp(current, target, MaxStepAngle / angle);
-
-                transform.localRotation = hold > 0f
-                    ? Quaternion.Slerp(current, target, 1f - hold)
-                    : target;
-
-                // A stretched or squished bone moves the child it carries, so the mesh follows the length as well.
-                if (bone.Child == null || bone.RestLength < 1e-10f) continue;
-
-                bone.Child.StretchScale = Mathf.Clamp(bone.Length / bone.RestLength, 1f - wrapper.maxSquish,
-                    1f + wrapper.maxStretch);
-            }
-
-            // Where a bone sits is its rest position scaled by the stretch of the bone above it, plus whatever a grab
-            // moved it by.
-            foreach (var chain in _chains)
-            foreach (var bone in chain)
+            // A bone that was let go drifts back to where it rests; a posed one stays where it was put, even while the
+            // bones above it keep moving.
+            foreach (var bone in Bones())
             {
                 if (bone.Transform == null) continue;
 
-                bone.Transform.localPosition = bone.RestLocalPosition * bone.StretchScale + bone.PositionOffset;
+                if (!bone.Posed)
+                {
+                    bone.PositionOffset = Vector3.Lerp(bone.PositionOffset, Vector3.zero, 0.15f);
+                    continue;
+                }
+
+                var parent = bone.Transform.parent;
+                var delta = bone.PosedPosition - bone.Transform.position;
+
+                if (parent != null) delta = parent.InverseTransformVector(delta);
+
+                bone.PositionOffset += delta;
             }
-
-            foreach (var chain in _chains) SyncTips(chain);
         }
 
-        /// <summary>
-        ///     The dot product of two directions, as a measure of how far a bone has bent away from where it rests: one
-        ///     at rest, zero when it points somewhere else entirely.
-        /// </summary>
-        private static float Alignment(Vector3 current, Vector3 rest)
+        /// <summary>How deep a bone sits in its chain, from 0 at the root to 1 at the tip, which is where the curves are read.</summary>
+        private static float Ratio(int index, int span) => span > 0 ? Mathf.Clamp01(index / (float)span) : 0f;
+
+        /// <summary>A curve of the component, or 1 where it is empty, which is what VRChat does as well.</summary>
+        private static float Evaluate(AnimationCurve? curve, float t) =>
+            curve != null && curve.length > 0 ? curve.Evaluate(t) : 1f;
+
+        /// <summary>The point at the given length from <paramref name="origin" /> towards <paramref name="tip" />.</summary>
+        private static Vector3 ClampLength(Vector3 origin, Vector3 tip, float minLength, float maxLength)
         {
-            var currentLength = current.magnitude;
-            var restLength = rest.magnitude;
-            if (currentLength < 1e-10f || restLength < 1e-10f) return 1f;
+            var vector = tip - origin;
+            var length = vector.magnitude;
 
-            return Mathf.Clamp01(Vector3.Dot(current / currentLength, rest / restLength));
-        }
+            if (length < 1e-10f) return tip;
 
-        /// <summary>The world position the tip of a bone has when nothing moves it, following its parent as it is now.</summary>
-        private static Vector3 RestTip(Bone bone)
-        {
-            var parentRotation = bone.Transform.parent != null ? bone.Transform.parent.rotation : Quaternion.identity;
-            return bone.Transform.position +
-                   (parentRotation * bone.RestLocalRotation) * bone.LocalEndpoint;
-        }
-
-        /// <summary>Reads the tips back from the bones that were just turned, so the next step starts from that pose.</summary>
-        private void SyncTips(List<Bone> chain)
-        {
-            foreach (var bone in chain)
-            {
-                if (bone.Transform == null) continue;
-
-                // The carry-over is the motion the bones actually had, not the one the step asked for: the limits and
-                // the stiffness only let a bone move part of the way, and the rest of the requested motion is dropped.
-                bone.PreviousTip = bone.StartTip;
-                bone.Tip = bone.Transform.TransformPoint(bone.LocalEndpoint);
-            }
+            return origin + vector * (Mathf.Clamp(length, minLength, maxLength) / length);
         }
 
         /// <summary>Keeps a bone out of the colliders, as far as its own collision radius reaches.</summary>
@@ -872,17 +871,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             internal bool IsChainRoot;
             internal Vector3 LocalEndpoint;
             internal Vector3 LocalAim;
+
+            /// <summary>The direction of the world's down in the space of this bone, which is where gravity pulls it.</summary>
+            internal Vector3 LocalGravity;
+
+            /// <summary>The length of the bone in world units, read again every step.</summary>
             internal float RestLength;
-            internal float Length;
+
             internal Vector3 Tip;
-            internal Vector3 PreviousTip;
-            internal Vector3 StartTip;
 
-            /// <summary>Share of the chain this bone carries, 1 in the middle of the chain and less towards the tip.</summary>
-            internal float Weight;
+            /// <summary>The tip of the last step, which is what momentum and stiffness carry into this one.</summary>
+            internal Vector3 PreviousVector;
 
-            /// <summary>How far the bone above has stretched or squished this bone.</summary>
-            internal float StretchScale = 1f;
+            /// <summary>The force the last step applied, or with the advanced integration the motion it made.</summary>
+            internal Vector3 PreviousVelocity;
 
             /// <summary>How far a grab has moved this bone away from its rest position, in the space of its parent.</summary>
             internal Vector3 PositionOffset;
