@@ -341,7 +341,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         LocalGravity = transform.InverseTransformDirection(Vector3.down),
                         RestLength = length,
                         TipLocal = localEndpoint,
-                        PreviousVectorLocal = transform.InverseTransformVector(transform.TransformPoint(localEndpoint) - transform.position)
+                        PreviousVector = transform.TransformPoint(localEndpoint) - transform.position
                     });
                 }
 
@@ -577,8 +577,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     // The tip follows the bone: it is kept in the space of the bone, so moving the bone carries it along.
                     var tip = transform.TransformPoint(bone.TipLocal);
                     var tipBefore = tip;
-                    var previousVector = transform.TransformVector(bone.PreviousVectorLocal);
-                    var previousVelocity = transform.TransformVector(bone.PreviousVelocityLocal);
+                    var previousVector = bone.PreviousVector;
+                    var previousVelocity = bone.PreviousVelocity;
 
                     // Gravity turns the place the bone wants to rest towards the ground rather than pushing the bone
                     // down: 0 keeps the rest pose and 1 rests straight down, which is what the VRChat component does.
@@ -656,11 +656,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     if (!bone.Posed)
                     {
                         // The simplified integration carries the force it applied, the advanced one the motion it made.
-                        bone.PreviousVelocityLocal =
-                            transform.InverseTransformVector(advanced ? tip - tipBefore : force);
+                        bone.PreviousVelocity = advanced ? tip - tipBefore : force;
                     }
 
-                    bone.PreviousVectorLocal = transform.InverseTransformVector(tip - begin);
+                    bone.PreviousVector = tip - begin;
 
                     // Turn the bone so its rest direction points at the tip, as far as its limits allow.
                     var aim = tip - begin;
@@ -818,7 +817,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 bone.Child.Transform.localPosition = transform.InverseTransformVector(tip - begin);
 
             bone.TipLocal = transform.InverseTransformPoint(tip);
-            bone.PreviousVectorLocal = transform.InverseTransformVector(tip - begin);
+            bone.PreviousVector = tip - begin;
         }
 
         /// <summary>A curve of the component, or 1 where it is empty, which is what VRChat does as well.</summary>
@@ -1068,11 +1067,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             /// <summary>The tip of the bone in its own space, so it follows whenever the bone is moved or turned.</summary>
             internal Vector3 TipLocal;
 
-            /// <summary>The tip of the last step in the space of the bone, so moving the avatar carries it along.</summary>
-            internal Vector3 PreviousVectorLocal;
+            /// <summary>The tip of the last step, which is what momentum and stiffness carry into this one.</summary>
+            internal Vector3 PreviousVector;
 
             /// <summary>The force the last step applied, or with the advanced integration the motion it made.</summary>
-            internal Vector3 PreviousVelocityLocal;
+            internal Vector3 PreviousVelocity;
 
             /// <summary>How far a grab has moved this bone away from its rest position, in the space of its parent.</summary>
             internal Vector3 PositionOffset;
