@@ -65,6 +65,7 @@
 - *(constraints)* Drive the target the constraint is pointed at, and honour freeze - ([a613652](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a6136524825122c842674ed842920e200e4b75df))
 - *(constraints)* Match the Unity and VRChat constraint behaviour - ([a0e42b5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a0e42b5ca2c36b47c45413312b7718cf4241dbf8))
 - *(dynamics)* Keep the phys bone curves instead of dropping them - ([a7a5b28](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a7a5b2869b9222021d954b99f65e09670f184ec5))
+- *(editor)* Give the two constraint layouts a guid of their own - ([876b259](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/876b2596f1acf2751c5cea1800aa483ca695f7ff))
 - *(editor)* Let a list of references keep one line per row - ([a615182](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a615182478d62be815d5639a3e9f1edf22061468))
 - *(editor)* Draw every branch of a phys bone - ([946f3ce](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/946f3ce520500f0715d0588afb0218476ff88e7e))
 - *(editor)* Keep a list row clear of its frame - ([77d4cf5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/77d4cf519570eb8ca082bcfca8b3a790eee469a3))
@@ -165,6 +166,7 @@
 
 ### Action
 
+- Update `CHANGELOG.md` - ([cc9134b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/cc9134b83ee9e1156f7a9ca49da06e7da4d78614))
 - Update `CHANGELOG.md` - ([e2fa4bd](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e2fa4bdfe70b79430d3ddb8dc37e12b08ed56e2b))
 
 ### Constraints
