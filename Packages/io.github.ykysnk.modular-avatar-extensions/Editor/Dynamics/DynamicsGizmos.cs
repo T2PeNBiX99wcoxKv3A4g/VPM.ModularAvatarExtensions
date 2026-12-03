@@ -11,9 +11,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        private static readonly Color PhysBoneColor = new(1f, 0.45f, 0.85f, 1f);
-        private static readonly Color CollisionColor = new(0.25f, 0.9f, 0.95f, 1f);
-        private static readonly Color LimitColor = new(1f, 0.62f, 0.12f, 1f);
+        // VRChat draws the whole phys bone in one light colour: the chain and the limit shape are the same lines.
+        private static readonly Color PhysBoneColor = new(0.86f, 0.86f, 0.86f, 1f);
         private static readonly Color ColliderColor = new(1f, 0.85f, 0.2f, 1f);
         private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
         private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
@@ -30,20 +29,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var chains = DynamicsChain.Chains(root, wrapper.multiChildType, ignored);
 
             var color = Gizmos.color;
+            Gizmos.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity);
 
             foreach (var chain in chains)
             {
-                // The collision radius is what the phys bone checks every bone against, so it is drawn at every bone
-                // rather than once at the root.
-                if (wrapper.allowCollision != VRCPhysBoneBase.AdvancedBool.False && wrapper.radius > 0f)
-                {
-                    Gizmos.color = WithAlpha(CollisionColor, wrapper.boneOpacity);
+                if (chain.Count == 0) continue;
 
-                    foreach (var bone in chain)
-                        Gizmos.DrawWireSphere(bone.position, wrapper.radius * ScaleOf(bone));
-                }
-
-                Gizmos.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity);
+                // A chain that starts at a child, which is what ignoring the multi-child type does, is joined to the
+                // root, so the whole phys bone reads as one connected shape instead of loose pieces.
+                if (chain[0] != root) Gizmos.DrawLine(root.position, chain[0].position);
 
                 foreach (var bone in chain)
                     Gizmos.DrawWireSphere(bone.position, SceneViewScale(bone.position) * 0.02f);
@@ -52,11 +46,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     Gizmos.DrawLine(chain[i - 1].position, chain[i].position);
 
                 // The last bone falls back to the end point of the chain, which is where the phys bone stops following.
-                if (chain.Count > 0 && wrapper.endpointPosition != Vector3.zero)
+                if (wrapper.endpointPosition != Vector3.zero)
                     Gizmos.DrawLine(chain[^1].position, chain[^1].TransformPoint(wrapper.endpointPosition));
 
                 DrawLimits(chain, wrapper);
             }
+
+            // The collision radius is what the phys bone checks every bone against, so it is drawn at every bone rather
+            // than once at the root. It only shows once the component actually collides with something.
+            if (wrapper.allowCollision != VRCPhysBoneBase.AdvancedBool.False && wrapper.radius > 0f)
+                foreach (var chain in chains)
+                foreach (var bone in chain)
+                    Gizmos.DrawWireSphere(bone.position, wrapper.radius * ScaleOf(bone));
 
             Gizmos.color = color;
         }
@@ -71,7 +72,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (wrapper.limitType == VRCPhysBoneBase.LimitType.None) return;
 
             var color = Gizmos.color;
-            Gizmos.color = WithAlpha(LimitColor, wrapper.limitOpacity);
+            Gizmos.color = WithAlpha(PhysBoneColor, wrapper.limitOpacity);
 
             var center = Quaternion.Euler(wrapper.limitRotation);
 
