@@ -192,8 +192,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         }
 
         /// <summary>
-        ///     A circle at each end, the four sides between them, and the half circle that closes each end: the collision
-        ///     volume of one bone, which together with the next one reads as one capsule along the chain.
+        ///     A circle at each end, the four sides between them and the bone line through the middle: the collision
+        ///     volume of one bone, which together with the next one reads as one tube along the chain.
         /// </summary>
         private static void DrawWireCapsule(Vector3 center, Quaternion rotation, float height, float radiusStart,
             float radiusEnd)
@@ -216,20 +216,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             Handles.DrawWireDisc(Vector3.up * half, Vector3.up, radiusEnd);
 
             Handles.matrix = matrix;
-
-            DrawCapsuleEnd(center, rotation, half, radiusStart, false);
-            DrawCapsuleEnd(center, rotation, half, radiusEnd, true);
-        }
-
-        /// <summary>The half circle that rounds off one end of a capsule.</summary>
-        private static void DrawCapsuleEnd(Vector3 center, Quaternion rotation, float half, float radius, bool up)
-        {
-            center += rotation * (up ? Vector3.up : Vector3.down) * half;
-
-            var degrees = up ? 180f : -180f;
-
-            Handles.DrawWireArc(center, rotation * Vector3.forward, rotation * Vector3.right, degrees, radius);
-            Handles.DrawWireArc(center, rotation * Vector3.left, rotation * Vector3.forward, degrees, radius);
         }
 
         /// <summary>A cone of <paramref name="angle" /> with its tip at <paramref name="tip" />, as VRChat draws it.</summary>
