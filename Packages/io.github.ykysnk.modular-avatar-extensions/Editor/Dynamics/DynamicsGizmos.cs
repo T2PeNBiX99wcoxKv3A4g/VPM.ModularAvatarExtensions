@@ -325,9 +325,94 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (!wrapper.isActiveAndEnabled) return;
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
-            var plane = new Vector3(wrapper.radius * 2f, wrapper.radius * 0.02f, wrapper.radius * 2f);
 
-            DrawShape(root, wrapper.shapeType, wrapper.position, wrapper.radius, wrapper.height, plane, ColliderColor);
+            // The shape sits where the root transform puts it, turned by the rotation offset of the collider, which is
+            // the same frame the VRChat component draws itself in.
+            var center = root.TransformPoint(wrapper.position);
+            var rotation = root.rotation * wrapper.rotation;
+            var scale = ScaleOf(root);
+
+            var previous = Handles.color;
+            Handles.color = WithAlpha(ColliderColor, (gizmoType & GizmoType.Selected) != 0 ? 1f : 0.5f);
+
+            switch (wrapper.shapeType)
+            {
+                case VRCPhysBoneColliderBase.ShapeType.Sphere:
+                    DrawWireSphere(center, rotation, wrapper.radius * scale);
+                    break;
+                case VRCPhysBoneColliderBase.ShapeType.Capsule:
+                    DrawWireCapsule(center, rotation, wrapper.height * scale, wrapper.radius * scale);
+                    break;
+                case VRCPhysBoneColliderBase.ShapeType.Plane:
+                    DrawWirePlane(center, rotation * Vector3.up, HandleUtility.GetHandleSize(root.position));
+                    break;
+            }
+
+            Handles.color = previous;
+        }
+
+        /// <summary>Three great circles, which is how a wire sphere is drawn in the VRChat gizmo.</summary>
+        private static void DrawWireSphere(Vector3 center, Quaternion rotation, float radius)
+        {
+            if (radius <= 0f) return;
+
+            Handles.DrawWireArc(center, rotation * Vector3.up, rotation * Vector3.forward, 360f, radius);
+            Handles.DrawWireArc(center, rotation * Vector3.forward, rotation * Vector3.up, 360f, radius);
+            Handles.DrawWireArc(center, rotation * Vector3.right, rotation * Vector3.up, 360f, radius);
+        }
+
+        /// <summary>
+        ///     A wire capsule along the up axis of its rotation: the four sides between the two ends, a disc at each end
+        ///     and the half circle that closes it. A height that is no longer than the diameter is a sphere, which is
+        ///     what the collision shape itself becomes.
+        /// </summary>
+        private static void DrawWireCapsule(Vector3 center, Quaternion rotation, float height, float radius)
+        {
+            if (radius <= 0f) return;
+            if (height <= radius * 2f)
+            {
+                DrawWireSphere(center, rotation, radius);
+                return;
+            }
+
+            var up = rotation * Vector3.up;
+            var half = up * (height * 0.5f - radius);
+            var right = rotation * Vector3.right * radius;
+            var forward = rotation * Vector3.forward * radius;
+            var top = center + half;
+            var bottom = center - half;
+
+            Handles.DrawLine(bottom + right, top + right);
+            Handles.DrawLine(bottom - right, top - right);
+            Handles.DrawLine(bottom + forward, top + forward);
+            Handles.DrawLine(bottom - forward, top - forward);
+
+            var sideRight = right.normalized;
+            var sideForward = forward.normalized;
+
+            Handles.DrawWireDisc(bottom, -up, radius);
+            Handles.DrawWireArc(bottom, sideRight, sideForward, 180f, radius);
+            Handles.DrawWireArc(bottom, sideForward, -sideRight, 180f, radius);
+
+            Handles.DrawWireDisc(top, up, radius);
+            Handles.DrawWireArc(top, sideRight, -sideForward, 180f, radius);
+            Handles.DrawWireArc(top, sideForward, sideRight, 180f, radius);
+        }
+
+        /// <summary>A square across the plane and the line of its normal, which is how the VRChat gizmo shows a plane.</summary>
+        private static void DrawWirePlane(Vector3 center, Vector3 normal, float size)
+        {
+            var across = Vector3.Cross(normal, Mathf.Approximately(normal.y, 1f) ? Vector3.forward : Vector3.up)
+                .normalized;
+            var along = Vector3.Cross(normal, across).normalized;
+            var a = across * size;
+            var b = along * size;
+
+            Handles.DrawLine(center - a - b, center + a - b);
+            Handles.DrawLine(center + a - b, center + a + b);
+            Handles.DrawLine(center + a + b, center - a + b);
+            Handles.DrawLine(center - a + b, center - a - b);
+            Handles.DrawLine(center, center + normal * size);
         }
 
         [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]

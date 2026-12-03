@@ -1,8 +1,19 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <uie:PropertyField label="label.phys_bone_collider.root_transform" binding-path="rootTransform"
+                       name="rootTransform"/>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.phys_bone_collider.section_global_collision" name="globalCollision" expanded="true">
+        <uie:PropertyField label="label.phys_bone_collider.global_collision" binding-path="globalCollision"
+                           name="globalCollision"/>
+        <uie:PropertyField label="label.phys_bone_collider.content_types" binding-path="globalCollisionFlags"
+                           name="globalCollisionFlags"/>
+        <ui:Toggle label="label.phys_bone_collider.allow_self" binding-path="globalCollisionAllowSelf"
+                   name="globalCollisionAllowSelf"/>
+        <ui:Toggle label="label.phys_bone_collider.allow_others" binding-path="globalCollisionAllowOthers"
+                   name="globalCollisionAllowOthers"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone_collider.section_shape" name="shape" expanded="true">
-        <uie:PropertyField label="label.phys_bone_collider.root_transform" binding-path="rootTransform"
-                           name="rootTransform"/>
         <uie:PropertyField label="label.phys_bone_collider.shape_type" binding-path="shapeType" name="shapeType"/>
         <ui:FloatField label="label.phys_bone_collider.radius" binding-path="radius" name="radius"/>
         <ui:FloatField label="label.phys_bone_collider.height" binding-path="height" name="height"/>
@@ -12,17 +23,6 @@
                    name="insideBounds"/>
         <ui:Toggle label="label.phys_bone_collider.bones_as_spheres" binding-path="bonesAsSpheres"
                    name="bonesAsSpheres"/>
-    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
-    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone_collider.section_global_collision" name="globalCollision">
-        <uie:PropertyField label="label.phys_bone_collider.global_collision" binding-path="globalCollision"
-                           name="globalCollision"/>
-        <ui:Toggle label="label.phys_bone_collider.allow_self" binding-path="globalCollisionAllowSelf"
-                   name="globalCollisionAllowSelf"/>
-        <ui:Toggle label="label.phys_bone_collider.allow_others" binding-path="globalCollisionAllowOthers"
-                   name="globalCollisionAllowOthers"/>
-        <uie:PropertyField label="label.phys_bone_collider.content_types" binding-path="globalCollisionFlags"
-                           name="globalCollisionFlags"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.phys_bone_collider.info"/>
 </ui:UXML>
