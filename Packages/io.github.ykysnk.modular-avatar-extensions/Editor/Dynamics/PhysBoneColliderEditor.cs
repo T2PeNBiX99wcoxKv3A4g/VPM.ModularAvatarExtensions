@@ -19,49 +19,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             var tree = uxml!.CloneTree();
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
-            BindRotation(tree);
+            MaexRotationField.Bind(tree, serializedObject);
             BindGlobalCollision(tree);
             return tree;
-        }
-
-        /// <summary>
-        ///     The component stores the rotation as a quaternion, but it is edited as the three angles the VRChat
-        ///     inspector shows. It also keeps the value on one line: four rows of a quaternion run out of the panel.
-        /// </summary>
-        private void BindRotation(VisualElement tree)
-        {
-            var field = tree.Q<PropertyField>("rotation");
-            var property = serializedObject.FindProperty("rotation");
-            if (field?.parent == null || property == null) return;
-
-            var parent = field.parent;
-            var euler = new Vector3Field(field.label)
-            {
-                name = field.name
-            };
-
-            parent.Insert(parent.IndexOf(field), euler);
-            parent.Remove(field);
-
-            euler.SetValueWithoutNotify(property.quaternionValue.eulerAngles);
-
-            euler.RegisterValueChangedCallback(evt =>
-            {
-                property.quaternionValue = Quaternion.Euler(evt.newValue);
-                serializedObject.ApplyModifiedProperties();
-            });
-
-            // The same rotation reads back as different angles (90 and 270 are one rotation), so the field is only
-            // refilled when it is not the one being edited.
-            var editing = false;
-            euler.RegisterCallback<FocusInEvent>(_ => editing = true);
-            euler.RegisterCallback<FocusOutEvent>(_ => editing = false);
-
-            euler.TrackPropertyValue(property, changed =>
-            {
-                if (editing) return;
-                euler.SetValueWithoutNotify(changed.quaternionValue.eulerAngles);
-            });
         }
 
         /// <summary>

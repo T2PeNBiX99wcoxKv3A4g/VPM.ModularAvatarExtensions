@@ -10,9 +10,10 @@
         <uie:PropertyField label="label.contact.rotation" binding-path="rotation" name="rotation"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.contact.section_options" name="options" expanded="true">
-        <ui:Toggle label="label.contact.local_only" binding-path="localOnly" name="localOnly"/>
+            text="label.contact.section_filtering" name="filtering" expanded="true">
         <uie:PropertyField label="label.contact.content_types" binding-path="contentTypes" name="contentTypes"/>
+        <ui:Toggle label="label.contact.local_only" binding-path="localOnly" name="localOnly"/>
+        <ui:Label class="maex-list-label" text="label.contact.collision_tags"/>
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
                      binding-path="collisionTags" reorderable="true" reorder-mode="Animated"
                      show-add-remove-footer="true" selection-type="Multiple"

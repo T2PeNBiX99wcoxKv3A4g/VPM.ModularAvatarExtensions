@@ -317,5 +317,14 @@
   "enum.DynamicsUsageFlags.World": "World",
   "enum.DynamicsUsageFlags.AvatarWorld": "Avatar + World",
   "enum.DynamicsUsageFlags.Everything": "Everything",
-  "enum.DynamicsUsageFlags.Other": "Custom"
+  "enum.DynamicsUsageFlags.Other": "Custom",
+  "label.contact.section_filtering": "Filtering",
+  "label.contact.custom": "Custom",
+  "label.contact.pick_tag": "Pick a suggested tag",
+  "label.contact.hint.constant": "The parameter is 1 while a contact sender is inside the receiver, and 0 otherwise.",
+  "label.contact.hint.on_enter": "When the two contacts combined velocities are above Min Velocity, the parameter is 1 for a single frame. It is 0 otherwise.",
+  "label.contact.hint.proximity": "The parameter is a value between 0 and 1 for how close a contact is to the center of the receiver. 0 is furthest, 1 is closest. When several senders are detected, the closest one is used.",
+  "label.contact.hint.proximity_face": "The parameter is a value between 0 and 1 for how close a contact is to the +Z face of the receiver. 0 is furthest, 1 is closest. When several senders are detected, the closest one is used.",
+  "label.contact.hint.synced_parameter": "The parameter does not need to be a synced parameter of the VRCExpressionParameters. It is already updated on both the local and the remote machine. If you do use a synced parameter, turn on Local Only.",
+  "label.contact.hint.no_tags": "A receiver with no collision tag does nothing."
 }

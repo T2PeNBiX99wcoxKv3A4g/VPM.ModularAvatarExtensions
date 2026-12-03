@@ -1565,5 +1565,50 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.contact.section_filtering
+    translate: フィルタリング
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.custom
+    translate: カスタム
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.pick_tag
+    translate: 候補からタグを選ぶ
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.constant
+    translate: コンタクト送信側がレシーバーの内側にある間、パラメーターは 1 になります。それ以外は 0 です。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.on_enter
+    translate: 2 つのコンタクトの合成速度が Min Velocity を超えたとき、パラメーターは 1 フレームだけ 1 になります。それ以外は 0 です。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.proximity
+    translate: パラメーターは、コンタクトがレシーバーの中心にどれだけ近いかを 0〜1 で表します。0 が最も遠く、1 が最も近い値です。複数の送信側がある場合は、最も近いものが使われます。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.proximity_face
+    translate: パラメーターは、コンタクトがレシーバーの +Z 面にどれだけ近いかを 0〜1 で表します。0 が最も遠く、1 が最も近い値です。複数の送信側がある場合は、最も近いものが使われます。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.synced_parameter
+    translate: このパラメーターは VRCExpressionParameters の同期パラメーターである必要はありません。ローカルとリモートの両方で更新されます。同期パラメーターを使う場合は、Local Only をオンにすることをおすすめします。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.no_tags
+    translate: コリジョンタグが 1 つもないレシーバーは何も行いません。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

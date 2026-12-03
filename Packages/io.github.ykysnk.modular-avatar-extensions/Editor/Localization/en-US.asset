@@ -1567,5 +1567,50 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.contact.section_filtering
+    translate: Filtering
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.custom
+    translate: Custom
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.pick_tag
+    translate: Pick a suggested tag
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.constant
+    translate: The parameter is 1 while a contact sender is inside the receiver, and 0 otherwise.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.on_enter
+    translate: When the two contacts combined velocities are above Min Velocity, the parameter is 1 for a single frame. It is 0 otherwise.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.proximity
+    translate: The parameter is a value between 0 and 1 for how close a contact is to the center of the receiver. 0 is furthest, 1 is closest. When several senders are detected, the closest one is used.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.proximity_face
+    translate: The parameter is a value between 0 and 1 for how close a contact is to the +Z face of the receiver. 0 is furthest, 1 is closest. When several senders are detected, the closest one is used.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.synced_parameter
+    translate: The parameter does not need to be a synced parameter of the VRCExpressionParameters. It is already updated on both the local and the remote machine. If you do use a synced parameter, turn on Local Only.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.no_tags
+    translate: A receiver with no collision tag does nothing.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

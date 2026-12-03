@@ -885,3 +885,30 @@ msgstr "すべて"
 msgid "enum.DynamicsUsageFlags.Other"
 msgstr "カスタム"
 
+msgid "label.contact.section_filtering"
+msgstr "フィルタリング"
+
+msgid "label.contact.custom"
+msgstr "カスタム"
+
+msgid "label.contact.pick_tag"
+msgstr "候補からタグを選ぶ"
+
+msgid "label.contact.hint.constant"
+msgstr "コンタクト送信側がレシーバーの内側にある間、パラメーターは 1 になります。それ以外は 0 です。"
+
+msgid "label.contact.hint.on_enter"
+msgstr "2 つのコンタクトの合成速度が Min Velocity を超えたとき、パラメーターは 1 フレームだけ 1 になります。それ以外は 0 です。"
+
+msgid "label.contact.hint.proximity"
+msgstr "パラメーターは、コンタクトがレシーバーの中心にどれだけ近いかを 0〜1 で表します。0 が最も遠く、1 が最も近い値です。複数の送信側がある場合は、最も近いものが使われます。"
+
+msgid "label.contact.hint.proximity_face"
+msgstr "パラメーターは、コンタクトがレシーバーの +Z 面にどれだけ近いかを 0〜1 で表します。0 が最も遠く、1 が最も近い値です。複数の送信側がある場合は、最も近いものが使われます。"
+
+msgid "label.contact.hint.synced_parameter"
+msgstr "このパラメーターは VRCExpressionParameters の同期パラメーターである必要はありません。ローカルとリモートの両方で更新されます。同期パラメーターを使う場合は、Local Only をオンにすることをおすすめします。"
+
+msgid "label.contact.hint.no_tags"
+msgstr "コリジョンタグが 1 つもないレシーバーは何も行いません。"
+
