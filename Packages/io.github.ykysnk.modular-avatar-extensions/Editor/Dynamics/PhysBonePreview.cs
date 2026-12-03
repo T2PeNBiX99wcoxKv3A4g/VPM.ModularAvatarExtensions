@@ -55,6 +55,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private int _colliderRefresh;
         private int _maxDepth;
 
+        /// <summary>Whether a step moved a bone, which is what the scene view has to be redrawn for.</summary>
+        private bool _posed;
+
         private int _grabBone = -1;
         private int[]? _grabPath;
         private bool _grabTip;
@@ -307,6 +310,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (_wrapper != null) Running.Remove(_wrapper.GetInstanceID());
             if (Running.Count == 0) Unhook();
             StateChanged?.Invoke();
+
+            // The bones were put back or left posed by this preview, and no step runs any more to redraw them.
+            SceneView.RepaintAll();
         }
 
         /// <summary>
@@ -620,7 +626,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
 
             if (_accumulator >= Step) _accumulator = 0f;
-            if (steps > 0) SceneView.RepaintAll();
+
+            // A chain that has settled keeps its pose, so the scene view is only redrawn when a step moved something.
+            // Redrawing it every frame is what makes a preview of a whole avatar cost more than the solver does.
+            if (steps > 0 && _posed)
+            {
+                _posed = false;
+                SceneView.RepaintAll();
+            }
         }
 
         private void Tick()
@@ -1173,8 +1186,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             var transform = bone.Transform;
 
-            if (transform.localPosition != bone.LocalPosition) transform.localPosition = bone.LocalPosition;
-            if (transform.localRotation != bone.LocalRotation) transform.localRotation = bone.LocalRotation;
+            if (transform.localPosition != bone.LocalPosition)
+            {
+                transform.localPosition = bone.LocalPosition;
+                _posed = true;
+            }
+
+            if (transform.localRotation != bone.LocalRotation)
+            {
+                transform.localRotation = bone.LocalRotation;
+                _posed = true;
+            }
         }
 
         private void Restore()
