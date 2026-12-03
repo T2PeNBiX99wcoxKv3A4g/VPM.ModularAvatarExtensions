@@ -257,7 +257,7 @@
    animated reorder mode wraps a row in this container, and every list here uses reorder-mode="Animated".
    The left padding is where the drag handle sits, so the chip runs the full width of the row. */
 .maex-list .unity-list-view__reorderable-item > .unity-list-view__reorderable-item__container {
-    padding: 3px 1px 3px 18px;
+    padding: 3px 5px 3px 18px;
     border-radius: 4px;
     background-color: rgba(127, 127, 127, 0.06);
 }
