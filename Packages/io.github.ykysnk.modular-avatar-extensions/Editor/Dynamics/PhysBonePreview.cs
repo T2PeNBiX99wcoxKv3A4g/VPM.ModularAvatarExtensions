@@ -252,6 +252,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             var root = DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(_wrapper.ignoreTransforms, _wrapper);
+            if (_wrapper.ignoreOtherPhysBones) ignored.UnionWith(DynamicsChain.OtherRoots(_wrapper));
             var chains = DynamicsChain.Chains(root, _wrapper.multiChildType, ignored);
 
             foreach (var chain in chains)
@@ -353,41 +354,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 foreach (var wrapper in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBoneCollider>(true))
                     if (IsGlobal(wrapper.globalCollision, wrapper.globalCollisionAllowSelf))
                         AddCollider(wrapper, added);
-            }
-
-            // Other phys bones of the avatar collide with this one unless it was told to ignore them. Their bones are
-            // taken as they are now, so a preview of another one is collided against where it is being held.
-            if (!_wrapper.ignoreOtherPhysBones) AddOtherPhysBones(avatar, added);
-        }
-
-        private void AddOtherPhysBones(Transform avatar, HashSet<Transform> added)
-        {
-            foreach (var other in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBone>(true))
-            {
-                if (other == _wrapper || other.radius <= 0f) continue;
-
-                var root = DynamicsChain.Root(other.rootTransform, other) ?? other.transform;
-                var ignored = DynamicsChain.ResolveAll(other.ignoreTransforms, other);
-
-                foreach (var chain in DynamicsChain.Chains(root, other.multiChildType, ignored))
-                {
-                    for (var i = 0; i < chain.Count; i++)
-                    {
-                        var bone = chain[i];
-                        if (bone == null || !added.Add(bone)) continue;
-
-                        var radius = other.radius * Mathf.Abs(bone.lossyScale.x);
-                        if (radius <= 0f) continue;
-
-                        _colliders.Add(new ColliderShape
-                        {
-                            A = bone.position,
-                            B = i + 1 < chain.Count ? chain[i + 1].position : bone.position,
-                            Radius = radius,
-                            IsCapsule = true
-                        });
-                    }
-                }
             }
         }
 
@@ -895,7 +861,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private sealed class Bone
         {
             internal Transform Transform = null!;
-
             /// <summary>The bone this one carries; its position scales with how far this bone is stretched.</summary>
             internal Bone? Child;
 

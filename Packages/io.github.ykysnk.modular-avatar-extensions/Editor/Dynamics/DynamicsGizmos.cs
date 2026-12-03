@@ -31,6 +31,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
+            if (wrapper.ignoreOtherPhysBones) ignored.UnionWith(DynamicsChain.OtherRoots(wrapper));
             var chains = DynamicsChain.Chains(root, wrapper.multiChildType, ignored);
 
             // The radius, the limit angle and the limit rotation are curves over how deep a bone sits in the chain, so

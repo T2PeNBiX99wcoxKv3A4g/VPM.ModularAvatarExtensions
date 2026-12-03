@@ -62,6 +62,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             return chains;
         }
 
+        /// <summary>
+        ///     The transforms the root of another phys bone of the same avatar starts at. VRChat leaves them out of the
+        ///     chains of this component when it is told to ignore other phys bones, so their bones are not moved twice.
+        /// </summary>
+        internal static HashSet<Transform> OtherRoots(Component wrapper)
+        {
+            var roots = new HashSet<Transform>();
+
+            foreach (var other in wrapper.transform.root.GetComponentsInChildren<ModularAvatarExtensionsPhysBone>(true))
+            {
+                if (ReferenceEquals(other, wrapper)) continue;
+
+                var root = Root(other.rootTransform, other);
+                if (root != null) roots.Add(root);
+            }
+
+            return roots;
+        }
+
         /// <summary>Draws all the chains of a phys bone, in one flat list, for the callers that do not split them.</summary>
         internal static List<Transform> Bones(Transform root, VRCPhysBoneBase.MultiChildType multiChildType,
             HashSet<Transform> ignored) =>
