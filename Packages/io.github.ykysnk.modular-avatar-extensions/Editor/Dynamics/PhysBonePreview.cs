@@ -41,6 +41,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private const float Recovery = 0.06f;
 
         private static readonly Dictionary<int, PhysBonePreview> Running = new();
+
+        /// <summary>The previews the current update has to drop, which cannot be dropped while the dictionary is read.</summary>
+        private static readonly List<PhysBonePreview> Removing = new();
+
         private static bool _hooked;
 
         /// <summary>Raised when a preview starts or stops, so an inspector can update its buttons.</summary>
@@ -292,17 +296,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 return;
             }
 
-            foreach (var preview in Running.Values.ToArray())
+            // The editor runs this callback many times a second, so the previews that have to go are collected in a
+            // list of their own rather than a copy of the dictionary made on every call.
+            foreach (var preview in Running.Values)
             {
                 if (preview._wrapper == null || !preview._wrapper.isActiveAndEnabled)
                 {
                     preview.Restore();
-                    preview.Remove();
+                    Removing.Add(preview);
                     continue;
                 }
 
                 preview.StepFrame();
             }
+
+            foreach (var preview in Removing) preview.Remove();
+            Removing.Clear();
         }
 
         private void Remove()
@@ -821,8 +830,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             foreach (var bone in _bones)
             {
                 var transform = bone.Transform;
-                bone.LocalPosition = transform.localPosition;
-                bone.LocalRotation = transform.localRotation;
+
+                // One call for the pair rather than one each, which is what this loop spends its time on.
+                transform.GetLocalPositionAndRotation(out var position, out var rotation);
+                bone.LocalPosition = position;
+                bone.LocalRotation = rotation;
                 bone.LocalScale = transform.localScale;
 
                 if (!animated || bone.Simulated == Simulated.None) continue;
@@ -1186,17 +1198,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             var transform = bone.Transform;
 
-            if (transform.localPosition != bone.LocalPosition)
-            {
-                transform.localPosition = bone.LocalPosition;
-                _posed = true;
-            }
+            // Reading the pair at once costs one call, and a bone that did not move needs none of it written back.
+            transform.GetLocalPositionAndRotation(out var position, out var rotation);
+            if (position == bone.LocalPosition && rotation == bone.LocalRotation) return;
 
-            if (transform.localRotation != bone.LocalRotation)
-            {
-                transform.localRotation = bone.LocalRotation;
-                _posed = true;
-            }
+            transform.SetLocalPositionAndRotation(bone.LocalPosition, bone.LocalRotation);
+            _posed = true;
         }
 
         private void Restore()
@@ -1205,8 +1212,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             {
                 if (bone.Transform == null) continue;
 
-                bone.Transform.localPosition = bone.OriginalLocalPosition;
-                bone.Transform.localRotation = bone.OriginalLocalRotation;
+                bone.Transform.SetLocalPositionAndRotation(bone.OriginalLocalPosition, bone.OriginalLocalRotation);
                 bone.Transform.localScale = bone.OriginalLocalScale;
             }
         }
