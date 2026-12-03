@@ -83,8 +83,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var nextRadius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(i + 1, span)) * nextScale;
 
                     if (radius > 0f && nextRadius > 0f)
-                        DrawWireCapsule((bone.position + next) * 0.5f,
-                            Quaternion.FromToRotation(Vector3.up, direction), length, radius, nextRadius);
+                        DrawWireCapsule((bone.position + next) * 0.5f, CapsuleRotation(bone, direction), length,
+                            radius, nextRadius);
                     else if (nextRadius > 0f) DrawWireBall(next, nextRadius);
                     else if (radius > 0f) DrawWireBall(bone.position, radius);
 
@@ -221,6 +221,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         }
 
         /// <summary>
+        ///     The frame of a bone's volume, turned the way VRChat turns it, so the four sides and the caps sit at the
+        ///     same place around the bone as the ones of the VRChat component next to it.
+        /// </summary>
+        private static Quaternion CapsuleRotation(Transform bone, Vector3 direction) =>
+            bone.rotation * Quaternion.FromToRotation(Vector3.up, bone.InverseTransformDirection(direction));
+
+        /// <summary>
         ///     A circle at each end, the four sides between them and the half circle that closes each end: the collision
         ///     volume of one bone, which together with the next one reads as one tube along the chain.
         /// </summary>
@@ -251,15 +258,38 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             DrawCapsuleEnd(center, rotation, half, radiusEnd, true);
         }
 
-        /// <summary>The half circle that rounds off one end of a capsule.</summary>
+        /// <summary>
+        ///     The dome that rounds one end of a capsule off, drawn as the two half circles VRChat draws: one in the
+        ///     plane of the capsule and one across it, both running from the rim over the pole to the other side.
+        /// </summary>
         private static void DrawCapsuleEnd(Vector3 center, Quaternion rotation, float half, float radius, bool up)
         {
-            center += rotation * (up ? Vector3.up : Vector3.down) * half;
+            var sign = up ? 1f : -1f;
+            var rim = center + rotation * (Vector3.up * (sign * half));
 
-            var degrees = up ? 180f : -180f;
+            var previous = rim + rotation * (Vector3.forward * radius);
 
-            Handles.DrawWireArc(center, rotation * Vector3.forward, rotation * Vector3.right, degrees, radius);
-            Handles.DrawWireArc(center, rotation * Vector3.left, rotation * Vector3.forward, degrees, radius);
+            for (var i = 1; i <= 12; i++)
+            {
+                var angle = i * 15f * Mathf.Deg2Rad;
+                var point = rim + rotation * new Vector3(0f, sign * radius * Mathf.Sin(angle),
+                    radius * Mathf.Cos(angle));
+
+                Handles.DrawLine(previous, point);
+                previous = point;
+            }
+
+            previous = rim + rotation * (Vector3.left * radius);
+
+            for (var i = 1; i <= 12; i++)
+            {
+                var angle = i * 15f * Mathf.Deg2Rad;
+                var point = rim + rotation * new Vector3(-radius * Mathf.Cos(angle),
+                    sign * radius * Mathf.Sin(angle), 0f);
+
+                Handles.DrawLine(previous, point);
+                previous = point;
+            }
         }
 
         /// <summary>A cone of <paramref name="angle" /> with its tip at <paramref name="tip" />, as VRChat draws it.</summary>
