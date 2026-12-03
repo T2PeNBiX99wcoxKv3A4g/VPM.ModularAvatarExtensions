@@ -34,10 +34,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
             var chains = DynamicsChain.Chains(root, wrapper.multiChildType, ignored);
 
-            var matrix = Handles.matrix;
-            var color = Handles.color;
-
-            Handles.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity * 0.5f * fade);
+            // The radius, the limit angle and the limit rotation are curves over how deep a bone sits in the chain, so
+            // the root and the tip of a hair can be thinner than its middle, the way the VRChat component has them.
+            var drawn = new System.Collections.Generic.List<System.Collections.Generic.List<Transform>>(chains.Count);
+            var maxDepth = 0;
 
             foreach (var chain in chains)
             {
@@ -50,6 +50,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 if (chain[0] != root) bones.Add(root);
                 bones.AddRange(chain);
 
+                drawn.Add(bones);
+                maxDepth = Mathf.Max(maxDepth, bones.Count - 1);
+            }
+
+            var span = maxDepth + (wrapper.endpointPosition != Vector3.zero ? 1 : 0);
+            var limitSpan = span - 1;
+
+            var matrix = Handles.matrix;
+            var color = Handles.color;
+
+            Handles.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity * 0.5f * fade);
+
+            foreach (var bones in drawn)
+            {
                 for (var i = 0; i < bones.Count; i++)
                 {
                     var bone = bones[i];
@@ -65,8 +79,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     // The line through the middle of the collision volume, which is the bone itself.
                     Handles.DrawLine(bone.position, next);
 
-                    var radius = wrapper.radius * ScaleOf(bone);
-                    var nextRadius = wrapper.radius * nextScale;
+                    var radius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(i, span)) * ScaleOf(bone);
+                    var nextRadius = wrapper.radius * Evaluate(wrapper.radiusCurve, Ratio(i + 1, span)) * nextScale;
 
                     if (radius > 0f && nextRadius > 0f)
                         DrawWireCapsule((bone.position + next) * 0.5f,
@@ -76,13 +90,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                     // The limit shape uses the bone length, so a short bone has a short cone, the way VRChat draws it.
                     if (wrapper.limitType != VRCPhysBoneBase.LimitType.None && wrapper.limitOpacity > 0f)
-                        DrawLimit(bone, direction, length, wrapper, fade);
+                        DrawLimit(bone, direction, length, wrapper, fade, Ratio(i, limitSpan));
                 }
             }
 
             Handles.matrix = matrix;
             Handles.color = color;
         }
+
+        /// <summary>
+        ///     How deep a bone sits in its chain, from 0 at the root to 1 at the tip, which is where VRChat looks up its
+        ///     bone curves.
+        /// </summary>
+        private static float Ratio(int index, int span) => span > 0 ? Mathf.Clamp01(index / (float)span) : 0f;
+
+        /// <summary>A curve of the component, or 1 where the curve is empty, which is what VRChat does as well.</summary>
+        private static float Evaluate(AnimationCurve? curve, float t) =>
+            curve != null && curve.length > 0 ? curve.Evaluate(t) : 1f;
 
         /// <summary>Where the bone ends: the next bone of the chain, or the end point of the last bone.</summary>
         private static bool NextPoint(System.Collections.Generic.List<Transform> chain, int index,
@@ -115,17 +139,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         ///     allowed slice for a polar limit, and the slice between two arcs for a hinge.
         /// </summary>
         private static void DrawLimit(Transform bone, Vector3 direction, float length,
-            ModularAvatarExtensionsPhysBone wrapper, float fade)
+            ModularAvatarExtensionsPhysBone wrapper, float fade, float ratio)
         {
+            var limitRotation = new Vector3(
+                Evaluate(wrapper.limitRotationXCurve, ratio) * wrapper.limitRotation.x,
+                Evaluate(wrapper.limitRotationYCurve, ratio) * wrapper.limitRotation.y,
+                Evaluate(wrapper.limitRotationZCurve, ratio) * wrapper.limitRotation.z);
+
             var local = bone.InverseTransformDirection(direction);
-            var frame = Quaternion.FromToRotation(Vector3.up, local) * Quaternion.Euler(wrapper.limitRotation);
+            var frame = Quaternion.FromToRotation(Vector3.up, local) * Quaternion.Euler(limitRotation);
             var axisX = frame * Vector3.right;
             var axisY = frame * Vector3.up;
 
             var parent = bone.parent != null ? bone.parent.rotation : Quaternion.identity;
             var rest = bone.localRotation;
-            var maxAngleX = Mathf.Max(0f, wrapper.maxAngleX);
-            var maxAngleZ = Mathf.Max(0f, wrapper.maxAngleZ);
+            var maxAngleX = Mathf.Max(0f, Evaluate(wrapper.maxAngleXCurve, ratio) * wrapper.maxAngleX);
+            var maxAngleZ = Mathf.Max(0f, Evaluate(wrapper.maxAngleZCurve, ratio) * wrapper.maxAngleZ);
             var alpha = wrapper.limitOpacity * fade;
 
             var matrix = Handles.matrix;

@@ -162,6 +162,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>A list is copied as a list of its own, so the built component does not share one with the wrapper.</summary>
         private static object? Clone(object? value)
         {
+            if (value is AnimationCurve curve)
+                return new AnimationCurve(curve.keys)
+                {
+                    preWrapMode = curve.preWrapMode,
+                    postWrapMode = curve.postWrapMode
+                };
+
             if (value is not IList list || value is string) return value;
             var copy = (IList)System.Activator.CreateInstance(value.GetType())!;
             foreach (var item in list) copy.Add(item);

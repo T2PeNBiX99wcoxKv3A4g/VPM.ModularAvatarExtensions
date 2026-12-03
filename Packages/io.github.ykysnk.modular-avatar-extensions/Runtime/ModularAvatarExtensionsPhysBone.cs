@@ -29,13 +29,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public VRCPhysBoneBase.MultiChildType multiChildType = VRCPhysBoneBase.MultiChildType.Ignore;
 
         public float pull = 0.2f;
+        public AnimationCurve? pullCurve;
         public float spring = 0.2f;
+        public AnimationCurve? springCurve;
         public float stiffness = 0.2f;
+        public AnimationCurve? stiffnessCurve;
         public float gravity;
+        public AnimationCurve? gravityCurve;
         public float gravityFalloff;
+        public AnimationCurve? gravityFalloffCurve;
 
         public VRCPhysBoneBase.ImmobileType immobileType = VRCPhysBoneBase.ImmobileType.AllMotion;
         public float immobile;
+        public AnimationCurve? immobileCurve;
 
         public VRCPhysBoneBase.AdvancedBool allowCollision = VRCPhysBoneBase.AdvancedBool.True;
         public VRCPhysBoneBase.PermissionFilter collisionFilter = new()
@@ -46,17 +52,26 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         };
 
         public float radius;
+        public AnimationCurve? radiusCurve;
         public List<AvatarObjectReference> colliders = new();
 
         public VRCPhysBoneBase.LimitType limitType = VRCPhysBoneBase.LimitType.None;
         public float maxAngleX = 45f;
+        public AnimationCurve? maxAngleXCurve;
         public float maxAngleZ = 45f;
+        public AnimationCurve? maxAngleZCurve;
         public Vector3 limitRotation;
+        public AnimationCurve? limitRotationXCurve;
+        public AnimationCurve? limitRotationYCurve;
+        public AnimationCurve? limitRotationZCurve;
         public Vector3 staticFreezeAxis;
 
         public float maxStretch;
+        public AnimationCurve? maxStretchCurve;
         public float maxSquish;
+        public AnimationCurve? maxSquishCurve;
         public float stretchMotion;
+        public AnimationCurve? stretchMotionCurve;
 
         public VRCPhysBoneBase.AdvancedBool allowGrabbing = VRCPhysBoneBase.AdvancedBool.True;
         public VRCPhysBoneBase.PermissionFilter grabFilter = new()
