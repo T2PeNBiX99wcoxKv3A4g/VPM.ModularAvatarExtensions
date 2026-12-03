@@ -25,6 +25,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var tree = uxml!.CloneTree();
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
             MaexRotationField.Bind(tree, serializedObject);
+            ContactShapeFields.Bind(tree, serializedObject);
             ContactTagList.Bind(tree, serializedObject);
             BindReceiver(tree);
             BindHelp(tree);
@@ -53,14 +54,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             void Refresh()
             {
                 var avatar = (contentTypes.intValue & (int)DynamicsUsageFlags.Avatar) != 0;
-                Show(allowSelf, avatar);
-                Show(allowOthers, avatar);
+                MaexVisibility.Show(allowSelf, avatar);
+                MaexVisibility.Show(allowOthers, avatar);
 
                 var type = (ContactReceiver.ReceiverType)receiverType.enumValueIndex;
-                Show(minVelocity, type == ContactReceiver.ReceiverType.OnEnter);
+                MaexVisibility.Show(minVelocity, type == ContactReceiver.ReceiverType.OnEnter);
 
                 var box = shapeType.enumValueIndex == (int)ContactBase.ShapeType.Box;
-                Show(useFaceProximity, box);
+                MaexVisibility.Show(useFaceProximity, box);
 
                 if (hint == null) return;
 
@@ -115,11 +116,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             void Refresh()
             {
                 var on = writeToMaterials.boolValue;
-                Show(renderers, on);
-                Show(tags, on);
-                Show(overrideField, on);
-                Show(hint, on);
-                Show(copy, on);
+                MaexVisibility.Show(renderers, on);
+                MaexVisibility.Show(tags, on);
+                MaexVisibility.Show(overrideField, on);
+                MaexVisibility.Show(hint, on);
+                MaexVisibility.Show(copy, on);
 
                 if (hint != null) hint.text = "label.contact.hint.materials".S() + "\n\n" + Declaration();
             }
@@ -130,11 +131,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (separate != null) tree.TrackPropertyValue(separate, _ => Refresh());
             if (parameter != null) tree.TrackPropertyValue(parameter, _ => Refresh());
             Refresh();
-        }
-
-        private static void Show(VisualElement? element, bool visible)
-        {
-            if (element != null) element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>The question marks of the sections, which open the part of the documentation they cover.</summary>

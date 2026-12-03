@@ -21,6 +21,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var tree = uxml!.CloneTree();
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
             MaexRotationField.Bind(tree, serializedObject);
+            ContactShapeFields.Bind(tree, serializedObject);
             ContactTagList.Bind(tree, serializedObject);
             BindHelp(tree);
             return tree;
