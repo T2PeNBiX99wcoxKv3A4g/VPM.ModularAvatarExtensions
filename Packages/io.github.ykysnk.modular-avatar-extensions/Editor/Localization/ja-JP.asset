@@ -1389,5 +1389,25 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_stretch
+    translate: "\u4F38\u7E2E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_gizmos
+    translate: "\u30AE\u30BA\u30E2"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.bone_opacity
+    translate: "\u30DC\u30FC\u30F3\u306E\u4E0D\u900F\u660E\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_opacity
+    translate: "\u5236\u9650\u306E\u4E0D\u900F\u660E\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

@@ -10,6 +10,7 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_transforms" name="transforms" expanded="true">
         <uie:PropertyField label="label.phys_bone.root_transform" binding-path="rootTransform" name="rootTransform"/>
+        <ui:Label text="label.phys_bone.ignore_transforms" class="maex-list-label"/>
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
                      binding-path="ignoreTransforms" reorderable="true" reorder-mode="Animated"
                      show-add-remove-footer="true" selection-type="Multiple"
@@ -17,6 +18,10 @@
                      name="ignoreTransforms" show-bound-collection-size="false"/>
         <ui:Toggle label="label.phys_bone.ignore_other_phys_bones" binding-path="ignoreOtherPhysBones"
                    name="ignoreOtherPhysBones"/>
+        <uie:Vector3Field label="label.phys_bone.endpoint_position" binding-path="endpointPosition"
+                          name="endpointPosition"/>
+        <uie:PropertyField label="label.phys_bone.multi_child_type" binding-path="multiChildType"
+                           name="multiChildType"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_forces" name="forces" expanded="true">
@@ -37,19 +42,6 @@
                    show-input-field="true" name="immobile"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
-            text="label.phys_bone.section_collision" name="collision">
-        <uie:PropertyField label="label.phys_bone.allow_collision" binding-path="allowCollision"
-                           name="allowCollision"/>
-        <uie:PropertyField label="label.phys_bone.collision_filter" binding-path="collisionFilter"
-                           name="collisionFilter"/>
-        <ui:FloatField label="label.phys_bone.radius" binding-path="radius" name="radius"/>
-        <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
-                     binding-path="colliders" reorderable="true" reorder-mode="Animated"
-                     show-add-remove-footer="true" selection-type="Multiple"
-                     show-alternating-row-backgrounds="ContentOnly" show-border="true"
-                     name="colliders" show-bound-collection-size="false"/>
-    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
-    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_limits" name="limits">
         <uie:PropertyField label="label.phys_bone.limit_type" binding-path="limitType" name="limitType"/>
         <ui:Slider label="label.phys_bone.max_angle_x" binding-path="maxAngleX" low-value="0" high-value="180"
@@ -60,12 +52,29 @@
                           name="limitRotation"/>
         <uie:Vector3Field label="label.phys_bone.static_freeze_axis" binding-path="staticFreezeAxis"
                           name="staticFreezeAxis"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.phys_bone.section_collision" name="collision">
+        <ui:FloatField label="label.phys_bone.radius" binding-path="radius" name="radius"/>
+        <uie:PropertyField label="label.phys_bone.allow_collision" binding-path="allowCollision"
+                           name="allowCollision"/>
+        <uie:PropertyField label="label.phys_bone.collision_filter" binding-path="collisionFilter"
+                           name="collisionFilter"/>
+        <ui:Label text="label.phys_bone.colliders" class="maex-list-label"/>
+        <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
+                     binding-path="colliders" reorderable="true" reorder-mode="Animated"
+                     show-add-remove-footer="true" selection-type="Multiple"
+                     show-alternating-row-backgrounds="ContentOnly" show-border="true"
+                     name="colliders" show-bound-collection-size="false"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.phys_bone.section_stretch" name="stretch">
+        <ui:Slider label="label.phys_bone.stretch_motion" binding-path="stretchMotion" low-value="0" high-value="1"
+                   show-input-field="true" name="stretchMotion"/>
         <ui:Slider label="label.phys_bone.max_stretch" binding-path="maxStretch" low-value="0" high-value="1"
                    show-input-field="true" name="maxStretch"/>
         <ui:Slider label="label.phys_bone.max_squish" binding-path="maxSquish" low-value="0" high-value="1"
                    show-input-field="true" name="maxSquish"/>
-        <ui:Slider label="label.phys_bone.stretch_motion" binding-path="stretchMotion" low-value="0" high-value="1"
-                   show-input-field="true" name="stretchMotion"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_grab_pose" name="grabPose">
@@ -80,15 +89,18 @@
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_options" name="options">
-        <uie:Vector3Field label="label.phys_bone.endpoint_position" binding-path="endpointPosition"
-                          name="endpointPosition"/>
-        <uie:PropertyField label="label.phys_bone.multi_child_type" binding-path="multiChildType"
-                           name="multiChildType"/>
         <ui:TextField label="label.phys_bone.parameter" binding-path="parameter" name="parameter"/>
         <ui:Toggle label="label.phys_bone.is_animated" binding-path="isAnimated" name="isAnimated"/>
         <ui:Toggle label="label.phys_bone.reset_when_disabled" binding-path="resetWhenDisabled"
                    name="resetWhenDisabled"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.phys_bone.section_gizmos" name="gizmos">
         <ui:Toggle label="label.phys_bone.show_gizmos" binding-path="showGizmos" name="showGizmos"/>
+        <ui:Slider label="label.phys_bone.bone_opacity" binding-path="boneOpacity" low-value="0" high-value="1"
+                   show-input-field="true" name="boneOpacity"/>
+        <ui:Slider label="label.phys_bone.limit_opacity" binding-path="limitOpacity" low-value="0" high-value="1"
+                   show-input-field="true" name="limitOpacity"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.phys_bone.info"/>
 </ui:UXML>

@@ -780,3 +780,15 @@ msgstr "Apply Position"
 msgid "label.phys_bone.preview_info"
 msgstr "Moves the bones in the editor the way the phys bone would. Drag a bone in the scene view to move it; hold Shift when you let go to keep it there. Stop Preview puts every bone back; Apply Position keeps the pose the bones are in now, as one undoable change."
 
+msgid "label.phys_bone.section_stretch"
+msgstr "Stretch & Squish"
+
+msgid "label.phys_bone.section_gizmos"
+msgstr "Gizmos"
+
+msgid "label.phys_bone.bone_opacity"
+msgstr "Bone Opacity"
+
+msgid "label.phys_bone.limit_opacity"
+msgstr "Limit Opacity"
+

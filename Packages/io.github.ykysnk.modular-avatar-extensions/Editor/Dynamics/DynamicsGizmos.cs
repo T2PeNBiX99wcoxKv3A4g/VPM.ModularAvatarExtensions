@@ -11,7 +11,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        private static readonly Color PhysBoneColor = new(0.2f, 0.9f, 0.9f, 1f);
+        private static readonly Color PhysBoneColor = new(1f, 0.45f, 0.85f, 1f);
+        private static readonly Color CollisionColor = new(0.25f, 0.9f, 0.95f, 1f);
+        private static readonly Color LimitColor = new(1f, 0.62f, 0.12f, 1f);
         private static readonly Color ColliderColor = new(1f, 0.85f, 0.2f, 1f);
         private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
         private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
@@ -35,13 +37,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 // rather than once at the root.
                 if (wrapper.allowCollision != VRCPhysBoneBase.AdvancedBool.False && wrapper.radius > 0f)
                 {
-                    Gizmos.color = ColliderColor;
+                    Gizmos.color = WithAlpha(CollisionColor, wrapper.boneOpacity);
 
                     foreach (var bone in chain)
                         Gizmos.DrawWireSphere(bone.position, wrapper.radius * ScaleOf(bone));
                 }
 
-                Gizmos.color = PhysBoneColor;
+                Gizmos.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity);
 
                 foreach (var bone in chain)
                     Gizmos.DrawWireSphere(bone.position, SceneViewScale(bone.position) * 0.02f);
@@ -52,10 +54,115 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 // The last bone falls back to the end point of the chain, which is where the phys bone stops following.
                 if (chain.Count > 0 && wrapper.endpointPosition != Vector3.zero)
                     Gizmos.DrawLine(chain[^1].position, chain[^1].TransformPoint(wrapper.endpointPosition));
+
+                DrawLimits(chain, wrapper);
             }
 
             Gizmos.color = color;
         }
+
+        /// <summary>
+        ///     The shape the chain may move in, drawn the way VRChat draws it: a cone for an angle limit, a slice of one
+        ///     for a hinge, and the cone swept across the other axis for a polar limit.
+        /// </summary>
+        private static void DrawLimits(System.Collections.Generic.List<Transform> chain,
+            ModularAvatarExtensionsPhysBone wrapper)
+        {
+            if (wrapper.limitType == VRCPhysBoneBase.LimitType.None) return;
+
+            var color = Gizmos.color;
+            Gizmos.color = WithAlpha(LimitColor, wrapper.limitOpacity);
+
+            var center = Quaternion.Euler(wrapper.limitRotation);
+
+            for (var i = 0; i < chain.Count; i++)
+            {
+                var bone = chain[i];
+                if (bone == null) continue;
+
+                var next = i + 1 < chain.Count ? chain[i + 1].position : bone.position + bone.forward * 0.05f;
+                var aim = next - bone.position;
+                var length = aim.magnitude;
+
+                if (length < 1e-4f) continue;
+
+                aim /= length;
+
+                switch (wrapper.limitType)
+                {
+                    case VRCPhysBoneBase.LimitType.Angle:
+                    case VRCPhysBoneBase.LimitType.Polar:
+                        DrawCone(bone.position, center * aim, wrapper.maxAngleX, length);
+                        break;
+                    case VRCPhysBoneBase.LimitType.Hinge:
+                        DrawHingeArc(bone.position, center * aim, wrapper.maxAngleX, length);
+                        break;
+                }
+            }
+
+            Gizmos.color = color;
+        }
+
+        /// <summary>A cone of <paramref name="maxAngle" /> around <paramref name="axis" />, as thick as the bone.</summary>
+        private static void DrawCone(Vector3 origin, Vector3 axis, float maxAngle, float length)
+        {
+            if (maxAngle <= 0.01f || maxAngle >= 90f) return;
+
+            var radius = Mathf.Tan(maxAngle * Mathf.Deg2Rad) * length;
+            var tip = origin + axis * length;
+
+            Orthonormal(axis, out var right, out var forward);
+
+            const int segments = 24;
+            var previous = tip + right * radius;
+
+            for (var i = 1; i <= segments; i++)
+            {
+                var angle = i * Mathf.PI * 2f / segments;
+                var point = tip + (right * Mathf.Cos(angle) + forward * Mathf.Sin(angle)) * radius;
+                Gizmos.DrawLine(previous, point);
+                previous = point;
+            }
+
+            Gizmos.DrawLine(origin, tip + right * radius);
+            Gizmos.DrawLine(origin, tip - right * radius);
+            Gizmos.DrawLine(origin, tip + forward * radius);
+            Gizmos.DrawLine(origin, tip - forward * radius);
+        }
+
+        /// <summary>A slice of a circle from minus to plus the limit angle, which is what a hinge allows.</summary>
+        private static void DrawHingeArc(Vector3 origin, Vector3 axis, float maxAngle, float length)
+        {
+            if (maxAngle <= 0.01f || maxAngle >= 90f) return;
+
+            Orthonormal(axis, out var right, out _);
+            var hinge = Vector3.Cross(axis, right);
+
+            const int segments = 24;
+            var previous = origin + Quaternion.AngleAxis(-maxAngle, hinge) * axis * length;
+
+            for (var i = 1; i <= segments; i++)
+            {
+                var angle = Mathf.Lerp(-maxAngle, maxAngle, i / (float)segments);
+                var point = origin + Quaternion.AngleAxis(angle, hinge) * axis * length;
+                Gizmos.DrawLine(previous, point);
+                previous = point;
+            }
+
+            Gizmos.DrawLine(origin, origin + Quaternion.AngleAxis(-maxAngle, hinge) * axis * length);
+            Gizmos.DrawLine(origin, origin + Quaternion.AngleAxis(maxAngle, hinge) * axis * length);
+        }
+
+        /// <summary>Two directions perpendicular to <paramref name="axis" /> that form a frame with it.</summary>
+        private static void Orthonormal(Vector3 axis, out Vector3 right, out Vector3 forward)
+        {
+            var up = Mathf.Abs(Vector3.Dot(axis, Vector3.up)) > 0.99f ? Vector3.right : Vector3.up;
+            right = Vector3.Cross(axis, up).normalized;
+            forward = Vector3.Cross(right, axis);
+        }
+
+        private static Color WithAlpha(Color color, float alpha) => new(color.r, color.g, color.b,
+            Mathf.Clamp01(alpha * color.a));
 
         [DrawGizmo(GizmoType.Selected | GizmoType.InSelectionHierarchy | GizmoType.NonSelected)]
         private static void DrawPhysBoneCollider(ModularAvatarExtensionsPhysBoneCollider wrapper, GizmoType gizmoType)

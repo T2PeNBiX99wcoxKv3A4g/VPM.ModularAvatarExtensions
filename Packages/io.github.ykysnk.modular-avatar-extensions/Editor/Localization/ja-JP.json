@@ -282,5 +282,9 @@
   "label.phys_bone.preview_start": "プレビュー開始",
   "label.phys_bone.preview_stop": "プレビュー停止",
   "label.phys_bone.preview_apply": "位置を適用",
-  "label.phys_bone.preview_info": "エディター上で Phys Bone と同じようにボーンを動かします。シーンビューでボーンをドラッグするとその場で動き、離すときに Shift を押しているとその位置を保ちます。プレビュー停止で元の位置に戻り、位置を適用でその時点のポーズを 1 回の Undo として保持します。"
+  "label.phys_bone.preview_info": "エディター上で Phys Bone と同じようにボーンを動かします。シーンビューでボーンをドラッグするとその場で動き、離すときに Shift を押しているとその位置を保ちます。プレビュー停止で元の位置に戻り、位置を適用でその時点のポーズを 1 回の Undo として保持します。",
+  "label.phys_bone.section_stretch": "伸縮",
+  "label.phys_bone.section_gizmos": "ギズモ",
+  "label.phys_bone.bone_opacity": "ボーンの不透明度",
+  "label.phys_bone.limit_opacity": "制限の不透明度"
 }

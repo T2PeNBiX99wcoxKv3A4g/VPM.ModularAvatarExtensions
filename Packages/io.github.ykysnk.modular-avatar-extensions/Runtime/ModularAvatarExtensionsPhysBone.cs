@@ -82,6 +82,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public bool resetWhenDisabled;
         public string parameter = "";
         public bool showGizmos = true;
+        public float boneOpacity = 0.5f;
+        public float limitOpacity = 0.5f;
     }
 }
 #endif
