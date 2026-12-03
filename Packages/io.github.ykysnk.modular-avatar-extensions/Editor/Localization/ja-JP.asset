@@ -1445,5 +1445,20 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_self
+    translate: "\u81EA\u5206\u3092\u8A31\u53EF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_others
+    translate: "\u4ED6\u4EBA\u3092\u8A31\u53EF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.content_types
+    translate: "\u30B3\u30F3\u30C6\u30F3\u30C4\u306E\u7A2E\u985E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

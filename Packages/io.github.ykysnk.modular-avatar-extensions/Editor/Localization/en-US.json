@@ -293,5 +293,8 @@
   "dialog.phys_bone.version.title": "Version Info",
   "dialog.phys_bone.version.message": "Changing the version changes the way the component is calculated, so some values may need to be set again. The VRChat documentation explains the differences.",
   "dialog.phys_bone.version.open": "Open Documentation",
-  "dialog.phys_bone.version.continue": "Continue"
+  "dialog.phys_bone.version.continue": "Continue",
+  "label.phys_bone.allow_self": "Allow Self",
+  "label.phys_bone.allow_others": "Allow Others",
+  "label.phys_bone.content_types": "Content Types"
 }

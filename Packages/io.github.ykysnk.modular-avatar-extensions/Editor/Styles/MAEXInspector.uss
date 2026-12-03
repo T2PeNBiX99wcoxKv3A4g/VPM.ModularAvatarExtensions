@@ -557,3 +557,27 @@
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 3px;
 }
+
+/* A fold inside a section: it sits one step in and keeps the width of the section, so its fields do not run
+   past the edge of the panel the way the foldout of a nested value does. */
+.maex-fold--nested {
+    margin-left: 10px;
+    padding-left: 6px;
+    border-left-width: 1px;
+    border-left-color: rgba(127, 127, 127, 0.25);
+}
+
+.maex-fold--nested > .maex-fold__header {
+    border-bottom-width: 0;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+.maex-fold--nested > .maex-fold__header > .maex-fold__title {
+    font-size: 9px;
+    -unity-font-style: normal;
+}
+
+.maex-fold--nested > .maex-fold__content {
+    padding-top: 2px;
+}

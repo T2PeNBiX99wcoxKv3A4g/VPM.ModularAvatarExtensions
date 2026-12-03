@@ -813,3 +813,12 @@ msgstr "ドキュメントを開く"
 msgid "dialog.phys_bone.version.continue"
 msgstr "続ける"
 
+msgid "label.phys_bone.allow_self"
+msgstr "自分を許可"
+
+msgid "label.phys_bone.allow_others"
+msgstr "他人を許可"
+
+msgid "label.phys_bone.content_types"
+msgstr "コンテンツの種類"
+

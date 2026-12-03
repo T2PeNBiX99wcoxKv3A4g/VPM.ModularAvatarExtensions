@@ -61,8 +61,16 @@
         <ui:FloatField label="label.phys_bone.radius" binding-path="radius" name="radius"/>
         <uie:PropertyField label="label.phys_bone.allow_collision" binding-path="allowCollision"
                            name="allowCollision"/>
-        <uie:PropertyField label="label.phys_bone.collision_filter" binding-path="collisionFilter"
-                           name="collisionFilter"/>
+        <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+                text="label.phys_bone.collision_filter" name="collisionFilter" class="maex-fold--nested">
+            <uie:PropertyField label="label.phys_bone.allow_self" binding-path="collisionFilter.allowSelf"
+                               name="collisionFilter.allowSelf"/>
+            <uie:PropertyField label="label.phys_bone.allow_others" binding-path="collisionFilter.allowOthers"
+                               name="collisionFilter.allowOthers"/>
+            <uie:PropertyField label="label.phys_bone.content_types"
+                               binding-path="collisionFilter.contentTypes"
+                               name="collisionFilter.contentTypes"/>
+        </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
         <ui:Label text="label.phys_bone.colliders" class="maex-list-label"/>
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
                      binding-path="colliders" reorderable="true" reorder-mode="Animated"
@@ -83,11 +91,27 @@
             text="label.phys_bone.section_grab_pose" name="grabPose">
         <uie:PropertyField label="label.phys_bone.allow_grabbing" binding-path="allowGrabbing"
                            name="allowGrabbing"/>
-        <uie:PropertyField label="label.phys_bone.grab_filter" binding-path="grabFilter" name="grabFilter"/>
+        <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+                text="label.phys_bone.grab_filter" name="grabFilter" class="maex-fold--nested">
+            <uie:PropertyField label="label.phys_bone.allow_self" binding-path="grabFilter.allowSelf"
+                               name="grabFilter.allowSelf"/>
+            <uie:PropertyField label="label.phys_bone.allow_others" binding-path="grabFilter.allowOthers"
+                               name="grabFilter.allowOthers"/>
+            <uie:PropertyField label="label.phys_bone.content_types" binding-path="grabFilter.contentTypes"
+                               name="grabFilter.contentTypes"/>
+        </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
         <ui:Slider label="label.phys_bone.grab_movement" binding-path="grabMovement" low-value="0" high-value="1"
                    show-input-field="true" name="grabMovement"/>
         <uie:PropertyField label="label.phys_bone.allow_posing" binding-path="allowPosing" name="allowPosing"/>
-        <uie:PropertyField label="label.phys_bone.pose_filter" binding-path="poseFilter" name="poseFilter"/>
+        <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+                text="label.phys_bone.pose_filter" name="poseFilter" class="maex-fold--nested">
+            <uie:PropertyField label="label.phys_bone.allow_self" binding-path="poseFilter.allowSelf"
+                               name="poseFilter.allowSelf"/>
+            <uie:PropertyField label="label.phys_bone.allow_others" binding-path="poseFilter.allowOthers"
+                               name="poseFilter.allowOthers"/>
+            <uie:PropertyField label="label.phys_bone.content_types" binding-path="poseFilter.contentTypes"
+                               name="poseFilter.contentTypes"/>
+        </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
         <ui:Toggle label="label.phys_bone.snap_to_hand" binding-path="snapToHand" name="snapToHand"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection

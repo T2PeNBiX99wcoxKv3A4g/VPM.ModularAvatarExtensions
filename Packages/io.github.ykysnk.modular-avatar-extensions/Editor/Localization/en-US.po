@@ -813,3 +813,12 @@ msgstr "Open Documentation"
 msgid "dialog.phys_bone.version.continue"
 msgstr "Continue"
 
+msgid "label.phys_bone.allow_self"
+msgstr "Allow Self"
+
+msgid "label.phys_bone.allow_others"
+msgstr "Allow Others"
+
+msgid "label.phys_bone.content_types"
+msgstr "Content Types"
+

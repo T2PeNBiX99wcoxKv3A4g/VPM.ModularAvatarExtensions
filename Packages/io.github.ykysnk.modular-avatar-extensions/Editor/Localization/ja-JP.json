@@ -293,5 +293,8 @@
   "dialog.phys_bone.version.title": "バージョンの情報",
   "dialog.phys_bone.version.message": "バージョンを変えると計算方法が変わり、値を設定し直す必要がある場合があります。違いは VRChat のドキュメントに書かれています。",
   "dialog.phys_bone.version.open": "ドキュメントを開く",
-  "dialog.phys_bone.version.continue": "続ける"
+  "dialog.phys_bone.version.continue": "続ける",
+  "label.phys_bone.allow_self": "自分を許可",
+  "label.phys_bone.allow_others": "他人を許可",
+  "label.phys_bone.content_types": "コンテンツの種類"
 }
