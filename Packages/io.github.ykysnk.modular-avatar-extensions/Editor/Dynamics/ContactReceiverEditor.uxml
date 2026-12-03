@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <uie:PropertyField label="label.contact.root_transform" binding-path="rootTransform" name="rootTransform"/>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.contact.section_shape" name="shape" expanded="true">
-        <uie:PropertyField label="label.contact.root_transform" binding-path="rootTransform" name="rootTransform"/>
         <uie:PropertyField label="label.contact.shape_type" binding-path="shapeType" name="shapeType"/>
         <ui:FloatField label="label.contact.radius" binding-path="radius" name="radius"/>
         <ui:FloatField label="label.contact.height" binding-path="height" name="height"/>
@@ -47,6 +47,11 @@
                       name="separateShaderParameter"/>
         <ui:HelpBox class="maex-help" message-type="Info" name="materialHint"/>
         <ui:Button class="maex-button--primary" text="label.contact.copy_declaration" name="materialCopy"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.contact.section_gizmos" name="gizmos">
+        <ui:Toggle label="label.contact.show_gizmos" binding-path="showGizmos" name="showGizmos"/>
+        <uie:ColorField label="label.contact.gizmo_color" binding-path="gizmoColor" name="gizmoColor"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" name="syncedHint" text="label.contact.hint.synced_parameter"/>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.contact.receiver.info"/>

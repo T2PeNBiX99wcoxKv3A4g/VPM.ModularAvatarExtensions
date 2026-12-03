@@ -9,6 +9,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     [DisallowMultipleComponent]
     public class ModularAvatarExtensionsContactSender : ModularAvatarExtensionsContactBase
     {
+        /// <summary>The colour the shape is drawn in, which is the yellow VRChat draws a sender in.</summary>
+        public Color gizmoColor = Color.yellow;
+
+        public override Color GizmoColor => gizmoColor;
     }
 }
 #endif

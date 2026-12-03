@@ -930,3 +930,12 @@ msgstr "コンタクトは上記レンダラーのマテリアルにデータを
 msgid "label.contact.copy_declaration"
 msgstr "クリップボードにコピー"
 
+msgid "label.contact.section_gizmos"
+msgstr "ギズモ"
+
+msgid "label.contact.show_gizmos"
+msgstr "ギズモを表示"
+
+msgid "label.contact.gizmo_color"
+msgstr "ギズモの色"
+

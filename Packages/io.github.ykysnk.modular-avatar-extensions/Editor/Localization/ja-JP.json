@@ -332,5 +332,8 @@
   "label.contact.write_matching_tags": "一致したタグをビットフラグで書き込む",
   "label.contact.shader_parameter_override": "シェーダーパラメーターの上書き",
   "label.contact.hint.materials": "コンタクトは上記レンダラーのマテリアルにデータを書き込みます。シェーダーでは下の行でプロパティを宣言してください。",
-  "label.contact.copy_declaration": "クリップボードにコピー"
+  "label.contact.copy_declaration": "クリップボードにコピー",
+  "label.contact.section_gizmos": "ギズモ",
+  "label.contact.show_gizmos": "ギズモを表示",
+  "label.contact.gizmo_color": "ギズモの色"
 }

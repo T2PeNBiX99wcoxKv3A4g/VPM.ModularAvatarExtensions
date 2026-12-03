@@ -930,3 +930,12 @@ msgstr "The contact writes its data to the materials of the renderers above. Dec
 msgid "label.contact.copy_declaration"
 msgstr "Copy to Clipboard"
 
+msgid "label.contact.section_gizmos"
+msgstr "Gizmos"
+
+msgid "label.contact.show_gizmos"
+msgstr "Show Gizmos"
+
+msgid "label.contact.gizmo_color"
+msgstr "Gizmo Color"
+

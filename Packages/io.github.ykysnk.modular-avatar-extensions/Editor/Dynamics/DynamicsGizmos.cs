@@ -12,10 +12,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     internal static class DynamicsGizmos
     {
         // The phys bone is drawn in the colour the component carries, white by default, which is the VRChat colour. A
-        // collider is drawn in its own colour, green until it is changed, which is the colour VRChat draws it in.
+        // collider is drawn in its own colour, green until it is changed, which is the colour VRChat draws it in. A
+        // contact is drawn in the colour of the wrapper, which starts yellow for a sender and blue for a receiver.
         private static readonly Color ColliderColor = new(0f, 1f, 0f, 1f);
-        private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
-        private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
 
         /// <summary>
         ///     Draws the phys bone the way the VRChat component draws itself: a circle at every bone, sized by the radius
@@ -464,21 +463,21 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]
         private static void DrawContactSender(ModularAvatarExtensionsContactSender wrapper, GizmoType gizmoType)
         {
-            if (!wrapper.isActiveAndEnabled) return;
+            if (!wrapper.isActiveAndEnabled || !wrapper.showGizmos) return;
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             DrawShape(root, ShapeOf(wrapper.shapeType), wrapper.position, wrapper.radius, wrapper.height, wrapper.size,
-                SenderColor);
+                wrapper.GizmoColor);
         }
 
         [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]
         private static void DrawContactReceiver(ModularAvatarExtensionsContactReceiver wrapper, GizmoType gizmoType)
         {
-            if (!wrapper.isActiveAndEnabled) return;
+            if (!wrapper.isActiveAndEnabled || !wrapper.showGizmos) return;
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             DrawShape(root, ShapeOf(wrapper.shapeType), wrapper.position, wrapper.radius, wrapper.height, wrapper.size,
-                ReceiverColor);
+                wrapper.GizmoColor);
         }
 
         private static VRCPhysBoneColliderBase.ShapeType ShapeOf(ContactBase.ShapeType shapeType) => shapeType switch

@@ -24,6 +24,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         /// <summary>The renderers the contact writes to, which the VRChat component limits to four.</summary>
         public Renderer[] shaderTargetRenderers = System.Array.Empty<Renderer>();
+
+        /// <summary>The colour the shape is drawn in, which is the blue VRChat draws a receiver in.</summary>
+        public Color gizmoColor = new(0.3f, 0.6f, 1f);
+
+        public override Color GizmoColor => gizmoColor;
     }
 }
 #endif

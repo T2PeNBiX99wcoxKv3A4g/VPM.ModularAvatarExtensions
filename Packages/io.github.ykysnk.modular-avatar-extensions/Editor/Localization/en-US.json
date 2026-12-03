@@ -332,5 +332,8 @@
   "label.contact.write_matching_tags": "Write Matching Tag Bitflags",
   "label.contact.shader_parameter_override": "Shader Parameter Override",
   "label.contact.hint.materials": "The contact writes its data to the materials of the renderers above. Declare the properties in the shader with the line below.",
-  "label.contact.copy_declaration": "Copy to Clipboard"
+  "label.contact.copy_declaration": "Copy to Clipboard",
+  "label.contact.section_gizmos": "Gizmos",
+  "label.contact.show_gizmos": "Show Gizmos",
+  "label.contact.gizmo_color": "Gizmo Color"
 }

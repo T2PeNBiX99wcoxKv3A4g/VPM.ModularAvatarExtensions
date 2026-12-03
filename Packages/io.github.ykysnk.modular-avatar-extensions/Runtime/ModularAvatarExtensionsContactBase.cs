@@ -24,6 +24,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public bool localOnly;
         public DynamicsUsageFlags contentTypes = DynamicsUsageFlags.Everything;
         public List<string> collisionTags = new();
+
+        /// <summary>Whether the shape is drawn in the scene view at all.</summary>
+        public bool showGizmos = true;
+
+        /// <summary>The colour the shape is drawn in, whose default the kind of contact decides.</summary>
+        public abstract Color GizmoColor { get; }
     }
 }
 #endif
