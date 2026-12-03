@@ -50,6 +50,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private Bone? _grabBone;
         private List<Bone>? _grabChain;
         private int _grabIndex = -1;
+        private bool _grabTip;
         private Vector3 _grabTarget;
 
         /// <summary>The preview the grab tool works on: the only one running, or the first of several.</summary>
@@ -62,8 +63,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         internal bool IsGrabbing => _grabBone != null;
 
         /// <summary>
-        ///     The points the grab tool can pick, which are the bones themselves. Every bone can be taken hold of except
-        ///     the root of the phys bone, which is where the chain hangs from.
+        ///     The points the grab tool can pick: the bones themselves and the tip of every chain, so the end of a hair can
+        ///     be taken hold of where it actually ends. Only the root of the phys bone cannot be grabbed.
         /// </summary>
         internal IEnumerable<Vector3> GrabPoints
         {
@@ -73,8 +74,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     ? DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform
                     : null;
 
-                return Bones().Where(bone => bone.Transform != null && bone.Transform != root)
-                    .Select(bone => bone.Transform.position);
+                foreach (var chain in _chains)
+                {
+                    if (chain.Count == 0) continue;
+
+                    foreach (var bone in chain)
+                        if (bone.Transform != null && bone.Transform != root)
+                            yield return bone.Transform.position;
+
+                    var last = chain[chain.Count - 1];
+
+                    if (last.Transform != null)
+                        yield return last.Transform.TransformPoint(last.TipLocal);
+                }
             }
         }
 
@@ -89,8 +101,21 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var best = float.MaxValue;
             List<Bone>? chainOfClosest = null;
             var indexOfClosest = -1;
+            var tipOfClosest = false;
 
             var physRoot = DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform;
+
+            void Consider(Vector3 candidate, Bone bone, List<Bone> chain, int index, bool tip)
+            {
+                var distance = Vector3.Distance(candidate, point);
+                if (distance >= best) return;
+
+                best = distance;
+                closest = bone;
+                chainOfClosest = chain;
+                indexOfClosest = index;
+                tipOfClosest = tip;
+            }
 
             foreach (var chain in _chains)
             {
@@ -101,16 +126,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                     // The root of the phys bone is where the chain hangs from and cannot be moved; every other bone,
                     // including the start of a chain that begins at a child, can be taken hold of.
-                    if (bone.Transform == physRoot) continue;
-
-                    var distance = Vector3.Distance(bone.Transform.position, point);
-                    if (distance >= best) continue;
-
-                    best = distance;
-                    closest = bone;
-                    chainOfClosest = chain;
-                    indexOfClosest = i;
+                    if (bone.Transform != physRoot) Consider(bone.Transform.position, bone, chain, i, false);
                 }
+
+                // The end of the chain is a handle as well, which is where a hair is actually taken hold of.
+                var last = chain[chain.Count - 1];
+
+                if (last.Transform != null)
+                    Consider(last.Transform.TransformPoint(last.TipLocal), last, chain, chain.Count - 1, true);
             }
 
             if (closest == null) return;
@@ -119,6 +142,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             _grabBone = closest;
             _grabChain = chainOfClosest;
             _grabIndex = indexOfClosest;
+            _grabTip = tipOfClosest;
             _grabTarget = point;
         }
 
@@ -148,6 +172,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             _grabBone = null;
             _grabChain = null;
             _grabIndex = -1;
+            _grabTip = false;
         }
 
         private PhysBonePreview(ModularAvatarExtensionsPhysBone wrapper) => _wrapper = wrapper;
@@ -505,7 +530,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                     // The start of a chain that begins at a child hangs from a parent we do not move, so it cannot be
                     // turned towards the hand: it is put where the mouse is instead.
-                    if (_grabBone == bone && _grabIndex == 0)
+                    if (_grabBone == bone && _grabIndex == 0 && !_grabTip)
                     {
                         var parentOfRoot = transform.parent;
                         var drag = _grabTarget - transform.position;
@@ -517,10 +542,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         transform.localPosition = bone.RestLocalPosition + bone.PositionOffset;
                     }
 
-                    if (grabPoints != null && chain == _grabChain && i < _grabIndex)
+                    if (grabPoints != null && chain == _grabChain)
                     {
-                        ApplyAim(bone, grabPoints[i + 1]);
-                        continue;
+                        if (i < _grabIndex || (i == _grabIndex && _grabTip))
+                        {
+                            ApplyAim(bone, grabPoints[i + 1]);
+                            continue;
+                        }
                     }
 
                     var ratio = Ratio(i, span);
@@ -700,19 +728,29 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// </summary>
         private Vector3[]? GrabPointsFor(List<Bone> chain, int index)
         {
-            if (index <= 0 || index >= chain.Count || chain[0].Transform == null) return null;
+            if (index < 0 || index >= chain.Count || chain[0].Transform == null) return null;
 
-            // The joints are the bones' own origins, down to the one that was grabbed, and the hand is where that one
-            // has to go. The bone below it keeps hanging from there.
-            var count = index + 1;
+            // A chain start that is dragged as a whole is moved by the mouse, not solved as a chain.
+            if (index == 0 && !_grabTip) return null;
+
+            // The joints are the bones' own origins, down to the grabbed one, and the hand is where that one has to go;
+            // when the tip was grabbed, the end of the last bone is the last joint.
+            var count = index + 1 + (_grabTip ? 1 : 0);
             var points = new Vector3[count];
             var lengths = new float[count - 1];
 
-            for (var i = 0; i < count; i++)
+            for (var i = 0; i <= index; i++)
             {
                 points[i] = chain[i].Transform.position;
 
                 if (i > 0) lengths[i - 1] = Mathf.Max((points[i] - points[i - 1]).magnitude, MinLength);
+            }
+
+            if (_grabTip)
+            {
+                var last = chain[index];
+                points[index + 1] = last.Transform.TransformPoint(last.TipLocal);
+                lengths[index] = Mathf.Max((points[index + 1] - points[index]).magnitude, MinLength);
             }
 
             var root = points[0];
