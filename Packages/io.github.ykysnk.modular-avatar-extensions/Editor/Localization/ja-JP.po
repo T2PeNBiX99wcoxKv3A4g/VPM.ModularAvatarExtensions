@@ -939,3 +939,6 @@ msgstr "ギズモを表示"
 msgid "label.contact.gizmo_color"
 msgstr "ギズモの色"
 
+msgid "label.phys_bone.hint.is_animated"
+msgstr "このコンポーネントが影響するボーンのトランスフォームをアニメーションする場合のみ IsAnimated を有効にしてください。無効のままにしておく方がパフォーマンスに優れます。"
+

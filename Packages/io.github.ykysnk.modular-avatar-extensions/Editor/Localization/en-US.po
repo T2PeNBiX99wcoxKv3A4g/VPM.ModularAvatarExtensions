@@ -939,3 +939,6 @@ msgstr "Show Gizmos"
 msgid "label.contact.gizmo_color"
 msgstr "Gizmo Color"
 
+msgid "label.phys_bone.hint.is_animated"
+msgstr "Only enable IsAnimated if you are animating the bone transforms affected by this component. Leaving this disabled is better for performance."
+

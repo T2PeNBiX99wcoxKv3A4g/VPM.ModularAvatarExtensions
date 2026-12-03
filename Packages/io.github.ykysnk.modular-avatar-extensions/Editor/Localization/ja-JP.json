@@ -335,5 +335,6 @@
   "label.contact.copy_declaration": "クリップボードにコピー",
   "label.contact.section_gizmos": "ギズモ",
   "label.contact.show_gizmos": "ギズモを表示",
-  "label.contact.gizmo_color": "ギズモの色"
+  "label.contact.gizmo_color": "ギズモの色",
+  "label.phys_bone.hint.is_animated": "このコンポーネントが影響するボーンのトランスフォームをアニメーションする場合のみ IsAnimated を有効にしてください。無効のままにしておく方がパフォーマンスに優れます。"
 }

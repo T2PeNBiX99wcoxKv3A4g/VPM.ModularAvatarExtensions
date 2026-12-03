@@ -30,6 +30,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             BindVersion(tree);
             BindEnums(tree);
             BindPermissions(tree);
+            BindAnimated(tree);
 
             return tree;
         }
@@ -225,6 +226,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             tree.TrackPropertyValue(permissionProperty, _ => Refresh());
             if (contentTypesProperty != null) tree.TrackPropertyValue(contentTypesProperty, _ => Refresh());
+            Refresh();
+        }
+
+        /// <summary>
+        ///     The note VRChat puts under Is Animated while it is on: a bone whose transforms something animates has to
+        ///     be followed every frame, which costs more than leaving it off.
+        /// </summary>
+        private void BindAnimated(VisualElement tree)
+        {
+            var animated = serializedObject.FindProperty("isAnimated");
+            var hint = tree.Q<HelpBox>("isAnimatedHint");
+            if (animated == null || hint == null) return;
+
+            void Refresh() => MaexVisibility.Show(hint, animated.boolValue);
+
+            tree.TrackPropertyValue(animated, _ => Refresh());
             Refresh();
         }
 

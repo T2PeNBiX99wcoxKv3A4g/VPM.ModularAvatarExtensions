@@ -113,6 +113,8 @@
             text="label.phys_bone.section_options" name="options" expanded="true">
         <ui:TextField label="label.phys_bone.parameter" binding-path="parameter" name="parameter"/>
         <ui:Toggle label="label.phys_bone.is_animated" binding-path="isAnimated" name="isAnimated"/>
+        <ui:HelpBox class="maex-help" message-type="Warning" name="isAnimatedHint"
+                    text="label.phys_bone.hint.is_animated"/>
         <ui:Toggle label="label.phys_bone.reset_when_disabled" binding-path="resetWhenDisabled"
                    name="resetWhenDisabled"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
