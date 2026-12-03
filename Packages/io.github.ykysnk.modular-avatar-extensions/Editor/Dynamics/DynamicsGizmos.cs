@@ -58,7 +58,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                              ScaleOf(bone.Transform);
 
                 // The limit shape belongs to the bone, so it is drawn once even when the bone branches.
-                var first = true;
+                var firstSegment = true;
 
                 for (var j = i + 1; j < bones.Count; j++)
                 {
@@ -66,15 +66,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     if (child.Parent != i || child.Transform == null) continue;
 
                     DrawBoneSegment(bone.Transform, child.Transform.position, ScaleOf(child.Transform), radius,
-                        bone.Depth, span, wrapper, fade, first);
-                    first = false;
+                        bone.Depth, span, wrapper, fade, drawLimit: firstSegment);
+                    firstSegment = false;
                 }
 
                 // A bone that ends the tree has nothing to draw towards unless the component names an end point.
-                if (!first || wrapper.endpointPosition == Vector3.zero) continue;
+                if (!firstSegment || wrapper.endpointPosition == Vector3.zero) continue;
 
                 DrawBoneSegment(bone.Transform, bone.Transform.TransformPoint(wrapper.endpointPosition),
-                    ScaleOf(bone.Transform), radius, bone.Depth, span, wrapper, fade, true);
+                    ScaleOf(bone.Transform), radius, bone.Depth, span, wrapper, fade, drawLimit: true);
             }
 
             Handles.matrix = matrix;
@@ -92,7 +92,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         ///     segments, the shape it may move in.
         /// </summary>
         private static void DrawBoneSegment(Transform bone, Vector3 next, float nextScale, float radius, int depth,
-            int span, ModularAvatarExtensionsPhysBone wrapper, float fade, bool limit)
+            int span, ModularAvatarExtensionsPhysBone wrapper, float fade, bool drawLimit)
         {
             var direction = next - bone.position;
             var length = direction.magnitude;
@@ -112,7 +112,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             else if (radius > 0f) DrawWireBall(bone.position, radius);
 
             // The limit shape uses the bone length, so a short bone has a short cone, the way VRChat draws it.
-            if (limit && wrapper.limitType != VRCPhysBoneBase.LimitType.None && wrapper.limitOpacity > 0f)
+            if (drawLimit && wrapper.limitType != VRCPhysBoneBase.LimitType.None && wrapper.limitOpacity > 0f)
                 DrawLimit(bone, direction, length, wrapper, fade, Ratio(depth, span - 1));
         }
 
