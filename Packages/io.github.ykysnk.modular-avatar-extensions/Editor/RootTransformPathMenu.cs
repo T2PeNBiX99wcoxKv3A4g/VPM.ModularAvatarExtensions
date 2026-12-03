@@ -40,6 +40,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
 
             var types = PathTypes();
+            var added = 0;
+            var skipped = 0;
 
             foreach (var type in types)
             {
@@ -57,9 +59,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                 foreach (var component in components)
                 {
-                    var componentProxy = new RootTransformProxy(component);
+                    if (component == null || component.TryGetComponent(type, out _)) continue;
 
-                    if (component.TryGetComponent(type, out _)) continue;
+                    var rootTransform = new RootTransformProxy(component).rootTransform;
+
+                    // A component that points at nothing has nothing a path could be written for, and adding the
+                    // wrapper anyway would only leave an empty one behind.
+                    if (rootTransform == null)
+                    {
+                        skipped++;
+                        continue;
+                    }
 
                     Undo.RecordObject(component, $"{component.FullName()} change");
 
@@ -70,18 +80,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                     if (addComponent is not IRootTransformPathBase rootTransformPathBase) continue;
 
-                    var rootTransform = componentProxy.rootTransform;
-
-                    if (rootTransform == null)
-                    {
-                        Utils.LogWarning(nameof(RootTransformPathMenu),
-                            "Root Transform is null, skip this component.");
-                        continue;
-                    }
-
                     rootTransformPathBase.Reference = new(rootTransform.gameObject);
+                    added++;
                 }
             }
+
+            if (added > 0) return;
+
+            await EditorUtils.DisplayDialogAsync("Add Root Transform Path",
+                skipped > 0
+                    ? "The matching components have no root transform to point at."
+                    : "There is no component under the selection that a root transform path can be added to.");
         }
     }
 }

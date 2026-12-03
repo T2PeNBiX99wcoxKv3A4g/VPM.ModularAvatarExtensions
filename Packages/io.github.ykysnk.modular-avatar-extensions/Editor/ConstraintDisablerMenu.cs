@@ -39,14 +39,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
 
             var components = Constraints(obj);
+            var added = 0;
 
             foreach (var component in components)
             {
-                if (component.TryGetComponent<ModularAvatarExtensionsConstraintDisabler>(out _)) continue;
+                if (component == null || component.TryGetComponent<ModularAvatarExtensionsConstraintDisabler>(out _))
+                    continue;
+
                 Undo.RecordObject(component, $"{component.FullName()} change");
                 Undo.AddComponent<ModularAvatarExtensionsConstraintDisabler>(component.gameObject);
+                added++;
                 await UniTask.DelayFrame(10);
             }
+
+            if (added > 0) return;
+
+            await EditorUtils.DisplayDialogAsync("Add Constraint Disabler",
+                components.Length == 0
+                    ? "There are no constraints under the selection."
+                    : "Every constraint under the selection already has a constraint disabler.");
         }
     }
 }
