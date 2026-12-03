@@ -11,8 +11,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        // The chain, its collision volume and its limit shape are drawn in one light colour, like the VRChat component.
-        private static readonly Color PhysBoneColor = new(1f, 1f, 1f, 1f);
+        // Temporary: magenta, so a MAEX phys bone is easy to tell apart from the white VRChat one next to it.
+        private static readonly Color PhysBoneColor = new(1f, 0.35f, 0.9f, 1f);
         private static readonly Color ColliderColor = new(1f, 0.85f, 0.2f, 1f);
         private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
         private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
