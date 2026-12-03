@@ -20,15 +20,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             MenuAsync(obj).Forget();
         }
 
-        [MenuItem("GameObject/Modular Avatar EX/Add Constraint Disabler", true)]
-        private static bool Validate(MenuCommand menuCommand)
-        {
-            var obj = menuCommand.context as GameObject ?? Selection.activeGameObject;
-            if (obj == null) return false;
-
-            return Constraints(obj).Any(c => !c.TryGetComponent<ModularAvatarExtensionsConstraintDisabler>(out _));
-        }
-
         private static Component[] Constraints(GameObject obj) => obj.GetComponentsInChildren<Component>(true)
             .Where(IsConstraint)
             .ToArray();

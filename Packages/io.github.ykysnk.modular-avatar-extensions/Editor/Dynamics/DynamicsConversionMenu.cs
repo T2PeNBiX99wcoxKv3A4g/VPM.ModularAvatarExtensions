@@ -42,9 +42,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         [MenuItem("GameObject/Modular Avatar EX/" + ConvertSelection, false, Util.GameObjectMenuPriority)]
         private static void ConvertUnderSelection(MenuCommand command) => ConvertUnderSelectionAsync(command).Forget();
 
-        [MenuItem("GameObject/Modular Avatar EX/" + ConvertSelection, true)]
-        private static bool ValidateConvertUnderSelection(MenuCommand command) => Components(command).Length > 0;
-
         /// <summary>
         ///     Converts one component per frame, so a large hierarchy does not freeze the editor, and as one undo step so
         ///     the whole batch can be taken back at once.

@@ -58,9 +58,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         private static bool ValidateConvertOne(MenuCommand command) =>
             command.context is Component constraint && ConstraintConversion.Validate(constraint) == null;
 
-        [MenuItem("GameObject/Modular Avatar EX/" + ConvertSelection, true)]
-        private static bool ValidateConvertUnderSelection(MenuCommand command) => Constraints(command).Length > 0;
-
         /// <summary>
         ///     Converts one constraint per frame, so a large hierarchy does not freeze the editor, and as one undo step
         ///     so the whole batch can be taken back at once.
