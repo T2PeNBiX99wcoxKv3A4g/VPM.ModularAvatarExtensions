@@ -75,12 +75,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             List<Bone>? chainOfClosest = null;
             var indexOfClosest = -1;
 
+            var physRoot = DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform;
+
             foreach (var chain in _chains)
             {
-                for (var i = 1; i < chain.Count; i++)
+                for (var i = 0; i < chain.Count; i++)
                 {
                     var bone = chain[i];
                     if (bone.Transform == null) continue;
+
+                    // The root of the phys bone is where the chain hangs from and cannot be moved; every other bone,
+                    // including the start of a chain that begins at a child, can be taken hold of.
+                    if (bone.Transform == physRoot) continue;
 
                     var distance = Vector3.Distance(bone.Transform.position, point);
                     if (distance >= best) continue;
@@ -94,6 +100,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             if (closest == null) return;
 
+            closest.Posed = false;
             _grabBone = closest;
             _grabChain = chainOfClosest;
             _grabIndex = indexOfClosest;
@@ -481,6 +488,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var transform = bone.Transform;
                     if (transform == null) continue;
 
+                    // The start of a chain that begins at a child hangs from a parent we do not move, so it cannot be
+                    // turned towards the hand: it is put where the mouse is instead.
+                    if (_grabBone == bone && _grabIndex == 0)
+                    {
+                        var parentOfRoot = transform.parent;
+                        var drag = _grabTarget - transform.position;
+                        if (parentOfRoot != null) drag = parentOfRoot.InverseTransformVector(drag);
+
+                        drag *= Mathf.Clamp01(0.05f + Mathf.Clamp01(wrapper.grabMovement) * 0.95f);
+
+                        bone.PositionOffset += drag;
+                        transform.localPosition = bone.RestLocalPosition + bone.PositionOffset;
+                    }
+
                     if (grabPoints != null && chain == _grabChain && i < _grabIndex)
                     {
                         ApplyAim(bone, grabPoints[i + 1]);
@@ -636,6 +657,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             {
                 if (bone.Transform == null) continue;
 
+                // The bone the mouse holds is moved by the grab itself, so its offset is not left to drift.
+                if (_grabBone == bone) continue;
+
                 if (!bone.Posed)
                 {
                     bone.PositionOffset = Vector3.Lerp(bone.PositionOffset, Vector3.zero, 0.15f);
@@ -661,7 +685,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// </summary>
         private Vector3[]? GrabPointsFor(List<Bone> chain, int index)
         {
-            if (index < 0 || index >= chain.Count || chain[0].Transform == null) return null;
+            if (index <= 0 || index >= chain.Count || chain[0].Transform == null) return null;
 
             // The joints are the bones' own origins, down to the one that was grabbed, and the hand is where that one
             // has to go. The bone below it keeps hanging from there.
