@@ -684,14 +684,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 bone.EndPoint = bone.PrevEndPoint;
                 var previousEnd = bone.PrevEndPoint;
                 var previousVector = bone.PrevVector;
+                var immobileReference = bone.ImmobileEndpoint;
+                var solvedMotion = Vector3.zero;
 
                 if (bone.Simulated != Simulated.None)
                 {
                     // Immobile keeps a share of the point in the world while the body moves, which is what makes a
-                    // chain drag behind a moving avatar instead of being glued to it.
+                    // chain drag behind a moving avatar instead of being glued to it. The reference the point is
+                    // pulled towards is only carried by the body, never by this pull: that way the part of the body's
+                    // motion the chain did not take keeps being pulled in over the following steps, which is what
+                    // makes a chain settle back instead of keeping a permanent offset.
                     if (bone.Immobile > 0f)
                     {
-                        bone.EndPoint += (immobileMatrix.MultiplyPoint3x4(bone.ImmobileEndpoint) - bone.EndPoint) *
+                        bone.EndPoint += (immobileMatrix.MultiplyPoint3x4(immobileReference) - bone.EndPoint) *
                                          bone.Immobile;
                         previousEnd = bone.EndPoint;
                     }
@@ -719,6 +724,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         var force = SolveForce(wrapper, vertices);
 
                         bone.EndPoint += force;
+
+                        // Only the motion the forces made belongs to the chain, and only the part of it that turns
+                        // the bone: the immobile pull and the length limits are what the chain still has to catch up
+                        // on, so neither moves the reference and neither can build up over repeated moves.
+                        var along = bone.EndPoint - bone.BeginPoint;
+                        solvedMotion = along.sqrMagnitude > 1e-12f
+                            ? force - Vector3.Project(force, along)
+                            : Vector3.zero;
 
                         var minLength = bone.GlobalRestLength * bone.Squish;
                         var maxLength = Mathf.Max(bone.GlobalRestLength * bone.Stretch, minLength);
@@ -762,7 +775,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 bone.Position = bone.LocalToWorld.MultiplyPoint3x4(Vector3.zero);
                 bone.EndPoint = bone.LocalToWorld.MultiplyPoint3x4(bone.LocalBoneVector);
 
-                bone.ImmobileEndpoint = inverseImmobile.MultiplyPoint3x4(bone.EndPoint);
+                // The reference the immobile pull uses moves with what the forces did, not with the pull itself, so a
+                // chain that was dragged behind the body keeps catching up over the following steps.
+                bone.ImmobileEndpoint = immobileReference + inverseImmobile.MultiplyVector(solvedMotion);
                 bone.PrevEndPoint = bone.EndPoint;
                 bone.PrevVector = bone.EndPoint - bone.BeginPoint;
                 bone.PrevLocalRotation = bone.LocalRotation;
