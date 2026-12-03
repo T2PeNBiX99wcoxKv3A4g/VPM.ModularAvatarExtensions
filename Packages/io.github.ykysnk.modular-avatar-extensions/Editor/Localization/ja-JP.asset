@@ -1409,5 +1409,41 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.version
+    translate: "\u30D0\u30FC\u30B8\u30E7\u30F3"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.gizmo_color
+    translate: "\u30AE\u30BA\u30E2\u306E\u8272"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.help
+    translate: "VRChat \u306E\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u3092\u958B\u304F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.title
+    translate: "\u30D0\u30FC\u30B8\u30E7\u30F3\u306E\u60C5\u5831"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.message
+    translate: "\u30D0\u30FC\u30B8\u30E7\u30F3\u3092\u5909\u3048\u308B\u3068\u8A08\u7B97\u65B9\u6CD5\u304C\u5909\u308F\u308A\u3001\u5024\u3092\u8A2D\u5B9A\u3057\u76F4\u3059\u5FC5\u8981\u304C\u3042\u308B\u5834\u5408\u304C\u3042\u308A\u307E\u3059\u3002\u9055\u3044\u306F
+      VRChat \u306E\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u306B\u66F8\u304B\u308C\u3066\u3044\u307E\u3059\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.open
+    translate: "\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u3092\u958B\u304F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.continue
+    translate: "\u7D9A\u3051\u308B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

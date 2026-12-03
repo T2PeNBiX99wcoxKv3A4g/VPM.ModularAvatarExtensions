@@ -792,3 +792,24 @@ msgstr "ボーンの不透明度"
 msgid "label.phys_bone.limit_opacity"
 msgstr "制限の不透明度"
 
+msgid "label.phys_bone.version"
+msgstr "バージョン"
+
+msgid "label.phys_bone.gizmo_color"
+msgstr "ギズモの色"
+
+msgid "label.phys_bone.help"
+msgstr "VRChat のドキュメントを開く"
+
+msgid "dialog.phys_bone.version.title"
+msgstr "バージョンの情報"
+
+msgid "dialog.phys_bone.version.message"
+msgstr "バージョンを変えると計算方法が変わり、値を設定し直す必要がある場合があります。違いは VRChat のドキュメントに書かれています。"
+
+msgid "dialog.phys_bone.version.open"
+msgstr "ドキュメントを開く"
+
+msgid "dialog.phys_bone.version.continue"
+msgstr "続ける"
+

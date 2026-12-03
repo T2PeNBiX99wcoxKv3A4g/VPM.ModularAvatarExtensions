@@ -1,4 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-curve-row" name="versionRow">
+        <uie:PropertyField label="label.phys_bone.version" binding-path="version" name="version"/>
+    </ui:VisualElement>
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_preview" name="preview" expanded="true">
         <ui:VisualElement class="maex-actions">
@@ -97,6 +100,7 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_gizmos" name="gizmos">
         <ui:Toggle label="label.phys_bone.show_gizmos" binding-path="showGizmos" name="showGizmos"/>
+        <uie:ColorField label="label.phys_bone.gizmo_color" binding-path="gizmoColor" name="gizmoColor"/>
         <ui:Slider label="label.phys_bone.bone_opacity" binding-path="boneOpacity" low-value="0" high-value="1"
                    show-input-field="true" name="boneOpacity"/>
         <ui:Slider label="label.phys_bone.limit_opacity" binding-path="limitOpacity" low-value="0" high-value="1"

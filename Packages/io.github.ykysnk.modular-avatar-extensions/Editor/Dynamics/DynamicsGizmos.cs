@@ -11,8 +11,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        // Temporary: magenta, so a MAEX phys bone is easy to tell apart from the white VRChat one next to it.
-        private static readonly Color PhysBoneColor = new(1f, 0.35f, 0.9f, 1f);
+        // The phys bone is drawn in the colour the component carries, white by default, which is the VRChat colour.
         private static readonly Color ColliderColor = new(1f, 0.85f, 0.2f, 1f);
         private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
         private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
@@ -60,7 +59,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var matrix = Handles.matrix;
             var color = Handles.color;
 
-            Handles.color = WithAlpha(PhysBoneColor, wrapper.boneOpacity * 0.5f * fade);
+            Handles.color = WithAlpha(wrapper.gizmoColor, wrapper.boneOpacity * 0.5f * fade);
 
             foreach (var bones in drawn)
             {
@@ -167,7 +166,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var radius = length * 0.5f;
                     var rotation = parent * rest * Quaternion.FromToRotation(Vector3.up, axisY);
 
-                    Handles.color = WithAlpha(PhysBoneColor, alpha);
+                    Handles.color = WithAlpha(wrapper.gizmoColor, alpha);
                     DrawWireAngleCone(bone.position, rotation, radius, maxAngleX, 4);
                     break;
                 }
@@ -177,7 +176,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var radius = length * 0.4f;
 
                     Handles.matrix = Matrix4x4.TRS(bone.position, parent * rest, Vector3.one);
-                    Handles.color = WithAlpha(PhysBoneColor, alpha);
+                    Handles.color = WithAlpha(wrapper.gizmoColor, alpha);
                     Handles.DrawWireDisc(Vector3.zero, axisX, radius);
                     Handles.DrawWireArc(Vector3.zero, axisX, axisY, maxAngleX, radius);
                     Handles.DrawWireArc(Vector3.zero, axisX, axisY, -maxAngleX, radius);
@@ -191,7 +190,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var hinge = Vector3.Cross(axisX, axisY);
 
                     Handles.matrix = Matrix4x4.TRS(bone.position, rotation, Vector3.one);
-                    Handles.color = WithAlpha(PhysBoneColor, alpha);
+                    Handles.color = WithAlpha(wrapper.gizmoColor, alpha);
                     Handles.DrawWireDisc(Vector3.zero, axisX, radius);
                     Handles.DrawWireArc(Vector3.zero, axisX,
                         Quaternion.AngleAxis(-maxAngleX, axisX) * axisY, maxAngleX * 2f, radius);

@@ -24,6 +24,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public List<AvatarObjectReference> ignoreTransforms = new();
         public bool ignoreOtherPhysBones = true;
 
+        public VRCPhysBoneBase.Version version = VRCPhysBoneBase.Version.Version_1_1;
         public VRCPhysBoneBase.IntegrationType integrationType = VRCPhysBoneBase.IntegrationType.Simplified;
         public Vector3 endpointPosition;
         public VRCPhysBoneBase.MultiChildType multiChildType = VRCPhysBoneBase.MultiChildType.Ignore;
@@ -99,6 +100,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public bool showGizmos = true;
         public float boneOpacity = 0.5f;
         public float limitOpacity = 0.5f;
+        public Color gizmoColor = Color.white;
     }
 }
 #endif

@@ -792,3 +792,24 @@ msgstr "Bone Opacity"
 msgid "label.phys_bone.limit_opacity"
 msgstr "Limit Opacity"
 
+msgid "label.phys_bone.version"
+msgstr "Version"
+
+msgid "label.phys_bone.gizmo_color"
+msgstr "Gizmo Color"
+
+msgid "label.phys_bone.help"
+msgstr "Open the VRChat documentation"
+
+msgid "dialog.phys_bone.version.title"
+msgstr "Version Info"
+
+msgid "dialog.phys_bone.version.message"
+msgstr "Changing the version changes the way the component is calculated, so some values may need to be set again. The VRChat documentation explains the differences."
+
+msgid "dialog.phys_bone.version.open"
+msgstr "Open Documentation"
+
+msgid "dialog.phys_bone.version.continue"
+msgstr "Continue"
+

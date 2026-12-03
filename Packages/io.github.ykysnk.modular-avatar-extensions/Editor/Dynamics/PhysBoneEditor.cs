@@ -2,6 +2,7 @@
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
+using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -13,6 +14,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     [CanEditMultipleObjects]
     internal class PhysBoneEditor : MaexEditor
     {
+        /// <summary>The VRChat documentation of the component, one anchor per section.</summary>
+        private const string Docs = "https://docs.vrchat.com/docs/physbones#";
+
         [SerializeField] private VisualTreeAsset? uxml;
 
         protected override VisualElement CreateInnerInspectorGUI()
@@ -21,6 +25,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
             BindPreview(tree);
             BindCurves(tree);
+            BindHelp(tree);
+            BindVersion(tree);
 
             return tree;
         }
@@ -146,6 +152,70 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             var curve = serializedObject.FindProperty(property)?.animationCurveValue;
             return curve != null && curve.length > 0;
+        }
+
+        /// <summary>
+        ///     Adds the question mark the VRChat inspector has in every section title, which opens the documentation of
+        ///     that section.
+        /// </summary>
+        private static void BindHelp(VisualElement tree)
+        {
+            Help(tree.Q<MaexSection>("transforms"), "transforms");
+            Help(tree.Q<MaexSection>("forces"), "forces");
+            Help(tree.Q<MaexSection>("limits"), "limits");
+            Help(tree.Q<MaexSection>("collision"), "collision");
+            Help(tree.Q<MaexSection>("stretch"), "stretch--squish");
+            Help(tree.Q<MaexSection>("grabPose"), "grab--pose");
+            Help(tree.Q<MaexSection>("options"), "options");
+        }
+
+        private static void Help(MaexSection? section, string tag)
+        {
+            var header = section?.Q("header");
+            var title = header?.Q("title");
+            if (header == null || title == null) return;
+
+            title.style.flexGrow = 1;
+            header.Add(HelpButton(tag));
+        }
+
+        private static Button HelpButton(string tag)
+        {
+            var button = new Button
+            {
+                text = "?",
+                tooltip = "label.phys_bone.help".S()
+            };
+
+            button.AddToClassList("maex-help-button");
+            button.clicked += () => Application.OpenURL(Docs + tag);
+
+            // The header of a section opens it on a pointer down, and the button must not do that.
+            button.RegisterCallback<PointerDownEvent>(evt => evt.StopPropagation());
+
+            return button;
+        }
+
+        /// <summary>
+        ///     The version of the component the wrapper turns into. The algorithms behind them differ, so changing it is
+        ///     worth a word, and the question mark next to it opens the part of the documentation that explains it.
+        /// </summary>
+        private void BindVersion(VisualElement tree)
+        {
+            var row = tree.Q("versionRow");
+            var field = row?.Q<PropertyField>("version");
+            var property = serializedObject.FindProperty("version");
+            if (row == null || field == null || property == null) return;
+
+            field.style.flexGrow = 1;
+            row.Add(HelpButton("versions"));
+
+            field.TrackPropertyValue(property, _ => EditorUtils.DisplayDialog(
+                "dialog.phys_bone.version.title".S(),
+                "dialog.phys_bone.version.message".S(),
+                "dialog.phys_bone.version.open".S(),
+                "dialog.phys_bone.version.continue".S(),
+                () => Application.OpenURL(Docs + "versions")));
         }
 
         /// <summary>

@@ -286,5 +286,12 @@
   "label.phys_bone.section_stretch": "Stretch & Squish",
   "label.phys_bone.section_gizmos": "Gizmos",
   "label.phys_bone.bone_opacity": "Bone Opacity",
-  "label.phys_bone.limit_opacity": "Limit Opacity"
+  "label.phys_bone.limit_opacity": "Limit Opacity",
+  "label.phys_bone.version": "Version",
+  "label.phys_bone.gizmo_color": "Gizmo Color",
+  "label.phys_bone.help": "Open the VRChat documentation",
+  "dialog.phys_bone.version.title": "Version Info",
+  "dialog.phys_bone.version.message": "Changing the version changes the way the component is calculated, so some values may need to be set again. The VRChat documentation explains the differences.",
+  "dialog.phys_bone.version.open": "Open Documentation",
+  "dialog.phys_bone.version.continue": "Continue"
 }
