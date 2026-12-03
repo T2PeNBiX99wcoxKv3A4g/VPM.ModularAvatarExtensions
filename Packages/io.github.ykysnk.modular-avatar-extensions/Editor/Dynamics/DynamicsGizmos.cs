@@ -288,29 +288,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var sign = up ? 1f : -1f;
             var rim = center + rotation * (Vector3.up * (sign * half));
 
-            var previous = rim + rotation * (Vector3.forward * radius);
-
-            for (var i = 1; i <= 12; i++)
-            {
-                var angle = i * 15f * Mathf.Deg2Rad;
-                var point = rim + rotation * new Vector3(0f, sign * radius * Mathf.Sin(angle),
-                    radius * Mathf.Cos(angle));
-
-                Handles.DrawLine(previous, point);
-                previous = point;
-            }
-
-            previous = rim + rotation * (Vector3.left * radius);
-
-            for (var i = 1; i <= 12; i++)
-            {
-                var angle = i * 15f * Mathf.Deg2Rad;
-                var point = rim + rotation * new Vector3(-radius * Mathf.Cos(angle),
-                    sign * radius * Mathf.Sin(angle), 0f);
-
-                Handles.DrawLine(previous, point);
-                previous = point;
-            }
+            // Two arcs rather than a line per segment of them: the dome reads the same and the scene view has four
+            // calls to make per capsule instead of fifty.
+            Handles.DrawWireArc(rim, rotation * (-Vector3.right * sign), rotation * Vector3.forward, 180f, radius);
+            Handles.DrawWireArc(rim, rotation * (-Vector3.forward * sign), rotation * Vector3.left, 180f, radius);
         }
 
         /// <summary>A cone of <paramref name="angle" /> with its tip at <paramref name="tip" />, as VRChat draws it.</summary>
