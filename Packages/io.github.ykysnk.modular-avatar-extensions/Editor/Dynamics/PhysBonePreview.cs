@@ -62,6 +62,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         internal bool IsGrabbing => _grabBone >= 0;
 
+        /// <summary>Whether the mouse can take hold of this chain, which is the component's own grabbing setting.</summary>
+        internal bool CanGrab =>
+            _wrapper != null && _wrapper.allowGrabbing != VRCPhysBoneBase.AdvancedBool.False;
+
         /// <summary>
         ///     The points the grab tool can pick: the bones themselves and the tip of a bone the chain ends at, so the
         ///     end of a hair can be taken hold of where it actually ends. The root of the phys bone is not a handle:
@@ -230,7 +234,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private static void StopAll()
         {
-            foreach (var preview in Running.Values.ToArray()) preview.Remove();
+            // The pose goes back before the previews are dropped, so a script reload or a play mode transition does not
+            // leave the avatar standing in a simulated pose with nothing left that would bring it back.
+            foreach (var preview in Running.Values.ToArray())
+            {
+                preview.Restore();
+                preview.Remove();
+            }
         }
 
         private static void Hook()
@@ -276,6 +286,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             {
                 if (preview._wrapper == null || !preview._wrapper.isActiveAndEnabled)
                 {
+                    preview.Restore();
                     preview.Remove();
                     continue;
                 }
