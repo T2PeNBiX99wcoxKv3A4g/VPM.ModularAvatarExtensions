@@ -1,4 +1,6 @@
 #if MAEX_VRCSDK3_BASE
+using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -10,7 +12,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     ///     the scene view is where a grab can happen outside play mode.
     ///     <para>
     ///         Dragging a joint pulls the chain towards the mouse; letting go springs it back. Releasing with Shift held
-    ///         keeps the chain where it was dragged to, which is what posing does.
+    ///         keeps the chain where it was dragged to, which is what posing does. Every preview that runs can be
+    ///         grabbed, so several phys bones can be moved one after the other.
     ///     </para>
     /// </summary>
     [InitializeOnLoad]
@@ -20,21 +23,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private static bool _dragging;
         private static Plane _plane;
+        private static PhysBonePreview? _held;
 
         static PhysBoneGrabTool() => SceneView.duringSceneGui += OnSceneGui;
 
         private static void OnSceneGui(SceneView view)
         {
-            var preview = PhysBonePreview.Active;
+            var previews = PhysBonePreview.All.ToArray();
             var current = Event.current;
 
-            if (preview == null || current == null)
+            if (previews.Length == 0 || current == null)
             {
                 _dragging = false;
+                _held = null;
                 return;
             }
 
-            DrawPoints(preview);
+            DrawPoints(previews);
 
             if (current.alt) return;
 
@@ -43,57 +48,64 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             switch (current.type)
             {
                 case EventType.MouseDown when current.button == 0:
-                    if (!TryPick(preview, current.mousePosition, out var point)) return;
+                    if (!TryPick(previews, current.mousePosition, out var preview, out var point)) return;
 
-                    preview.BeginGrab(point);
+                    preview!.BeginGrab(point);
+                    _held = preview;
                     _plane = new Plane(-view.camera.transform.forward, point);
                     _dragging = true;
                     current.Use();
                     break;
 
                 case EventType.MouseDrag when _dragging:
-                    if (!_plane.Raycast(ray, out var distance)) return;
+                    if (_held == null || !_plane.Raycast(ray, out var distance)) return;
 
-                    preview.DragGrab(ray.GetPoint(distance));
+                    _held.DragGrab(ray.GetPoint(distance));
                     current.Use();
                     break;
 
                 case EventType.MouseUp when _dragging:
-                    preview.EndGrab(current.shift);
+                    _held?.EndGrab(current.shift);
+                    _held = null;
                     _dragging = false;
                     current.Use();
                     break;
             }
         }
 
-        /// <summary>The joints of the preview, drawn so it is visible where the mouse can take hold.</summary>
-        private static void DrawPoints(PhysBonePreview preview)
+        /// <summary>The joints of every preview, drawn so it is visible where the mouse can take hold.</summary>
+        private static void DrawPoints(IEnumerable<PhysBonePreview> previews)
         {
             var previous = Handles.color;
-            Handles.color = new Color(0.2f, 0.9f, 0.9f, 0.8f);
+            Handles.color = new Color(0.2f, 0.9f, 0.9f, 0.9f);
 
+            foreach (var preview in previews)
             foreach (var point in preview.GrabPoints)
-                Handles.DotHandleCap(0, point, Quaternion.identity, HandleUtility.GetHandleSize(point) * 0.025f,
+                Handles.DotHandleCap(0, point, Quaternion.identity, HandleUtility.GetHandleSize(point) * 0.05f,
                     EventType.Repaint);
 
             Handles.color = previous;
         }
 
-        private static bool TryPick(PhysBonePreview preview, Vector2 mousePosition, out Vector3 point)
+        private static bool TryPick(IEnumerable<PhysBonePreview> previews, Vector2 mousePosition,
+            out PhysBonePreview? preview, out Vector3 point)
         {
+            preview = null;
             point = default;
             var best = PickRadius;
 
-            foreach (var candidate in preview.GrabPoints)
+            foreach (var candidate in previews)
+            foreach (var joint in candidate.GrabPoints)
             {
-                var distance = Vector2.Distance(HandleUtility.WorldToGUIPoint(candidate), mousePosition);
+                var distance = Vector2.Distance(HandleUtility.WorldToGUIPoint(joint), mousePosition);
                 if (distance >= best) continue;
 
                 best = distance;
-                point = candidate;
+                point = joint;
+                preview = candidate;
             }
 
-            return best < PickRadius;
+            return preview != null;
         }
     }
 }

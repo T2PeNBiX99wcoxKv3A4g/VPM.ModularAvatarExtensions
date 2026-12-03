@@ -37,31 +37,44 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         ///     The preview only runs on one component, so it is offered while a single one is selected. Stopping and
         ///     applying are only meaningful while it runs, which is what the two buttons follow.
         /// </summary>
+        /// <summary>
+        ///     Every selected component can be previewed, so a whole set of phys bones of an avatar can be looked at and
+        ///     dragged in one go. The buttons follow the selection: stopping stops the ones that run, and applying keeps
+        ///     the pose of each of them.
+        /// </summary>
         private void BindPreview(VisualElement tree)
         {
             var toggle = tree.Q<Button>("preview");
             var apply = tree.Q<Button>("apply");
             if (toggle == null || apply == null) return;
 
-            var wrapper = targets.Length == 1 ? target as ModularAvatarExtensionsPhysBone : null;
+            var wrappers = targets.OfType<ModularAvatarExtensionsPhysBone>().ToArray();
 
             toggle.clicked += () =>
             {
-                if (wrapper != null) PhysBonePreview.Toggle(wrapper);
+                var running = wrappers.Where(PhysBonePreview.IsRunning).ToArray();
+
+                if (running.Length > 0)
+                    foreach (var wrapper in running)
+                        PhysBonePreview.Stop(wrapper);
+                else
+                    foreach (var wrapper in wrappers)
+                        PhysBonePreview.Start(wrapper);
             };
 
             apply.clicked += () =>
             {
-                if (wrapper != null) PhysBonePreview.Apply(wrapper);
+                foreach (var wrapper in wrappers.Where(PhysBonePreview.IsRunning).ToArray())
+                    PhysBonePreview.Apply(wrapper);
             };
 
             void Refresh()
             {
-                var running = wrapper != null && PhysBonePreview.IsRunning(wrapper);
+                var anyRunning = wrappers.Any(PhysBonePreview.IsRunning);
 
-                toggle.SetEnabled(wrapper != null);
-                toggle.text = (running ? "label.phys_bone.preview_stop" : "label.phys_bone.preview_start").S();
-                apply.SetEnabled(running);
+                toggle.SetEnabled(wrappers.Length > 0);
+                toggle.text = (anyRunning ? "label.phys_bone.preview_stop" : "label.phys_bone.preview_start").S();
+                apply.SetEnabled(anyRunning);
             }
 
             PhysBonePreview.StateChanged += Refresh;

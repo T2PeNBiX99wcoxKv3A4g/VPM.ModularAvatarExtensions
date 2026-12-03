@@ -56,12 +56,27 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         internal static PhysBonePreview? Active =>
             Running.Count == 0 ? null : Running.Values.First();
 
+        /// <summary>Every preview that is running, so several phys bones can be moved at the same time.</summary>
+        internal static IEnumerable<PhysBonePreview> All => Running.Values;
+
         internal bool IsGrabbing => _grabBone != null;
 
-        /// <summary>The points the grab tool can pick, which are the bones themselves.</summary>
-        internal IEnumerable<Vector3> GrabPoints =>
-            Bones().Where(bone => bone.Transform != null && !bone.IsChainRoot)
-                .Select(bone => bone.Transform.position);
+        /// <summary>
+        ///     The points the grab tool can pick, which are the bones themselves. Every bone can be taken hold of except
+        ///     the root of the phys bone, which is where the chain hangs from.
+        /// </summary>
+        internal IEnumerable<Vector3> GrabPoints
+        {
+            get
+            {
+                var root = _wrapper != null
+                    ? DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform
+                    : null;
+
+                return Bones().Where(bone => bone.Transform != null && bone.Transform != root)
+                    .Select(bone => bone.Transform.position);
+            }
+        }
 
         /// <summary>Grabs the bone closest to <paramref name="point" />, so the bone itself follows the mouse.</summary>
         internal void BeginGrab(Vector3 point)
