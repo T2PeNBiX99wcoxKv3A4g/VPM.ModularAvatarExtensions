@@ -496,6 +496,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var falloff = Mathf.Clamp01(Evaluate(wrapper.gravityFalloffCurve, ratio) * wrapper.gravityFalloff);
                     var stretchMotion = Mathf.Clamp01(Evaluate(wrapper.stretchMotionCurve, ratio) * wrapper.stretchMotion);
 
+                    // The collision radius is a curve too: the ends of a hair are thinner than its middle, so they are
+                    // not pushed out of a collider the rest of the chain keeps its distance from.
+                    bone.CollisionRadius = wrapper.radius * Evaluate(wrapper.radiusCurve, ratio) *
+                                           Mathf.Abs(transform.lossyScale.x);
+
                     var begin = transform.position;
                     var parentRotation = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
                     var restRotation = parentRotation * bone.RestLocalRotation;
@@ -759,7 +764,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var wrapper = _wrapper;
             if (wrapper == null || wrapper.allowCollision == VRCPhysBoneBase.AdvancedBool.False) return tip;
 
-            var radius = Mathf.Max(0f, wrapper.radius) * Mathf.Abs(bone.Transform.lossyScale.x);
+            var radius = Mathf.Max(0f, bone.CollisionRadius);
             var origin = bone.Transform.position;
 
             foreach (var collider in _colliders)
@@ -978,6 +983,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             /// <summary>The length of the bone in world units, read again every step.</summary>
             internal float RestLength;
+
+            /// <summary>How far this bone reaches into a collider, read from the radius curve every step.</summary>
+            internal float CollisionRadius;
 
             /// <summary>The tip of the bone in its own space, so it follows whenever the bone is moved or turned.</summary>
             internal Vector3 TipLocal;
