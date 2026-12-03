@@ -1462,5 +1462,110 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.list.empty
+    translate: List is empty
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.Ignore
+    translate: Ignore
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.First
+    translate: First
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.Average
+    translate: Average
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.IntegrationType.Simplified
+    translate: Simplified
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.IntegrationType.Advanced
+    translate: Advanced
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ImmobileType.AllMotion
+    translate: All Motion
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ImmobileType.World
+    translate: World
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.None
+    translate: None
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Angle
+    translate: Angle
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Polar
+    translate: Polar
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Hinge
+    translate: Hinge
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.False
+    translate: False
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.True
+    translate: True
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.Other
+    translate: Other
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Nothing
+    translate: Nothing
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Avatar
+    translate: Avatar
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.World
+    translate: World
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.AvatarWorld
+    translate: Avatar + World
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Everything
+    translate: Everything
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Other
+    translate: Custom
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

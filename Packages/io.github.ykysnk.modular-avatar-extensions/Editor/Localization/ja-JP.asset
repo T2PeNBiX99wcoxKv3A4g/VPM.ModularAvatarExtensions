@@ -1460,5 +1460,110 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.list.empty
+    translate: "\u30EA\u30B9\u30C8\u306F\u7A7A\u3067\u3059"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.Ignore
+    translate: "\u7121\u8996"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.First
+    translate: "\u6700\u521D"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.Average
+    translate: "\u5E73\u5747"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.IntegrationType.Simplified
+    translate: "\u7C21\u6613"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.IntegrationType.Advanced
+    translate: "\u8A73\u7D30"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ImmobileType.AllMotion
+    translate: "\u3059\u3079\u3066\u306E\u52D5\u304D"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ImmobileType.World
+    translate: "\u30EF\u30FC\u30EB\u30C9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.None
+    translate: "\u306A\u3057"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Angle
+    translate: "\u89D2\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Polar
+    translate: "\u6975\u5EA7\u6A19"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Hinge
+    translate: "\u30D2\u30F3\u30B8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.False
+    translate: "\u7121\u52B9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.True
+    translate: "\u6709\u52B9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.Other
+    translate: "\u305D\u306E\u4ED6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Nothing
+    translate: "\u306A\u3057"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Avatar
+    translate: "\u30A2\u30D0\u30BF\u30FC"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.World
+    translate: "\u30EF\u30FC\u30EB\u30C9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.AvatarWorld
+    translate: "\u30A2\u30D0\u30BF\u30FC + \u30EF\u30FC\u30EB\u30C9"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Everything
+    translate: "\u3059\u3079\u3066"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Other
+    translate: "\u30AB\u30B9\u30BF\u30E0"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

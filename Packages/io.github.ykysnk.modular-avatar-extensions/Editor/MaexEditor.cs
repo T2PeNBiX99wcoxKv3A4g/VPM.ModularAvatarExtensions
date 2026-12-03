@@ -1,3 +1,4 @@
+using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
@@ -43,6 +44,28 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
         }
 
+        /// <summary>
+        ///     A list announces that it is empty with a label of Unity, which follows the language of the editor rather
+        ///     than the one of this package, so the label is replaced with the translation of the package.
+        /// </summary>
+        private static void LocalizeEmptyLists(VisualElement root)
+        {
+            void Apply(string text)
+            {
+                foreach (var label in root.Query<Label>(className: "unity-list-view__empty-label").ToList())
+                    label.text = text;
+            }
+
+            // A list makes its empty label once it is attached and laid out, which is after this tree is built, so the
+            // text goes in a moment later, again when the list lays itself out anew, and whenever the language changes.
+            root.schedule.Execute(() => Apply("label.list.empty".S())).ExecuteLater(200);
+
+            foreach (var list in root.Query<ListView>().ToList())
+                list.RegisterCallback<GeometryChangedEvent>(_ => Apply("label.list.empty".S()));
+
+            "label.list.empty".Register((text, _) => Apply(text), root);
+        }
+
         protected override VisualElement? CreateErrorHandleInspectorGUI()
         {
             var tree = CreateInnerInspectorGUI();
@@ -76,6 +99,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             MaexReferenceFields.Apply(root, serializedObject);
 
             root.Bind(serializedObject);
+            LocalizeEmptyLists(root);
             MaexListMenu.Apply(root, serializedObject);
             // The helper appends its language picker to the element it localizes, so the frame gets the picker.
             frame.UILocalize();

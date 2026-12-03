@@ -822,3 +822,66 @@ msgstr "Allow Others"
 msgid "label.phys_bone.content_types"
 msgstr "Content Types"
 
+msgid "label.list.empty"
+msgstr "List is empty"
+
+msgid "enum.MultiChildType.Ignore"
+msgstr "Ignore"
+
+msgid "enum.MultiChildType.First"
+msgstr "First"
+
+msgid "enum.MultiChildType.Average"
+msgstr "Average"
+
+msgid "enum.IntegrationType.Simplified"
+msgstr "Simplified"
+
+msgid "enum.IntegrationType.Advanced"
+msgstr "Advanced"
+
+msgid "enum.ImmobileType.AllMotion"
+msgstr "All Motion"
+
+msgid "enum.ImmobileType.World"
+msgstr "World"
+
+msgid "enum.LimitType.None"
+msgstr "None"
+
+msgid "enum.LimitType.Angle"
+msgstr "Angle"
+
+msgid "enum.LimitType.Polar"
+msgstr "Polar"
+
+msgid "enum.LimitType.Hinge"
+msgstr "Hinge"
+
+msgid "enum.AdvancedBool.False"
+msgstr "False"
+
+msgid "enum.AdvancedBool.True"
+msgstr "True"
+
+msgid "enum.AdvancedBool.Other"
+msgstr "Other"
+
+msgid "enum.DynamicsUsageFlags.Nothing"
+msgstr "Nothing"
+
+msgid "enum.DynamicsUsageFlags.Avatar"
+msgstr "Avatar"
+
+msgid "enum.DynamicsUsageFlags.World"
+msgstr "World"
+
+msgid "enum.DynamicsUsageFlags.AvatarWorld"
+msgstr "Avatar + World"
+
+msgid "enum.DynamicsUsageFlags.Everything"
+msgstr "Everything"
+
+msgid "enum.DynamicsUsageFlags.Other"
+msgstr "Custom"
+

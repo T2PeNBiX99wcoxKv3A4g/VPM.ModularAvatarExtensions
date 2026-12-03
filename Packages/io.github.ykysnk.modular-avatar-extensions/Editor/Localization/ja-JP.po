@@ -822,3 +822,66 @@ msgstr "他人を許可"
 msgid "label.phys_bone.content_types"
 msgstr "コンテンツの種類"
 
+msgid "label.list.empty"
+msgstr "リストは空です"
+
+msgid "enum.MultiChildType.Ignore"
+msgstr "無視"
+
+msgid "enum.MultiChildType.First"
+msgstr "最初"
+
+msgid "enum.MultiChildType.Average"
+msgstr "平均"
+
+msgid "enum.IntegrationType.Simplified"
+msgstr "簡易"
+
+msgid "enum.IntegrationType.Advanced"
+msgstr "詳細"
+
+msgid "enum.ImmobileType.AllMotion"
+msgstr "すべての動き"
+
+msgid "enum.ImmobileType.World"
+msgstr "ワールド"
+
+msgid "enum.LimitType.None"
+msgstr "なし"
+
+msgid "enum.LimitType.Angle"
+msgstr "角度"
+
+msgid "enum.LimitType.Polar"
+msgstr "極座標"
+
+msgid "enum.LimitType.Hinge"
+msgstr "ヒンジ"
+
+msgid "enum.AdvancedBool.False"
+msgstr "無効"
+
+msgid "enum.AdvancedBool.True"
+msgstr "有効"
+
+msgid "enum.AdvancedBool.Other"
+msgstr "その他"
+
+msgid "enum.DynamicsUsageFlags.Nothing"
+msgstr "なし"
+
+msgid "enum.DynamicsUsageFlags.Avatar"
+msgstr "アバター"
+
+msgid "enum.DynamicsUsageFlags.World"
+msgstr "ワールド"
+
+msgid "enum.DynamicsUsageFlags.AvatarWorld"
+msgstr "アバター + ワールド"
+
+msgid "enum.DynamicsUsageFlags.Everything"
+msgstr "すべて"
+
+msgid "enum.DynamicsUsageFlags.Other"
+msgstr "カスタム"
+

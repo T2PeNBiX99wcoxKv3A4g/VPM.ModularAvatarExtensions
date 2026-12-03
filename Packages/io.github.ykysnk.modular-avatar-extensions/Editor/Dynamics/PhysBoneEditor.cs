@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VRC.Dynamics;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 {
@@ -27,6 +28,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             BindCurves(tree);
             BindHelp(tree);
             BindVersion(tree);
+            BindEnums(tree);
 
             return tree;
         }
@@ -152,6 +154,128 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             var curve = serializedObject.FindProperty(property)?.animationCurveValue;
             return curve != null && curve.length > 0;
+        }
+
+        /// <summary>
+        ///     Names the values of the dropdowns in the language of the editor instead of the names of the type, the way
+        ///     the labels of the fields already are. The content types are a set of flags, so they get the states they can
+        ///     be in rather than a dropdown per bit.
+        /// </summary>
+        private void BindEnums(VisualElement tree)
+        {
+            BindEnum(tree, "integrationType", "IntegrationType");
+            BindEnum(tree, "multiChildType", "MultiChildType");
+            BindEnum(tree, "immobileType", "ImmobileType");
+            BindEnum(tree, "limitType", "LimitType");
+            BindEnum(tree, "allowCollision", "AdvancedBool");
+            BindEnum(tree, "allowGrabbing", "AdvancedBool");
+            BindEnum(tree, "allowPosing", "AdvancedBool");
+
+            BindContentTypes(tree, "collisionFilter.contentTypes");
+            BindContentTypes(tree, "grabFilter.contentTypes");
+            BindContentTypes(tree, "poseFilter.contentTypes");
+        }
+
+        private void BindEnum(VisualElement tree, string control, string enumName)
+        {
+            var field = tree.Q<PropertyField>(control);
+            var property = serializedObject.FindProperty(control);
+            if (field?.parent == null || property == null || property.propertyType != SerializedPropertyType.Enum)
+                return;
+
+            var choices = property.enumNames.Select(member => ("enum." + enumName + "." + member).S()).ToList();
+            if (choices.Count == 0) return;
+
+            var popup = new PopupField<string>(field.label, choices,
+                Mathf.Clamp(property.enumValueIndex, 0, choices.Count - 1))
+            {
+                name = control
+            };
+
+            Replace(field, popup);
+
+            popup.RegisterValueChangedCallback(evt =>
+            {
+                var picked = choices.IndexOf(evt.newValue);
+                if (picked < 0) return;
+
+                property.enumValueIndex = picked;
+                serializedObject.ApplyModifiedProperties();
+            });
+
+            popup.TrackPropertyValue(property, changed =>
+                popup.SetValueWithoutNotify(choices[Mathf.Clamp(changed.enumValueIndex, 0, choices.Count - 1)]));
+        }
+
+        /// <summary>
+        ///     The content types are a set of flags. Its four values are offered as the states the set can be in, which
+        ///     reads better than a checkbox menu and still lets the inspector name them in its own language.
+        /// </summary>
+        private void BindContentTypes(VisualElement tree, string control)
+        {
+            var field = tree.Q<PropertyField>(control);
+            var property = serializedObject.FindProperty(control);
+            if (field?.parent == null || property == null) return;
+
+            var values = new System.Collections.Generic.List<int>
+            {
+                (int)DynamicsUsageFlags.Nothing,
+                (int)DynamicsUsageFlags.Avatar,
+                (int)DynamicsUsageFlags.World,
+                (int)(DynamicsUsageFlags.Avatar | DynamicsUsageFlags.World),
+                (int)DynamicsUsageFlags.Everything
+            };
+
+            var choices = new System.Collections.Generic.List<string>
+            {
+                "enum.DynamicsUsageFlags.Nothing".S(),
+                "enum.DynamicsUsageFlags.Avatar".S(),
+                "enum.DynamicsUsageFlags.World".S(),
+                "enum.DynamicsUsageFlags.AvatarWorld".S(),
+                "enum.DynamicsUsageFlags.Everything".S()
+            };
+
+            var current = values.IndexOf(property.intValue);
+
+            // A value that is not one of the states is kept as it is, so editing the field never drops a bit silently.
+            if (current < 0)
+            {
+                values.Add(property.intValue);
+                choices.Add("enum.DynamicsUsageFlags.Other".S());
+                current = values.Count - 1;
+            }
+
+            var popup = new PopupField<string>(field.label, choices, current)
+            {
+                name = control
+            };
+
+            Replace(field, popup);
+
+            popup.RegisterValueChangedCallback(evt =>
+            {
+                var picked = choices.IndexOf(evt.newValue);
+                if (picked < 0) return;
+
+                property.intValue = values[picked];
+                serializedObject.ApplyModifiedProperties();
+            });
+
+            popup.TrackPropertyValue(property, changed =>
+            {
+                var picked = values.IndexOf(changed.intValue);
+                if (picked >= 0) popup.SetValueWithoutNotify(choices[picked]);
+            });
+        }
+
+        /// <summary>Puts <paramref name="replacement" /> where <paramref name="field" /> was, keeping its place in a section.</summary>
+        private static void Replace(VisualElement field, VisualElement replacement)
+        {
+            var parent = field.parent;
+            if (parent == null) return;
+
+            parent.Insert(parent.IndexOf(field), replacement);
+            parent.Remove(field);
         }
 
         /// <summary>
