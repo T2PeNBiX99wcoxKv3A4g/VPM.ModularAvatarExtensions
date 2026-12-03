@@ -11,8 +11,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        // The phys bone is drawn in the colour the component carries, white by default, which is the VRChat colour.
-        private static readonly Color ColliderColor = new(1f, 0.85f, 0.2f, 1f);
+        // The phys bone is drawn in the colour the component carries, white by default, which is the VRChat colour. A
+        // collider is drawn in its own colour, green until it is changed, which is the colour VRChat draws it in.
+        private static readonly Color ColliderColor = new(0f, 1f, 0f, 1f);
         private static readonly Color SenderColor = new(0.3f, 1f, 0.4f, 1f);
         private static readonly Color ReceiverColor = new(0.3f, 0.6f, 1f, 1f);
 
@@ -95,7 +96,42 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
 
             Handles.matrix = matrix;
+
+            // A phys bone that is selected draws the colliders it collides with as well, so the reach of the chain can
+            // be read together with the shapes it keeps clear of. The colliders keep their own colour, which is what
+            // the VRChat component does.
+            if ((gizmoType & GizmoType.Selected) != 0) DrawUsedColliders(wrapper);
+
             Handles.color = color;
+        }
+
+        /// <summary>The colliders a phys bone names, drawn where their own component would draw them.</summary>
+        private static void DrawUsedColliders(ModularAvatarExtensionsPhysBone wrapper)
+        {
+            var previousMatrix = Handles.matrix;
+            Handles.matrix = Matrix4x4.identity;
+
+            foreach (var reference in wrapper.colliders)
+            {
+                var target = reference?.Get(wrapper);
+                if (target == null) continue;
+
+                var real = target.GetComponent<VRCPhysBoneColliderBase>();
+                if (real != null)
+                {
+                    DrawCollider(real.GetRootTransform(), real.shapeType, real.position, real.rotation, real.radius,
+                        real.height, ColliderColor, 1f);
+                    continue;
+                }
+
+                var mine = target.GetComponent<ModularAvatarExtensionsPhysBoneCollider>();
+                if (mine == null) continue;
+
+                DrawCollider(DynamicsChain.Root(mine.rootTransform, mine) ?? mine.transform, mine.shapeType,
+                    mine.position, mine.rotation, mine.radius, mine.height, mine.gizmoColor, 1f);
+            }
+
+            Handles.matrix = previousMatrix;
         }
 
         /// <summary>
@@ -325,26 +361,36 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (!wrapper.isActiveAndEnabled) return;
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
+            var alpha = (gizmoType & GizmoType.Selected) != 0 ? 1f : 0.5f;
 
-            // The shape sits where the root transform puts it, turned by the rotation offset of the collider, which is
-            // the same frame the VRChat component draws itself in.
-            var center = root.TransformPoint(wrapper.position);
-            var rotation = root.rotation * wrapper.rotation;
+            DrawCollider(root, wrapper.shapeType, wrapper.position, wrapper.rotation, wrapper.radius, wrapper.height,
+                wrapper.gizmoColor, alpha);
+        }
+
+        /// <summary>
+        ///     Draws a collider shape the way the VRChat component draws itself: the shape sits where the root transform
+        ///     puts it, turned by the rotation offset, and sized by the largest axis of the scale.
+        /// </summary>
+        private static void DrawCollider(Transform root, VRCPhysBoneColliderBase.ShapeType shapeType, Vector3 position,
+            Quaternion rotation, float radius, float height, Color color, float alpha)
+        {
+            var center = root.TransformPoint(position);
+            var turn = root.rotation * rotation;
             var scale = ScaleOf(root);
 
             var previous = Handles.color;
-            Handles.color = WithAlpha(ColliderColor, (gizmoType & GizmoType.Selected) != 0 ? 1f : 0.5f);
+            Handles.color = WithAlpha(color, alpha);
 
-            switch (wrapper.shapeType)
+            switch (shapeType)
             {
                 case VRCPhysBoneColliderBase.ShapeType.Sphere:
-                    DrawWireSphere(center, rotation, wrapper.radius * scale);
+                    DrawWireSphere(center, turn, radius * scale);
                     break;
                 case VRCPhysBoneColliderBase.ShapeType.Capsule:
-                    DrawWireCapsule(center, rotation, wrapper.height * scale, wrapper.radius * scale);
+                    DrawWireCapsule(center, turn, height * scale, radius * scale);
                     break;
                 case VRCPhysBoneColliderBase.ShapeType.Plane:
-                    DrawWirePlane(center, rotation * Vector3.up, HandleUtility.GetHandleSize(root.position));
+                    DrawWirePlane(center, turn * Vector3.up, HandleUtility.GetHandleSize(root.position));
                     break;
             }
 

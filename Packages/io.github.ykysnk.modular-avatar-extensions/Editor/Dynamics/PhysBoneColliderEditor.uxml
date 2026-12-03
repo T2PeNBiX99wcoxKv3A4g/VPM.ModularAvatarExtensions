@@ -24,5 +24,9 @@
         <ui:Toggle label="label.phys_bone_collider.bones_as_spheres" binding-path="bonesAsSpheres"
                    name="bonesAsSpheres"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.phys_bone.section_gizmos" name="gizmos" expanded="true">
+        <uie:ColorField label="label.phys_bone.gizmo_color" binding-path="gizmoColor" name="gizmoColor"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.phys_bone_collider.info"/>
 </ui:UXML>

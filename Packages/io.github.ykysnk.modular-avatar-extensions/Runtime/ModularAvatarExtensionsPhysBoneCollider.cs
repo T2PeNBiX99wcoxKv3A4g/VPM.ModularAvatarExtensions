@@ -25,6 +25,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public Quaternion rotation = Quaternion.identity;
         public bool bonesAsSpheres;
 
+        /// <summary>The colour the shape is drawn in, which is the green of the VRChat collider until it is changed.</summary>
+        public Color gizmoColor = Color.green;
+
         public VRCPhysBoneBase.AdvancedBool globalCollision = VRCPhysBoneBase.AdvancedBool.False;
         public bool globalCollisionAllowSelf = true;
         public bool globalCollisionAllowOthers = true;
