@@ -15,12 +15,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     ///     them, so the pose can be looked at in the scene view. Stopping puts every bone back where it was; applying
     ///     keeps the pose the bones are in at that moment, as one undoable change.
     ///     <para>
-    ///         The solver is an approximation of the one in VRChat, not a port of it: the bones are followed as points
-    ///         that keep their rest length, pulled towards where they rest, pushed by gravity, and kept out of the
-    ///         colliders of the phys bone. It follows what the VRChat settings mean: gravity falloff only removes gravity
-    ///         while a bone sits at rest, gravity needs pull to move a bone, spring makes the chain wobble and stiffness
-    ///         holds a bone at the orientation it already had, every bone carries the weight of the bones below it, and
-    ///         a collider treats a bone as a capsule unless it is set to treat it as a sphere.
+    ///         The solver follows the one in VRChat rather than approximating it. A bone is a point that keeps a length,
+    ///         the point is kept in the world while the body moves (so a move of the avatar drags the chain instead of
+    ///         gluing it to the body), and the forces are the ones the component has: gravity turns the rest direction
+    ///         rather than pushing down, pull returns the bone, spring carries the step before, stiffness holds the
+    ///         direction it had, immobile decides how much of the body's motion the chain follows, and the stretch
+    ///         motion limits how fast a step may change the length. The limit types, the curves over the depth of a
+    ///         bone, the collider shapes and the way a branch of several children is handed are the ones of the
+    ///         component too.
     ///     </para>
     /// </summary>
     internal sealed class PhysBonePreview
@@ -28,8 +30,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private const float Step = 1f / 60f;
         private const int MaxStepsPerFrame = 3;
         private const float MaxFrameTime = 0.2f;
-        private const float MinLength = 0.001f;
-        private const float MaxStepAngle = 25f;
+        private const float MinLength = 8e-6f;
+        private const int MaxBones = 256;
 
         private static readonly Dictionary<int, PhysBonePreview> Running = new();
         private static bool _hooked;
@@ -37,19 +39,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>Raised when a preview starts or stops, so an inspector can update its buttons.</summary>
         internal static event Action? StateChanged;
 
-        private readonly List<List<Bone>> _chains = new();
+        private readonly List<Bone> _bones = new();
         private readonly List<ColliderShape> _colliders = new();
         private readonly ModularAvatarExtensionsPhysBone _wrapper;
 
         private double _lastTime;
         private float _accumulator;
         private int _colliderRefresh;
-        private Quaternion _limitOffset = Quaternion.identity;
-        private Vector3 _freezeAxis;
+        private int _maxDepth;
 
-        private Bone? _grabBone;
-        private List<Bone>? _grabChain;
-        private int _grabIndex = -1;
+        private int _grabBone = -1;
+        private int[]? _grabPath;
         private bool _grabTip;
         private Vector3 _grabTarget;
 
@@ -60,32 +60,28 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>Every preview that is running, so several phys bones can be moved at the same time.</summary>
         internal static IEnumerable<PhysBonePreview> All => Running.Values;
 
-        internal bool IsGrabbing => _grabBone != null;
+        internal bool IsGrabbing => _grabBone >= 0;
 
         /// <summary>
-        ///     The points the grab tool can pick: the bones themselves and the tip of every chain, so the end of a hair can
-        ///     be taken hold of where it actually ends. Only the root of the phys bone cannot be grabbed.
+        ///     The points the grab tool can pick: the bones themselves and the tip of a bone the chain ends at, so the
+        ///     end of a hair can be taken hold of where it actually ends. The root of the phys bone is not a handle:
+        ///     it is where the chain hangs from and cannot move.
         /// </summary>
         internal IEnumerable<Vector3> GrabPoints
         {
             get
             {
-                var root = _wrapper != null
-                    ? DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform
-                    : null;
-
-                foreach (var chain in _chains)
+                for (var i = 1; i < _bones.Count; i++)
                 {
-                    if (chain.Count == 0) continue;
+                    var bone = _bones[i];
 
-                    foreach (var bone in chain)
-                        if (bone.Transform != null && bone.Transform != root)
-                            yield return bone.Transform.position;
+                    // A bone the solver does not move cannot be dragged either; the ones that do are the joints and
+                    // the ends of the chains.
+                    if (bone.Simulated == Simulated.None) continue;
 
-                    var last = chain[chain.Count - 1];
+                    yield return bone.Position;
 
-                    if (last.Transform != null)
-                        yield return last.Transform.TransformPoint(last.TipLocal);
+                    if (bone.Child < 0) yield return bone.EndPoint;
                 }
             }
         }
@@ -93,85 +89,76 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>Grabs the bone closest to <paramref name="point" />, so the bone itself follows the mouse.</summary>
         internal void BeginGrab(Vector3 point)
         {
-            // A phys bone cannot be grabbed when grabbing is turned off, and the bone a chain starts at cannot move
-            // away from its parent at all, so it is not a handle either.
+            // A phys bone cannot be grabbed when grabbing is turned off, and the root of the chain cannot be moved.
             if (_wrapper == null || _wrapper.allowGrabbing == VRCPhysBoneBase.AdvancedBool.False) return;
 
-            Bone? closest = null;
             var best = float.MaxValue;
-            List<Bone>? chainOfClosest = null;
-            var indexOfClosest = -1;
-            var tipOfClosest = false;
+            var closest = -1;
+            var tip = false;
 
-            var physRoot = DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform;
-
-            void Consider(Vector3 candidate, Bone bone, List<Bone> chain, int index, bool tip)
+            for (var i = 1; i < _bones.Count; i++)
             {
-                var distance = Vector3.Distance(candidate, point);
-                if (distance >= best) return;
+                var bone = _bones[i];
+                if (bone.Simulated == Simulated.None) continue;
 
-                best = distance;
-                closest = bone;
-                chainOfClosest = chain;
-                indexOfClosest = index;
-                tipOfClosest = tip;
-            }
-
-            foreach (var chain in _chains)
-            {
-                for (var i = 0; i < chain.Count; i++)
+                var distance = Vector3.Distance(bone.Position, point);
+                if (distance < best)
                 {
-                    var bone = chain[i];
-                    if (bone.Transform == null) continue;
-
-                    // The root of the phys bone is where the chain hangs from and cannot be moved; every other bone,
-                    // including the start of a chain that begins at a child, can be taken hold of.
-                    if (bone.Transform != physRoot) Consider(bone.Transform.position, bone, chain, i, false);
+                    best = distance;
+                    closest = i;
+                    tip = false;
                 }
 
-                // The end of the chain is a handle as well, which is where a hair is actually taken hold of.
-                var last = chain[chain.Count - 1];
+                if (bone.Child >= 0) continue;
 
-                if (last.Transform != null)
-                    Consider(last.Transform.TransformPoint(last.TipLocal), last, chain, chain.Count - 1, true);
+                distance = Vector3.Distance(bone.EndPoint, point);
+                if (distance >= best) continue;
+
+                best = distance;
+                closest = i;
+                tip = true;
             }
 
-            if (closest == null) return;
+            if (closest < 0) return;
 
-            closest.Posed = false;
+            // A joint is moved by the bone above it. When that bone is not one the solver moves, the end of the bone
+            // that was picked is the only handle there is.
+            if (!tip)
+            {
+                var parent = _bones[closest].Parent;
+                if (parent < 0 || _bones[parent].Simulated == Simulated.None) tip = true;
+            }
+
             _grabBone = closest;
-            _grabChain = chainOfClosest;
-            _grabIndex = indexOfClosest;
-            _grabTip = tipOfClosest;
+            _grabTip = tip;
             _grabTarget = point;
+            _grabPath = PathTo(closest, tip);
         }
 
         internal void DragGrab(Vector3 point) => _grabTarget = point;
 
         /// <summary>
-        ///     Lets go of the grabbed bone. With pose the bone keeps where it was put; without it, it drifts back to where
-        ///     it rests.
+        ///     Lets go of the grabbed bone. With pose the bones keep the orientation they were put in; without it, they
+        ///     drift back to where they rest.
         /// </summary>
         internal void EndGrab(bool pose)
         {
-            if (_grabBone is { Transform: not null } bone)
-            {
-                // Posing is its own setting; when it is off, letting go always springs the bone back.
-                bone.Posed = pose && _wrapper != null &&
-                             _wrapper.allowPosing != VRCPhysBoneBase.AdvancedBool.False;
-
-                if (bone.Posed)
+            if (pose && _wrapper != null && _wrapper.allowPosing != VRCPhysBoneBase.AdvancedBool.False)
+                foreach (var index in _grabPath ?? Array.Empty<int>())
                 {
-                    bone.PosedPosition = bone.Transform.position;
-                    // The orientation it is posed in also becomes where it wants to be, so the physics does not pull it
-                    // back while the pose is held.
-                    bone.RestLocalRotation = bone.Transform.localRotation;
-                }
-            }
+                    var bone = _bones[index];
 
-            _grabBone = null;
-            _grabChain = null;
-            _grabIndex = -1;
+                    // A pose is the rest the bone is pulled towards, so the orientation and the length it was left at
+                    // become what the physics returns to.
+                    bone.LocalPoseRotation = bone.LocalRotation;
+                    var ratio = Vector3.Distance(bone.EndPoint, bone.BeginPoint) /
+                                Mathf.Max(bone.GlobalRestLength, MinLength);
+                    bone.LocalPoseBoneVector = SafeNormalize(bone.OriginalLocalVector, Vector3.up) *
+                                               (bone.OriginalLocalBoneLength * ratio);
+                }
+
+            _grabBone = -1;
+            _grabPath = null;
             _grabTip = false;
         }
 
@@ -221,7 +208,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (wrapper == null) return;
             if (!Running.TryGetValue(wrapper.GetInstanceID(), out var preview)) return;
 
-            var bones = preview.Bones().Where(bone => bone.Transform != null).ToArray();
+            var bones = preview._bones.Where(bone => bone.Transform != null).ToArray();
             var rotations = bones.Select(bone => bone.Transform.localRotation).ToArray();
             var positions = bones.Select(bone => bone.Transform.localPosition).ToArray();
 
@@ -240,8 +227,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             preview.Remove();
         }
-
-        private IEnumerable<Bone> Bones() => _chains.SelectMany(chain => chain);
 
         private static void StopAll()
         {
@@ -306,7 +291,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             StateChanged?.Invoke();
         }
 
-        /// <summary>Reads the chains, their rest pose and the colliders. False when there is nothing to move.</summary>
+        /// <summary>
+        ///     Reads the bones of the component, their rest pose, their settings and the colliders. False when there is
+        ///     nothing to move.
+        /// </summary>
         private bool Capture()
         {
             if (_wrapper == null) return false;
@@ -314,73 +302,171 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var root = DynamicsChain.Root(_wrapper.rootTransform, _wrapper) ?? _wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(_wrapper.ignoreTransforms, _wrapper);
             if (_wrapper.ignoreOtherPhysBones) ignored.UnionWith(DynamicsChain.OtherRoots(_wrapper));
-            var chains = DynamicsChain.Chains(root, _wrapper.multiChildType, ignored);
 
-            foreach (var chain in chains)
+            _bones.Clear();
+            _maxDepth = 0;
+            AddBones(root, -1, 0, ignored);
+
+            if (_bones.Count == 0) return false;
+
+            foreach (var bone in _bones) ReadSettings(bone);
+            foreach (var bone in _bones) ComputeRestTransform(bone);
+
+            var rootParent = _bones[0].Transform.parent;
+            var rootParentMatrix = rootParent != null ? rootParent.localToWorldMatrix : Matrix4x4.identity;
+            var sceneRoot = _bones[0].Transform.root;
+            var immobileMatrix = _wrapper.immobileType == VRCPhysBoneBase.ImmobileType.AllMotion
+                ? rootParentMatrix
+                : Matrix4x4.TRS(sceneRoot.position, Quaternion.identity, Vector3.one);
+            var inverseImmobile = inverse(immobileMatrix);
+
+            foreach (var bone in _bones)
             {
-                if (chain.Count == 0) continue;
+                var parentMatrix = bone.Parent < 0 ? rootParentMatrix : _bones[bone.Parent].LocalToWorld;
+                bone.LocalToWorld = parentMatrix * Matrix4x4.TRS(bone.LocalPosition, bone.LocalRotation,
+                    bone.LocalScale);
+                bone.Position = bone.LocalToWorld.MultiplyPoint3x4(Vector3.zero);
 
-                var bones = new List<Bone>(chain.Count);
-
-                for (var i = 0; i < chain.Count; i++)
-                {
-                    var transform = chain[i];
-                    var child = i + 1 < chain.Count ? chain[i + 1] : null;
-                    var localEndpoint = EndpointOf(transform, child);
-                    var length = Mathf.Max(localEndpoint.magnitude, MinLength);
-
-                    bones.Add(new Bone
-                    {
-                        Transform = transform,
-                        IsChainRoot = i == 0,
-                        RestLocalPosition = transform.localPosition,
-                        RestLocalRotation = transform.localRotation,
-                        RestLocalScale = transform.localScale,
-                        LocalEndpoint = localEndpoint,
-                        LocalAim = localEndpoint.normalized,
-                        LocalGravity = transform.InverseTransformDirection(Vector3.down),
-                        RestLength = length,
-                        TipLocal = localEndpoint,
-                        PreviousVector = transform.TransformPoint(localEndpoint) - transform.position
-                    });
-                }
-
-                for (var i = 0; i + 1 < bones.Count; i++) bones[i].Child = bones[i + 1];
-
-                _chains.Add(bones);
+                bone.BeginPoint = bone.Position;
+                bone.EndPoint = bone.LocalToWorld.MultiplyPoint3x4(bone.LocalBoneVector);
+                bone.PrevEndPoint = bone.EndPoint;
+                bone.PrevVector = bone.EndPoint - bone.BeginPoint;
+                bone.ImmobileEndpoint = inverseImmobile.MultiplyPoint3x4(bone.EndPoint);
+                bone.PrevLocalRotation = bone.LocalRotation;
+                bone.PrevLocalPosition = bone.LocalPosition;
+                bone.PrevVelocity = Vector3.zero;
             }
-
-            if (_chains.Count == 0) return false;
 
             CaptureColliders();
             return true;
         }
 
         /// <summary>
-        ///     Where the tip of a bone is in its own space: the child it moves, the end point the wrapper names, or, for
-        ///     the last bone without one, a point that keeps the chain going in the direction the bone already has.
+        ///     Adds a bone and everything below it. The bones are the whole subtree of the root transform, with the root
+        ///     itself first, which is how the component collects them: a branch is a bone with several children, not the
+        ///     end of anything.
         /// </summary>
-        private Vector3 EndpointOf(Transform transform, Transform? child)
+        private void AddBones(Transform transform, int parent, int depth, HashSet<Transform> ignored)
         {
-            if (child != null) return transform.InverseTransformPoint(child.position);
+            if (_bones.Count >= MaxBones) return;
 
-            if (_wrapper != null && _wrapper.endpointPosition != Vector3.zero) return _wrapper.endpointPosition;
+            var index = _bones.Count;
+            if (depth > _maxDepth) _maxDepth = depth;
 
-            var parent = transform.parent;
-            var direction = parent != null ? transform.position - parent.position : transform.forward;
-            var length = Mathf.Max(direction.magnitude, 0.05f);
-            var localDirection = transform.InverseTransformDirection(
-                direction.sqrMagnitude > 1e-10f ? direction.normalized : transform.forward);
+            var bone = new Bone
+            {
+                Transform = transform,
+                Parent = parent,
+                Depth = depth,
+                OriginalLocalPosition = transform.localPosition,
+                OriginalLocalRotation = transform.localRotation,
+                OriginalLocalScale = transform.localScale,
+                OriginalLocalGravityNormal = transform.InverseTransformDirection(Vector3.down)
+            };
 
-            return localDirection * length;
+            _bones.Add(bone);
+
+            if (parent >= 0 && _bones[parent].FirstChild < 0) _bones[parent].FirstChild = index;
+
+            var average = Vector3.zero;
+            var children = 0;
+
+            for (var i = 0; i < transform.childCount; i++)
+            {
+                var child = transform.GetChild(i);
+                if (ignored.Contains(child)) continue;
+
+                average += child.localPosition;
+                children++;
+                AddBones(child, index, depth + 1, ignored);
+            }
+
+            bone.ChildCount = children;
+            bone.IsEndBone = children == 0;
+            bone.AverageChildPosition = children > 1 ? average / children : average;
+        }
+
+        /// <summary>
+        ///     Reads what the component says about a bone. The curves scale a value over how deep the bone sits in its
+        ///     chain, so every bone reads its own share of pull, spring, stiffness and the rest; the limits are read in
+        ///     the space of the rest direction of the bone, which is where the solver applies them.
+        /// </summary>
+        private void ReadSettings(Bone bone)
+        {
+            var wrapper = _wrapper;
+            var hasEndpoint = wrapper.endpointPosition != Vector3.zero;
+            var depth = bone.Depth;
+
+            var boneRatio = Ratio(depth, _maxDepth + (hasEndpoint ? 1 : 0) - 1);
+            var transformRatio = Ratio(depth, _maxDepth + (hasEndpoint ? 1 : 0));
+
+            bone.Pull = Mathf.Clamp01(Evaluate(wrapper.pullCurve, boneRatio) * wrapper.pull);
+            bone.Spring = Mathf.Clamp01(Evaluate(wrapper.springCurve, boneRatio) * wrapper.spring);
+            bone.Stiffness = Mathf.Clamp01(Evaluate(wrapper.stiffnessCurve, boneRatio) * wrapper.stiffness);
+            bone.Gravity = Evaluate(wrapper.gravityCurve, boneRatio) * wrapper.gravity;
+            bone.GravityFalloff = Mathf.Clamp01(Evaluate(wrapper.gravityFalloffCurve, boneRatio) * wrapper.gravityFalloff);
+            bone.Immobile = Mathf.Clamp01(Evaluate(wrapper.immobileCurve, boneRatio) * wrapper.immobile);
+            bone.Squish = 1f - Mathf.Clamp01(Evaluate(wrapper.maxSquishCurve, boneRatio) * wrapper.maxSquish);
+            bone.Stretch = 1f + Mathf.Max(Evaluate(wrapper.maxStretchCurve, boneRatio) * wrapper.maxStretch, 0f);
+            bone.StretchMotion = Mathf.Clamp01(Evaluate(wrapper.stretchMotionCurve, boneRatio) * wrapper.stretchMotion);
+            bone.MaxAngle = new Vector2(
+                Mathf.Max(0f, Evaluate(wrapper.maxAngleXCurve, boneRatio) * wrapper.maxAngleX),
+                Mathf.Max(0f, Evaluate(wrapper.maxAngleZCurve, boneRatio) * wrapper.maxAngleZ));
+            bone.LimitRotation = new Vector3(
+                Evaluate(wrapper.limitRotationXCurve, boneRatio) * wrapper.limitRotation.x,
+                Evaluate(wrapper.limitRotationYCurve, boneRatio) * wrapper.limitRotation.y,
+                Evaluate(wrapper.limitRotationZCurve, boneRatio) * wrapper.limitRotation.z);
+
+            bone.RadiusBegin = Evaluate(wrapper.radiusCurve, transformRatio) * wrapper.radius;
+            bone.RadiusEnd = Evaluate(wrapper.radiusCurve,
+                Ratio(depth + 1, _maxDepth + (hasEndpoint ? 1 : 0))) * wrapper.radius;
+        }
+
+        /// <summary>Works out which bone of the chain moves and what the bone it carries is.</summary>
+        private void ComputeRestTransform(Bone bone)
+        {
+            if (bone.ChildCount == 1 ||
+                (bone.ChildCount > 1 && _wrapper.multiChildType == VRCPhysBoneBase.MultiChildType.First))
+            {
+                bone.Simulated = Simulated.Child;
+                bone.Child = bone.FirstChild;
+                bone.LocalBoneVector = _bones[bone.FirstChild].OriginalLocalPosition;
+            }
+            else if (bone.IsEndBone)
+            {
+                bone.Simulated = Simulated.Endpoint;
+                bone.LocalBoneVector = _wrapper.endpointPosition;
+            }
+            else if (_wrapper.multiChildType != VRCPhysBoneBase.MultiChildType.Ignore)
+            {
+                bone.Simulated = Simulated.Endpoint;
+                bone.LocalBoneVector = bone.AverageChildPosition;
+            }
+
+            if (bone.Simulated == Simulated.Endpoint && bone.LocalBoneVector == Vector3.zero)
+                bone.Simulated = Simulated.None;
+
+            bone.OriginalLocalVector = bone.LocalBoneVector;
+            bone.OriginalLocalBoneLength = bone.LocalBoneVector.magnitude;
+            bone.LocalPoseBoneVector = bone.LocalBoneVector;
+            bone.LocalPoseRotation = bone.OriginalLocalRotation;
+            bone.LocalPosition = bone.OriginalLocalPosition;
+            bone.LocalRotation = bone.OriginalLocalRotation;
+            bone.LocalScale = bone.OriginalLocalScale;
+
+            CalcLimitAxis(bone.OriginalLocalVector, bone.LimitRotation, out var axisX, out var axisY);
+            bone.LimitAxisX = _wrapper.staticFreezeAxis != Vector3.zero ? _wrapper.staticFreezeAxis : axisX;
+            bone.LimitAxisY = axisY;
         }
 
         private void CaptureColliders()
         {
-            if (_wrapper == null || _wrapper.allowCollision == VRCPhysBoneBase.AdvancedBool.False) return;
+            if (_wrapper == null) return;
 
             var added = new HashSet<Transform>();
 
+            // The colliders the component names always collide, whatever its own collision setting says: that setting
+            // only decides which other colliders of the avatar are taken as well.
             foreach (var reference in _wrapper.colliders)
             {
                 var target = reference?.Get(_wrapper);
@@ -399,19 +485,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             // A collider set to global counts as well, as long as collisions with the avatar itself are allowed. The
             // colliders of the hands and of the head are made by VRChat at runtime, so they are not part of the preview.
+            if (_wrapper.allowCollision == VRCPhysBoneBase.AdvancedBool.False || !_wrapper.collisionFilter.allowSelf)
+                return;
+
             var avatar = RuntimeUtil.FindAvatarInParents(_wrapper.transform);
             if (avatar == null) return;
 
-            if (_wrapper.collisionFilter.allowSelf)
-            {
-                foreach (var real in avatar.GetComponentsInChildren<VRCPhysBoneColliderBase>(true))
-                    if (IsGlobal(real.globalCollision, real.globalCollisionAllowSelf))
-                        AddCollider(real, added);
+            foreach (var real in avatar.GetComponentsInChildren<VRCPhysBoneColliderBase>(true))
+                if (IsGlobal(real.globalCollision, real.globalCollisionAllowSelf))
+                    AddCollider(real, added);
 
-                foreach (var wrapper in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBoneCollider>(true))
-                    if (IsGlobal(wrapper.globalCollision, wrapper.globalCollisionAllowSelf))
-                        AddCollider(wrapper, added);
-            }
+            foreach (var wrapper in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBoneCollider>(true))
+                if (IsGlobal(wrapper.globalCollision, wrapper.globalCollisionAllowSelf))
+                    AddCollider(wrapper, added);
         }
 
         /// <summary>Whether a collider set to this collision mode takes part in every phys bone of the avatar.</summary>
@@ -427,7 +513,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var root = collider.rootTransform != null ? collider.rootTransform : collider.transform;
             if (!added.Add(root)) return;
 
-            AddShape(root, collider.shapeType, collider.position, collider.radius, collider.height,
+            AddShape(root, collider.shapeType, collider.position, collider.rotation, collider.radius, collider.height,
                 collider.insideBounds, collider.bonesAsSpheres);
         }
 
@@ -436,41 +522,61 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var root = DynamicsChain.Root(collider.rootTransform, collider) ?? collider.transform;
             if (!added.Add(root)) return;
 
-            AddShape(root, collider.shapeType, collider.position, collider.radius, collider.height,
+            AddShape(root, collider.shapeType, collider.position, collider.rotation, collider.radius, collider.height,
                 collider.insideBounds, collider.bonesAsSpheres);
         }
 
+        /// <summary>
+        ///     Turns the settings of a collider into the shape the bones collide with: a capsule along the up axis of
+        ///     the collider, a plane whose normal is that axis, or a sphere. The scale is the largest of the axes,
+        ///     which is how VRChat sizes a shape under a transform that is scaled unevenly.
+        /// </summary>
         private void AddShape(Transform root, VRCPhysBoneColliderBase.ShapeType shapeType, Vector3 position,
-            float radius, float height, bool insideBounds, bool bonesAsSpheres)
+            Quaternion rotation, float radius, float height, bool insideBounds, bool bonesAsSpheres)
         {
-            var scale = Mathf.Abs(root.lossyScale.y);
-            var center = root.TransformPoint(position);
-            var shape = new ColliderShape
+            _colliders.Add(new ColliderShape
             {
-                Radius = Mathf.Max(radius * scale, MinLength),
+                Root = root,
+                ShapeType = shapeType,
+                Position = position,
+                Rotation = rotation,
+                BaseRadius = radius,
+                Height = height,
                 InsideBounds = insideBounds,
                 BonesAsSpheres = bonesAsSpheres
-            };
+            });
+        }
 
-            switch (shapeType)
+        /// <summary>
+        ///     Places the shape in the world for the step. A collider belongs to a transform of the avatar, so it moves
+        ///     with it while the preview runs, which is what keeps a moving hand from passing through settled hair.
+        /// </summary>
+        private static void Place(ref ColliderShape shape)
+        {
+            var scale = shape.Root.lossyScale;
+            var size = Mathf.Max(Mathf.Abs(scale.x), Mathf.Max(Mathf.Abs(scale.y), Mathf.Abs(scale.z)));
+            var center = shape.Root.TransformPoint(shape.Position);
+            var axis = shape.Root.rotation * shape.Rotation * Vector3.up;
+
+            shape.Radius = Mathf.Max(shape.BaseRadius * size, MinLength);
+            shape.A = center;
+            shape.B = center;
+            shape.Normal = axis.normalized;
+            shape.IsCapsule = false;
+            shape.IsPlane = false;
+
+            switch (shape.ShapeType)
             {
                 case VRCPhysBoneColliderBase.ShapeType.Capsule:
-                    var half = Mathf.Max(height * scale * 0.5f - shape.Radius, 0f);
+                    var half = Mathf.Max(shape.Height * size * 0.5f - shape.Radius, 0f);
                     shape.IsCapsule = true;
-                    shape.A = center + root.up * half;
-                    shape.B = center - root.up * half;
+                    shape.A = center + axis * half;
+                    shape.B = center - axis * half;
                     break;
                 case VRCPhysBoneColliderBase.ShapeType.Plane:
                     shape.IsPlane = true;
-                    shape.A = center;
-                    shape.Normal = root.up.normalized;
-                    break;
-                default:
-                    shape.A = center;
                     break;
             }
-
-            _colliders.Add(shape);
         }
 
         private void StepFrame()
@@ -480,8 +586,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             _lastTime = now;
             _accumulator += delta;
 
-            // A collider that was added, moved or edited while the preview runs is picked up again, without paying for
-            // the lookups on every step.
+            // A collider that was added, removed or edited while the preview runs is picked up again, without paying
+            // for the lookups on every step.
             if (++_colliderRefresh % 30 == 0 && _wrapper != null)
             {
                 _colliders.Clear();
@@ -502,267 +608,476 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private void Tick()
         {
             var wrapper = _wrapper;
-            if (wrapper == null) return;
+            if (wrapper == null || _bones.Count == 0) return;
 
-            _limitOffset = Quaternion.Euler(wrapper.limitRotation);
-            _freezeAxis = wrapper.staticFreezeAxis;
+            var root = _bones[0].Transform;
+            var rootParent = root.parent;
+            var rootParentMatrix = rootParent != null ? rootParent.localToWorldMatrix : Matrix4x4.identity;
+            var sceneRoot = root.root;
+            var immobileMatrix = wrapper.immobileType == VRCPhysBoneBase.ImmobileType.AllMotion
+                ? rootParentMatrix
+                : Matrix4x4.TRS(sceneRoot.position, Quaternion.identity, Vector3.one);
+            var inverseImmobile = inverse(immobileMatrix);
 
-            var advanced = wrapper.integrationType == VRCPhysBoneBase.IntegrationType.Advanced;
+            ReadTransforms(wrapper.isAnimated);
 
-            // The curves of the component scale a value over how deep a bone sits in its chain, so every bone reads its
-            // own share of pull, spring, stiffness, gravity and the rest.
-            var maxDepth = 0;
-            foreach (var chain in _chains) maxDepth = Mathf.Max(maxDepth, chain.Count - 1);
-
-            var span = maxDepth + (wrapper.endpointPosition != Vector3.zero ? 1 : 0);
-
-            // A grabbed chain is pulled towards the mouse as a whole, from its root down to the grabbed bone, so the
-            // bones above it turn along instead of the grabbed one swinging on its own.
-            var grabPoints = _grabChain != null ? GrabPointsFor(_grabChain, _grabIndex) : null;
-
-            foreach (var chain in _chains)
+            for (var i = 0; i < _colliders.Count; i++)
             {
-                for (var i = 0; i < chain.Count; i++)
-                {
-                    var bone = chain[i];
-                    var transform = bone.Transform;
-                    if (transform == null) continue;
-
-                    // The start of a chain that begins at a child hangs from a parent we do not move, so it cannot be
-                    // turned towards the hand: it is put where the mouse is instead.
-                    if (_grabBone == bone && _grabIndex == 0 && !_grabTip)
-                    {
-                        var parentOfRoot = transform.parent;
-                        var drag = _grabTarget - transform.position;
-                        if (parentOfRoot != null) drag = parentOfRoot.InverseTransformVector(drag);
-
-                        drag *= Mathf.Clamp01(0.05f + Mathf.Clamp01(wrapper.grabMovement) * 0.95f);
-
-                        bone.PositionOffset += drag;
-                        transform.localPosition = bone.RestLocalPosition + bone.PositionOffset;
-                    }
-
-                    if (grabPoints != null && chain == _grabChain)
-                    {
-                        if (i < _grabIndex || (i == _grabIndex && _grabTip))
-                        {
-                            ApplyAim(bone, grabPoints[i + 1]);
-                            continue;
-                        }
-                    }
-
-                    var ratio = Ratio(i, span);
-
-                    var pull = Mathf.Clamp01(Evaluate(wrapper.pullCurve, ratio) * wrapper.pull);
-                    var spring = Mathf.Clamp01(Evaluate(wrapper.springCurve, ratio) * wrapper.spring);
-                    var stiffness = Mathf.Clamp01(Evaluate(wrapper.stiffnessCurve, ratio) * wrapper.stiffness);
-                    var gravity = Evaluate(wrapper.gravityCurve, ratio) * wrapper.gravity;
-                    var falloff = Mathf.Clamp01(Evaluate(wrapper.gravityFalloffCurve, ratio) * wrapper.gravityFalloff);
-                    var stretchMotion = Mathf.Clamp01(Evaluate(wrapper.stretchMotionCurve, ratio) * wrapper.stretchMotion);
-
-                    // The collision radius is a curve too: the ends of a hair are thinner than its middle, so they are
-                    // not pushed out of a collider the rest of the chain keeps its distance from.
-                    bone.CollisionRadius = wrapper.radius * Evaluate(wrapper.radiusCurve, ratio) *
-                                           Mathf.Abs(transform.lossyScale.x);
-
-                    var begin = transform.position;
-                    var parentRotation = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
-                    var restRotation = parentRotation * bone.RestLocalRotation;
-
-                    // Where the tip sits when the bone follows its rest pose, in world units.
-                    var restTip = begin + restRotation * Vector3.Scale(transform.lossyScale, bone.LocalEndpoint);
-                    var restLength = Mathf.Max((restTip - begin).magnitude, MinLength);
-                    bone.RestLength = restLength;
-
-                    // The tip follows the bone: it is kept in the space of the bone, so moving the bone carries it along.
-                    var tip = transform.TransformPoint(bone.TipLocal);
-                    var tipBefore = tip;
-                    var previousVector = bone.PreviousVector;
-                    var previousVelocity = bone.PreviousVelocity;
-
-                    // Gravity turns the place the bone wants to rest towards the ground rather than pushing the bone
-                    // down: 0 keeps the rest pose and 1 rests straight down, which is what the VRChat component does.
-                    var target = restTip;
-
-                    if (gravity != 0f && !bone.Posed && _grabBone != bone)
-                    {
-                        var amount = Mathf.Abs(gravity);
-
-                        if (falloff > 0f)
-                        {
-                            var downInBone = restRotation * bone.LocalGravity;
-                            var alignment = Mathf.Clamp(Vector3.Dot(downInBone, Vector3.down), -1f, 1f);
-                            amount *= Mathf.Lerp(1f - falloff, 1f, Mathf.Min(1f, 1f - alignment));
-                        }
-
-                        var restDirection = restTip - begin;
-                        var down = Vector3.down * Mathf.Sign(gravity) * restLength;
-                        var blended = Vector3.Lerp(restDirection, down, Mathf.Clamp01(amount));
-
-                        if (blended.sqrMagnitude > 1e-10f) target = begin + blended.normalized * restLength;
-                    }
-
-                    Vector3 force;
-
-                    if (bone.Posed)
-                    {
-                        force = Vector3.zero;
-                    }
-                    else if (advanced)
-                    {
-                        // Momentum carries the bone, pull brings it back, stiffness holds the turn it had.
-                        force = previousVelocity * spring;
-                        force += (target - (tip + force)) * pull;
-                        if (stiffness > 0f) force += (previousVector - (tip + force - begin)) * stiffness;
-                    }
-                    else
-                    {
-                        // The simplified integration is a pull with the wobble of the spring mixed into it.
-                        force = (target - tip) * pull;
-                        force = Vector3.Lerp(force, previousVelocity, Mathf.Min(1f, Mathf.Lerp(0f, 0.99f, spring)));
-                    }
-
-                    // The stretch motion keeps a step from changing the length by more than the previous step did, so a
-                    // chain does not jump to its full stretch at once.
-                    if (!bone.Posed && stretchMotion < 1f)
-                    {
-                        var vector = tip + force - begin;
-                        var length = vector.magnitude;
-                        var previousLength = previousVector.magnitude;
-
-                        if (length > 1e-10f && previousLength > 1e-10f)
-                        {
-                            var limited = length < restLength
-                                ? Mathf.Clamp(length, previousLength, restLength)
-                                : Mathf.Clamp(length, restLength, previousLength);
-
-                            force = begin + vector.normalized * Mathf.Lerp(limited, length, stretchMotion) - tip;
-                        }
-                    }
-
-                    tip += force;
-
-                    var minLength = restLength * (1f - Mathf.Clamp01(wrapper.maxSquish));
-                    var maxLength = restLength * (1f + wrapper.maxStretch);
-
-                    tip = ClampLength(begin, tip, minLength, maxLength);
-
-                    if (!bone.Posed)
-                    {
-                        var collided = Collide(bone, tip);
-                        if ((collided - tip).sqrMagnitude > 1e-12f) tip = ClampLength(begin, collided, minLength, maxLength);
-                    }
-
-                    if (!bone.Posed)
-                    {
-                        // The simplified integration carries the force it applied, the advanced one the motion it made.
-                        bone.PreviousVelocity = advanced ? tip - tipBefore : force;
-                    }
-
-                    bone.PreviousVector = tip - begin;
-
-                    // Turn the bone so its rest direction points at the tip, as far as its limits allow.
-                    var aim = tip - begin;
-
-                    if (aim.sqrMagnitude > 1e-10f)
-                    {
-                        var local = Quaternion.Inverse(parentRotation) *
-                                    (Quaternion.FromToRotation(restRotation * bone.LocalAim, aim.normalized) *
-                                     restRotation);
-
-                        local = Freeze(local, bone);
-
-                        var limited = Limit(local, bone);
-                        var angle = Quaternion.Angle(transform.localRotation, limited);
-
-                        if (angle > MaxStepAngle)
-                            limited = Quaternion.Slerp(transform.localRotation, limited, MaxStepAngle / angle);
-
-                        transform.localRotation = limited;
-                    }
-
-                    // The bone carries the one below it along, scaled by how far it was stretched or squished.
-                    if (bone.Child?.Transform != null)
-                    {
-                        var lengthRatio = (tip - begin).magnitude / restLength;
-                        bone.Child.Transform.localPosition = bone.LocalEndpoint * lengthRatio + bone.Child.PositionOffset;
-                    }
-
-                    if (bone.IsChainRoot) transform.localPosition = bone.RestLocalPosition + bone.PositionOffset;
-
-                    bone.TipLocal = transform.InverseTransformPoint(tip);
-                }
+                var shape = _colliders[i];
+                Place(ref shape);
+                _colliders[i] = shape;
             }
 
-            // A bone that was let go drifts back to where it rests; a posed one stays where it was put, even while the
-            // bones above it keep moving.
-            foreach (var bone in Bones())
+            // The joints a grab pulls towards the mouse. The chain is solved as a whole, so the bones above the one
+            // that was taken hold of turn along instead of the grabbed bone swinging on its own.
+            var grabPoints = _grabPath != null ? SolveGrabPath(_grabPath) : null;
+
+            for (var i = 0; i < _bones.Count; i++)
             {
-                if (bone.Transform == null) continue;
+                var bone = _bones[i];
+                var parent = bone.Parent;
 
-                // The bone the mouse holds is moved by the grab itself, so its offset is not left to drift.
-                if (_grabBone == bone) continue;
+                Matrix4x4 parentMatrix;
 
-                if (!bone.Posed)
+                if (parent < 0)
                 {
-                    bone.PositionOffset = Vector3.Lerp(bone.PositionOffset, Vector3.zero, 0.15f);
-                    continue;
+                    parentMatrix = rootParentMatrix;
+                    bone.LocalPosition = bone.OriginalLocalPosition;
+                }
+                else
+                {
+                    var above = _bones[parent];
+
+                    // A bone below one the solver moves is carried by it: its position is the vector of the parent,
+                    // or that vector plus the offset it had from it when only some of the children follow.
+                    if (above.Simulated != Simulated.None)
+                        bone.LocalPosition = above.Child == i
+                            ? above.LocalBoneVector
+                            : above.LocalBoneVector + (bone.OriginalLocalPosition - above.OriginalLocalVector);
+                    else
+                        bone.LocalPosition = bone.OriginalLocalPosition;
+
+                    parentMatrix = above.LocalToWorld;
                 }
 
-                var parent = bone.Transform.parent;
-                var delta = bone.PosedPosition - bone.Transform.position;
+                if (bone.Simulated != Simulated.None) bone.LocalRotation = bone.PrevLocalRotation;
 
-                if (parent != null) delta = parent.InverseTransformVector(delta);
+                bone.LocalToWorld = parentMatrix * Matrix4x4.TRS(bone.LocalPosition, bone.LocalRotation,
+                    bone.LocalScale);
+                bone.Position = bone.LocalToWorld.MultiplyPoint3x4(Vector3.zero);
 
-                bone.PositionOffset += delta;
+                var scale = LossyScale(bone.LocalToWorld);
+                var size = MaxComponent(scale);
+                bone.GlobalRadiusBegin = bone.RadiusBegin * size;
+                bone.BeginPoint = bone.Position;
+                bone.EndPoint = bone.PrevEndPoint;
+                var previousEnd = bone.PrevEndPoint;
+                var previousVector = bone.PrevVector;
+
+                if (bone.Simulated != Simulated.None)
+                {
+                    // Immobile keeps a share of the point in the world while the body moves, which is what makes a
+                    // chain drag behind a moving avatar instead of being glued to it.
+                    if (bone.Immobile > 0f)
+                    {
+                        bone.EndPoint += (immobileMatrix.MultiplyPoint3x4(bone.ImmobileEndpoint) - bone.EndPoint) *
+                                         bone.Immobile;
+                        previousEnd = bone.EndPoint;
+                    }
+
+                    bone.GlobalRadiusEnd = bone.Child < 0
+                        ? bone.RadiusEnd * size
+                        : bone.RadiusEnd * MaxComponent(Vector3.Scale(scale, _bones[bone.Child].LocalScale));
+
+                    var vector = bone.LocalToWorld.MultiplyPoint3x4(bone.LocalBoneVector) - bone.Position;
+                    var length = vector.magnitude;
+
+                    if (length >= MinLength)
+                    {
+                        var restMatrix = parentMatrix * Matrix4x4.TRS(bone.LocalPosition, bone.LocalPoseRotation,
+                            bone.LocalScale);
+                        var restTip = restMatrix.MultiplyPoint3x4(bone.LocalPoseBoneVector);
+                        var restLength = Mathf.Max((restTip - bone.BeginPoint).magnitude, MinLength);
+
+                        bone.GlobalRestLength =
+                            (bone.Position - restMatrix.MultiplyPoint3x4(bone.OriginalLocalVector)).magnitude;
+
+                        var vertices = new SolverInput(this, bone, restTip, restLength, length, previousVector, i,
+                            grabPoints);
+
+                        var force = SolveForce(wrapper, vertices);
+
+                        bone.EndPoint += force;
+
+                        var minLength = bone.GlobalRestLength * bone.Squish;
+                        var maxLength = Mathf.Max(bone.GlobalRestLength * bone.Stretch, minLength);
+
+                        bone.EndPoint = bone.BeginPoint + ClampVector(bone.EndPoint - bone.BeginPoint, minLength,
+                            maxLength, vector);
+
+                        // A bone that is being dragged is pulled towards the hand instead of where the physics put it,
+                        // by as much as the component's grab movement says. The chain is what makes the mouse feel
+                        // like it is holding hair rather than a single point.
+                        var held = grabPoints != null ? GrabIndex(grabPoints, i) : -1;
+                        if (held >= 0)
+                            bone.EndPoint = Vector3.Lerp(bone.EndPoint, grabPoints![held + 1],
+                                Mathf.Clamp01(wrapper.grabMovement));
+
+                        length = Vector3.Distance(bone.BeginPoint, bone.EndPoint);
+                        SolveCollisions(bone, minLength, length);
+                        length = Vector3.Distance(bone.BeginPoint, bone.EndPoint);
+
+                        // The bone keeps its own length and is turned towards the point the solver found, which is
+                        // what makes the mesh follow.
+                        var posedLength = bone.LocalPoseBoneVector.magnitude * (length / restLength);
+                        bone.LocalBoneVector = SafeNormalize(bone.OriginalLocalVector, Vector3.up) * posedLength;
+
+                        var direction = SafeNormalize(Scale(bone.LocalBoneVector, bone.LocalScale), Vector3.up);
+                        var restSpace = parentMatrix *
+                                        Matrix4x4.TRS(bone.LocalPosition, bone.OriginalLocalRotation, Vector3.one);
+                        var axis = SafeNormalize(inverse(restSpace).MultiplyPoint3x4(bone.EndPoint), direction);
+
+                        axis = ApplyAngleLimits(wrapper.limitType, bone.LimitAxisX, bone.LimitAxisY, axis,
+                            bone.MaxAngle);
+
+                        bone.LocalRotation = bone.OriginalLocalRotation * Quaternion.FromToRotation(direction, axis);
+                    }
+                }
+
+                // The point was turned into the rotation, so it is read back out of the bone and kept for the next
+                // step. That is what carries the motion of a bone into the one below it.
+                bone.LocalToWorld = parentMatrix * Matrix4x4.TRS(bone.LocalPosition, bone.LocalRotation,
+                    bone.LocalScale);
+                bone.Position = bone.LocalToWorld.MultiplyPoint3x4(Vector3.zero);
+                bone.EndPoint = bone.LocalToWorld.MultiplyPoint3x4(bone.LocalBoneVector);
+
+                bone.ImmobileEndpoint = inverseImmobile.MultiplyPoint3x4(bone.EndPoint);
+                bone.PrevEndPoint = bone.EndPoint;
+                bone.PrevVector = bone.EndPoint - bone.BeginPoint;
+                bone.PrevLocalRotation = bone.LocalRotation;
+                bone.PrevLocalPosition = bone.LocalPosition;
+
+                if (wrapper.integrationType == VRCPhysBoneBase.IntegrationType.Advanced)
+                    bone.PrevVelocity = bone.EndPoint - previousEnd;
+
+                WriteTransform(bone);
             }
         }
 
-        /// <summary>How deep a bone sits in its chain, from 0 at the root to 1 at the tip, which is where the curves are read.</summary>
-        private static float Ratio(int index, int span) => span > 0 ? Mathf.Clamp01(index / (float)span) : 0f;
+        /// <summary>
+        ///     Reads the transforms before the step. A transform that something else moved, which is what animation does,
+        ///     becomes the new rest of the bone, the way the component follows an animated chain.
+        /// </summary>
+        private void ReadTransforms(bool animated)
+        {
+            foreach (var bone in _bones)
+            {
+                var transform = bone.Transform;
+                bone.LocalPosition = transform.localPosition;
+                bone.LocalRotation = transform.localRotation;
+                bone.LocalScale = transform.localScale;
+
+                if (!animated || bone.Simulated == Simulated.None) continue;
+
+                // What the preview itself wrote on the last step is the pose of the bone, so a value that differs from
+                // it was put there by something else, and that becomes the new rest.
+                if (Changed(bone.PrevLocalPosition, bone.LocalPosition)) bone.OriginalLocalPosition = bone.LocalPosition;
+
+                if (Quaternion.Angle(bone.PrevLocalRotation, bone.LocalRotation) > 0.001f)
+                {
+                    bone.LocalPoseRotation = bone.LocalRotation;
+                    bone.OriginalLocalRotation = bone.LocalRotation;
+                }
+
+                if (bone.Child < 0) continue;
+
+                var child = _bones[bone.Child];
+                if (!Changed(child.PrevLocalPosition, child.LocalPosition)) continue;
+
+                bone.LocalPoseBoneVector = child.LocalPosition;
+                bone.OriginalLocalVector = child.LocalPosition;
+                bone.OriginalLocalBoneLength = child.LocalPosition.magnitude;
+                CalcLimitAxis(bone.OriginalLocalVector, bone.LimitRotation, out var axisX, out var axisY);
+                bone.LimitAxisX = _wrapper.staticFreezeAxis != Vector3.zero ? _wrapper.staticFreezeAxis : axisX;
+                bone.LimitAxisY = axisY;
+            }
+        }
+
+        /// <summary>Whether a value was moved by more than the noise of reading it back out of a transform.</summary>
+        private static bool Changed(Vector3 previous, Vector3 next) =>
+            Vector3.Distance(previous, next) > Mathf.Clamp(previous.magnitude * 0.001f, float.Epsilon, 0.01f);
 
         /// <summary>
-        ///     Where every joint of a chain sits while it is held by the mouse: from the root, which does not move, down to
-        ///     the grabbed bone, with the hand at its tip. The bones keep their length, so the chain turns towards the
-        ///     hand as a whole instead of one bone swinging away from the rest.
+        ///     The force of one step, with the two integrations and the two versions of the component. Returns the
+        ///     displacement of the point rather than a world direction, which is what the solvers both end up with.
         /// </summary>
-        private Vector3[]? GrabPointsFor(List<Bone> chain, int index)
+        private static Vector3 SolveForce(ModularAvatarExtensionsPhysBone wrapper, in SolverInput input)
         {
-            if (index < 0 || index >= chain.Count || chain[0].Transform == null) return null;
+            var bone = input.Bone;
+            var begin = bone.BeginPoint;
+            var end = bone.EndPoint;
+            var restTip = input.RestTip;
+            var restLength = input.RestLength;
+            var length = input.Length;
+            var previousVector = input.PreviousVector;
+            var direction = SafeNormalize(end - begin, Vector3.down);
 
-            // A chain start that is dragged as a whole is moved by the mouse, not solved as a chain.
-            if (index == 0 && !_grabTip) return null;
+            var simplified = wrapper.integrationType == VRCPhysBoneBase.IntegrationType.Simplified;
 
-            // The joints are the bones' own origins, down to the grabbed one, and the hand is where that one has to go;
-            // when the tip was grabbed, the end of the last bone is the last joint.
-            var count = index + 1 + (_grabTip ? 1 : 0);
+            if (wrapper.version == VRCPhysBoneBase.Version.Version_1_0)
+            {
+                // The older version eases the length towards the rest length before it applies anything else, so a
+                // chain settles on its length first and only then follows its rest direction.
+                var adjust = (restLength - length) * bone.Pull * 0.5f;
+                length += adjust;
+
+                var force = direction * adjust;
+
+                if (simplified)
+                {
+                    force += (restTip - end) * bone.Pull;
+                    if (bone.Gravity != 0f && !input.Grabbed)
+                        force += GravityForce1(bone, previousVector, length);
+                    force = Vector3.Lerp(force, bone.PrevVelocity,
+                        Mathf.Min(1f, Mathf.Lerp(0f, 0.99f, bone.Spring)));
+                    bone.PrevVelocity = force;
+                }
+                else
+                {
+                    force += bone.PrevVelocity * bone.Spring;
+                    force += (restTip - (end + force)) * bone.Pull;
+                    if (bone.Gravity != 0f && !input.Grabbed)
+                        force += Vector3.down * (bone.Gravity * length * GravityFalloff(bone));
+                    force += previousVector * bone.Stiffness;
+                }
+
+                return begin + SafeNormalize(end + force - begin, Vector3.down) * length - end;
+            }
+
+            // Version 1.1 turns the rest direction towards the ground rather than pushing the point down: 0 keeps the
+            // rest pose, 1 rests straight down, and anything between is a direction between the two.
+            if (bone.Gravity != 0f && !input.Grabbed)
+            {
+                var amount = Mathf.Abs(bone.Gravity) * GravityFalloff(bone);
+                var restDirection = restTip - begin;
+                var down = Vector3.down * Mathf.Sign(bone.Gravity) * input.RestLength;
+                restTip = begin + SafeNormalize(Vector3.Lerp(restDirection, down, Mathf.Clamp01(amount)),
+                    restDirection) * input.RestLength;
+            }
+
+            Vector3 result;
+
+            if (simplified)
+            {
+                result = (restTip - end) * bone.Pull;
+                result = Vector3.Lerp(result, bone.PrevVelocity,
+                    Mathf.Min(1f, Mathf.Lerp(0f, 0.99f, bone.Spring)));
+                bone.PrevVelocity = result;
+            }
+            else
+            {
+                result = bone.PrevVelocity * bone.Spring;
+                result += (restTip - (end + result)) * bone.Pull;
+                if (bone.Stiffness > 0f)
+                    result += (previousVector - (end + result - begin)) * bone.Stiffness;
+            }
+
+            // The stretch motion keeps a step from changing the length by more than the step before did, so a chain
+            // does not jump to its full stretch at once.
+            if (bone.StretchMotion < 1f)
+            {
+                var vector = end + result - begin;
+                var stretched = vector.magnitude;
+                var previous = previousVector.magnitude;
+
+                if (stretched > MinLength && previous > MinLength)
+                {
+                    var limited = previous < input.RestLength
+                        ? Mathf.Clamp(stretched, previous, input.RestLength)
+                        : Mathf.Clamp(stretched, input.RestLength, previous);
+
+                    result = begin + SafeNormalize(vector, direction) *
+                             Mathf.Lerp(limited, stretched, bone.StretchMotion) - end;
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>The perpendicular push the older version applies instead of turning the rest direction.</summary>
+        private static Vector3 GravityForce1(Bone bone, Vector3 previousVector, float length)
+        {
+            var motion = SafeNormalize(previousVector, Vector3.down);
+            var axis = SafeNormalize(Vector3.Cross(motion, Vector3.down), Vector3.right);
+            var sideways = Quaternion.AngleAxis(90f, axis) * motion;
+
+            return sideways * (bone.Gravity * length * GravityFalloff(bone) * Vector3.Dot(sideways, Vector3.down));
+        }
+
+        /// <summary>How much of the gravity reaches a bone that points away from the ground.</summary>
+        private static float GravityFalloff(Bone bone)
+        {
+            if (bone.GravityFalloff <= 0f) return 1f;
+
+            var down = bone.LocalToWorld.MultiplyVector(bone.OriginalLocalGravityNormal).normalized;
+            var amount = Mathf.Min(1f, 1f - Vector3.Dot(down, Vector3.down));
+
+            return Mathf.Lerp(1f - bone.GravityFalloff, 1f, amount);
+        }
+
+        /// <summary>Keeps a bone out of the colliders, as far as its own collision radius reaches.</summary>
+        private void SolveCollisions(Bone bone, float minLength, float maxLength)
+        {
+            if (_colliders.Count == 0) return;
+
+            var vector = bone.EndPoint - bone.BeginPoint;
+            var length = vector.magnitude;
+            if (length < MinLength) return;
+
+            // A bone that starts inside a shape only reaches the wall a while after its own start, so the part of the
+            // bone that is near its start is not pushed away from it.
+            var beginRatio = 1f - Mathf.Max(0f, (length - bone.GlobalRadiusBegin) / length);
+            var collided = false;
+
+            foreach (var collider in _colliders)
+            {
+                if (collider.IsPlane)
+                {
+                    var depth = Vector3.Dot(collider.Normal, collider.A - bone.EndPoint) + bone.GlobalRadiusEnd;
+                    if (depth <= 0f) continue;
+
+                    bone.EndPoint += collider.Normal * depth;
+                    bone.EndPoint =
+                        bone.BeginPoint + ClampVector(bone.EndPoint - bone.BeginPoint, minLength, maxLength, vector);
+                    collided = true;
+                    continue;
+                }
+
+                var shapePoint = collider.IsCapsule
+                    ? ClosestOnSegment(collider.A, collider.B, bone.EndPoint)
+                    : collider.A;
+
+                if (collider.InsideBounds)
+                {
+                    var depth = Vector3.Distance(bone.EndPoint, shapePoint) + bone.GlobalRadiusEnd - collider.Radius;
+                    if (depth <= 0f) continue;
+
+                    bone.EndPoint += SafeNormalize(shapePoint - bone.EndPoint, Vector3.up) * depth;
+                    bone.EndPoint =
+                        bone.BeginPoint + ClampVector(bone.EndPoint - bone.BeginPoint, minLength, maxLength, vector);
+                    collided = true;
+                    continue;
+                }
+
+                if (bone.GlobalRadiusEnd <= 0f) continue;
+
+                // A bone is a capsule of its own: the radius at the point the collider is closest to decides how much
+                // room it needs, which keeps a hair that is thicker in the middle out of a shape the tip can pass.
+                var test = bone.EndPoint;
+                var radius = bone.GlobalRadiusEnd;
+
+                if (bone.GlobalRadiusBegin > 0f && !collider.BonesAsSpheres)
+                {
+                    var ratio = Mathf.Max(ClosestRatio(bone.BeginPoint, bone.EndPoint, shapePoint), beginRatio);
+                    test = Vector3.Lerp(bone.BeginPoint, bone.EndPoint, ratio);
+                    radius = Mathf.Lerp(bone.GlobalRadiusBegin, bone.GlobalRadiusEnd, ratio);
+                }
+
+                var distance = Vector3.Distance(test, shapePoint) - (radius + collider.Radius);
+                if (distance >= 0f) continue;
+
+                bone.EndPoint += SafeNormalize(shapePoint - test, Vector3.up) * distance;
+                bone.EndPoint =
+                    bone.BeginPoint + ClampVector(bone.EndPoint - bone.BeginPoint, minLength, maxLength, vector);
+                collided = true;
+            }
+
+            // The simplified integration carries the force of the step before, and a collision has to take that away
+            // or the bone would keep pushing into the shape it was just taken out of.
+            if (collided && _wrapper != null &&
+                _wrapper.integrationType == VRCPhysBoneBase.IntegrationType.Simplified)
+                bone.PrevVelocity = Vector3.Lerp(bone.PrevVelocity, Vector3.zero, 0.25f);
+        }
+
+        /// <summary>
+        ///     Clamps a direction to the cone, the hinge or the polar box of the component. The axes are the ones of
+        ///     the rest direction of the bone, so the limit turns with the bone rather than with the world.
+        /// </summary>
+        private static Vector3 ApplyAngleLimits(VRCPhysBoneBase.LimitType type, Vector3 axisX, Vector3 axisY,
+            Vector3 axis, Vector2 maxAngle)
+        {
+            switch (type)
+            {
+                case VRCPhysBoneBase.LimitType.Angle:
+                    return LimitToCone(axisY, axis, maxAngle.x);
+
+                case VRCPhysBoneBase.LimitType.Hinge:
+                    // The hinge only bends around one axis: the part of the direction along the other one is removed
+                    // first, so the bone cannot swing sideways at all.
+                    axis += axisX * -Vector3.Dot(axisX, axis);
+                    axis = SafeNormalize(axis, axisY);
+                    return LimitToCone(axisY, axis, maxAngle.x);
+
+                case VRCPhysBoneBase.LimitType.Polar:
+                    var normal = SafeNormalize(Vector3.Cross(axisX, axisY), axisY);
+                    var basis = new Matrix4x4(normal, axisX, axisY, new Vector4(0f, 0f, 0f, 1f));
+                    var local = SafeNormalize(inverse(basis).MultiplyVector(axis), Vector3.forward);
+                    var polar = CartesianToPolar(local);
+                    polar.x = Mathf.Clamp(polar.x, -maxAngle.x, maxAngle.x);
+                    polar.y = Mathf.Clamp(polar.y, -maxAngle.y, maxAngle.y);
+                    return SafeNormalize(basis.MultiplyVector(PolarToCartesian(polar)), axis);
+
+                default:
+                    return axis;
+            }
+        }
+
+        private static Vector3 LimitToCone(Vector3 center, Vector3 axis, float maxAngle)
+        {
+            var angle = AngleBetween(center, axis);
+            if (angle <= maxAngle) return axis;
+
+            var rotationAxis = SafeNormalize(Vector3.Cross(center, axis), center);
+            return Quaternion.AngleAxis(maxAngle, rotationAxis) * center;
+        }
+
+        /// <summary>The axes the limits are measured from, which are the ones of the rest direction of the bone.</summary>
+        private static void CalcLimitAxis(Vector3 boneVector, Vector3 limitRotation, out Vector3 axisX,
+            out Vector3 axisY)
+        {
+            var rotation = Quaternion.FromToRotation(Vector3.up, SafeNormalize(boneVector, Vector3.up)) *
+                           Quaternion.Euler(limitRotation);
+
+            axisX = rotation * Vector3.right;
+            axisY = rotation * Vector3.up;
+        }
+
+        /// <summary>
+        ///     Where every joint of the chain sits while it is held by the mouse: from the root of the chain down to the
+        ///     bone that has to reach the hand. The bones keep their length, so the chain turns towards the hand as a
+        ///     whole instead of one bone swinging away from the rest.
+        /// </summary>
+        private Vector3[]? SolveGrabPath(int[] path)
+        {
+            if (path.Length == 0) return null;
+
+            var count = path.Length + 1;
             var points = new Vector3[count];
             var lengths = new float[count - 1];
 
-            for (var i = 0; i <= index; i++)
-            {
-                points[i] = chain[i].Transform.position;
+            for (var i = 0; i < path.Length; i++) points[i] = _bones[path[i]].Position;
 
-                if (i > 0) lengths[i - 1] = Mathf.Max((points[i] - points[i - 1]).magnitude, MinLength);
-            }
+            // The end of the last bone is the joint the hand takes, which is where a hair is actually held.
+            points[count - 1] = _bones[path[path.Length - 1]].EndPoint;
 
-            if (_grabTip)
-            {
-                var last = chain[index];
-                points[index + 1] = last.Transform.TransformPoint(last.TipLocal);
-                lengths[index] = Mathf.Max((points[index + 1] - points[index]).magnitude, MinLength);
-            }
+            for (var i = 0; i < count - 1; i++)
+                lengths[i] = Mathf.Max(Vector3.Distance(points[i + 1], points[i]), MinLength);
 
             var root = points[0];
-            var total = 0f;
-            foreach (var length in lengths) total += length;
+            var reach = Vector3.Distance(_grabTarget, root);
+            var total = lengths.Sum();
 
-            var toHand = _grabTarget - root;
-            var reach = toHand.magnitude;
-            if (reach < 1e-6f) return null;
-
-            // The chain can only reach as far as it is long.
-            points[count - 1] = reach > total ? root + toHand / reach * total : _grabTarget;
+            points[count - 1] = reach > total ? root + (_grabTarget - root) / reach * total : _grabTarget;
 
             // Pull the joints towards the hand and then back to the root a few times, which straightens the chain out
             // towards where it is held while keeping every bone its own length.
@@ -771,8 +1086,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 for (var i = count - 2; i >= 0; i--)
                 {
                     var direction = points[i] - points[i + 1];
-                    points[i] = points[i + 1] +
-                                (direction.sqrMagnitude > 1e-12f ? direction.normalized : Vector3.down) * lengths[i];
+                    points[i] = points[i + 1] + SafeNormalize(direction, Vector3.down) * lengths[i];
                 }
 
                 points[0] = root;
@@ -780,127 +1094,84 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 for (var i = 1; i < count; i++)
                 {
                     var direction = points[i] - points[i - 1];
-                    points[i] = points[i - 1] +
-                                (direction.sqrMagnitude > 1e-12f ? direction.normalized : Vector3.down) * lengths[i - 1];
+                    points[i] = points[i - 1] + SafeNormalize(direction, Vector3.down) * lengths[i - 1];
                 }
             }
 
             return points;
         }
 
-        /// <summary>Turns a bone so it points at <paramref name="tip" />, and puts the bone below it there.</summary>
-        private void ApplyAim(Bone bone, Vector3 tip)
+        /// <summary>
+        ///     The bones a grab turns, from the top of the chain down to the one whose end has to reach the hand. Taking
+        ///     hold of a joint moves that joint, so the bone above it is the one that turns.
+        /// </summary>
+        private int[] PathTo(int index, bool tip)
         {
-            var transform = bone.Transform;
-            var begin = transform.position;
-            var parentRotation = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
-            var restRotation = parentRotation * bone.RestLocalRotation;
-            var aim = tip - begin;
+            var target = tip ? index : _bones[index].Parent;
+            var path = new List<int>();
 
-            if (aim.sqrMagnitude > 1e-10f)
+            while (target >= 0)
             {
-                var local = Quaternion.Inverse(parentRotation) *
-                            (Quaternion.FromToRotation(restRotation * bone.LocalAim, aim.normalized) * restRotation);
+                path.Add(target);
 
-                local = Freeze(local, bone);
+                var parent = _bones[target].Parent;
+                if (parent < 0 || _bones[parent].Simulated == Simulated.None) break;
 
-                var limited = Limit(local, bone);
-                var angle = Quaternion.Angle(transform.localRotation, limited);
-
-                if (angle > MaxStepAngle)
-                    limited = Quaternion.Slerp(transform.localRotation, limited, MaxStepAngle / angle);
-
-                transform.localRotation = limited;
+                target = parent;
             }
 
-            if (bone.Child?.Transform != null)
-                bone.Child.Transform.localPosition = transform.InverseTransformVector(tip - begin);
-
-            bone.TipLocal = transform.InverseTransformPoint(tip);
-            bone.PreviousVector = tip - begin;
+            path.Reverse();
+            return path.ToArray();
         }
+
+        private void WriteTransform(Bone bone)
+        {
+            var transform = bone.Transform;
+
+            if (transform.localPosition != bone.LocalPosition) transform.localPosition = bone.LocalPosition;
+            if (transform.localRotation != bone.LocalRotation) transform.localRotation = bone.LocalRotation;
+        }
+
+        private void Restore()
+        {
+            foreach (var bone in _bones)
+            {
+                if (bone.Transform == null) continue;
+
+                bone.Transform.localPosition = bone.OriginalLocalPosition;
+                bone.Transform.localRotation = bone.OriginalLocalRotation;
+                bone.Transform.localScale = bone.OriginalLocalScale;
+            }
+        }
+
+        private static float Ratio(int index, int span) => span > 0 ? Mathf.Clamp01(index / (float)span) : 0f;
 
         /// <summary>A curve of the component, or 1 where it is empty, which is what VRChat does as well.</summary>
         private static float Evaluate(AnimationCurve? curve, float t) =>
             curve != null && curve.length > 0 ? curve.Evaluate(t) : 1f;
 
-        /// <summary>The point at the given length from <paramref name="origin" /> towards <paramref name="tip" />.</summary>
-        private static Vector3 ClampLength(Vector3 origin, Vector3 tip, float minLength, float maxLength)
+        private static Vector3 LossyScale(Matrix4x4 matrix) => new(
+            matrix.GetColumn(0).magnitude,
+            matrix.GetColumn(1).magnitude,
+            matrix.GetColumn(2).magnitude);
+
+        private static float MaxComponent(Vector3 value) => Mathf.Max(value.x, Mathf.Max(value.y, value.z));
+
+        private static Vector3 Scale(Vector3 value, Vector3 scale) =>
+            new(value.x * scale.x, value.y * scale.y, value.z * scale.z);
+
+        private static Vector3 SafeNormalize(Vector3 value, Vector3 fallback) =>
+            value.sqrMagnitude > 1e-20f ? value.normalized : fallback;
+
+        private static Vector3 ClampVector(Vector3 vector, float minLength, float maxLength, Vector3 fallback)
         {
-            var vector = tip - origin;
+            minLength = Mathf.Max(minLength, 1e-5f);
+
             var length = vector.magnitude;
+            if (length <= float.Epsilon) return SafeNormalize(fallback, Vector3.down) * minLength;
+            if (length >= minLength && length <= maxLength) return vector;
 
-            if (length < 1e-10f) return tip;
-
-            return origin + vector * (Mathf.Clamp(length, minLength, maxLength) / length);
-        }
-
-        /// <summary>Keeps a bone out of the colliders, as far as its own collision radius reaches.</summary>
-        private Vector3 Collide(Bone bone, Vector3 tip)
-        {
-            var wrapper = _wrapper;
-            if (wrapper == null || wrapper.allowCollision == VRCPhysBoneBase.AdvancedBool.False) return tip;
-
-            var radius = Mathf.Max(0f, bone.CollisionRadius);
-            var origin = bone.Transform.position;
-
-            foreach (var collider in _colliders)
-            {
-                if (collider.IsPlane)
-                {
-                    if (collider.InsideBounds) continue;
-
-                    var distance = Vector3.Dot(tip - collider.A, collider.Normal);
-                    if (distance < radius) tip += collider.Normal * (radius - distance);
-                    continue;
-                }
-
-                // A bone is a capsule along its length, or a sphere where it starts when the collider asks for that.
-                Vector3 bonePoint;
-                Vector3 shapePoint;
-
-                if (collider.BonesAsSpheres)
-                {
-                    bonePoint = origin;
-                    shapePoint = collider.IsCapsule ? ClosestOnSegment(collider.A, collider.B, origin) : collider.A;
-                }
-                else if (collider.IsCapsule)
-                {
-                    ClosestPoints(origin, tip, collider.A, collider.B, out bonePoint, out shapePoint);
-                }
-                else
-                {
-                    shapePoint = collider.A;
-                    bonePoint = ClosestOnSegment(origin, tip, collider.A);
-                }
-
-                var separation = bonePoint - shapePoint;
-                var distanceToShape = separation.magnitude;
-
-                if (collider.InsideBounds)
-                {
-                    // The bone has to stay inside the shape, so it is pushed back in once it reaches the wall.
-                    var inside = Mathf.Max(collider.Radius - radius, 0f);
-                    if (distanceToShape <= inside) continue;
-
-                    var inward = shapePoint - tip;
-                    tip += (inward.sqrMagnitude > 1e-10f ? inward.normalized : Vector3.up) *
-                           (distanceToShape - inside);
-                    continue;
-                }
-
-                var minimum = radius + collider.Radius;
-                if (distanceToShape >= minimum) continue;
-
-                // The tip is what can move, so it is pushed out along the line from the collider to the tip: the
-                // closest point of the bone is where the depth is measured, but it is too close to the collider to
-                // give a direction once the two nearly touch.
-                var outward = tip - shapePoint;
-                tip += (outward.sqrMagnitude > 1e-10f ? outward.normalized : Vector3.up) *
-                       (minimum - distanceToShape);
-            }
-
-            return tip;
+            return vector * (Mathf.Clamp(length, minLength, maxLength) / length);
         }
 
         private static Vector3 ClosestOnSegment(Vector3 a, Vector3 b, Vector3 point)
@@ -909,190 +1180,164 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var length = segment.sqrMagnitude;
             if (length < 1e-10f) return a;
 
-            var t = Mathf.Clamp01(Vector3.Dot(point - a, segment) / length);
-            return a + segment * t;
+            return Vector3.Lerp(a, b, ClosestRatio(a, b, point));
         }
 
-        /// <summary>The closest points of two segments, which is how far a bone is from a capsule collider.</summary>
-        private static void ClosestPoints(Vector3 p1, Vector3 q1, Vector3 p2, Vector3 q2, out Vector3 c1,
-            out Vector3 c2)
+        private static float ClosestRatio(Vector3 a, Vector3 b, Vector3 point)
         {
-            var d1 = q1 - p1;
-            var d2 = q2 - p2;
-            var r = p1 - p2;
+            var segment = b - a;
+            var length = segment.sqrMagnitude;
+            if (length < 1e-10f) return 0f;
 
-            var a = Vector3.Dot(d1, d1);
-            var e = Vector3.Dot(d2, d2);
-            var f = Vector3.Dot(d2, r);
+            return Mathf.Clamp01(Vector3.Dot(point - a, segment) / length);
+        }
 
-            float s;
-            float t;
+        private static float AngleBetween(Vector3 a, Vector3 b) =>
+            Mathf.Acos(Mathf.Clamp(Vector3.Dot(a.normalized, b.normalized), -1f, 1f)) * Mathf.Rad2Deg;
 
-            if (a < 1e-10f && e < 1e-10f)
-            {
-                c1 = p1;
-                c2 = p2;
-                return;
-            }
+        /// <summary>A direction as the pair of angles the polar limit uses, in degrees.</summary>
+        private static Vector2 CartesianToPolar(Vector3 normal)
+        {
+            var flat = SafeNormalize(new Vector3(normal.x, 0f, normal.z), Vector3.forward);
 
-            if (a < 1e-10f)
-            {
-                s = 0f;
-                t = Mathf.Clamp01(f / e);
-            }
-            else
-            {
-                var c = Vector3.Dot(d1, r);
-                if (e < 1e-10f)
-                {
-                    t = 0f;
-                    s = Mathf.Clamp01(-c / a);
-                }
-                else
-                {
-                    var b = Vector3.Dot(d1, d2);
-                    var denominator = a * e - b * b;
-                    s = denominator > 1e-10f ? Mathf.Clamp01((b * f - c * e) / denominator) : 0f;
-                    t = (b * s + f) / e;
-                    if (t < 0f)
-                    {
-                        t = 0f;
-                        s = Mathf.Clamp01(-c / a);
-                    }
-                    else if (t > 1f)
-                    {
-                        t = 1f;
-                        s = Mathf.Clamp01((b - c) / a);
-                    }
-                }
-            }
+            var x = Mathf.Acos(Mathf.Clamp(Vector3.Dot(Vector3.forward, flat), -1f, 1f)) * Mathf.Rad2Deg;
+            if (Vector3.Dot(Vector3.right, flat) < 0f) x = -x;
 
-            c1 = p1 + d1 * s;
-            c2 = p2 + d2 * t;
+            var y = Mathf.Acos(Mathf.Clamp(Vector3.Dot(Vector3.up, normal), -1f, 1f)) * Mathf.Rad2Deg -
+                    Mathf.PI * 0.5f * Mathf.Rad2Deg;
+
+            return new Vector2(x, y);
+        }
+
+        private static Vector3 PolarToCartesian(Vector2 polar) =>
+            Quaternion.Euler(polar.y, polar.x, 0f) * Vector3.forward;
+
+        private static Matrix4x4 inverse(Matrix4x4 matrix) =>
+            Mathf.Abs(matrix.determinant) < 1.1754944E-38f ? Matrix4x4.zero : matrix.inverse;
+
+        private enum Simulated
+        {
+            None,
+            Child,
+            Endpoint
         }
 
         /// <summary>
-        ///     A static freeze axis keeps the bone from turning around that axis: only the swing is kept, the twist
-        ///     around the axis is removed. The axis is given in the space the bone rotates in.
+        ///     What a bone is, what it rests as, and where the solver left it at the end of the previous step. The
+        ///     points are kept in the world, which is what lets a move of the body pull the chain instead of moving it
+        ///     rigidly.
         /// </summary>
-        private Quaternion Freeze(Quaternion localRotation, Bone bone)
-        {
-            if (_freezeAxis.sqrMagnitude < 1e-10f) return localRotation;
-
-            var axis = _freezeAxis.normalized;
-            var delta = localRotation * Quaternion.Inverse(bone.RestLocalRotation);
-
-            delta.ToAngleAxis(out var angle, out var deltaAxis);
-            if (angle > 180f)
-            {
-                angle = 360f - angle;
-                deltaAxis = -deltaAxis;
-            }
-
-            var twist = Quaternion.AngleAxis(Vector3.Dot(deltaAxis, axis) * angle, axis);
-            return delta * Quaternion.Inverse(twist) * bone.RestLocalRotation;
-        }
-
-        /// <summary>
-        ///     Clamps how far a bone is allowed to bend away from where its limit is centered. The limit types are the
-        ///     ones of the wrapper: an angle limit is a cone, a hinge only bends on one axis, and a polar limit is that
-        ///     cone swept across the other axis.
-        /// </summary>
-        private Quaternion Limit(Quaternion localRotation, Bone bone)
-        {
-            var wrapper = _wrapper;
-            if (wrapper == null || wrapper.limitType == VRCPhysBoneBase.LimitType.None) return localRotation;
-
-            var center = bone.RestLocalRotation * _limitOffset;
-            var offset = Quaternion.Inverse(center) * localRotation;
-
-            if (wrapper.limitType == VRCPhysBoneBase.LimitType.Angle)
-            {
-                offset.ToAngleAxis(out var angle, out var axis);
-                if (angle > 180f)
-                {
-                    angle = 360f - angle;
-                    axis = -axis;
-                }
-
-                var maxAngle = Mathf.Clamp(wrapper.maxAngleX, 0f, 180f);
-                return angle <= maxAngle ? localRotation : center * Quaternion.AngleAxis(maxAngle, axis);
-            }
-
-            var euler = offset.eulerAngles;
-            var x = Mathf.Clamp(Mathf.DeltaAngle(0f, euler.x), -wrapper.maxAngleX, wrapper.maxAngleX);
-
-            return wrapper.limitType == VRCPhysBoneBase.LimitType.Hinge
-                ? center * Quaternion.Euler(x, 0f, 0f)
-                : center * Quaternion.Euler(x, 0f,
-                    Mathf.Clamp(Mathf.DeltaAngle(0f, euler.z), -wrapper.maxAngleZ, wrapper.maxAngleZ));
-        }
-
-        private void Restore()
-        {
-            foreach (var bone in Bones())
-            {
-                if (bone.Transform == null) continue;
-
-                bone.Transform.localPosition = bone.RestLocalPosition;
-                bone.Transform.localRotation = bone.RestLocalRotation;
-                bone.Transform.localScale = bone.RestLocalScale;
-            }
-        }
-
         private sealed class Bone
         {
             internal Transform Transform = null!;
-            /// <summary>The bone this one carries; its position scales with how far this bone is stretched.</summary>
-            internal Bone? Child;
 
-            internal Vector3 RestLocalPosition;
-            internal Quaternion RestLocalRotation;
-            internal Vector3 RestLocalScale;
+            internal int Parent = -1;
+            internal int Child = -1;
+            internal int FirstChild = -1;
+            internal int ChildCount;
+            internal int Depth;
 
-            /// <summary>Whether this is the bone its chain starts at, which may rotate but not be moved.</summary>
-            internal bool IsChainRoot;
-            internal Vector3 LocalEndpoint;
-            internal Vector3 LocalAim;
+            internal bool IsEndBone;
+            internal Simulated Simulated;
 
-            /// <summary>The direction of the world's down in the space of this bone, which is where gravity pulls it.</summary>
-            internal Vector3 LocalGravity;
+            internal Vector3 OriginalLocalPosition;
+            internal Quaternion OriginalLocalRotation;
+            internal Vector3 OriginalLocalScale;
+            internal Vector3 OriginalLocalVector;
+            internal float OriginalLocalBoneLength;
+            internal Vector3 OriginalLocalGravityNormal;
+            internal Vector3 AverageChildPosition;
 
-            /// <summary>The length of the bone in world units, read again every step.</summary>
-            internal float RestLength;
+            internal Vector3 LocalBoneVector;
+            internal Vector3 LocalPoseBoneVector;
+            internal Quaternion LocalPoseRotation;
 
-            /// <summary>How far this bone reaches into a collider, read from the radius curve every step.</summary>
-            internal float CollisionRadius;
+            internal Vector3 LocalPosition;
+            internal Quaternion LocalRotation;
+            internal Vector3 LocalScale;
+            internal Vector3 Position;
+            internal Matrix4x4 LocalToWorld;
+            internal Vector3 PrevLocalPosition;
 
-            /// <summary>The tip of the bone in its own space, so it follows whenever the bone is moved or turned.</summary>
-            internal Vector3 TipLocal;
+            internal float Pull;
+            internal float Spring;
+            internal float Stiffness;
+            internal float Gravity;
+            internal float GravityFalloff;
+            internal float Immobile;
+            internal float Squish;
+            internal float Stretch;
+            internal float StretchMotion;
+            internal Vector2 MaxAngle;
+            internal Vector3 LimitAxisX;
+            internal Vector3 LimitAxisY;
+            internal Vector3 LimitRotation;
+            internal float RadiusBegin;
+            internal float RadiusEnd;
 
-            /// <summary>The tip of the last step, which is what momentum and stiffness carry into this one.</summary>
-            internal Vector3 PreviousVector;
+            internal float GlobalRestLength;
+            internal float GlobalRadiusBegin;
+            internal float GlobalRadiusEnd;
+            internal Vector3 BeginPoint;
+            internal Vector3 EndPoint;
+            internal Vector3 PrevEndPoint;
+            internal Vector3 PrevVector;
+            internal Vector3 PrevVelocity;
+            internal Vector3 ImmobileEndpoint;
+            internal Quaternion PrevLocalRotation;
+        }
 
-            /// <summary>The force the last step applied, or with the advanced integration the motion it made.</summary>
-            internal Vector3 PreviousVelocity;
+        /// <summary>What a step needs to know about the bone it moves, gathered before the forces are applied.</summary>
+        private readonly struct SolverInput
+        {
+            internal readonly Bone Bone;
+            internal readonly Vector3 RestTip;
+            internal readonly float RestLength;
+            internal readonly float Length;
+            internal readonly Vector3 PreviousVector;
+            internal readonly bool Grabbed;
 
-            /// <summary>How far a grab has moved this bone away from its rest position, in the space of its parent.</summary>
-            internal Vector3 PositionOffset;
+            internal SolverInput(PhysBonePreview preview, Bone bone, Vector3 restTip, float restLength, float length,
+                Vector3 previousVector, int index, Vector3[]? grabPoints)
+            {
+                Bone = bone;
+                RestTip = restTip;
+                RestLength = restLength;
+                Length = length;
+                PreviousVector = previousVector;
+                Grabbed = grabPoints != null && preview.GrabIndex(grabPoints, index) >= 0;
+            }
+        }
 
-            /// <summary>A posed bone keeps its offset; every other bone drifts back once it is let go.</summary>
-            internal bool Posed;
+        /// <summary>Where the bone sits in the points of a grab, or -1 when it is not being held.</summary>
+        private int GrabIndex(Vector3[] points, int boneIndex)
+        {
+            if (_grabPath == null || points.Length != _grabPath.Length + 1) return -1;
 
-            /// <summary>Where a posed bone was put, so it can be held there while the chain above moves.</summary>
-            internal Vector3 PosedPosition;
+            for (var i = 0; i < _grabPath.Length; i++)
+                if (_grabPath[i] == boneIndex)
+                    return i;
+
+            return -1;
         }
 
         private struct ColliderShape
         {
+            internal Transform Root;
+            internal VRCPhysBoneColliderBase.ShapeType ShapeType;
+            internal Vector3 Position;
+            internal Quaternion Rotation;
+            internal float BaseRadius;
+            internal float Height;
+            internal bool InsideBounds;
+            internal bool BonesAsSpheres;
+
             internal Vector3 A;
             internal Vector3 B;
             internal Vector3 Normal;
             internal float Radius;
             internal bool IsCapsule;
             internal bool IsPlane;
-            internal bool InsideBounds;
-            internal bool BonesAsSpheres;
         }
     }
 }

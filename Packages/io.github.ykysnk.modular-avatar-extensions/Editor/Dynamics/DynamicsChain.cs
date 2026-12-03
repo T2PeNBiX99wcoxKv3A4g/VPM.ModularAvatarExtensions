@@ -69,13 +69,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         internal static HashSet<Transform> OtherRoots(Component wrapper)
         {
             var roots = new HashSet<Transform>();
+            var avatar = wrapper.transform.root;
 
-            foreach (var other in wrapper.transform.root.GetComponentsInChildren<ModularAvatarExtensionsPhysBone>(true))
+            foreach (var other in avatar.GetComponentsInChildren<ModularAvatarExtensionsPhysBone>(true))
             {
                 if (ReferenceEquals(other, wrapper)) continue;
 
                 var root = Root(other.rootTransform, other);
                 if (root != null) roots.Add(root);
+            }
+
+            // A component of the SDK counts the same way, so an avatar that mixes both kinds does not have one of them
+            // move the bones of the other.
+            foreach (var other in avatar.GetComponentsInChildren<VRCPhysBoneBase>(true))
+            {
+                if (ReferenceEquals(other, wrapper)) continue;
+
+                roots.Add(other.GetRootTransform());
             }
 
             return roots;
