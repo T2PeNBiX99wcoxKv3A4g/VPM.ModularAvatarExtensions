@@ -56,6 +56,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                     if (array == null || index < 0 || index >= array.arraySize) return;
                     field.BindProperty(array.GetArrayElementAtIndex(index));
                 };
+
+                // The height the class asks for keeps the selection box around a two-line drawer. These rows are the
+                // one-line field, so it would only leave an empty band under every entry.
+                list.RemoveFromClassList("maex-list--rows");
             }
         }
 
