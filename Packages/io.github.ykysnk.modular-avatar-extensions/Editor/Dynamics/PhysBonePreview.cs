@@ -33,6 +33,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private const float MinLength = 8e-6f;
         private const int MaxBones = 256;
 
+        /// <summary>
+        ///     How much of the trail left by a move is pulled back into the rest pose per step. A component with pull of
+        ///     its own brings the trail in anyway; this is what brings it in for the ones that have none, and it is
+        ///     slow enough that the chain still reads as being left behind while the body moves.
+        /// </summary>
+        private const float Recovery = 0.06f;
+
         private static readonly Dictionary<int, PhysBonePreview> Running = new();
         private static bool _hooked;
 
@@ -685,7 +692,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var previousEnd = bone.PrevEndPoint;
                 var previousVector = bone.PrevVector;
                 var immobileReference = bone.ImmobileEndpoint;
-                var solvedMotion = Vector3.zero;
+                var restTarget = immobileReference;
 
                 if (bone.Simulated != Simulated.None)
                 {
@@ -725,13 +732,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                         bone.EndPoint += force;
 
-                        // Only the motion the forces made belongs to the chain, and only the part of it that turns
-                        // the bone: the immobile pull and the length limits are what the chain still has to catch up
-                        // on, so neither moves the reference and neither can build up over repeated moves.
-                        var along = bone.EndPoint - bone.BeginPoint;
-                        solvedMotion = along.sqrMagnitude > 1e-12f
-                            ? force - Vector3.Project(force, along)
-                            : Vector3.zero;
+                        // Where the chain is pulled back to when the body is done moving: the rest of the bone, with
+                        // gravity already folded in, in the space the immobile reference is kept in.
+                        if (vertices.Grabbed) restTarget = immobileReference;
+                        else
+                            restTarget = inverseImmobile.MultiplyPoint3x4(
+                                GravityTarget(bone, restTip, restLength));
 
                         var minLength = bone.GlobalRestLength * bone.Squish;
                         var maxLength = Mathf.Max(bone.GlobalRestLength * bone.Stretch, minLength);
@@ -775,9 +781,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 bone.Position = bone.LocalToWorld.MultiplyPoint3x4(Vector3.zero);
                 bone.EndPoint = bone.LocalToWorld.MultiplyPoint3x4(bone.LocalBoneVector);
 
-                // The reference the immobile pull uses moves with what the forces did, not with the pull itself, so a
-                // chain that was dragged behind the body keeps catching up over the following steps.
-                bone.ImmobileEndpoint = immobileReference + inverseImmobile.MultiplyVector(solvedMotion);
+                // The reference follows the point, so the share of the body's motion the chain did not take stays as
+                // the trail it should be. It is also pulled a little towards where the chain rests, which is what
+                // brings the trail back in once the body has stopped: without that, a component with no pull of its
+                // own would keep the offset forever.
+                bone.ImmobileEndpoint = Vector3.Lerp(inverseImmobile.MultiplyPoint3x4(bone.EndPoint), restTarget,
+                    Recovery);
                 bone.PrevEndPoint = bone.EndPoint;
                 bone.PrevVector = bone.EndPoint - bone.BeginPoint;
                 bone.PrevLocalRotation = bone.LocalRotation;
@@ -883,13 +892,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             // Version 1.1 turns the rest direction towards the ground rather than pushing the point down: 0 keeps the
             // rest pose, 1 rests straight down, and anything between is a direction between the two.
             if (bone.Gravity != 0f && !input.Grabbed)
-            {
-                var amount = Mathf.Abs(bone.Gravity) * GravityFalloff(bone);
-                var restDirection = restTip - begin;
-                var down = Vector3.down * Mathf.Sign(bone.Gravity) * input.RestLength;
-                restTip = begin + SafeNormalize(Vector3.Lerp(restDirection, down, Mathf.Clamp01(amount)),
-                    restDirection) * input.RestLength;
-            }
+                restTip = GravityTarget(bone, restTip, input.RestLength);
 
             Vector3 result;
 
@@ -938,6 +941,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var sideways = Quaternion.AngleAxis(90f, axis) * motion;
 
             return sideways * (bone.Gravity * length * GravityFalloff(bone) * Vector3.Dot(sideways, Vector3.down));
+        }
+
+        /// <summary>
+        ///     Where the rest direction points once gravity has turned it, which is the pose the chain settles in when
+        ///     nothing else moves it.
+        /// </summary>
+        private static Vector3 GravityTarget(Bone bone, Vector3 restTip, float restLength)
+        {
+            if (bone.Gravity == 0f) return restTip;
+
+            var amount = Mathf.Abs(bone.Gravity) * GravityFalloff(bone);
+            var restDirection = restTip - bone.BeginPoint;
+            var down = Vector3.down * Mathf.Sign(bone.Gravity) * restLength;
+
+            return bone.BeginPoint + SafeNormalize(Vector3.Lerp(restDirection, down, Mathf.Clamp01(amount)),
+                restDirection) * restLength;
         }
 
         /// <summary>How much of the gravity reaches a bone that points away from the ground.</summary>
