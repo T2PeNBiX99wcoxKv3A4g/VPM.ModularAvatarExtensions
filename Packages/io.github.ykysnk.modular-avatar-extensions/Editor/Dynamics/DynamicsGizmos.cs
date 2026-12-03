@@ -22,13 +22,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         ///     the bone collides with, the circles of two bones joined by four sides and the bone line through the middle,
         ///     which together is the collision volume of the chain, and the shape the chain may move in.
         /// </summary>
-        [DrawGizmo(GizmoType.Selected | GizmoType.InSelectionHierarchy | GizmoType.NonSelected)]
+        [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]
         private static void DrawPhysBone(ModularAvatarExtensionsPhysBone wrapper, GizmoType gizmoType)
         {
             if (!wrapper.showGizmos || !wrapper.isActiveAndEnabled) return;
 
-            // VRChat draws the bone at half its opacity, and fades the whole component when it is not selected.
-            var fade = (gizmoType & (GizmoType.Selected | GizmoType.InSelectionHierarchy)) != 0 ? 1f : 0.5f;
+            // VRChat draws the bone at half its opacity, and fades it further when only its parent is selected.
+            var fade = (gizmoType & GizmoType.Selected) != 0 ? 1f : 0.5f;
 
             var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             var ignored = DynamicsChain.ResolveAll(wrapper.ignoreTransforms, wrapper);
@@ -221,7 +221,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         }
 
         /// <summary>
-        ///     A circle at each end, the four sides between them and the bone line through the middle: the collision
+        ///     A circle at each end, the four sides between them and the half circle that closes each end: the collision
         ///     volume of one bone, which together with the next one reads as one tube along the chain.
         /// </summary>
         private static void DrawWireCapsule(Vector3 center, Quaternion rotation, float height, float radiusStart,
@@ -245,6 +245,21 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             Handles.DrawWireDisc(Vector3.up * half, Vector3.up, radiusEnd);
 
             Handles.matrix = matrix;
+
+            // VRChat rounds both ends of the volume off, which is what closes the chain with a ball instead of a lid.
+            DrawCapsuleEnd(center, rotation, half, radiusStart, false);
+            DrawCapsuleEnd(center, rotation, half, radiusEnd, true);
+        }
+
+        /// <summary>The half circle that rounds off one end of a capsule.</summary>
+        private static void DrawCapsuleEnd(Vector3 center, Quaternion rotation, float half, float radius, bool up)
+        {
+            center += rotation * (up ? Vector3.up : Vector3.down) * half;
+
+            var degrees = up ? 180f : -180f;
+
+            Handles.DrawWireArc(center, rotation * Vector3.forward, rotation * Vector3.right, degrees, radius);
+            Handles.DrawWireArc(center, rotation * Vector3.left, rotation * Vector3.forward, degrees, radius);
         }
 
         /// <summary>A cone of <paramref name="angle" /> with its tip at <paramref name="tip" />, as VRChat draws it.</summary>
@@ -274,7 +289,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private static Color WithAlpha(Color color, float alpha) => new(color.r, color.g, color.b,
             Mathf.Clamp01(alpha * color.a));
 
-        [DrawGizmo(GizmoType.Selected | GizmoType.InSelectionHierarchy | GizmoType.NonSelected)]
+        [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]
         private static void DrawPhysBoneCollider(ModularAvatarExtensionsPhysBoneCollider wrapper, GizmoType gizmoType)
         {
             if (!wrapper.isActiveAndEnabled) return;
@@ -285,7 +300,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             DrawShape(root, wrapper.shapeType, wrapper.position, wrapper.radius, wrapper.height, plane, ColliderColor);
         }
 
-        [DrawGizmo(GizmoType.Selected | GizmoType.InSelectionHierarchy | GizmoType.NonSelected)]
+        [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]
         private static void DrawContactSender(ModularAvatarExtensionsContactSender wrapper, GizmoType gizmoType)
         {
             if (!wrapper.isActiveAndEnabled) return;
@@ -295,7 +310,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 SenderColor);
         }
 
-        [DrawGizmo(GizmoType.Selected | GizmoType.InSelectionHierarchy | GizmoType.NonSelected)]
+        [DrawGizmo(GizmoType.Selected | GizmoType.Active | GizmoType.InSelectionHierarchy)]
         private static void DrawContactReceiver(ModularAvatarExtensionsContactReceiver wrapper, GizmoType gizmoType)
         {
             if (!wrapper.isActiveAndEnabled) return;
