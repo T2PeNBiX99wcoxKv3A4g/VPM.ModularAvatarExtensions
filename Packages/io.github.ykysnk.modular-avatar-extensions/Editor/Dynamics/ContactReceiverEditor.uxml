@@ -35,6 +35,18 @@
             <uie:PropertyField class="maex-grow" label="label.contact.advanced_parameters"
                                binding-path="advancedParameters" name="advancedParameters"/>
         </ui:VisualElement>
+        <ui:VisualElement class="maex-row" name="writeToMaterialsRow">
+            <ui:Toggle class="maex-grow" label="label.contact.write_to_materials" binding-path="writeToMaterials"
+                       name="writeToMaterials"/>
+        </ui:VisualElement>
+        <uie:PropertyField label="label.contact.target_renderers" binding-path="shaderTargetRenderers"
+                           name="shaderTargetRenderers"/>
+        <ui:Toggle label="label.contact.write_matching_tags" binding-path="writeToMaterialsContactTags"
+                   name="writeToMaterialsContactTags"/>
+        <ui:TextField label="label.contact.shader_parameter_override" binding-path="separateShaderParameter"
+                      name="separateShaderParameter"/>
+        <ui:HelpBox class="maex-help" message-type="Info" name="materialHint"/>
+        <ui:Button class="maex-button--primary" text="label.contact.copy_declaration" name="materialCopy"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
     <ui:HelpBox class="maex-help" message-type="Info" name="syncedHint" text="label.contact.hint.synced_parameter"/>
     <ui:HelpBox class="maex-help" message-type="Info" text="label.contact.receiver.info"/>

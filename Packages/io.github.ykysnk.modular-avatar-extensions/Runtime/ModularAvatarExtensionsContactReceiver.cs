@@ -17,6 +17,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public float minVelocity = 0.05f;
         public bool useFaceProximity;
         public ContactReceiver.AdvancedParameter advancedParameters;
+
+        public bool writeToMaterials;
+        public bool writeToMaterialsContactTags;
+        public string separateShaderParameter = "";
+
+        /// <summary>The renderers the contact writes to, which the VRChat component limits to four.</summary>
+        public Renderer[] shaderTargetRenderers = System.Array.Empty<Renderer>();
     }
 }
 #endif

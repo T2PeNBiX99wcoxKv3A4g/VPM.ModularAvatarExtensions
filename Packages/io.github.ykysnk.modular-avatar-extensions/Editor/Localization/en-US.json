@@ -326,5 +326,11 @@
   "label.contact.hint.proximity": "The parameter is a value between 0 and 1 for how close a contact is to the center of the receiver. 0 is furthest, 1 is closest. When several senders are detected, the closest one is used.",
   "label.contact.hint.proximity_face": "The parameter is a value between 0 and 1 for how close a contact is to the +Z face of the receiver. 0 is furthest, 1 is closest. When several senders are detected, the closest one is used.",
   "label.contact.hint.synced_parameter": "The parameter does not need to be a synced parameter of the VRCExpressionParameters. It is already updated on both the local and the remote machine. If you do use a synced parameter, turn on Local Only.",
-  "label.contact.hint.no_tags": "A receiver with no collision tag does nothing."
+  "label.contact.hint.no_tags": "A receiver with no collision tag does nothing.",
+  "label.contact.write_to_materials": "Write to Materials",
+  "label.contact.target_renderers": "Target Renderers",
+  "label.contact.write_matching_tags": "Write Matching Tag Bitflags",
+  "label.contact.shader_parameter_override": "Shader Parameter Override",
+  "label.contact.hint.materials": "The contact writes its data to the materials of the renderers above. Declare the properties in the shader with the line below.",
+  "label.contact.copy_declaration": "Copy to Clipboard"
 }

@@ -7,11 +7,12 @@ using UnityEngine.UIElements;
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 {
     /// <summary>
-    ///     One collision tag of a contact, drawn as a row: the tag itself and a button that offers the tags VRChat
-    ///     suggests, so a tag that a built-in sender already uses does not have to be typed from memory.
+    ///     One collision tag of a contact, drawn the way the VRChat inspector draws it: the suggested tag on the left,
+    ///     which opens the list of the ones VRChat offers, and the tag itself on the right.
     ///     <para>
-    ///         The suggestions are the paths the VRChat inspector groups them by, which a menu turns into the same
-    ///         Body Parts and Object Traits submenus. The text stays free, so any other tag can still be written.
+    ///         The left side names the suggestion the tag matches, or Custom when it matches none, so a tag that came
+    ///         from the list still reads as the list entry it was taken from after the field was edited. The right side
+    ///         stays free, and typing into it turns the left side into Custom.
     ///     </para>
     /// </summary>
     internal class CollisionTagField : VisualElement
@@ -35,13 +36,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             "Object Traits/Interaction/Dye"
         };
 
-        private readonly TextField _tag;
         private readonly Button _picker;
+        private readonly TextField _tag;
         private SerializedProperty? _property;
 
         internal CollisionTagField()
         {
             AddToClassList("maex-tag-row");
+
+            _picker = new Button(OpenMenu)
+            {
+                tooltip = "label.contact.pick_tag".S()
+            };
+            _picker.AddToClassList("maex-tag-picker");
+            Add(_picker);
 
             _tag = new TextField
             {
@@ -50,15 +58,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _tag.AddToClassList("maex-grow");
             Add(_tag);
 
-            _picker = new Button(OpenMenu)
-            {
-                text = "▼",
-                tooltip = "label.contact.pick_tag".S()
-            };
-            _picker.AddToClassList("maex-tag-picker");
-            Add(_picker);
-
             _tag.RegisterValueChangedCallback(OnChanged);
+            RefreshPicker();
         }
 
         /// <summary>The property path the row was bound to, so a list menu can tell which entry it shows.</summary>
@@ -69,6 +70,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         {
             _property = property;
             _tag.SetValueWithoutNotify(property.stringValue);
+            RefreshPicker();
         }
 
         private void OnChanged(ChangeEvent<string> evt) => Apply(evt.newValue);
@@ -79,14 +81,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             _tag.SetValueWithoutNotify(value);
 
             var property = _property;
-            if (property == null) return;
-            if (property.stringValue == value) return;
+            if (property != null && property.stringValue != value)
+            {
+                var serializedObject = property.serializedObject;
+                Undo.RecordObjects(serializedObject.targetObjects, "Change Collision Tag");
+                property.stringValue = value;
+                serializedObject.ApplyModifiedProperties();
+            }
 
-            var serializedObject = property.serializedObject;
-            Undo.RecordObjects(serializedObject.targetObjects, "Change Collision Tag");
-            property.stringValue = value;
-            serializedObject.ApplyModifiedProperties();
+            RefreshPicker();
         }
+
+        /// <summary>Names the suggestion the current tag matches, or Custom when it matches none.</summary>
+        private void RefreshPicker() => _picker.text = PathOf(_tag.value) ?? "label.contact.custom".S();
 
         /// <summary>The menu of suggested tags, grouped the way the paths name them.</summary>
         private void OpenMenu()
@@ -94,7 +101,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             var current = _property?.stringValue ?? _tag.value;
             var menu = new GenericMenu();
 
-            menu.AddItem(new GUIContent("label.contact.custom".S()), string.IsNullOrEmpty(current), () => Apply(""));
+            menu.AddItem(new GUIContent("label.contact.custom".S()), PathOf(current) == null, () => Apply(""));
 
             foreach (var path in SuggestedTags)
             {
@@ -124,6 +131,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
             foreach (var window in Resources.FindObjectsOfTypeAll<EditorWindow>())
                 if (window != null && window.rootVisualElement?.panel == panel)
                     return window;
+
+            return null;
+        }
+
+        /// <summary>The suggested path whose tag is this one, or null when it is a tag of its own.</summary>
+        private static string? PathOf(string tag)
+        {
+            if (string.IsNullOrEmpty(tag)) return null;
+
+            foreach (var path in SuggestedTags)
+                if (string.Equals(TagOf(path), tag, StringComparison.Ordinal))
+                    return path;
 
             return null;
         }

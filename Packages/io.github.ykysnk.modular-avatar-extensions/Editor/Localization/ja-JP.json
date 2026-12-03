@@ -326,5 +326,11 @@
   "label.contact.hint.proximity": "パラメーターは、コンタクトがレシーバーの中心にどれだけ近いかを 0〜1 で表します。0 が最も遠く、1 が最も近い値です。複数の送信側がある場合は、最も近いものが使われます。",
   "label.contact.hint.proximity_face": "パラメーターは、コンタクトがレシーバーの +Z 面にどれだけ近いかを 0〜1 で表します。0 が最も遠く、1 が最も近い値です。複数の送信側がある場合は、最も近いものが使われます。",
   "label.contact.hint.synced_parameter": "このパラメーターは VRCExpressionParameters の同期パラメーターである必要はありません。ローカルとリモートの両方で更新されます。同期パラメーターを使う場合は、Local Only をオンにすることをおすすめします。",
-  "label.contact.hint.no_tags": "コリジョンタグが 1 つもないレシーバーは何も行いません。"
+  "label.contact.hint.no_tags": "コリジョンタグが 1 つもないレシーバーは何も行いません。",
+  "label.contact.write_to_materials": "マテリアルに書き込む",
+  "label.contact.target_renderers": "対象レンダラー",
+  "label.contact.write_matching_tags": "一致したタグをビットフラグで書き込む",
+  "label.contact.shader_parameter_override": "シェーダーパラメーターの上書き",
+  "label.contact.hint.materials": "コンタクトは上記レンダラーのマテリアルにデータを書き込みます。シェーダーでは下の行でプロパティを宣言してください。",
+  "label.contact.copy_declaration": "クリップボードにコピー"
 }

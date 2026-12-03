@@ -1610,5 +1610,35 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.contact.write_to_materials
+    translate: マテリアルに書き込む
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.target_renderers
+    translate: 対象レンダラー
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.write_matching_tags
+    translate: 一致したタグをビットフラグで書き込む
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.shader_parameter_override
+    translate: シェーダーパラメーターの上書き
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.materials
+    translate: コンタクトは上記レンダラーのマテリアルにデータを書き込みます。シェーダーでは下の行でプロパティを宣言してください。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.copy_declaration
+    translate: クリップボードにコピー
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

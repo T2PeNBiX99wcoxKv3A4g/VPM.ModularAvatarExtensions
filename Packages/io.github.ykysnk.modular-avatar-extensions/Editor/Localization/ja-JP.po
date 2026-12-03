@@ -912,3 +912,21 @@ msgstr "このパラメーターは VRCExpressionParameters の同期パラメ�
 msgid "label.contact.hint.no_tags"
 msgstr "コリジョンタグが 1 つもないレシーバーは何も行いません。"
 
+msgid "label.contact.write_to_materials"
+msgstr "マテリアルに書き込む"
+
+msgid "label.contact.target_renderers"
+msgstr "対象レンダラー"
+
+msgid "label.contact.write_matching_tags"
+msgstr "一致したタグをビットフラグで書き込む"
+
+msgid "label.contact.shader_parameter_override"
+msgstr "シェーダーパラメーターの上書き"
+
+msgid "label.contact.hint.materials"
+msgstr "コンタクトは上記レンダラーのマテリアルにデータを書き込みます。シェーダーでは下の行でプロパティを宣言してください。"
+
+msgid "label.contact.copy_declaration"
+msgstr "クリップボードにコピー"
+

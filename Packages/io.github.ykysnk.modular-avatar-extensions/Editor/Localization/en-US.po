@@ -912,3 +912,21 @@ msgstr "The parameter does not need to be a synced parameter of the VRCExpressio
 msgid "label.contact.hint.no_tags"
 msgstr "A receiver with no collision tag does nothing."
 
+msgid "label.contact.write_to_materials"
+msgstr "Write to Materials"
+
+msgid "label.contact.target_renderers"
+msgstr "Target Renderers"
+
+msgid "label.contact.write_matching_tags"
+msgstr "Write Matching Tag Bitflags"
+
+msgid "label.contact.shader_parameter_override"
+msgstr "Shader Parameter Override"
+
+msgid "label.contact.hint.materials"
+msgstr "The contact writes its data to the materials of the renderers above. Declare the properties in the shader with the line below."
+
+msgid "label.contact.copy_declaration"
+msgstr "Copy to Clipboard"
+

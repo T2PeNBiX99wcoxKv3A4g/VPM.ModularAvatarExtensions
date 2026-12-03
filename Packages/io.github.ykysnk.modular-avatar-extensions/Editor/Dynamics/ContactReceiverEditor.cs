@@ -80,6 +80,56 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             tree.TrackPropertyValue(shapeType, _ => Refresh());
             if (faceProximity != null) tree.TrackPropertyValue(faceProximity, _ => Refresh());
             Refresh();
+
+            BindMaterials(tree);
+        }
+
+        /// <summary>
+        ///     The material contacts: the renderers the contact writes to, and the declaration the shader needs. The
+        ///     fields below the toggle only say something while it is on, which is how the VRChat inspector shows them.
+        /// </summary>
+        private void BindMaterials(VisualElement tree)
+        {
+            var writeToMaterials = serializedObject.FindProperty("writeToMaterials");
+            var separate = serializedObject.FindProperty("separateShaderParameter");
+            var parameter = serializedObject.FindProperty("parameter");
+            if (writeToMaterials == null) return;
+
+            var renderers = tree.Q<VisualElement>("shaderTargetRenderers");
+            var tags = tree.Q<VisualElement>("writeToMaterialsContactTags");
+            var overrideField = tree.Q<VisualElement>("separateShaderParameter");
+            var hint = tree.Q<HelpBox>("materialHint");
+            var copy = tree.Q<UnityEngine.UIElements.Button>("materialCopy");
+
+            string Declaration()
+            {
+                var name = string.IsNullOrEmpty(separate?.stringValue)
+                    ? parameter?.stringValue
+                    : separate.stringValue;
+                if (string.IsNullOrEmpty(name)) name = "parameter";
+
+                return "#include \"Packages/com.vrchat.base/ShaderLibrary/VRCContacts.cginc\"\n\n" +
+                       $"VRC_CONTACT_DECLARE({name});";
+            }
+
+            void Refresh()
+            {
+                var on = writeToMaterials.boolValue;
+                Show(renderers, on);
+                Show(tags, on);
+                Show(overrideField, on);
+                Show(hint, on);
+                Show(copy, on);
+
+                if (hint != null) hint.text = "label.contact.hint.materials".S() + "\n\n" + Declaration();
+            }
+
+            copy?.RegisterCallback<ClickEvent>(_ => EditorGUIUtility.systemCopyBuffer = Declaration());
+
+            tree.TrackPropertyValue(writeToMaterials, _ => Refresh());
+            if (separate != null) tree.TrackPropertyValue(separate, _ => Refresh());
+            if (parameter != null) tree.TrackPropertyValue(parameter, _ => Refresh());
+            Refresh();
         }
 
         private static void Show(VisualElement? element, bool visible)
@@ -96,6 +146,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             // The advanced parameters have their own page, which the question mark next to the field opens.
             tree.Q("advancedParametersRow")?.Add(MaexHelpButton.Create(Docs + "advanced-parameters"));
+
+            // The material contacts have theirs as well.
+            tree.Q("writeToMaterialsRow")?.Add(MaexHelpButton.Create(Docs + "material-contacts"));
         }
     }
 }

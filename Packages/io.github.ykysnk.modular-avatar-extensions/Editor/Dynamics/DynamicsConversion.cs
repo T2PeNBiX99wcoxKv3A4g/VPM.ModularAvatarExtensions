@@ -197,6 +197,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             if (value is not IList list || value is string) return value;
 
+            if (value is Array array)
+            {
+                var element = array.GetType().GetElementType();
+                if (element == null) return value;
+
+                var arrayCopy = Array.CreateInstance(element, array.Length);
+                Array.Copy(array, arrayCopy, array.Length);
+                return arrayCopy;
+            }
+
             var copy = (IList)System.Activator.CreateInstance(value.GetType())!;
             foreach (var item in list) copy.Add(item);
             return copy;
