@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
+using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -104,8 +105,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 .ToArray();
         }
 
-        private static void Show(string title, string message) =>
-            EditorUtility.DisplayDialog(title, message, "OK");
+        private static void Show(string title, string message) => EditorUtils.DisplayDialog(title, message);
     }
 }
 #endif
