@@ -99,40 +99,33 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         private void OpenMenu()
         {
             var current = _property?.stringValue ?? _tag.value;
-            var menu = new GenericMenu();
+            var menu = new GenericDropdownMenu();
 
-            menu.AddItem(new GUIContent("label.contact.custom".S()), PathOf(current) == null, () => Apply(""));
+            menu.AddItem("label.contact.custom".S(), PathOf(current) == null, () => Apply(""));
+
+            // A UI Toolkit menu is placed in the panel, so it opens under the button without any screen conversion.
+            // It has no submenus, so the two groups the VRChat menu nests are headers here.
+            AddGroup(menu, "Body Parts", current);
+            AddGroup(menu, "Object Traits", current);
+
+            menu.DropDown(_picker.worldBound, this, true);
+        }
+
+        private void AddGroup(GenericDropdownMenu menu, string group, string current)
+        {
+            menu.AddSeparator("");
+            menu.AddDisabledItem(group, false);
 
             foreach (var path in SuggestedTags)
             {
+                if (!path.StartsWith(group + "/", StringComparison.Ordinal)) continue;
+
                 var tag = TagOf(path);
-                menu.AddItem(new GUIContent(path), string.Equals(current, tag, StringComparison.Ordinal),
-                    () => Apply(tag));
+
+                // The item reads the way VRChat lists it, with the spaces the tag itself does not have.
+                var label = path[(path.LastIndexOf('/') + 1)..];
+                menu.AddItem(label, string.Equals(current, tag, StringComparison.Ordinal), () => Apply(tag));
             }
-
-            // A menu drops in screen coordinates. The element lives in a window, and the GUI conversion does not know
-            // which one here, so the window that holds the panel supplies the corner the element sits at.
-            var bounds = _picker.worldBound;
-            var window = WindowOf(_picker);
-            var scale = EditorGUIUtility.pixelsPerPoint;
-            var corner = window != null
-                ? (Vector2)window.position.position + bounds.position * scale
-                : GUIUtility.GUIToScreenPoint(bounds.position);
-
-            menu.DropDown(new Rect(corner, bounds.size * scale));
-        }
-
-        /// <summary>The window whose panel holds the element, which is the one that knows where it sits on the screen.</summary>
-        private static EditorWindow? WindowOf(VisualElement element)
-        {
-            var panel = element.panel;
-            if (panel == null) return null;
-
-            foreach (var window in Resources.FindObjectsOfTypeAll<EditorWindow>())
-                if (window != null && window.rootVisualElement?.panel == panel)
-                    return window;
-
-            return null;
         }
 
         /// <summary>The suggested path whose tag is this one, or null when it is a tag of its own.</summary>
