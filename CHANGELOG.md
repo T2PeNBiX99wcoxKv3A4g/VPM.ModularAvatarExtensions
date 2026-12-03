@@ -1,5 +1,177 @@
 # Changelog
 
+## [1.2.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.1.0..1.2.0) - 2026-12-03
+
+### ⛰️  Features
+
+- *(constraints)* Take the constraint disabler with the constraint it holds - ([6eb6bc7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6eb6bc7512081187a20502066b516762335963d3))
+- *(constraints)* Convert existing constraints into the wrappers, one or in bulk - ([40679e2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/40679e2c6c54cafefe7efea39c610e1172cd480e))
+- *(constraints)* Move the animations of a wrapper onto the constraint it becomes - ([d56e57c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d56e57c5de71935b9babc4444233c9e59e4e5301))
+- *(constraints)* Add an editor only switch that builds nothing - ([7ffaaad](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7ffaaadfdbe2d62b814227eed2307e87ea37b0b0))
+- *(constraints)* Solve in the local space VRChat solves in - ([ecd6535](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ecd6535f06aea04f8f64a77cae6f9a1e0ff6bca3))
+- *(constraints)* Give the inspectors the VRChat layout, with sections that stay inside the panel - ([d728d01](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d728d0131b6924340ea95edca836951cd4c69061))
+- *(constraints)* Solve the wrappers in the editor and stop them dirtying transforms - ([273c6f1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/273c6f11ccb8ca26ec2a16cc6531faabcee81100))
+- *(constraints)* Add constraint wrappers the build turns into real constraints - ([46660ae](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/46660aeb3caec432fa78b015f771836a4f4f0292))
+- *(dynamics)* Collide with the bones of other phys bones - ([5ba6b4c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5ba6b4cea95741fb64f61274b3dbe164b7e336b6))
+- *(dynamics)* Respect the grab and pose settings in the preview - ([a307f4b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a307f4bdfeafbf793f10c3c2d31b3c56f92e1372))
+- *(dynamics)* Limit how far a grabbed bone can be pulled from the chain - ([041a6a8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/041a6a8d30fd1174205e7b967b5afb4540f08f6d))
+- *(dynamics)* Drag the bone itself in the preview, and hold a pose - ([ed13aab](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ed13aab282abb6287710c34ebe55878e0ba326f3))
+- *(dynamics)* Grab and pose a phys bone in the scene view - ([1b7a218](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1b7a2187abdfdc6298a8cd8f258c093fd638e453))
+- *(dynamics)* Stretch, freeze, offset limits and global colliders in the preview - ([067bcb7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/067bcb7c1cb4d6acfe136252fb7d37d4d99dd34f))
+- *(dynamics)* Follow the phys bone behaviour more closely - ([f641aa2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f641aa20f0c8cef36b4ce7c240dd51b4fdd42e34))
+- *(dynamics)* Let a bone carry the weight of the chain below it - ([c0fe417](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c0fe417a348b11a351a1773c1437da578472764b))
+- *(dynamics)* Preview and apply the phys bone pose in the editor - ([4b24c25](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/4b24c2504c4cc52c169a5289bec33ce67583028a))
+- *(dynamics)* Wrap the VRChat phys bone and contact components - ([935382d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/935382d4772e8832619d23fa0e8cc82965a31fdd))
+- *(editor)* Warn about Is Animated the way VRChat does - ([48aff25](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/48aff25c4b810966233a836eec71c8dcfdfbd4cf))
+- *(editor)* Give a contact a gizmo section of its own - ([c627c76](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c627c7662d28595154ca3e50af5751c5db202ecf))
+- *(editor)* Draw a collision tag like VRChat and add the material contacts - ([d767333](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d7673332bad1910f43ef5f51b6b6ec1677a648d2))
+- *(editor)* Give the contact inspectors their tags, hints and question marks - ([a956242](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a9562421b012d4f2d5d39401a5274e7f65423058))
+- *(editor)* Draw the colliders a selected phys bone uses - ([43184c7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/43184c791ddd86ac07a434947a29713c88b863d0))
+- *(editor)* Draw the phys bone grab points as circles - ([2e8724a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2e8724ab7fed3730594a8c5f3c8854ff1ea10e35))
+- *(editor)* Solve the preview the way the phys bone solver of VRChat does - ([a3d11d3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a3d11d3f951a5153a52614c0d11a4c922f82003c))
+- *(editor)* Name the empty lists and the dropdowns in the editor language - ([6d7d352](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6d7d35273006a7641b3062f6392759b739bb7140))
+- *(editor)* Add the version, the documentation buttons and the gizmo colour - ([20ec045](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/20ec04531e161b54e49a09324314516ff6ce60bb))
+- *(editor)* Edit the phys bone curves in the inspector - ([18eb17a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/18eb17a29ac5f78a645a9bb96766833fca9227e7))
+- *(editor)* Finish the phys bone inspector and its gizmos - ([d6e9d31](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d6e9d310ab966ed82d0259e4bca41bee1bacae1a))
+- *(editor)* One GameObject menu item per dynamics component type - ([5ccbfe7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5ccbfe7b37188f131f66d35d282d0da21bf14341))
+- *(editor)* Say so when a GameObject menu item has nothing to do - ([ff3a0d3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ff3a0d3cc52adb5d46bcb54c606a7e9d2f36ce68))
+- *(editor)* Convert the VRChat dynamics components from the menu - ([8911221](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/891122100e07e18d83b5bcf4167e1cbb295e7b27))
+- *(editor)* Draw the prefab override view with the serialized fields - ([876840e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/876840e4f74b28634fc3d707f692c764ee6db580))
+- *(editor)* Draw the shape key reference with the reference field too - ([3b19ea0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3b19ea099ed2170248b99ad933488380cfe2cd22))
+- *(editor)* Grey out the offsets of a locked constraint - ([bf7f467](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/bf7f46703cae4ce26f41a65016b24b36e89aa00f))
+- *(editor)* Show an unresolvable reference as its path, and let it be typed - ([44304f7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/44304f78c16f46d131908660d2e71daedd52e668))
+- *(editor)* Draw avatar object references with a UI Toolkit field - ([0597ae5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/0597ae520e0a37339ac08e1f33e1e3c79520cd07))
+- *(editor)* Open the Sources section by default, keep the rest closed - ([e87fa43](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e87fa43a41fdfd921c73daafcb9eebe20b400f9e))
+- *(editor)* Give every weight its own Free Edit, and remember each component's section layout - ([e263280](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e2632803b86f3fd9ae1fc3015a27a36636f8b01f))
+- *(editor)* Make Free Edit unlock the weights instead of pausing the constraint - ([2763d03](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2763d037f904baec8080cd34d0cf7b823b641759))
+- *(editor)* Draw Transform Follower and Transform Lock with UI Toolkit - ([6e08650](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6e08650a4da31c2b2152e2fea0d24ceeea63301c))
+- *(editor)* Clean the empty icons the generator can leave behind - ([cb974e5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/cb974e59790b3afd7524cfd08b423e853ea9ad9e))
+- *(lists)* Give list rows a right-click menu - ([3104386](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3104386fba3cde1fc4be88da8bfe8a4c8dc4c479))
+- *(materials)* Turn GPU instancing on for every material the avatar uses - ([f1a0675](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f1a0675fd90a45c96a12bac7de2bc292204e9628))
+- *(mmd-layer-fix)* Let every fix in the avatar contribute its parameters - ([53ad9eb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/53ad9eb31bc3f751bc901ed7804c66cadf1523ed))
+- *(mmd-layer-fix)* Give each parameter a name and a type, built as a float - ([9183445](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9183445a00a9930c26d383063f724b086fc002b5))
+- *(mmd-layer-fix)* Let the fix report the MMD state through parameters - ([670e0f2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/670e0f29e88dd898104ec721f381271b87e7469b))
+- *(toggles)* Give the parameter of an object toggle a name of its own - ([9f56262](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9f56262a4a6b579d4427eef356472bb191cda8f7))
+- *(transform-follower)* Give following its own switch - ([6b9d619](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6b9d619f23fcfb51bac509dd962c63592460cc2b))
+- *(transform-follower)* Put the buttons where the constraints have them - ([be109e6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/be109e68dddd0f19fc9357b372e06d66bfa2bc52))
+- *(transform-follower)* Straighten the inspector and stop needless writes - ([ef2bb0d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ef2bb0daea2b3a0cb646ddb1050aee083bc7d508))
+
+### 🐛 Bug Fixes
+
+- *(change-material)* Read the renderer's materials once and report bad slots - ([407cd30](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/407cd3093a2902ff8c4b4c27060f6f7a1479b34b))
+- *(constraints)* Let the decimal places actually round what is written - ([6432539](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/643253907a66a7224d5faa6abc5f7425c9e0c937))
+- *(constraints)* Mask and blend the rotation in the object's own space - ([c121f65](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c121f654ce1daaf8885111cb691cf6b6a032e7ba))
+- *(constraints)* Stop the pass at the constraint that failed too - ([c9b8905](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c9b89051b14492d86570867b73dbdf46fe1119f6))
+- *(constraints)* Drive the target the constraint is pointed at, and honour freeze - ([a613652](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a6136524825122c842674ed842920e200e4b75df))
+- *(constraints)* Match the Unity and VRChat constraint behaviour - ([a0e42b5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a0e42b5ca2c36b47c45413312b7718cf4241dbf8))
+- *(dynamics)* Keep the phys bone curves instead of dropping them - ([a7a5b28](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a7a5b2869b9222021d954b99f65e09670f184ec5))
+- *(editor)* Let a list of references keep one line per row - ([a615182](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a615182478d62be815d5639a3e9f1edf22061468))
+- *(editor)* Draw every branch of a phys bone - ([946f3ce](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/946f3ce520500f0715d0588afb0218476ff88e7e))
+- *(editor)* Keep a list row clear of its frame - ([77d4cf5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/77d4cf519570eb8ca082bcfca8b3a790eee469a3))
+- *(editor)* Show the phys bone permissions and folds the way VRChat does - ([d2cc772](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d2cc7721da77b8fff93e12143281c4597d611309))
+- *(editor)* Show only the size fields the contact shape has - ([a43e33d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a43e33dda9b96986fb293584bae96ffcfd94e6ea))
+- *(editor)* Open the collision tag menu under the button - ([1428bf2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1428bf203bf0cf8addab57f4b9b184c2bc7d0b3b))
+- *(editor)* Draw a collision tag on one line and drop its menu under the button - ([a9a0a51](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a9a0a517e8831a33d73f486932f9e4996759003f))
+- *(editor)* Show the phys bone collider the way VRChat does - ([d2b3e00](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d2b3e007954db6fe2ba00fad55b25bd29031a2cd))
+- *(editor)* Keep the trail a phys bone gets from a move, and bring it in slowly - ([a27523e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a27523ec75bafe7f88ca00d722be05508522cfe4))
+- *(editor)* Let a phys bone preview settle back after the body moves - ([09171a7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/09171a7d78cd1ba08fc387d98b567dc465fcbf0a))
+- *(editor)* Put the bones back when a phys bone preview is dropped - ([bfbf7eb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/bfbf7eb6f5b496eb1e6a85cf4f20a673c7c5daa5))
+- *(editor)* Solve the phys bone preview the way VRChat does - ([624b821](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/624b8217d0907e5257bb50f1b507e47f9816cf99))
+- *(editor)* Keep the motion of the last step in the space of the bone - ([acfd688](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/acfd68856bec9bfc06861d424198bc34d992fd5b))
+- *(editor)* Make the end of a chain a grab point - ([f177497](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f1774971118a3fc0ad0af53b21e5f978365472d0))
+- *(editor)* Draw grab points on every chain and preview several bones at once - ([921ac97](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/921ac97e8c98bff2e7918fcf9c09397a357ad30c))
+- *(editor)* Let the start of a chain be grabbed too - ([75531cd](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/75531cd46aded9b3b931fcfa55b3906d9bbeaf22))
+- *(editor)* Collide with the radius curve of a bone instead of the whole value - ([8f8585a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/8f8585a753f0f0776b3b560c7c51d5218303949e))
+- *(editor)* Pull a whole chain towards the mouse when a bone is grabbed - ([7d94c91](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7d94c91190fadcc52158591e5820e5b7fd6d8e9d))
+- *(editor)* Let a grabbed bone carry the bones below it again - ([988008a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/988008a1e691b17cef87e6c1eca8b4de728316ac))
+- *(editor)* Stop the phys bone preview from colliding with other phys bones - ([e7ae12d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e7ae12d86370919704d18c7a7069708d9981531d))
+- *(editor)* Draw the permission filters as sections of their own - ([08e790d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/08e790da709d77997615fef2e923763dc00b7b53))
+- *(editor)* Turn the phys bone volume and round its ends the way VRChat does - ([a99302d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a99302dbf5b01d739d84a9946c0d23f6a3ce909e))
+- *(editor)* Close the phys bone skin with its rounded ends again - ([377d2ad](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/377d2addce0b28515055a82c969a8ddf61880974))
+- *(editor)* End the phys bone skin at the bone instead of capping it - ([651c1e7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/651c1e7d2ab40a2c3259d564309de32750094ab6))
+- *(editor)* Draw the phys bone as one collision volume - ([38697ad](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/38697ad6f92199e11d114825b9f956514843801c))
+- *(editor)* Draw the phys bone gizmo as one connected shape - ([3c9060f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3c9060f37c9554526188590fe05a95bf27d58645))
+- *(editor)* Keep the GameObject menu items always usable - ([3cb8dd3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3cb8dd33cafb83008c0f82e98c59f1c019e2598f))
+- *(editor)* Preview the turn in build components above the renderer too - ([b229d41](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b229d41f78d4c1bae3a03e7d3de31627eb84c044))
+- *(editor)* Stop the transform follower inspector throwing when it hides the reference - ([9b93d86](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9b93d862d0ddf7edaf2429fec1dd50c961cb6b23))
+- *(editor)* Show an empty reference as None instead of the avatar root - ([88c4580](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/88c45805984a2f23813ca3bf944f7c062b95957b))
+- *(editor)* Keep the Clear method explicit after the field was rewritten - ([db376e0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/db376e0d924f904f40408b8030f9f6f07dcaee8b))
+- *(editor)* Take dropped objects in the lists of constraint sources too - ([ccf7f49](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ccf7f492007e453de60a17982bf2d7f04bffa24d))
+- *(editor)* Only show the source offsets on parent constraints - ([4d4cce2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/4d4cce21370df69a8f65d8012b97a33307e2cfd9))
+- *(editor)* Bind every constraint source to its own weight and Free Edit - ([0260d72](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/0260d72f897bfdbad254b864e978c0ae152fd293))
+- *(editor)* Keep the transform follower decimal labels translated - ([1648d97](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1648d97f324f6a2b470e879ef53aa2a99880d23f))
+- *(editor)* Run the param-only pass before Modular Avatar again - ([eb660e4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/eb660e465f007fd31c47feb63baab964cf5f8ab4))
+- *(editor)* Make the inverted param-only object invert, and merge its pass - ([9e0f742](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9e0f742522c8abdf0cf4d2e48f527d8f7c48b5f1))
+- *(passes)* Leave the exception to the build, as it was - ([35d014d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/35d014dae5896dace5ff0c212e44d41561bc460d))
+- *(passes)* Report a broken component instead of aborting the build - ([b827258](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b8272584fc4fdaa8c018389cecefb9878e36d002))
+- *(passes)* Keep animations on the objects that were renamed or moved - ([59c6838](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/59c6838d0febc1e3167ad6ddf8f2c1a8b30d3d2a))
+- *(reference-field)* Stop an empty label indenting the rows of a list - ([a3cd60a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a3cd60aca5c2d0f50426e8780de406cc1f42af19))
+- *(transform-follower)* Follow like a child of the target - ([4ad5a5d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/4ad5a5da79f6ab98c1a4a1abd60333de68930d1f))
+- Explicitly hide `Clear` in `AvatarObjectReferenceField` - ([041fe53](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/041fe53633e006ba437fd883969f79a69c67a18c))
+- Ship the remaining license files as regular files - ([fd8a12d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fd8a12d90f8a01ae1a8b792cb334cafa34f409f7))
+- Ship the license as a regular file instead of a symlink - ([7bc6f77](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7bc6f77ac8e3bb37633b5131d4d1ac21c55e7b0a))
+
+### 🚜 Refactor
+
+- *(constraints)* Point the constraint editors at their uxml from the meta - ([3268c6b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3268c6b943f968e476d3925d940fe8a6ce1a79a6))
+- *(constraints)* Put the build section above the conversion note - ([f7ee082](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f7ee082f77100b78ca957e19ee29dbe8827321c1))
+- *(constraints)* Move the build section to the bottom of the inspector - ([539b36b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/539b36b68fe65b7d3b875c861b68fcaf4247f398))
+- *(editor)* Name the flag that draws a limit shape - ([d6ec0f8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d6ec0f8eb85d2e2cbda56166b439de34ba2a8e69))
+- *(editor)* Name the parts of a suggested tag once - ([1d59e97](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1d59e973686777da16b5c4821f46490ff2fc5a72))
+- *(editor)* Show the menu messages with the package dialog - ([5b74a6f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5b74a6f13aa97fdd7de86178b9a371da842ace31))
+- *(editor)* Merge the turn on and turn off build passes - ([2a51843](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2a51843cffea4d5a4a5fa4a7970d0256d7a7cf82))
+- *(editor)* Drop a redundant nullable attribute from the list frames - ([26441f1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/26441f1efc65b4b4bb67ef2c4f63ee60d8cf7314))
+- *(editor)* Drop the hand-written IMGUI inspectors, UI Toolkit only - ([e77bbcb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e77bbcba2e83d00cbd872a8b6c39b0dbfc128918))
+- *(editor)* Run every menu item through a non-blocking async method - ([4916771](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/49167718f28c1a00ad0b82c07646a36cf15223eb))
+- *(editor)* Use the localization package API instead of a wrapper - ([fdb4d71](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fdb4d71f17299f442c1870f54427e469e16edc23))
+- *(editor)* Reuse Modular Avatar's always-one parameter - ([5acd6f6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5acd6f6112aad79017b381fe9b9921f9e0a3c481))
+- *(editor)* Build the param-only layer with the NDMF animator API - ([a322519](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a322519dce95798495eca51cb587310bb5b1dd11))
+- *(mmd-layer-fix)* Draw the parameter rows as plain text fields - ([43725e1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/43725e1ec641d5a8e84f18118f858882a3fbcd0b))
+- *(runtime)* Put the constraint components in their own Add Component submenu - ([641c25b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/641c25b3364202d0a74815f1e71a84f63e1c8f14))
+- Reach private members with the utils reflection helper instead of Harmony - ([3d6b25f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3d6b25fdf608eba7ea413f6511c666e36617ff5b))
+- Use const for icon generator folder path - ([b0f7232](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b0f723269bbade5e1db801521db43a29a387fc13))
+- Simplify mesh validation in `IconGeneratorEditorLogic` - ([93e9bcf](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/93e9bcf7b324dca3e06988534f05c7403a604e1a))
+- Use target-typed new expressions in editor code - ([89e9459](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/89e94598198430f7bda7d4d7cb40ca100799f009))
+- Remove unused using directives - ([1690e2e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1690e2e6108f2a37502c56cec97c78c1e268c95d))
+- Use const for icon generator folder path - ([2c4779c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2c4779c7184d52fde55589a1b60ae4db87673aba))
+- Remove unused using directives - ([b1293ea](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b1293eafb7e4f6ae3f48cc515a538db49089ee10))
+
+### 📚 Documentation
+
+- *(dynamics)* Say why the average multi-child type is approximated - ([b7a31ac](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b7a31ac2af92014df297c0a4b59f518b4c972784))
+- *(editor)* Note why the param-only no-op motion has to stay an empty clip - ([f3dd221](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f3dd221b7b1a9f4dd4b6c732b8f50a0f76047ad2))
+
+### ⚡ Performance
+
+- *(editor)* Read and write a bone in one call per step - ([fed9b2d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fed9b2d6a227cff9a8fbf6dc9a035fe5de03ae0a))
+- *(editor)* Draw the rounded end of a capsule as two arcs - ([1a2b7ba](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1a2b7ba6b5d910d0777735368bc2d0b6eb905191))
+- *(editor)* Redraw the preview only while it is moving - ([56282a4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/56282a4ad1ac8012a6a68121d848a6d96e16898c))
+
+### 🎨 Styling
+
+- Format editor code and UXML layouts - ([97e51e3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/97e51e38fd6fca64051c57bf25af931c70aef74d))
+- Let the nullable types say what the attributes said - ([69a5ff6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/69a5ff6fa055bd3176fec86cea08966861893657))
+
+### ⚙️ Miscellaneous Tasks
+
+- *(editor)* Draw the MAEX phys bone gizmo in magenta for now - ([441ac20](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/441ac20f675ce6a47a85c77ce6165905dda12341))
+- *(editor)* Delete the passes and data left unused by the merged param-only pass - ([fbfd942](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fbfd9423112794265eb3072e9cbfc833b769b486))
+- *(runtime)* Give the dynamics components the package icon - ([7643d9b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7643d9b79e621c751efabce041248b2f3e7dcae1))
+- Bump the package to 1.2.0 - ([79659a4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/79659a4da30e3ac30cc3aa8c8ee54b02a4122324))
+- Update Unity MCP to 2.0.1 and bump related dependencies - ([41331eb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/41331ebadbd0a09e8da7e6f0e92bd6593480e048))
+- Remove obsolete TODO comment in MMD layer fix pass - ([934ecc7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/934ecc7ce8d759f81430c87900ec7c524fd6211c))
+- Update meta files for Modular Avatar Extensions runtime assets - ([14884d1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/14884d1353732c64d03377232ce83ee95ecaa012))
+- Update Unity MCP to 2.0.0 and bump related dependencies - ([036d9c4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/036d9c46afcfa00ea2cdd10950d897c863e16ca2))
+
+### Action
+
+- Update `CHANGELOG.md` - ([e2fa4bd](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e2fa4bdfe70b79430d3ddb8dc37e12b08ed56e2b))
+
+### Constraints
+
+- Give the editor only switch a titled build section - ([05ea6a0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/05ea6a08d5b8a6606ba855a8acf11ce0895bb73c))
+
+
 ## [1.1.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.0.0..1.1.0) - 2026-12-01
 
 ### ⛰️  Features
