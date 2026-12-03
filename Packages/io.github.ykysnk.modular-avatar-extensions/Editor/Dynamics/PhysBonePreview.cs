@@ -279,7 +279,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         LocalAim = localEndpoint.normalized,
                         LocalGravity = transform.InverseTransformDirection(Vector3.down),
                         RestLength = length,
-                        Tip = transform.TransformPoint(localEndpoint),
+                        TipLocal = localEndpoint,
                         PreviousVector = transform.TransformPoint(localEndpoint) - transform.position
                     });
                 }
@@ -481,7 +481,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var restLength = Mathf.Max((restTip - begin).magnitude, MinLength);
                     bone.RestLength = restLength;
 
-                    var tip = bone.Tip;
+                    // The tip follows the bone: it is kept in the space of the bone, so moving the bone carries it along.
+                    var tip = transform.TransformPoint(bone.TipLocal);
                     var tipBefore = tip;
                     var previousVector = bone.PreviousVector;
                     var previousVelocity = bone.PreviousVelocity;
@@ -546,19 +547,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         }
                     }
 
-                    // A grabbed bone reaches for the hand instead of following its physics.
-                    if (_grabBone == bone)
-                    {
-                        var toHand = _grabTarget - begin;
-                        var squish = Mathf.Clamp01(wrapper.maxSquish);
-                        var reach = Mathf.Clamp(toHand.magnitude, restLength * (1f - squish),
-                            restLength * (1f + wrapper.maxStretch));
-
-                        if (toHand.sqrMagnitude > 1e-10f)
-                            tip = Vector3.Lerp(tip, begin + toHand.normalized * reach,
-                                Mathf.Clamp01(0.05f + Mathf.Clamp01(wrapper.grabMovement) * 0.95f));
-                    }
-
                     tip += force;
 
                     var minLength = restLength * (1f - Mathf.Clamp01(wrapper.maxSquish));
@@ -571,8 +559,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                         var collided = Collide(bone, tip);
                         if ((collided - tip).sqrMagnitude > 1e-12f) tip = ClampLength(begin, collided, minLength, maxLength);
                     }
-
-                    bone.Tip = tip;
 
                     if (!bone.Posed)
                     {
@@ -610,7 +596,36 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     }
 
                     if (bone.IsChainRoot) transform.localPosition = bone.RestLocalPosition + bone.PositionOffset;
+
+                    bone.TipLocal = transform.InverseTransformPoint(tip);
                 }
+            }
+
+            // A grabbed bone follows the mouse itself: it is moved away from where it rests, and the bones below come
+            // with it. The bones above keep their own physics, so the rest of the chain stays where it hangs.
+            if (_grabBone is { Transform: not null } grabbed && _wrapper != null)
+            {
+                grabbed.Posed = false;
+
+                var parent = grabbed.Transform.parent;
+                var delta = _grabTarget - grabbed.Transform.position;
+
+                if (parent != null) delta = parent.InverseTransformVector(delta);
+
+                // A low grab movement lets the bone reach the mouse the way pull and spring would, instead of moving
+                // with it one to one.
+                delta *= Mathf.Clamp01(0.05f + Mathf.Clamp01(_wrapper.grabMovement) * 0.95f);
+
+                var local = grabbed.RestLocalPosition + grabbed.PositionOffset + delta;
+                var restDistance = grabbed.RestLocalPosition.magnitude;
+
+                // The bone can be pulled away from the one above it only as far as the stretch settings allow.
+                if (local.sqrMagnitude > 1e-12f && restDistance > 1e-6f)
+                    local = local.normalized * Mathf.Clamp(local.magnitude,
+                        restDistance * (1f - Mathf.Clamp01(_wrapper.maxSquish)),
+                        restDistance * (1f + _wrapper.maxStretch));
+
+                grabbed.PositionOffset = local - grabbed.RestLocalPosition;
             }
 
             // A bone that was let go drifts back to where it rests; a posed one stays where it was put, even while the
@@ -878,7 +893,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             /// <summary>The length of the bone in world units, read again every step.</summary>
             internal float RestLength;
 
-            internal Vector3 Tip;
+            /// <summary>The tip of the bone in its own space, so it follows whenever the bone is moved or turned.</summary>
+            internal Vector3 TipLocal;
 
             /// <summary>The tip of the last step, which is what momentum and stiffness carry into this one.</summary>
             internal Vector3 PreviousVector;
