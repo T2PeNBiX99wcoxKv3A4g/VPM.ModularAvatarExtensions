@@ -12,6 +12,9 @@ msgstr "Language"
 msgid "label.language:tooltip"
 msgstr "Change your target language in the editor."
 
+msgid "label.inspector.section_states_only"
+msgstr "Only the open or closed state of the inspector sections differs. That state is stored on the component, so the prefab instance is marked as modified even though no value of the component changed."
+
 msgid "label.constraint_disabler.constraint"
 msgstr "Constraint"
 

@@ -5,6 +5,7 @@ using io.github.ykysnk.utils.Editor;
 using JetBrains.Annotations;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
@@ -17,7 +18,45 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         ///     stored, so that view can show and compare the values, and editing them there writes the same values the
         ///     inspector writes.
         /// </summary>
-        protected override void OnErrorHandleInspectorGUI() => DrawFields(serializedObject);
+        protected override void OnErrorHandleInspectorGUI()
+        {
+            DrawSectionStatesNote(serializedObject.targetObject);
+            DrawFields(serializedObject);
+        }
+
+        /// <summary>
+        ///     Says why a prefab instance is marked as modified when the only thing that differs is the open or closed
+        ///     state of the inspector sections. That state is stored on the component, so opening a section writes it,
+        ///     but it is not a value of the component and the comparison has nothing to show for it.
+        /// </summary>
+        private static void DrawSectionStatesNote(Object target)
+        {
+            if (!PrefabUtility.IsPartOfPrefabInstance(target)) return;
+
+            var root = PrefabUtility.GetOutermostPrefabInstanceRoot(target);
+            if (root == null) return;
+
+            var source = PrefabUtility.GetCorrespondingObjectFromSource(target);
+            var original = PrefabUtility.GetCorrespondingObjectFromOriginalSource(target);
+            var onlySections = false;
+
+            foreach (var modification in PrefabUtility.GetPropertyModifications(root))
+            {
+                if (modification.target != target && modification.target != source &&
+                    modification.target != original) continue;
+
+                if (modification.propertyPath.StartsWith("sectionStates"))
+                {
+                    onlySections = true;
+                    continue;
+                }
+
+                return;
+            }
+
+            if (!onlySections) return;
+            EditorGUILayout.HelpBox("label.inspector.section_states_only".S(), MessageType.Info);
+        }
 
         /// <summary>
         ///     Draws the visible serialized fields of <paramref name="serializedObject" /> in the order they are

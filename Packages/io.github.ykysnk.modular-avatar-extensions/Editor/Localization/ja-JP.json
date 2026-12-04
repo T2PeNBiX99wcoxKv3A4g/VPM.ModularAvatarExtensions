@@ -1,6 +1,7 @@
 {
   "label.language": "言語",
   "label.language:tooltip": "エディターでターゲット言語を変更します。",
+  "label.inspector.section_states_only": "インスペクターのセクションの開閉状態だけが異なります。この状態はコンポーネントに保存されるため、コンポーネントの値が変わっていなくてもプレハブインスタンスが変更済みになります。",
   "label.reference_field.no_avatar": "このオブジェクトをアバターの下に置いてください。",
   "label.reference_field.edit_path": "パスを直接編集",
   "label.list.remove": "削除",

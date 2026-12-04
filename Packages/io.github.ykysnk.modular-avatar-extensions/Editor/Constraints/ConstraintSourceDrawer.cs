@@ -3,6 +3,7 @@ using io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements;
 using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
@@ -102,6 +103,51 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 var element = tree.Q<VisualElement>(name);
                 if (element != null) element.style.display = display;
             }
+        }
+
+        /// <summary>
+        ///     The prefab override comparison is IMGUI only, so the source needs a plain form there too. The UI Toolkit
+        ///     row above stays the one the inspector uses; this only draws when Unity asks for the old technology.
+        /// </summary>
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            var line = EditorGUIUtility.singleLineHeight;
+            var gap = EditorGUIUtility.standardVerticalSpacing;
+
+            EditorGUI.BeginProperty(position, label, property);
+
+            var rect = new Rect(position.x, position.y, position.width, line);
+            EditorGUI.PropertyField(rect, property.FindPropertyRelative(nameof(ConstraintSource.source)),
+                new GUIContent("label.constraint.source".S()));
+
+            rect.y += line + gap;
+            const float freeEditWidth = 82f;
+            EditorGUI.PropertyField(new Rect(rect.x, rect.y, rect.width - freeEditWidth - 4f, line),
+                property.FindPropertyRelative(nameof(ConstraintSource.weight)),
+                new GUIContent("label.constraint.source_weight".S()));
+            EditorGUI.PropertyField(new Rect(rect.xMax - freeEditWidth, rect.y, freeEditWidth, line),
+                property.FindPropertyRelative(nameof(ConstraintSource.freeEdit)),
+                new GUIContent("label.constraint.free_edit".S()));
+
+            if (property.serializedObject.targetObject is ModularAvatarExtensionsParentConstraint)
+            {
+                rect.y += line + gap;
+                EditorGUI.PropertyField(rect, property.FindPropertyRelative(nameof(ConstraintSource.positionOffset)),
+                    new GUIContent("label.constraint.source_position_offset".S()));
+
+                rect.y += line + gap;
+                EditorGUI.PropertyField(rect, property.FindPropertyRelative(nameof(ConstraintSource.rotationOffset)),
+                    new GUIContent("label.constraint.source_rotation_offset".S()));
+            }
+
+            EditorGUI.EndProperty();
+        }
+
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
+        {
+            var lines = property.serializedObject.targetObject is ModularAvatarExtensionsParentConstraint ? 4 : 2;
+            return lines * EditorGUIUtility.singleLineHeight +
+                   (lines - 1) * EditorGUIUtility.standardVerticalSpacing;
         }
     }
 }

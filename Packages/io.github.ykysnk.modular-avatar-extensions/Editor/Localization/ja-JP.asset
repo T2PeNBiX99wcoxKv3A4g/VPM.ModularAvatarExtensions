@@ -1660,5 +1660,10 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.inspector.section_states_only
+    translate: インスペクターのセクションの開閉状態だけが異なります。この状態はコンポーネントに保存されるため、コンポーネントの値が変わっていなくてもプレハブインスタンスが変更済みになります。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 04d158855560b4446bb46bc767b2a657, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 2389de995ab636f4691373b244eeedda, type: 3}

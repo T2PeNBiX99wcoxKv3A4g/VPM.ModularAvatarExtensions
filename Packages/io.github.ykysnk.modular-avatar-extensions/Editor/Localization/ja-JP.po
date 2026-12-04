@@ -12,6 +12,9 @@ msgstr "言語"
 msgid "label.language:tooltip"
 msgstr "エディターでターゲット言語を変更します。"
 
+msgid "label.inspector.section_states_only"
+msgstr "インスペクターのセクションの開閉状態だけが異なります。この状態はコンポーネントに保存されるため、コンポーネントの値が変わっていなくてもプレハブインスタンスが変更済みになります。"
+
 msgid "label.constraint_disabler.constraint"
 msgstr "コンストレイント"
 

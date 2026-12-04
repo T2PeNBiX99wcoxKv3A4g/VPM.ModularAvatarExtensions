@@ -78,5 +78,34 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     };
             }
         }
+
+        /// <summary>
+        ///     The prefab override comparison is IMGUI only, so the entry needs a plain form there too. The shape key
+        ///     name is a text field rather than the dropdown of the inspector: the list of names belongs to a renderer
+        ///     the comparison does not resolve, and the stored name is what the comparison is about.
+        /// </summary>
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            var line = EditorGUIUtility.singleLineHeight;
+            var gap = EditorGUIUtility.standardVerticalSpacing;
+
+            EditorGUI.BeginProperty(position, label, property);
+
+            var rect = new Rect(position.x, position.y, position.width, line);
+            EditorGUI.PropertyField(rect, property.FindPropertyRelative(nameof(ShapeKeyValueReference.reference)),
+                GUIContent.none);
+
+            rect.y += line + gap;
+            const float valueWidth = 70f;
+            EditorGUI.PropertyField(new Rect(rect.x, rect.y, rect.width - valueWidth - 4f, line),
+                property.FindPropertyRelative(nameof(ShapeKeyValueReference.shapeKeyName)), GUIContent.none);
+            EditorGUI.PropertyField(new Rect(rect.xMax - valueWidth, rect.y, valueWidth, line),
+                property.FindPropertyRelative(nameof(ShapeKeyValueReference.value)), GUIContent.none);
+
+            EditorGUI.EndProperty();
+        }
+
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label) =>
+            2f * EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
     }
 }

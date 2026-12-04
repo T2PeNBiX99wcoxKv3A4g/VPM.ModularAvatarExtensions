@@ -4,6 +4,7 @@ using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
@@ -108,6 +109,53 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 }
             }
         }
+
+        /// <summary>
+        ///     The prefab override comparison is IMGUI only, so the entry needs a plain form there too: the name, the
+        ///     type, and the value drawn as the type says. The UI Toolkit form above stays the one the inspector uses.
+        /// </summary>
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            var line = EditorGUIUtility.singleLineHeight;
+            var gap = EditorGUIUtility.standardVerticalSpacing;
+
+            EditorGUI.BeginProperty(position, label, property);
+
+            var name = property.FindPropertyRelative("paramName");
+            var type = property.FindPropertyRelative("paramType");
+            var value = property.FindPropertyRelative("paramValue");
+
+            var rect = new Rect(position.x, position.y, position.width, line);
+            var typeWidth = Mathf.Min(90f, rect.width * 0.3f);
+            EditorGUI.PropertyField(new Rect(rect.x, rect.y, rect.width - typeWidth - 4f, line), name,
+                GUIContent.none);
+            EditorGUI.PropertyField(new Rect(rect.xMax - typeWidth, rect.y, typeWidth, line), type, GUIContent.none);
+
+            rect.y += line + gap;
+            var valueLabel = new GUIContent("label.param_data.param_value".S());
+
+            switch ((ParamData.Type)type.intValue)
+            {
+                case ParamData.Type.Int:
+                    var current = Mathf.RoundToInt(value.floatValue);
+                    var next = EditorGUI.IntField(rect, valueLabel, current);
+                    if (next != current) value.floatValue = next;
+                    break;
+                case ParamData.Type.Bool:
+                    var wasOn = value.floatValue > 0f;
+                    var isOn = EditorGUI.Toggle(rect, valueLabel, wasOn);
+                    if (isOn != wasOn) value.floatValue = isOn ? 1f : 0f;
+                    break;
+                default:
+                    EditorGUI.PropertyField(rect, value, valueLabel);
+                    break;
+            }
+
+            EditorGUI.EndProperty();
+        }
+
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label) =>
+            2f * EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
     }
 }
 #endif
