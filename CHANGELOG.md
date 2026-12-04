@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.3.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.2.0..1.3.0) - 2026-12-04
+
+### ⛰️  Features
+
+- *(editor)* Show the custom list entries in the prefab override view - ([f938558](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f938558ebbdad1fb448007c278aec5db690679b3))
+- *(localization)* Add Simplified and Traditional Chinese - ([3840de9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3840de909051996114e40fea4c8b7acf13f63476))
+
+### 🐛 Bug Fixes
+
+- *(constraints)* Keep a settled rotation out of the prefab - ([bd0e480](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/bd0e48054e75b3534ab399ea3b9c823aff0590b9))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.3.0 - ([0085a6c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/0085a6ce28d94846d80e33063ddf93d650066d7c))
+
+### Action
+
+- Update `CHANGELOG.md` - ([e3d6aa9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e3d6aa97f6f41ab5a225ecb18e7448a0a139fab2))
+
+
 ## [1.2.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.1.0..1.2.0) - 2026-12-03
 
 ### ⛰️  Features
