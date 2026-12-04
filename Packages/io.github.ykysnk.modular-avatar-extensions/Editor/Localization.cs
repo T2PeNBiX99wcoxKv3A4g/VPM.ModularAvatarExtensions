@@ -14,7 +14,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         private static readonly ImmutableList<string>
             SupportedLanguages = new[]
             {
-                "en-US", "ja-JP"
+                "en-US", "ja-JP", "zh-CN", "zh-TW"
             }.ToImmutableList();
 
         static Localization()

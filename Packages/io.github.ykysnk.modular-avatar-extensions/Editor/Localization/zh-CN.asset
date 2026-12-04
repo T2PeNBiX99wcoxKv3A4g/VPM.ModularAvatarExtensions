@@ -1,0 +1,1680 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d4aceda1b14230b2aad2be71d6691b, type: 3}
+  m_Name: zh-CN
+  m_EditorClassIdentifier: 
+  localizationID: io.github.ykysnk.modular-avatar-extensions
+  displayName: "\u7B80\u4F53\u4E2D\u6587"
+  translates:
+  - key: label.language
+    translate: "\u8BED\u8A00"
+    tooltip: "\u5728\u7F16\u8F91\u5668\u4E2D\u66F4\u6539\u76EE\u6807\u8BED\u8A00\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.constraint_disabler.constraint
+    translate: "\u7EA6\u675F"
+    tooltip: "\u7EA6\u675F\u7EC4\u4EF6"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.constraint_disabler.is_active
+    translate: "\u542F\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint_disabler.constraint_error
+    translate: "\u76EE\u6807\u7EC4\u4EF6\u4E0D\u662F\u7EA6\u675F\u7EC4\u4EF6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint_disabler.info
+    translate: "\u8BE5\u7EA6\u675F\u4F1A\u5728\u6784\u5EFA\u524D\u88AB\u7981\u7528\uFF0C\u5E76\u5728\u6784\u5EFA\u8FC7\u7A0B\u4E2D\u91CD\u65B0\u542F\u7528\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.editor_only.info
+    translate: "\u6B64\u5BF9\u8C61\u4F1A\u88AB\u6807\u8BB0\u4E3A\u4EC5\u7F16\u8F91\u5668\uFF0C\u6240\u6709
+      Bone Proxy \u548C\u7EA6\u675F\u90FD\u4F1A\u88AB\u79FB\u9664\u3002\u82E5\u5E0C\u671B\u5728\u6784\u5EFA\u65F6\u79FB\u9664\u6B64\u5BF9\u8C61\uFF0C\u8BF7\u5C06\u5176\u6807\u7B7E\u6539\u4E3A
+      'EditorOnly'\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.new_name.new_name
+    translate: "\u65B0\u540D\u79F0"
+    tooltip: "\u6B64\u5BF9\u8C61\u7684\u65B0\u540D\u79F0"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.new_name.change_on_inspector
+    translate: "\u5728\u68C0\u67E5\u5668\u4E2D\u66F4\u6539"
+    tooltip: "\u5728\u68C0\u67E5\u5668\u4E2D\u66F4\u6539\u540D\u79F0"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_root_transform_path.ignore_transforms
+    translate: "\u5FFD\u7565\u7684 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_root_transform_path.colliders
+    translate: "\u78B0\u649E\u4F53"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path_base.root_transform
+    translate: "\u6839 Transform"
+    tooltip: "\u6839 Transform"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path_base.contact_receiver.component
+    translate: Contact Receiver
+    tooltip: Contact Receiver
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path_base.contact_sender.component
+    translate: Contact Sender
+    tooltip: Contact Sender
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path_base.phys_bone_collider.component
+    translate: Phys Bone Collider
+    tooltip: Phys Bone Collider
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path_base.phys_bone.component
+    translate: Phys Bone
+    tooltip: Phys Bone
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.is_early
+    translate: "\u63D0\u524D\u6267\u884C"
+    tooltip: "\u5728 Modular Avatar \u8FD0\u884C\u4E4B\u524D\u7684 Generating \u9636\u6BB5\u5E94\u7528\u6B64\u66F4\u6539\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.preview
+    translate: "\u9884\u89C8"
+    tooltip: "\u540C\u65F6\u5728\u7F16\u8F91\u5668\u4E2D\u5E94\u7528\u6B64\u66F4\u6539\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.turn_off_in_build.info
+    translate: "\u6B64\u5BF9\u8C61\u4F1A\u5728 avatar \u6784\u5EFA\u8FC7\u7A0B\u4E2D\u88AB\u7981\u7528\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.turn_on_in_build.info
+    translate: "\u6B64\u5BF9\u8C61\u4F1A\u5728 avatar \u6784\u5EFA\u8FC7\u7A0B\u4E2D\u88AB\u542F\u7528\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.view_position.info
+    translate: "\u8BF7\u4E3A avatar \u6839\u5BF9\u8C61\u6DFB\u52A0 Avatar Descriptor\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.view_position.info2
+    translate: "\u6B64\u5BF9\u8C61\u4F1A\u8DDF\u968F\u89C6\u89D2\u4F4D\u7F6E\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.view_position.is_lock
+    translate: "\u9501\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.lock_position
+    translate: "\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.lock_rotation
+    translate: "\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.lock_scale
+    translate: "\u7F29\u653E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.is_lock_position
+    translate: "\u9501\u5B9A\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.is_lock_rotation
+    translate: "\u9501\u5B9A\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.is_lock_scale
+    translate: "\u9501\u5B9A\u7F29\u653E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.warning
+    translate: "'Transform Lock' \u4EC5\u5728\u7F16\u8F91\u5668\u4E2D\u6709\u6548\u3002\u82E5\u8981\u5C06\u4F4D\u7F6E\u7ED1\u5B9A\u5230
+      avatar \u9AA8\u9ABC\uFF0C\u8BF7\u6539\u7528 'Bone Proxy'\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.reference
+    translate: "\u76EE\u6807"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.position_offset
+    translate: "\u4F4D\u7F6E\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.rotation_offset
+    translate: "\u65CB\u8F6C\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_lock_position
+    translate: "\u9501\u5B9A\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_lock_rotation
+    translate: "\u9501\u5B9A\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.warning
+    translate: "'Transform Follower' \u4EC5\u5728\u7F16\u8F91\u5668\u4E2D\u6709\u6548\u3002\u82E5\u8981\u5C06\u4F4D\u7F6E\u7ED1\u5B9A\u5230
+      avatar \u9AA8\u9ABC\uFF0C\u8BF7\u6539\u7528 'Bone Proxy'\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.activate_button
+    translate: "\u6FC0\u6D3B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.zero_button
+    translate: "\u5F52\u96F6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.activate_button
+    translate: "\u6FC0\u6D3B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.zero_button
+    translate: "\u5F52\u96F6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_active
+    translate: "\u542F\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_lock
+    translate: "\u9501\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_lock.is_lock
+    translate: "\u9501\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.world_scale.info
+    translate: "\u6B64\u5BF9\u8C61\u7684\u7F29\u653E\u4F1A\u8DDF\u968F\u4E16\u754C\u7F29\u653E\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.scale_offset
+    translate: "\u7F29\u653E\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.is_lock_scale
+    translate: "\u9501\u5B9A\u7F29\u653E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.world_scale.editor_only
+    translate: "\u4EC5\u7F16\u8F91\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root_of_reference.reference
+    translate: "\u76EE\u6807"
+    tooltip: "\u5176\u7236\u5BF9\u8C61\u4F1A\u88AB\u79FB\u52A8\u5230 avatar \u6839\u7684\u5BF9\u8C61\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root_of_reference.info
+    translate: "\u9009\u62E9\u8981\u79FB\u52A8\u5230 avatar \u6839\u7684\u5BF9\u8C61\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root_of_reference.info2
+    translate: "\u6B64\u5BF9\u8C61\u4F1A\u88AB\u79FB\u52A8\u5230 avatar \u6839\uFF1A'{0}'"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.constraint_disabler_pass.constraint_not_found
+    translate: "\u627E\u4E0D\u5230\u7EA6\u675F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.constraint_disabler_pass.constraint_not_found:description
+    translate: "\u627E\u4E0D\u5230\u8BE5\u7EA6\u675F\u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.constraint_disabler_pass.constraint_not_found:hint
+    translate: "\u8BF7\u68C0\u67E5\u5206\u914D\u7ED9\u6B64\u5BF9\u8C61\u7684\u7EA6\u675F\u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.constraint_disabler_pass.unknown_constraint_type
+    translate: "\u672A\u77E5\u7684\u7EA6\u675F\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.constraint_disabler_pass.unknown_constraint_type:description
+    translate: "\u76EE\u6807\u7EC4\u4EF6\u4E0D\u662F\u7EA6\u675F\u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.constraint_disabler_pass.unknown_constraint_type:hint
+    translate: "\u8BF7\u68C0\u67E5\u5206\u914D\u7ED9\u6B64\u5BF9\u8C61\u7684\u7EA6\u675F\u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.move_to_root_of_reference_pass.invalid_reference_path
+    translate: "\u65E0\u6548\u7684\u5F15\u7528\u8DEF\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.move_to_root_of_reference_pass.invalid_reference_path:description
+    translate: "\u5F15\u7528\u8DEF\u5F84\u65E0\u6548\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.move_to_root_of_reference_pass.invalid_reference_path:hint
+    translate: "\u8BF7\u68C0\u67E5\u6839 Transform \u8DEF\u5F84\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.reference_path_not_found
+    translate: "\u627E\u4E0D\u5230\u5F15\u7528\u8DEF\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.reference_path_not_found:description
+    translate: "\u5728\u8DEF\u5F84 '{0}' \u627E\u4E0D\u5230\u4EFB\u4F55\u5BF9\u8C61\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.reference_path_not_found:hint
+    translate: "\u8BF7\u68C0\u67E5\u6839 Transform \u8DEF\u5F84\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.new_name_pass.new_name_is_empty
+    translate: "\u5C1A\u672A\u8BBE\u7F6E\u65B0\u540D\u79F0\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.new_name_pass.new_name_is_empty:description
+    translate: "\u65B0\u540D\u79F0\u4E3A\u7A7A\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.new_name_pass.new_name_is_empty:hint
+    translate: "\u8BF7\u8BBE\u7F6E\u65B0\u540D\u79F0\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.view_position_pass.avatar_descriptor_not_found
+    translate: "\u627E\u4E0D\u5230 Avatar Descriptor"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.view_position_pass.avatar_descriptor_not_found:description
+    translate: "\u672A\u627E\u5230 Avatar Descriptor\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.view_position_pass.avatar_descriptor_not_found:hint
+    translate: "\u8BF7\u4E3A avatar \u6839\u5BF9\u8C61\u6DFB\u52A0 Avatar Descriptor\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.world_scale_pass.world_prefab_not_found
+    translate: "\u627E\u4E0D\u5230 World \u9884\u5236\u4F53"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.world_scale_pass.world_prefab_not_found:description
+    translate: "\u627E\u4E0D\u5230 'World.prefab'\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.world_scale_pass.world_prefab_not_found:hint
+    translate: "\u8FD9\u4E0D\u5E94\u8BE5\u53D1\u751F\u3002\u8BF7\u91CD\u65B0\u5B89\u88C5\u6B64\u5305\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path_pass.root_transform_not_found
+    translate: "\u627E\u4E0D\u5230\u6839 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path_pass.root_transform_not_found:description
+    translate: "\u627E\u4E0D\u5230 {0} \u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path_pass.root_transform_not_found:hint
+    translate: "\u8BF7\u68C0\u67E5 {0} \u8DEF\u5F84\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path_pass.invalid_reference_path
+    translate: "\u65E0\u6548\u7684\u5F15\u7528\u8DEF\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path_pass.invalid_reference_path:description
+    translate: "\u5F15\u7528\u8DEF\u5F84\u65E0\u6548\uFF0C\u6784\u5EFA\u65F6\u4F1A\u88AB\u8DF3\u8FC7\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path_pass.invalid_reference_path:hint
+    translate: "\u8BF7\u68C0\u67E5\u6839 Transform \u8DEF\u5F84\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.d4rk_avatar_optimizer_exclude.info
+    translate: "\u6B64\u5BF9\u8C61\u4F1A\u88AB\u6392\u9664\u5728 d4rk Avatar Optimizer
+      \u4E4B\u5916\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.bone_proxy_found
+    translate: "\u68C0\u6D4B\u5230 Bone Proxy \u7EC4\u4EF6\u3002\u76EE\u6807\u4F1A\u8DDF\u968F
+      Bone Proxy \u7684\u76EE\u6807\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.position_decimals
+    translate: "\u4F4D\u7F6E\u5C0F\u6570\u4F4D\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.rotation_decimals
+    translate: "\u65CB\u8F6C\u5C0F\u6570\u4F4D\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.transform_follower.scale_decimals
+    translate: "\u7F29\u653E\u5C0F\u6570\u4F4D\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.icon_texture
+    translate: "\u56FE\u6807"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.preset
+    translate: "\u9884\u8BBE"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.generate_icon
+    translate: "\u751F\u6210\u56FE\u6807"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.scale_width
+    translate: "\u5BBD\u5EA6"
+    tooltip: "\u751F\u6210\u56FE\u6807\u7F29\u653E\u540E\u7684\u5BBD\u5EA6\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.scale_height
+    translate: "\u9AD8\u5EA6"
+    tooltip: "\u751F\u6210\u56FE\u6807\u7F29\u653E\u540E\u7684\u9AD8\u5EA6\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.object_toggle_not_found
+    translate: "\u627E\u4E0D\u5230 \"MA Object Toggle\" \u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.menu_item_not_found
+    translate: "\u627E\u4E0D\u5230 \"MA Menu Item\" \u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.avatar_object_references
+    translate: "\u5BF9\u8C61\u5F15\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator_target.icon_generator
+    translate: "\u56FE\u6807\u751F\u6210\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.param_data.param_value
+    translate: "\u76EE\u6807\u503C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.param_only_object.reverse
+    translate: "\u53CD\u8F6C\u6761\u4EF6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.material_change_data.material
+    translate: "\u5C06\u6750\u8D28\u8BBE\u7F6E\u4E3A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.material_change_data.material_index_item
+    translate: "\u5143\u7D20 {0}\uFF1A{1}"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.material_change_data.material_selected_value
+    translate: "\u5143\u7D20 {0}"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator_of_reference.add_reference_extra_data
+    translate: "\u6DFB\u52A0\u5F15\u7528\u989D\u5916\u6570\u636E..."
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.shape_key_value_reference.reference
+    translate: "\u5F15\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.move_to_root.new_path
+    translate: "\u65B0\u8DEF\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon_generator.non_first
+    translate: "\u6B64\u7EC4\u4EF6\u4E0D\u662F\u7B2C\u4E00\u4E2A\u7EC4\u4EF6\uFF0C\u56FE\u6807\u751F\u6210\u5DF2\u7981\u7528\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path_base.component_not_found
+    translate: "\u627E\u4E0D\u5230\u6240\u9700\u7684\u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.icon.help
+    translate: "\u6B64\u6587\u4EF6\u4FDD\u5B58\u56FE\u6807\u54C8\u5E0C\u503C\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.material_change_data.empty_slot
+    translate: "\u7A7A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.no_renderer
+    translate: "\u627E\u4E0D\u5230 Renderer"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.no_renderer:description
+    translate: "Change Material in Build \u7EC4\u4EF6\u6240\u5728\u7684\u5BF9\u8C61\u4E0A\u6CA1\u6709
+      Renderer\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.no_renderer:hint
+    translate: "\u8BF7\u5C06\u6B64\u7EC4\u4EF6\u653E\u5728\u5E26\u6709\u8981\u66F4\u6539\u7684
+      Renderer \u7684\u5BF9\u8C61\u4E0A\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.index_out_of_range
+    translate: "\u6750\u8D28\u7D22\u5F15\u8D85\u51FA\u8303\u56F4"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.index_out_of_range:description
+    translate: "\u6750\u8D28\u7D22\u5F15 {0} \u8D85\u51FA\u8303\u56F4\uFF1A\u8BE5
+      Renderer \u6709 {1} \u4E2A\u6750\u8D28\u69FD\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.change_material_in_build.index_out_of_range:hint
+    translate: "\u8BF7\u9009\u62E9 Renderer \u5DF2\u6709\u7684\u69FD\u4F4D\uFF0C\u6216\u5148\u4E3A\u5176\u6DFB\u52A0\u6750\u8D28\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.layers_not_found
+    translate: "\u627E\u4E0D\u5230 MMD \u5C42"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.layers_not_found:description
+    translate: "\u627E\u4E0D\u5230 Modular Avatar \u7684 MMD \u63A7\u5236\u5C42\u548C\u5408\u5E76\u6DF7\u5408\u6811\u5C42\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.layers_not_found:hint
+    translate: "\u8BF7\u786E\u8BA4\u6B64 avatar \u5DF2\u8BBE\u7F6E Modular Avatar
+      \u7684 MMD \u652F\u6301\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_mmd_layer
+    translate: "\u627E\u4E0D\u5230 MMD \u63A7\u5236\u5C42"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_mmd_layer:description
+    translate: "\u7531\u4E8E Modular Avatar \u672A\u521B\u5EFA MMD \u63A7\u5236\u5C42\uFF0C\u65E0\u6CD5\u5199\u5165\u53C2\u6570\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_mmd_layer:hint
+    translate: "\u8BF7\u786E\u8BA4\u6B64 avatar \u5DF2\u8BBE\u7F6E Modular Avatar
+      \u7684 MMD \u652F\u6301\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_detection_clip
+    translate: "\u627E\u4E0D\u5230 MMD \u68C0\u6D4B\u526A\u8F91"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.mmd_layer_fix_pass.no_detection_clip:description
+    translate: "MMD \u63A7\u5236\u5C42\u6CA1\u6709\u52A8\u753B\u526A\u8F91\uFF0C\u56E0\u6B64\u65E0\u6CD5\u5C06\u53C2\u6570\u5199\u5165\u5176\u4E2D\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.game_object_is_null
+    translate: "\u7F3A\u5C11 GameObject"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.game_object_is_null:description
+    translate: "\u5728\u4EC5\u53C2\u6570\u5BF9\u8C61\u5904\u7406\u4E2D\uFF0CGameObject
+      ({0}) \u4E3A\u7A7A\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.game_object_is_null:hint
+    translate: "\u8BF7\u68C0\u67E5\u6B64 avatar \u4E0A\u7684\u4EC5\u53C2\u6570\u5BF9\u8C61\u7EC4\u4EF6\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.no_param_data
+    translate: "\u6CA1\u6709\u53C2\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.no_param_data:description
+    translate: "\u8BE5 GameObject \u6CA1\u6709\u53C2\u6570\u6570\u636E\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_pass.no_param_data:hint
+    translate: "\u8BF7\u4E3A\u4EC5\u53C2\u6570\u5BF9\u8C61\u7EC4\u4EF6\u6DFB\u52A0\u81F3\u5C11\u4E00\u4E2A\u53C2\u6570\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_delay_disable_pass.game_object_gone
+    translate: "GameObject \u5DF2\u4E0D\u5B58\u5728"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_delay_disable_pass.game_object_gone:description
+    translate: "GameObject ({0}) \u5DF2\u4E0D\u5B58\u5728\uFF0C\u56E0\u6B64\u65E0\u6CD5\u6062\u590D\u5176\u542F\u7528\u72B6\u6001\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.param_only_object_delay_disable_pass.game_object_gone:hint
+    translate: "\u8BF7\u68C0\u67E5\u662F\u5426\u6709\u5176\u4ED6\u6784\u5EFA\u6B65\u9AA4\u79FB\u9664\u4E86\u6B64\u5BF9\u8C61\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.section.settings
+    translate: "\u8BBE\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.section.references
+    translate: "\u5F15\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.section.behaviour
+    translate: "\u884C\u4E3A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.info
+    translate: "\u6784\u5EFA\u65F6\uFF0CModular Avatar \u7684 MMD \u63A7\u5236\u5C42\u548C\u5408\u5E76\u6DF7\u5408\u6811\u5C42\u4F1A\u88AB\u79FB\u52A8\u5230\u7D22\u5F15
+      2 \u548C 3\u3002\u7F3A\u5931\u7684\u5C42\u4F1A\u7528\u5360\u4F4D\u5C42\u586B\u5145\uFF0C\u4EE5\u4FDD\u6301\u7D22\u5F15\u7A33\u5B9A\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.requirement
+    translate: "\u4EC5\u5F53 Modular Avatar \u4E3A\u6B64 avatar \u521B\u5EFA MMD
+      \u5C42\u65F6\u751F\u6548\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.gpu_instancing.info
+    translate: "\u6784\u5EFA avatar \u65F6\uFF0C\u5B83\u4F7F\u7528\u7684\u6BCF\u4E2A\u6750\u8D28\u90FD\u4F1A\u88AB\u66FF\u6362\u4E3A\u5F00\u542F
+      GPU instancing \u7684\u526F\u672C\u3002\u52A8\u753B\u5207\u6362\u5230\u7684\u6750\u8D28\u4E5F\u4F1A\u6DB5\u76D6\u5728\u5185\uFF0C\u5DF2\u5F00\u542F
+      instancing \u7684\u6750\u8D28\u4FDD\u6301\u4E0D\u53D8\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.gpu_instancing.hint
+    translate: "avatar \u4E2D\u4EFB\u610F\u4F4D\u7F6E\u6709\u4E00\u4E2A\u6B64\u7EC4\u4EF6\uFF0C\u5C31\u4F1A\u5E94\u7528\u5230\u6574\u4E2A
+      avatar\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.parameters
+    translate: "MMD \u53C2\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.mmd_layer_fix.parameters.info
+    translate: "\u6BCF\u4E2A\u53C2\u6570\u5728 avatar \u4E0D\u5904\u4E8E MMD \u4E16\u754C\u65F6\u4E3A
+      1\uFF0C\u5904\u4E8E MMD \u4E16\u754C\u65F6\u4E3A 0\u3002\u65E0\u8BBA\u8BBE\u7F6E\u4E3A\u4F55\u79CD\u7C7B\u578B\uFF0C\u90FD\u4F1A\u4EE5
+      float \u5F62\u5F0F\u52A0\u5165 FX \u63A7\u5236\u5668\uFF0C\u56E0\u4E3A\u8BE5\u72B6\u6001\u662F\u4F5C\u4E3A
+      float \u66F2\u7EBF\u5199\u5165\u7684\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.is_active
+    translate: "\u542F\u7528"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.weight
+    translate: "\u6743\u91CD"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.locked
+    translate: "\u9501\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.position_at_rest
+    translate: "\u9759\u6B62\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.position_offset
+    translate: "\u4F4D\u7F6E\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.affects_position
+    translate: "\u5F71\u54CD\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rotation_at_rest
+    translate: "\u9759\u6B62\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rotation_offset
+    translate: "\u65CB\u8F6C\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.affects_rotation
+    translate: "\u5F71\u54CD\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.scale_at_rest
+    translate: "\u9759\u6B62\u7F29\u653E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.scale_offset
+    translate: "\u7F29\u653E\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.affects_scale
+    translate: "\u5F71\u54CD\u7F29\u653E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.roll
+    translate: "\u6EDA\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.use_up_transform
+    translate: "\u4F7F\u7528\u4E0A\u65B9\u5411 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.world_up_transform
+    translate: "\u4E16\u754C\u4E0A\u65B9\u5411 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.sources
+    translate: "\u6765\u6E90"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.section_vrchat
+    translate: "\u4EC5 VRChat"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.solve_in_local_space
+    translate: "\u5728\u5C40\u90E8\u7A7A\u95F4\u6C42\u89E3"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.freeze_to_world
+    translate: "\u51BB\u7ED3\u5230\u4E16\u754C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rebake_offsets_when_unfrozen
+    translate: "\u89E3\u51BB\u65F6\u91CD\u65B0\u70D8\u7119\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.smoothing_factor
+    translate: "\u5E73\u6ED1\u7CFB\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.target_transform
+    translate: "\u76EE\u6807 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source
+    translate: "\u6765\u6E90"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source_weight
+    translate: "\u6743\u91CD"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source_position_offset
+    translate: "\u4F4D\u7F6E\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.source_rotation_offset
+    translate: "\u65CB\u8F6C\u504F\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.info
+    translate: "\u6784\u5EFA avatar \u65F6\u4F1A\u88AB\u8F6C\u6362\uFF1A\u8F6C\u6362\u4E3A
+      VRChat \u7EA6\u675F\uFF1B\u82E5\u672A\u5B89\u88C5 VRChat SDK\uFF0C\u5219\u8F6C\u6362\u4E3A
+      Unity \u7EA6\u675F\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.free_edit
+    translate: "\u81EA\u7531\u7F16\u8F91"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.position_decimals
+    translate: "\u4F4D\u7F6E\u5C0F\u6570\u4F4D\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.rotation_decimals
+    translate: "\u65CB\u8F6C\u5C0F\u6570\u4F4D\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.scale_decimals
+    translate: "\u7F29\u653E\u5C0F\u6570\u4F4D\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.aim_axis
+    translate: "\u7784\u51C6\u8F74"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.up_axis
+    translate: "\u4E0A\u65B9\u5411\u8F74"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.world_up
+    translate: "\u4E16\u754C\u4E0A\u65B9\u5411"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.world_up_vector
+    translate: "\u4E16\u754C\u4E0A\u65B9\u5411\u5411\u91CF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.section_settings
+    translate: "\u7EA6\u675F\u8BBE\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.section_advanced
+    translate: "\u9AD8\u7EA7\u8BBE\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.activate_button
+    translate: "\u6FC0\u6D3B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.zero_button
+    translate: "\u5F52\u96F6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.freeze_position_axes
+    translate: "\u51BB\u7ED3\u4F4D\u7F6E\u8F74"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.freeze_rotation_axes
+    translate: "\u51BB\u7ED3\u65CB\u8F6C\u8F74"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.freeze_scale_axes
+    translate: "\u51BB\u7ED3\u7F29\u653E\u8F74"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.section.build
+    translate: "\u6784\u5EFA"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.editor_only
+    translate: "\u4EC5\u7F16\u8F91\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.constraint.editor_only.info
+    translate: "\u4EC5\u7F16\u8F91\u5668\uFF1A\u6B64\u7EA6\u675F\u4E0D\u4F1A\u53C2\u4E0E\u6784\u5EFA\uFF0C\u7EC4\u4EF6\u4F1A\u5728\u6784\u5EFA
+      avatar \u65F6\u88AB\u79FB\u9664\u3002\u5BF9\u8C61\u4F1A\u4FDD\u7559\u9884\u89C8\u8D4B\u4E88\u5B83\u7684\u53D8\u6362\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.reference_field.no_avatar
+    translate: "\u5C06\u6B64\u5BF9\u8C61\u653E\u5728 avatar \u4E0B\u624D\u80FD\u4F7F\u7528\u6B64\u5B57\u6BB5\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.reference_field.edit_path
+    translate: "\u624B\u52A8\u7F16\u8F91\u8DEF\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.list.remove
+    translate: "\u79FB\u9664"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.list.duplicate
+    translate: "\u590D\u5236"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.list.move_up
+    translate: "\u4E0A\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.list.move_down
+    translate: "\u4E0B\u79FB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_transforms
+    translate: Transform
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.root_transform
+    translate: "\u6839 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.ignore_transforms
+    translate: "\u5FFD\u7565 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.ignore_other_phys_bones
+    translate: "\u5FFD\u7565\u5176\u4ED6 Phys Bone"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_forces
+    translate: "\u529B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.integration_type
+    translate: "\u79EF\u5206\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.pull
+    translate: "\u62C9\u529B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.spring
+    translate: "\u5F39\u7C27"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.stiffness
+    translate: "\u786C\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.gravity
+    translate: "\u91CD\u529B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.gravity_falloff
+    translate: "\u91CD\u529B\u8870\u51CF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.immobile_type
+    translate: "\u56FA\u5B9A\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.immobile
+    translate: "\u56FA\u5B9A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_collision
+    translate: "\u78B0\u649E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_collision
+    translate: "\u5141\u8BB8\u78B0\u649E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.collision_filter
+    translate: "\u78B0\u649E\u8FC7\u6EE4\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.radius
+    translate: "\u534A\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.colliders
+    translate: "\u78B0\u649E\u4F53"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_limits
+    translate: "\u9650\u5236"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_type
+    translate: "\u9650\u5236\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_angle_x
+    translate: "\u6700\u5927\u89D2\u5EA6 X"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_angle_z
+    translate: "\u6700\u5927\u89D2\u5EA6 Z"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_rotation
+    translate: "\u9650\u5236\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.static_freeze_axis
+    translate: "\u9759\u6001\u51BB\u7ED3\u8F74"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_stretch
+    translate: "\u6700\u5927\u62C9\u4F38"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.max_squish
+    translate: "\u6700\u5927\u538B\u7F29"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.stretch_motion
+    translate: "\u62C9\u4F38\u8FD0\u52A8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_grab_pose
+    translate: "\u6293\u53D6\u4E0E\u59FF\u52BF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_grabbing
+    translate: "\u5141\u8BB8\u6293\u53D6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.grab_filter
+    translate: "\u6293\u53D6\u8FC7\u6EE4\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.grab_movement
+    translate: "\u6293\u53D6\u79FB\u52A8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_posing
+    translate: "\u5141\u8BB8\u6446\u59FF\u52BF"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.pose_filter
+    translate: "\u59FF\u52BF\u8FC7\u6EE4\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.snap_to_hand
+    translate: "\u5438\u9644\u5230\u624B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_options
+    translate: "\u9009\u9879"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.endpoint_position
+    translate: "\u7AEF\u70B9\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.multi_child_type
+    translate: "\u591A\u5B50\u7EA7\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.parameter
+    translate: "\u53C2\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.is_animated
+    translate: "\u5DF2\u52A8\u753B\u5316"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.reset_when_disabled
+    translate: "\u7981\u7528\u65F6\u91CD\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.show_gizmos
+    translate: "\u663E\u793A Gizmos"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.info
+    translate: "\u6784\u5EFA avatar \u65F6\u4F1A\u751F\u6210 VRChat Phys Bone\u3002Transform
+      \u662F\u5F15\u7528\uFF0C\u56E0\u6B64\u4F1A\u8DDF\u968F\u5B83\u4EEC\u6307\u5411\u7684\u5BF9\u8C61\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.section_shape
+    translate: "\u5F62\u72B6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.root_transform
+    translate: "\u6839 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.shape_type
+    translate: "\u5F62\u72B6\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.radius
+    translate: "\u534A\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.height
+    translate: "\u9AD8\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.position
+    translate: "\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.rotation
+    translate: "\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.inside_bounds
+    translate: "\u5185\u90E8\u8303\u56F4"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.bones_as_spheres
+    translate: "\u9AA8\u9ABC\u89C6\u4E3A\u7403\u4F53"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.section_global_collision
+    translate: "\u5168\u5C40\u78B0\u649E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.global_collision
+    translate: "\u5168\u5C40\u78B0\u649E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.allow_self
+    translate: "\u5141\u8BB8\u81EA\u8EAB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.allow_others
+    translate: "\u5141\u8BB8\u5176\u4ED6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.content_types
+    translate: "\u5185\u5BB9\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone_collider.info
+    translate: "\u6784\u5EFA avatar \u65F6\u4F1A\u751F\u6210 VRChat Phys Bone Collider\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_shape
+    translate: "\u5F62\u72B6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.root_transform
+    translate: "\u6839 Transform"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.shape_type
+    translate: "\u5F62\u72B6\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.radius
+    translate: "\u534A\u5F84"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.height
+    translate: "\u9AD8\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.size
+    translate: "\u5C3A\u5BF8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.position
+    translate: "\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.rotation
+    translate: "\u65CB\u8F6C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_options
+    translate: "\u9009\u9879"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.local_only
+    translate: "\u4EC5\u672C\u5730"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.content_types
+    translate: "\u5185\u5BB9\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.collision_tags
+    translate: "\u78B0\u649E\u6807\u7B7E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_receiver
+    translate: "\u63A5\u6536\u5668"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.receiver_type
+    translate: "\u63A5\u6536\u5668\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.parameter
+    translate: "\u53C2\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.min_velocity
+    translate: "\u6700\u5C0F\u901F\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.use_face_proximity
+    translate: "\u4F7F\u7528\u9762\u90BB\u8FD1\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.allow_self
+    translate: "\u5141\u8BB8\u81EA\u8EAB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.allow_others
+    translate: "\u5141\u8BB8\u5176\u4ED6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.advanced_parameters
+    translate: "\u9AD8\u7EA7\u53C2\u6570"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.sender.info
+    translate: "\u6784\u5EFA avatar \u65F6\u4F1A\u751F\u6210 VRChat Contact Sender\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.receiver.info
+    translate: "\u6784\u5EFA avatar \u65F6\u4F1A\u751F\u6210 VRChat Contact Receiver\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.dynamics_pass.unknown_contact
+    translate: "\u672A\u77E5\u7684 contact \u5305\u88C5\u5668\uFF1A{0}"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_preview
+    translate: "\u9884\u89C8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.preview_start
+    translate: "\u5F00\u59CB\u9884\u89C8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.preview_stop
+    translate: "\u505C\u6B62\u9884\u89C8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.preview_apply
+    translate: "\u5E94\u7528\u4F4D\u7F6E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.preview_info
+    translate: "\u5728\u7F16\u8F91\u5668\u4E2D\u6309 Phys Bone \u7684\u65B9\u5F0F\u79FB\u52A8\u9AA8\u9ABC\u3002\u5728\u573A\u666F\u89C6\u56FE\u4E2D\u62D6\u52A8\u9AA8\u9ABC\u5373\u53EF\u79FB\u52A8\uFF1B\u677E\u5F00\u65F6\u6309\u4F4F
+      Shift \u53EF\u4FDD\u6301\u5F53\u524D\u4F4D\u7F6E\u3002\u505C\u6B62\u9884\u89C8\u4F1A\u5C06\u6240\u6709\u9AA8\u9ABC\u590D\u539F\uFF1B\u5E94\u7528\u4F4D\u7F6E\u4F1A\u4EE5\u4E00\u6B21\u53EF\u64A4\u9500\u7684\u66F4\u6539\u4FDD\u7559\u5F53\u524D\u59FF\u52BF\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_stretch
+    translate: "\u62C9\u4F38\u4E0E\u538B\u7F29"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.section_gizmos
+    translate: Gizmos
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.bone_opacity
+    translate: "\u9AA8\u9ABC\u4E0D\u900F\u660E\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_opacity
+    translate: "\u9650\u5236\u4E0D\u900F\u660E\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.version
+    translate: "\u7248\u672C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.gizmo_color
+    translate: "Gizmo \u989C\u8272"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.help
+    translate: "\u6253\u5F00 VRChat \u6587\u6863"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.title
+    translate: "\u7248\u672C\u4FE1\u606F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.message
+    translate: "\u66F4\u6539\u7248\u672C\u4F1A\u6539\u53D8\u7EC4\u4EF6\u7684\u8BA1\u7B97\u65B9\u5F0F\uFF0C\u56E0\u6B64\u53EF\u80FD\u9700\u8981\u91CD\u65B0\u8BBE\u7F6E\u90E8\u5206\u6570\u503C\u3002VRChat
+      \u6587\u6863\u4E2D\u6709\u5DEE\u5F02\u8BF4\u660E\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.open
+    translate: "\u6253\u5F00\u6587\u6863"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: dialog.phys_bone.version.continue
+    translate: "\u7EE7\u7EED"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_self
+    translate: "\u5141\u8BB8\u81EA\u8EAB"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.allow_others
+    translate: "\u5141\u8BB8\u5176\u4ED6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.content_types
+    translate: "\u5185\u5BB9\u7C7B\u578B"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.list.empty
+    translate: "\u5217\u8868\u4E3A\u7A7A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.Ignore
+    translate: "\u5FFD\u7565"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.First
+    translate: "\u7B2C\u4E00\u4E2A"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.MultiChildType.Average
+    translate: "\u5E73\u5747"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.IntegrationType.Simplified
+    translate: "\u7B80\u5316"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.IntegrationType.Advanced
+    translate: "\u9AD8\u7EA7"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ImmobileType.AllMotion
+    translate: "\u6240\u6709\u8FD0\u52A8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ImmobileType.World
+    translate: "\u4E16\u754C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.None
+    translate: "\u65E0"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Angle
+    translate: "\u89D2\u5EA6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Polar
+    translate: "\u6781\u5750\u6807"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.LimitType.Hinge
+    translate: "\u94F0\u94FE"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.False
+    translate: "\u5426"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.True
+    translate: "\u662F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.AdvancedBool.Other
+    translate: "\u5176\u4ED6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Nothing
+    translate: "\u65E0"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Avatar
+    translate: Avatar
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.World
+    translate: "\u4E16\u754C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.AvatarWorld
+    translate: "Avatar + \u4E16\u754C"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Everything
+    translate: "\u5168\u90E8"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.DynamicsUsageFlags.Other
+    translate: "\u81EA\u5B9A\u4E49"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_filtering
+    translate: "\u8FC7\u6EE4"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.custom
+    translate: "\u81EA\u5B9A\u4E49"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.pick_tag
+    translate: "\u9009\u62E9\u5EFA\u8BAE\u7684\u6807\u7B7E"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.constant
+    translate: "\u5F53 contact sender \u4F4D\u4E8E receiver \u5185\u90E8\u65F6\u53C2\u6570\u4E3A
+      1\uFF0C\u5426\u5219\u4E3A 0\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.on_enter
+    translate: "\u5F53\u4E24\u4E2A contact \u7684\u5408\u6210\u901F\u5EA6\u8D85\u8FC7
+      Min Velocity \u65F6\uFF0C\u53C2\u6570\u4F1A\u5728\u4E00\u5E27\u5185\u4E3A 1\uFF0C\u5426\u5219\u4E3A
+      0\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.proximity
+    translate: "\u53C2\u6570\u4E3A 0 \u5230 1\uFF0C\u8868\u793A contact \u8DDD\u79BB
+      receiver \u4E2D\u5FC3\u7684\u8FDC\u8FD1\u30020 \u4E3A\u6700\u8FDC\uFF0C1 \u4E3A\u6700\u8FD1\u3002\u68C0\u6D4B\u5230\u591A\u4E2A
+      sender \u65F6\u4F7F\u7528\u6700\u8FD1\u7684\u4E00\u4E2A\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.proximity_face
+    translate: "\u53C2\u6570\u4E3A 0 \u5230 1\uFF0C\u8868\u793A contact \u8DDD\u79BB
+      receiver +Z \u9762\u7684\u8FDC\u8FD1\u30020 \u4E3A\u6700\u8FDC\uFF0C1 \u4E3A\u6700\u8FD1\u3002\u68C0\u6D4B\u5230\u591A\u4E2A
+      sender \u65F6\u4F7F\u7528\u6700\u8FD1\u7684\u4E00\u4E2A\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.synced_parameter
+    translate: "\u8BE5\u53C2\u6570\u4E0D\u5FC5\u662F VRCExpressionParameters \u7684\u540C\u6B65\u53C2\u6570\uFF0C\u5B83\u5DF2\u7ECF\u4F1A\u5728\u672C\u5730\u548C\u8FDC\u7AEF\u540C\u65F6\u66F4\u65B0\u3002\u5982\u679C\u786E\u5B9E\u4F7F\u7528\u540C\u6B65\u53C2\u6570\uFF0C\u8BF7\u5F00\u542F
+      Local Only\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.no_tags
+    translate: "\u6CA1\u6709\u78B0\u649E\u6807\u7B7E\u7684 receiver \u4E0D\u4F1A\u6267\u884C\u4EFB\u4F55\u64CD\u4F5C\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.write_to_materials
+    translate: "\u5199\u5165\u6750\u8D28"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.target_renderers
+    translate: "\u76EE\u6807 Renderer"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.write_matching_tags
+    translate: "\u5199\u5165\u5339\u914D\u6807\u7B7E\u7684\u4F4D\u6807\u5FD7"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.shader_parameter_override
+    translate: "\u7740\u8272\u5668\u53C2\u6570\u8986\u76D6"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.hint.materials
+    translate: "contact \u4F1A\u5C06\u5176\u6570\u636E\u5199\u5165\u4E0A\u65B9 Renderer
+      \u7684\u6750\u8D28\u3002\u8BF7\u5728\u7740\u8272\u5668\u4E2D\u4F7F\u7528\u4E0B\u9762\u8FD9\u884C\u58F0\u660E\u5C5E\u6027\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.copy_declaration
+    translate: "\u590D\u5236\u5230\u526A\u8D34\u677F"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.section_gizmos
+    translate: Gizmos
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.show_gizmos
+    translate: "\u663E\u793A Gizmos"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.contact.gizmo_color
+    translate: "Gizmo \u989C\u8272"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.phys_bone.hint.is_animated
+    translate: "\u4EC5\u5F53\u4F60\u8981\u5BF9\u6B64\u7EC4\u4EF6\u5F71\u54CD\u7684\u9AA8\u9ABC
+      Transform \u5236\u4F5C\u52A8\u753B\u65F6\u624D\u542F\u7528 IsAnimated\u3002\u4FDD\u6301\u7981\u7528\u5BF9\u6027\u80FD\u66F4\u597D\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.inspector.section_states_only
+    translate: "\u53EA\u6709\u68C0\u67E5\u5668\u5404\u5206\u533A\u7684\u5C55\u5F00\u6216\u6298\u53E0\u72B6\u6001\u4E0D\u540C\u3002\u8BE5\u72B6\u6001\u4FDD\u5B58\u5728\u7EC4\u4EF6\u4E0A\uFF0C\u56E0\u6B64\u5373\u4F7F\u7EC4\u4EF6\u6CA1\u6709\u4EFB\u4F55\u503C\u53D1\u751F\u53D8\u5316\uFF0C\u9884\u5236\u4F53\u5B9E\u4F8B\u4E5F\u4F1A\u88AB\u6807\u8BB0\u4E3A\u5DF2\u4FEE\u6539\u3002"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  jsonFile: {fileID: 4900000, guid: 75236ba042c7e9f4f8edcf4863d21fc4, type: 3}
+  poFile: {fileID: 9010515335742159986, guid: b0e889aa1fd0e3e459067195e9bbdc38, type: 3}

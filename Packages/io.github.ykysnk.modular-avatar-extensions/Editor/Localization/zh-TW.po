@@ -1,0 +1,1025 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-TW\n"
+
+msgid "label.language"
+msgstr "語言"
+
+msgid "label.language:tooltip"
+msgstr "在編輯器中變更目標語言。"
+
+msgid "label.constraint_disabler.constraint"
+msgstr "約束"
+
+msgid "label.constraint_disabler.constraint:tooltip"
+msgstr "約束元件"
+
+msgid "label.constraint_disabler.is_active"
+msgstr "啟用"
+
+msgid "label.constraint_disabler.constraint_error"
+msgstr "目標元件不是約束元件"
+
+msgid "label.constraint_disabler.info"
+msgstr "該約束會在建置前被停用，並在建置過程中重新啟用。"
+
+msgid "label.editor_only.info"
+msgstr "此物件會被標記為僅編輯器，所有 Bone Proxy 和約束都會被移除。若希望在建置時移除此物件，請將其標籤改為 'EditorOnly'。"
+
+msgid "label.new_name.new_name"
+msgstr "新名稱"
+
+msgid "label.new_name.new_name:tooltip"
+msgstr "此物件的新名稱"
+
+msgid "label.new_name.change_on_inspector"
+msgstr "在檢視器中變更"
+
+msgid "label.new_name.change_on_inspector:tooltip"
+msgstr "在檢視器中變更名稱"
+
+msgid "label.phys_bone_root_transform_path.ignore_transforms"
+msgstr "忽略的 Transform"
+
+msgid "label.phys_bone_root_transform_path.colliders"
+msgstr "碰撞體"
+
+msgid "label.root_transform_path_base.root_transform"
+msgstr "根 Transform"
+
+msgid "label.root_transform_path_base.root_transform:tooltip"
+msgstr "根 Transform"
+
+msgid "label.root_transform_path_base.contact_receiver.component"
+msgstr "Contact Receiver"
+
+msgid "label.root_transform_path_base.contact_receiver.component:tooltip"
+msgstr "Contact Receiver"
+
+msgid "label.root_transform_path_base.contact_sender.component"
+msgstr "Contact Sender"
+
+msgid "label.root_transform_path_base.contact_sender.component:tooltip"
+msgstr "Contact Sender"
+
+msgid "label.root_transform_path_base.phys_bone_collider.component"
+msgstr "Phys Bone Collider"
+
+msgid "label.root_transform_path_base.phys_bone_collider.component:tooltip"
+msgstr "Phys Bone Collider"
+
+msgid "label.root_transform_path_base.phys_bone.component"
+msgstr "Phys Bone"
+
+msgid "label.root_transform_path_base.phys_bone.component:tooltip"
+msgstr "Phys Bone"
+
+msgid "label.is_early"
+msgstr "提前執行"
+
+msgid "label.is_early:tooltip"
+msgstr "在 Modular Avatar 執行之前的 Generating 階段套用此變更。"
+
+msgid "label.preview"
+msgstr "預覽"
+
+msgid "label.preview:tooltip"
+msgstr "同時在編輯器中套用此變更。"
+
+msgid "label.turn_off_in_build.info"
+msgstr "此物件會在 avatar 建置過程中被停用。"
+
+msgid "label.turn_on_in_build.info"
+msgstr "此物件會在 avatar 建置過程中被啟用。"
+
+msgid "label.view_position.info"
+msgstr "請為 avatar 根物件新增 Avatar Descriptor。"
+
+msgid "label.view_position.info2"
+msgstr "此物件會跟隨視角位置。"
+
+msgid "label.view_position.is_lock"
+msgstr "鎖定"
+
+msgid "label.transform_lock.lock_position"
+msgstr "位置"
+
+msgid "label.transform_lock.lock_rotation"
+msgstr "旋轉"
+
+msgid "label.transform_lock.lock_scale"
+msgstr "縮放"
+
+msgid "label.transform_lock.is_lock_position"
+msgstr "鎖定位置"
+
+msgid "label.transform_lock.is_lock_rotation"
+msgstr "鎖定旋轉"
+
+msgid "label.transform_lock.is_lock_scale"
+msgstr "鎖定縮放"
+
+msgid "label.transform_lock.warning"
+msgstr "'Transform Lock' 僅在編輯器中有效。若要將位置綁定到 avatar 骨骼，請改用 'Bone Proxy'。"
+
+msgid "label.transform_follower.reference"
+msgstr "目標"
+
+msgid "label.transform_follower.position_offset"
+msgstr "位置偏移"
+
+msgid "label.transform_follower.rotation_offset"
+msgstr "旋轉偏移"
+
+msgid "label.transform_follower.is_lock_position"
+msgstr "鎖定位置"
+
+msgid "label.transform_follower.is_lock_rotation"
+msgstr "鎖定旋轉"
+
+msgid "label.transform_follower.warning"
+msgstr "'Transform Follower' 僅在編輯器中有效。若要將位置綁定到 avatar 骨骼，請改用 'Bone Proxy'。"
+
+msgid "label.transform_follower.activate_button"
+msgstr "啟用"
+
+msgid "label.transform_follower.zero_button"
+msgstr "歸零"
+
+msgid "label.transform_lock.activate_button"
+msgstr "啟用"
+
+msgid "label.transform_lock.zero_button"
+msgstr "歸零"
+
+msgid "label.transform_follower.is_active"
+msgstr "啟用"
+
+msgid "label.transform_follower.is_lock"
+msgstr "鎖定"
+
+msgid "label.transform_lock.is_lock"
+msgstr "鎖定"
+
+msgid "label.world_scale.info"
+msgstr "此物件的縮放會跟隨世界縮放。"
+
+msgid "label.transform_follower.scale_offset"
+msgstr "縮放偏移"
+
+msgid "label.transform_follower.is_lock_scale"
+msgstr "鎖定縮放"
+
+msgid "label.world_scale.editor_only"
+msgstr "僅編輯器"
+
+msgid "label.move_to_root_of_reference.reference"
+msgstr "目標"
+
+msgid "label.move_to_root_of_reference.reference:tooltip"
+msgstr "其父物件會被移動到 avatar 根的物件。"
+
+msgid "label.move_to_root_of_reference.info"
+msgstr "選擇要移動到 avatar 根的物件。"
+
+msgid "label.move_to_root_of_reference.info2"
+msgstr "此物件會被移動到 avatar 根：'{0}'"
+
+msgid "error.constraint_disabler_pass.constraint_not_found"
+msgstr "找不到約束"
+
+msgid "error.constraint_disabler_pass.constraint_not_found:description"
+msgstr "找不到該約束元件。"
+
+msgid "error.constraint_disabler_pass.constraint_not_found:hint"
+msgstr "請檢查分配給此物件的約束元件。"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type"
+msgstr "未知的約束類型"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type:description"
+msgstr "目標元件不是約束元件。"
+
+msgid "error.constraint_disabler_pass.unknown_constraint_type:hint"
+msgstr "請檢查分配給此物件的約束元件。"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path"
+msgstr "無效的參照路徑"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path:description"
+msgstr "參照路徑無效。"
+
+msgid "error.move_to_root_of_reference_pass.invalid_reference_path:hint"
+msgstr "請檢查根 Transform 路徑。"
+
+msgid "error.reference_path_not_found"
+msgstr "找不到參照路徑"
+
+msgid "error.reference_path_not_found:description"
+msgstr "在路徑 '{0}' 找不到任何物件。"
+
+msgid "error.reference_path_not_found:hint"
+msgstr "請檢查根 Transform 路徑。"
+
+msgid "error.new_name_pass.new_name_is_empty"
+msgstr "尚未設定新名稱。"
+
+msgid "error.new_name_pass.new_name_is_empty:description"
+msgstr "新名稱為空。"
+
+msgid "error.new_name_pass.new_name_is_empty:hint"
+msgstr "請設定新名稱。"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found"
+msgstr "找不到 Avatar Descriptor"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found:description"
+msgstr "未找到 Avatar Descriptor。"
+
+msgid "error.view_position_pass.avatar_descriptor_not_found:hint"
+msgstr "請為 avatar 根物件新增 Avatar Descriptor。"
+
+msgid "error.world_scale_pass.world_prefab_not_found"
+msgstr "找不到 World 預製體"
+
+msgid "error.world_scale_pass.world_prefab_not_found:description"
+msgstr "找不到 'World.prefab'。"
+
+msgid "error.world_scale_pass.world_prefab_not_found:hint"
+msgstr "這不應該發生。請重新安裝此套件。"
+
+msgid "error.root_transform_path_pass.root_transform_not_found"
+msgstr "找不到根 Transform"
+
+msgid "error.root_transform_path_pass.root_transform_not_found:description"
+msgstr "找不到 {0} 元件。"
+
+msgid "error.root_transform_path_pass.root_transform_not_found:hint"
+msgstr "請檢查 {0} 路徑。"
+
+msgid "error.root_transform_path_pass.invalid_reference_path"
+msgstr "無效的參照路徑"
+
+msgid "error.root_transform_path_pass.invalid_reference_path:description"
+msgstr "參照路徑無效，建置時會被略過。"
+
+msgid "error.root_transform_path_pass.invalid_reference_path:hint"
+msgstr "請檢查根 Transform 路徑。"
+
+msgid "label.d4rk_avatar_optimizer_exclude.info"
+msgstr "此物件會被排除在 d4rk Avatar Optimizer 之外。"
+
+msgid "label.transform_follower.bone_proxy_found"
+msgstr "偵測到 Bone Proxy 元件。目標會跟隨 Bone Proxy 的目標。"
+
+msgid "label.transform_follower.position_decimals"
+msgstr "位置小數位數"
+
+msgid "label.transform_follower.rotation_decimals"
+msgstr "旋轉小數位數"
+
+msgid "label.transform_follower.scale_decimals"
+msgstr "縮放小數位數"
+
+msgid "label.icon_generator.icon_texture"
+msgstr "圖示"
+
+msgid "label.icon_generator.preset"
+msgstr "預設"
+
+msgid "label.icon_generator.generate_icon"
+msgstr "產生圖示"
+
+msgid "label.icon_generator.scale_width"
+msgstr "寬度"
+
+msgid "label.icon_generator.scale_width:tooltip"
+msgstr "產生圖示縮放後的寬度。"
+
+msgid "label.icon_generator.scale_height"
+msgstr "高度"
+
+msgid "label.icon_generator.scale_height:tooltip"
+msgstr "產生圖示縮放後的高度。"
+
+msgid "label.icon_generator.object_toggle_not_found"
+msgstr "找不到 \"MA Object Toggle\" 元件。"
+
+msgid "label.icon_generator.menu_item_not_found"
+msgstr "找不到 \"MA Menu Item\" 元件。"
+
+msgid "label.icon_generator.avatar_object_references"
+msgstr "物件參照"
+
+msgid "label.icon_generator_target.icon_generator"
+msgstr "圖示產生器"
+
+msgid "label.param_data.param_value"
+msgstr "目標值"
+
+msgid "label.param_only_object.reverse"
+msgstr "反轉條件"
+
+msgid "label.material_change_data.material"
+msgstr "將材質設定為"
+
+msgid "label.material_change_data.material_index_item"
+msgstr "元素 {0}：{1}"
+
+msgid "label.material_change_data.material_selected_value"
+msgstr "元素 {0}"
+
+msgid "label.icon_generator_of_reference.add_reference_extra_data"
+msgstr "新增參照額外資料..."
+
+msgid "label.shape_key_value_reference.reference"
+msgstr "參照"
+
+msgid "label.move_to_root.new_path"
+msgstr "新路徑"
+
+msgid "label.icon_generator.non_first"
+msgstr "此元件不是第一個元件，圖示產生已停用。"
+
+msgid "label.root_transform_path_base.component_not_found"
+msgstr "找不到所需的元件。"
+
+msgid "label.icon.help"
+msgstr "此檔案儲存圖示雜湊值。"
+
+msgid "label.material_change_data.empty_slot"
+msgstr "空"
+
+msgid "error.change_material_in_build.no_renderer"
+msgstr "找不到 Renderer"
+
+msgid "error.change_material_in_build.no_renderer:description"
+msgstr "Change Material in Build 元件所在的物件上沒有 Renderer。"
+
+msgid "error.change_material_in_build.no_renderer:hint"
+msgstr "請將此元件放在帶有要變更的 Renderer 的物件上。"
+
+msgid "error.change_material_in_build.index_out_of_range"
+msgstr "材質索引超出範圍"
+
+msgid "error.change_material_in_build.index_out_of_range:description"
+msgstr "材質索引 {0} 超出範圍：該 Renderer 有 {1} 個材質槽。"
+
+msgid "error.change_material_in_build.index_out_of_range:hint"
+msgstr "請選擇 Renderer 已有的槽位，或先為其新增材質。"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found"
+msgstr "找不到 MMD 層"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found:description"
+msgstr "找不到 Modular Avatar 的 MMD 控制層和合併混合樹層。"
+
+msgid "error.mmd_layer_fix_pass.layers_not_found:hint"
+msgstr "請確認此 avatar 已設定 Modular Avatar 的 MMD 支援。"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer"
+msgstr "找不到 MMD 控制層"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer:description"
+msgstr "由於 Modular Avatar 未建立 MMD 控制層，無法寫入參數。"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer:hint"
+msgstr "請確認此 avatar 已設定 Modular Avatar 的 MMD 支援。"
+
+msgid "error.mmd_layer_fix_pass.no_detection_clip"
+msgstr "找不到 MMD 偵測剪輯"
+
+msgid "error.mmd_layer_fix_pass.no_detection_clip:description"
+msgstr "MMD 控制層沒有動畫剪輯，因此無法將參數寫入其中。"
+
+msgid "error.param_only_object_pass.game_object_is_null"
+msgstr "缺少 GameObject"
+
+msgid "error.param_only_object_pass.game_object_is_null:description"
+msgstr "在僅參數物件處理中，GameObject ({0}) 為空。"
+
+msgid "error.param_only_object_pass.game_object_is_null:hint"
+msgstr "請檢查此 avatar 上的僅參數物件元件。"
+
+msgid "error.param_only_object_pass.no_param_data"
+msgstr "沒有參數"
+
+msgid "error.param_only_object_pass.no_param_data:description"
+msgstr "該 GameObject 沒有參數資料。"
+
+msgid "error.param_only_object_pass.no_param_data:hint"
+msgstr "請為僅參數物件元件新增至少一個參數。"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone"
+msgstr "GameObject 已不存在"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone:description"
+msgstr "GameObject ({0}) 已不存在，因此無法恢復其啟用狀態。"
+
+msgid "error.param_only_object_delay_disable_pass.game_object_gone:hint"
+msgstr "請檢查是否有其他建置步驟移除了此物件。"
+
+msgid "label.section.settings"
+msgstr "設定"
+
+msgid "label.section.references"
+msgstr "參照"
+
+msgid "label.section.behaviour"
+msgstr "行為"
+
+msgid "label.mmd_layer_fix.info"
+msgstr "建置時，Modular Avatar 的 MMD 控制層和合併混合樹層會被移動到索引 2 和 3。缺少的層會用佔位層填充，以保持索引穩定。"
+
+msgid "label.mmd_layer_fix.requirement"
+msgstr "僅當 Modular Avatar 為此 avatar 建立 MMD 層時生效。"
+
+msgid "label.gpu_instancing.info"
+msgstr "建置 avatar 時，它使用的每個材質都會被替換為開啟 GPU instancing 的副本。動畫切換到的材質也會涵蓋在內，已開啟 instancing 的材質保持不變。"
+
+msgid "label.gpu_instancing.hint"
+msgstr "avatar 中任意位置有一個此元件，就會套用到整個 avatar。"
+
+msgid "label.mmd_layer_fix.parameters"
+msgstr "MMD 參數"
+
+msgid "label.mmd_layer_fix.parameters.info"
+msgstr "每個參數在 avatar 不處於 MMD 世界時為 1，處於 MMD 世界時為 0。無論設定為何種類型，都會以 float 形式加入 FX 控制器，因為該狀態是作為 float 曲線寫入的。"
+
+msgid "label.constraint.is_active"
+msgstr "啟用"
+
+msgid "label.constraint.weight"
+msgstr "權重"
+
+msgid "label.constraint.locked"
+msgstr "鎖定"
+
+msgid "label.constraint.position_at_rest"
+msgstr "靜止位置"
+
+msgid "label.constraint.position_offset"
+msgstr "位置偏移"
+
+msgid "label.constraint.affects_position"
+msgstr "影響位置"
+
+msgid "label.constraint.rotation_at_rest"
+msgstr "靜止旋轉"
+
+msgid "label.constraint.rotation_offset"
+msgstr "旋轉偏移"
+
+msgid "label.constraint.affects_rotation"
+msgstr "影響旋轉"
+
+msgid "label.constraint.scale_at_rest"
+msgstr "靜止縮放"
+
+msgid "label.constraint.scale_offset"
+msgstr "縮放偏移"
+
+msgid "label.constraint.affects_scale"
+msgstr "影響縮放"
+
+msgid "label.constraint.roll"
+msgstr "滾轉"
+
+msgid "label.constraint.use_up_transform"
+msgstr "使用上方向 Transform"
+
+msgid "label.constraint.world_up_transform"
+msgstr "世界上方向 Transform"
+
+msgid "label.constraint.sources"
+msgstr "來源"
+
+msgid "label.constraint.section_vrchat"
+msgstr "僅 VRChat"
+
+msgid "label.constraint.solve_in_local_space"
+msgstr "在區域空間求解"
+
+msgid "label.constraint.freeze_to_world"
+msgstr "凍結到世界"
+
+msgid "label.constraint.rebake_offsets_when_unfrozen"
+msgstr "解凍時重新烘焙偏移"
+
+msgid "label.constraint.smoothing_factor"
+msgstr "平滑係數"
+
+msgid "label.constraint.target_transform"
+msgstr "目標 Transform"
+
+msgid "label.constraint.source"
+msgstr "來源"
+
+msgid "label.constraint.source_weight"
+msgstr "權重"
+
+msgid "label.constraint.source_position_offset"
+msgstr "位置偏移"
+
+msgid "label.constraint.source_rotation_offset"
+msgstr "旋轉偏移"
+
+msgid "label.constraint.info"
+msgstr "建置 avatar 時會被轉換：轉換為 VRChat 約束；若未安裝 VRChat SDK，則轉換為 Unity 約束。"
+
+msgid "label.constraint.free_edit"
+msgstr "自由編輯"
+
+msgid "label.constraint.position_decimals"
+msgstr "位置小數位數"
+
+msgid "label.constraint.rotation_decimals"
+msgstr "旋轉小數位數"
+
+msgid "label.constraint.scale_decimals"
+msgstr "縮放小數位數"
+
+msgid "label.constraint.aim_axis"
+msgstr "瞄準軸"
+
+msgid "label.constraint.up_axis"
+msgstr "上方向軸"
+
+msgid "label.constraint.world_up"
+msgstr "世界上方向"
+
+msgid "label.constraint.world_up_vector"
+msgstr "世界上方向向量"
+
+msgid "label.constraint.section_settings"
+msgstr "約束設定"
+
+msgid "label.constraint.section_advanced"
+msgstr "進階設定"
+
+msgid "label.constraint.activate_button"
+msgstr "啟用"
+
+msgid "label.constraint.zero_button"
+msgstr "歸零"
+
+msgid "label.constraint.freeze_position_axes"
+msgstr "凍結位置軸"
+
+msgid "label.constraint.freeze_rotation_axes"
+msgstr "凍結旋轉軸"
+
+msgid "label.constraint.freeze_scale_axes"
+msgstr "凍結縮放軸"
+
+msgid "label.section.build"
+msgstr "建置"
+
+msgid "label.constraint.editor_only"
+msgstr "僅編輯器"
+
+msgid "label.constraint.editor_only.info"
+msgstr "僅編輯器：此約束不會參與建置，元件會在建置 avatar 時被移除。物件會保留預覽賦予它的變換。"
+
+msgid "label.reference_field.no_avatar"
+msgstr "將此物件放在 avatar 下才能使用此欄位。"
+
+msgid "label.reference_field.edit_path"
+msgstr "手動編輯路徑"
+
+msgid "label.list.remove"
+msgstr "移除"
+
+msgid "label.list.duplicate"
+msgstr "複製"
+
+msgid "label.list.move_up"
+msgstr "上移"
+
+msgid "label.list.move_down"
+msgstr "下移"
+
+msgid "label.phys_bone.section_transforms"
+msgstr "Transform"
+
+msgid "label.phys_bone.root_transform"
+msgstr "根 Transform"
+
+msgid "label.phys_bone.ignore_transforms"
+msgstr "忽略 Transform"
+
+msgid "label.phys_bone.ignore_other_phys_bones"
+msgstr "忽略其他 Phys Bone"
+
+msgid "label.phys_bone.section_forces"
+msgstr "力"
+
+msgid "label.phys_bone.integration_type"
+msgstr "積分類型"
+
+msgid "label.phys_bone.pull"
+msgstr "拉力"
+
+msgid "label.phys_bone.spring"
+msgstr "彈簧"
+
+msgid "label.phys_bone.stiffness"
+msgstr "硬度"
+
+msgid "label.phys_bone.gravity"
+msgstr "重力"
+
+msgid "label.phys_bone.gravity_falloff"
+msgstr "重力衰減"
+
+msgid "label.phys_bone.immobile_type"
+msgstr "固定類型"
+
+msgid "label.phys_bone.immobile"
+msgstr "固定"
+
+msgid "label.phys_bone.section_collision"
+msgstr "碰撞"
+
+msgid "label.phys_bone.allow_collision"
+msgstr "允許碰撞"
+
+msgid "label.phys_bone.collision_filter"
+msgstr "碰撞過濾器"
+
+msgid "label.phys_bone.radius"
+msgstr "半徑"
+
+msgid "label.phys_bone.colliders"
+msgstr "碰撞體"
+
+msgid "label.phys_bone.section_limits"
+msgstr "限制"
+
+msgid "label.phys_bone.limit_type"
+msgstr "限制類型"
+
+msgid "label.phys_bone.max_angle_x"
+msgstr "最大角度 X"
+
+msgid "label.phys_bone.max_angle_z"
+msgstr "最大角度 Z"
+
+msgid "label.phys_bone.limit_rotation"
+msgstr "限制旋轉"
+
+msgid "label.phys_bone.static_freeze_axis"
+msgstr "靜態凍結軸"
+
+msgid "label.phys_bone.max_stretch"
+msgstr "最大拉伸"
+
+msgid "label.phys_bone.max_squish"
+msgstr "最大壓縮"
+
+msgid "label.phys_bone.stretch_motion"
+msgstr "拉伸運動"
+
+msgid "label.phys_bone.section_grab_pose"
+msgstr "抓取與姿勢"
+
+msgid "label.phys_bone.allow_grabbing"
+msgstr "允許抓取"
+
+msgid "label.phys_bone.grab_filter"
+msgstr "抓取過濾器"
+
+msgid "label.phys_bone.grab_movement"
+msgstr "抓取移動"
+
+msgid "label.phys_bone.allow_posing"
+msgstr "允許擺姿勢"
+
+msgid "label.phys_bone.pose_filter"
+msgstr "姿勢過濾器"
+
+msgid "label.phys_bone.snap_to_hand"
+msgstr "吸附到手"
+
+msgid "label.phys_bone.section_options"
+msgstr "選項"
+
+msgid "label.phys_bone.endpoint_position"
+msgstr "端點位置"
+
+msgid "label.phys_bone.multi_child_type"
+msgstr "多子系類型"
+
+msgid "label.phys_bone.parameter"
+msgstr "參數"
+
+msgid "label.phys_bone.is_animated"
+msgstr "已動畫化"
+
+msgid "label.phys_bone.reset_when_disabled"
+msgstr "停用時重置"
+
+msgid "label.phys_bone.show_gizmos"
+msgstr "顯示 Gizmos"
+
+msgid "label.phys_bone.info"
+msgstr "建置 avatar 時會產生 VRChat Phys Bone。Transform 是參照，因此會跟隨它們指向的物件。"
+
+msgid "label.phys_bone_collider.section_shape"
+msgstr "形狀"
+
+msgid "label.phys_bone_collider.root_transform"
+msgstr "根 Transform"
+
+msgid "label.phys_bone_collider.shape_type"
+msgstr "形狀類型"
+
+msgid "label.phys_bone_collider.radius"
+msgstr "半徑"
+
+msgid "label.phys_bone_collider.height"
+msgstr "高度"
+
+msgid "label.phys_bone_collider.position"
+msgstr "位置"
+
+msgid "label.phys_bone_collider.rotation"
+msgstr "旋轉"
+
+msgid "label.phys_bone_collider.inside_bounds"
+msgstr "內部範圍"
+
+msgid "label.phys_bone_collider.bones_as_spheres"
+msgstr "骨骼視為球體"
+
+msgid "label.phys_bone_collider.section_global_collision"
+msgstr "全域碰撞"
+
+msgid "label.phys_bone_collider.global_collision"
+msgstr "全域碰撞"
+
+msgid "label.phys_bone_collider.allow_self"
+msgstr "允許自身"
+
+msgid "label.phys_bone_collider.allow_others"
+msgstr "允許其他"
+
+msgid "label.phys_bone_collider.content_types"
+msgstr "內容類型"
+
+msgid "label.phys_bone_collider.info"
+msgstr "建置 avatar 時會產生 VRChat Phys Bone Collider。"
+
+msgid "label.contact.section_shape"
+msgstr "形狀"
+
+msgid "label.contact.root_transform"
+msgstr "根 Transform"
+
+msgid "label.contact.shape_type"
+msgstr "形狀類型"
+
+msgid "label.contact.radius"
+msgstr "半徑"
+
+msgid "label.contact.height"
+msgstr "高度"
+
+msgid "label.contact.size"
+msgstr "尺寸"
+
+msgid "label.contact.position"
+msgstr "位置"
+
+msgid "label.contact.rotation"
+msgstr "旋轉"
+
+msgid "label.contact.section_options"
+msgstr "選項"
+
+msgid "label.contact.local_only"
+msgstr "僅本機"
+
+msgid "label.contact.content_types"
+msgstr "內容類型"
+
+msgid "label.contact.collision_tags"
+msgstr "碰撞標籤"
+
+msgid "label.contact.section_receiver"
+msgstr "接收器"
+
+msgid "label.contact.receiver_type"
+msgstr "接收器類型"
+
+msgid "label.contact.parameter"
+msgstr "參數"
+
+msgid "label.contact.min_velocity"
+msgstr "最小速度"
+
+msgid "label.contact.use_face_proximity"
+msgstr "使用面鄰近度"
+
+msgid "label.contact.allow_self"
+msgstr "允許自身"
+
+msgid "label.contact.allow_others"
+msgstr "允許其他"
+
+msgid "label.contact.advanced_parameters"
+msgstr "進階參數"
+
+msgid "label.contact.sender.info"
+msgstr "建置 avatar 時會產生 VRChat Contact Sender。"
+
+msgid "label.contact.receiver.info"
+msgstr "建置 avatar 時會產生 VRChat Contact Receiver。"
+
+msgid "error.dynamics_pass.unknown_contact"
+msgstr "未知的 contact 包裝器：{0}"
+
+msgid "label.phys_bone.section_preview"
+msgstr "預覽"
+
+msgid "label.phys_bone.preview_start"
+msgstr "開始預覽"
+
+msgid "label.phys_bone.preview_stop"
+msgstr "停止預覽"
+
+msgid "label.phys_bone.preview_apply"
+msgstr "套用位置"
+
+msgid "label.phys_bone.preview_info"
+msgstr "在編輯器中按 Phys Bone 的方式移動骨骼。在場景檢視中拖曳骨骼即可移動；放開時按住 Shift 可保持目前位置。停止預覽會將所有骨骼復原；套用位置會以一次可復原的變更保留目前姿勢。"
+
+msgid "label.phys_bone.section_stretch"
+msgstr "拉伸與壓縮"
+
+msgid "label.phys_bone.section_gizmos"
+msgstr "Gizmos"
+
+msgid "label.phys_bone.bone_opacity"
+msgstr "骨骼不透明度"
+
+msgid "label.phys_bone.limit_opacity"
+msgstr "限制不透明度"
+
+msgid "label.phys_bone.version"
+msgstr "版本"
+
+msgid "label.phys_bone.gizmo_color"
+msgstr "Gizmo 顏色"
+
+msgid "label.phys_bone.help"
+msgstr "開啟 VRChat 文件"
+
+msgid "dialog.phys_bone.version.title"
+msgstr "版本資訊"
+
+msgid "dialog.phys_bone.version.message"
+msgstr "變更版本會改變元件的計算方式，因此可能需要重新設定部分數值。VRChat 文件中有差異說明。"
+
+msgid "dialog.phys_bone.version.open"
+msgstr "開啟文件"
+
+msgid "dialog.phys_bone.version.continue"
+msgstr "繼續"
+
+msgid "label.phys_bone.allow_self"
+msgstr "允許自身"
+
+msgid "label.phys_bone.allow_others"
+msgstr "允許其他"
+
+msgid "label.phys_bone.content_types"
+msgstr "內容類型"
+
+msgid "label.list.empty"
+msgstr "清單為空"
+
+msgid "enum.MultiChildType.Ignore"
+msgstr "忽略"
+
+msgid "enum.MultiChildType.First"
+msgstr "第一個"
+
+msgid "enum.MultiChildType.Average"
+msgstr "平均"
+
+msgid "enum.IntegrationType.Simplified"
+msgstr "簡化"
+
+msgid "enum.IntegrationType.Advanced"
+msgstr "進階"
+
+msgid "enum.ImmobileType.AllMotion"
+msgstr "所有運動"
+
+msgid "enum.ImmobileType.World"
+msgstr "世界"
+
+msgid "enum.LimitType.None"
+msgstr "無"
+
+msgid "enum.LimitType.Angle"
+msgstr "角度"
+
+msgid "enum.LimitType.Polar"
+msgstr "極座標"
+
+msgid "enum.LimitType.Hinge"
+msgstr "鉸鏈"
+
+msgid "enum.AdvancedBool.False"
+msgstr "否"
+
+msgid "enum.AdvancedBool.True"
+msgstr "是"
+
+msgid "enum.AdvancedBool.Other"
+msgstr "其他"
+
+msgid "enum.DynamicsUsageFlags.Nothing"
+msgstr "無"
+
+msgid "enum.DynamicsUsageFlags.Avatar"
+msgstr "Avatar"
+
+msgid "enum.DynamicsUsageFlags.World"
+msgstr "世界"
+
+msgid "enum.DynamicsUsageFlags.AvatarWorld"
+msgstr "Avatar + 世界"
+
+msgid "enum.DynamicsUsageFlags.Everything"
+msgstr "全部"
+
+msgid "enum.DynamicsUsageFlags.Other"
+msgstr "自訂"
+
+msgid "label.contact.section_filtering"
+msgstr "過濾"
+
+msgid "label.contact.custom"
+msgstr "自訂"
+
+msgid "label.contact.pick_tag"
+msgstr "選擇建議的標籤"
+
+msgid "label.contact.hint.constant"
+msgstr "當 contact sender 位於 receiver 內部時參數為 1，否則為 0。"
+
+msgid "label.contact.hint.on_enter"
+msgstr "當兩個 contact 的合成速度超過 Min Velocity 時，參數會在一個影格內為 1，否則為 0。"
+
+msgid "label.contact.hint.proximity"
+msgstr "參數為 0 到 1，表示 contact 距離 receiver 中心的遠近。0 為最遠，1 為最近。偵測到多個 sender 時使用最近的一個。"
+
+msgid "label.contact.hint.proximity_face"
+msgstr "參數為 0 到 1，表示 contact 距離 receiver +Z 面的遠近。0 為最遠，1 為最近。偵測到多個 sender 時使用最近的一個。"
+
+msgid "label.contact.hint.synced_parameter"
+msgstr "該參數不必是 VRCExpressionParameters 的同步參數，它已經會在本機和遠端同時更新。如果確實使用同步參數，請開啟 Local Only。"
+
+msgid "label.contact.hint.no_tags"
+msgstr "沒有碰撞標籤的 receiver 不會執行任何操作。"
+
+msgid "label.contact.write_to_materials"
+msgstr "寫入材質"
+
+msgid "label.contact.target_renderers"
+msgstr "目標 Renderer"
+
+msgid "label.contact.write_matching_tags"
+msgstr "寫入符合標籤的位元旗標"
+
+msgid "label.contact.shader_parameter_override"
+msgstr "著色器參數覆寫"
+
+msgid "label.contact.hint.materials"
+msgstr "contact 會將其資料寫入上方 Renderer 的材質。請在著色器中使用下面這行宣告屬性。"
+
+msgid "label.contact.copy_declaration"
+msgstr "複製到剪貼簿"
+
+msgid "label.contact.section_gizmos"
+msgstr "Gizmos"
+
+msgid "label.contact.show_gizmos"
+msgstr "顯示 Gizmos"
+
+msgid "label.contact.gizmo_color"
+msgstr "Gizmo 顏色"
+
+msgid "label.phys_bone.hint.is_animated"
+msgstr "僅當你要對此元件影響的骨骼 Transform 製作動畫時才啟用 IsAnimated。保持停用對效能更好。"
+
+msgid "label.inspector.section_states_only"
+msgstr "只有檢視器各區段的展開或摺疊狀態不同。該狀態儲存在元件上，因此即使元件沒有任何值發生變化，預製體實例也會被標記為已修改。"
+
