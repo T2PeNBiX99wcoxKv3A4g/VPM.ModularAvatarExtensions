@@ -4,6 +4,9 @@ using io.github.ykysnk.utils.Extensions;
 using io.github.ykysnk.utils.NonUdon;
 using nadena.dev.modular_avatar.core;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
@@ -330,10 +333,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         }
 
         /// <summary>
-        ///     How far a written angle may be from the angle that is already there and still count as the same. It only
-        ///     has to absorb the error of reading an angle back out of the stored quaternion (about 1e-6 degrees); the
-        ///     rounding is what keeps a settled constraint from being rewritten every frame. Comparing the quaternions
-        ///     instead does not work: a float dot product cannot tell angles this small apart.
+        ///     How far a component of the written quaternion may be from the one that is already stored and still count
+        ///     as the same rotation, about a thousandth of a degree. It absorbs the error of computing the same rotation
+        ///     from different angles, which the serialized value of a prefab instance keeps as a modification otherwise.
+        ///     A quaternion and its negation are the same rotation, so the two are compared on the same side.
         /// </summary>
         private const float RotationEpsilon = 1e-5f;
 
@@ -380,12 +383,59 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (affects.y) target.y = euler.y.Round(decimals);
             if (affects.z) target.z = euler.z.Round(decimals);
 
+            var stored = driven.localRotation;
+            var desired = Quaternion.Euler(target);
 
-            if (Mathf.Abs(Mathf.DeltaAngle(current.x, target.x)) <= RotationEpsilon &&
-                Mathf.Abs(Mathf.DeltaAngle(current.y, target.y)) <= RotationEpsilon &&
-                Mathf.Abs(Mathf.DeltaAngle(current.z, target.z)) <= RotationEpsilon) return;
+            // q and -q are the same rotation, but a prefab instance compares the four serialized components, so writing
+            // the other side of the same rotation would show up as a change even though nothing moved. Stay on the side
+            // that is already stored.
+            if (Quaternion.Dot(stored, desired) < 0f)
+                desired = new(-desired.x, -desired.y, -desired.z, -desired.w);
 
-            driven.localRotation = Quaternion.Euler(target);
+            if (IsSameRotation(stored, desired))
+            {
+                // The solve left the rotation alone. An instance that still stores the other sign, or the same angles
+                // with a float of noise, keeps looking modified for nothing; dropping that override leaves the pose as
+                // it is and stops the prefab from being written.
+                RevertRotationOverride(driven, stored);
+                return;
+            }
+
+            driven.localRotation = desired;
+        }
+
+        /// <summary>Whether the two quaternions hold the same rotation, whichever side of the double cover they are on.</summary>
+        private static bool IsSameRotation(Quaternion a, Quaternion b)
+        {
+            if (Quaternion.Dot(a, b) < 0f) b = new(-b.x, -b.y, -b.z, -b.w);
+
+            return Mathf.Abs(a.x - b.x) <= RotationEpsilon &&
+                   Mathf.Abs(a.y - b.y) <= RotationEpsilon &&
+                   Mathf.Abs(a.z - b.z) <= RotationEpsilon &&
+                   Mathf.Abs(a.w - b.w) <= RotationEpsilon;
+        }
+
+        /// <summary>
+        ///     Drops the rotation override of a prefab instance when the value it stores is the same rotation as the
+        ///     prefab's, so the instance stops being marked as modified without the object moving. A value that really
+        ///     differs is left alone: that is the pose the constraint is previewing.
+        /// </summary>
+        private static void RevertRotationOverride(Transform driven, Quaternion stored)
+        {
+#if UNITY_EDITOR
+            if (Application.isPlaying) return;
+            if (!PrefabUtility.IsPartOfPrefabInstance(driven)) return;
+
+            if (PrefabUtility.GetCorrespondingObjectFromSource(driven) is not Transform source) return;
+
+            var original = source.localRotation;
+            if (original.x == stored.x && original.y == stored.y && original.z == stored.z && original.w == stored.w)
+                return;
+            if (!IsSameRotation(original, stored)) return;
+
+            var property = new SerializedObject(driven).FindProperty("m_LocalRotation");
+            if (property != null) PrefabUtility.RevertPropertyOverride(property, InteractionMode.AutomatedAction);
+#endif
         }
 
         protected void ApplyScale(Vector3 value, BooleanVector3 affects, int decimals)
