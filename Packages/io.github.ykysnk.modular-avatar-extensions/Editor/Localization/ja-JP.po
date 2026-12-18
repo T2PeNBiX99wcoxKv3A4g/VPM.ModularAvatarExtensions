@@ -12,9 +12,6 @@ msgstr "言語"
 msgid "label.language:tooltip"
 msgstr "エディターでターゲット言語を変更します。"
 
-msgid "label.inspector.section_states_only"
-msgstr "インスペクターのセクションの開閉状態だけが異なります。この状態はコンポーネントに保存されるため、コンポーネントの値が変わっていなくてもプレハブインスタンスが変更済みになります。"
-
 msgid "label.constraint_disabler.constraint"
 msgstr "コンストレイント"
 
@@ -158,6 +155,9 @@ msgstr "有効化"
 
 msgid "label.transform_lock.zero_button"
 msgstr "ゼロ"
+
+msgid "label.transform_follower.is_active"
+msgstr "有効"
 
 msgid "label.transform_follower.is_lock"
 msgstr "ロック"
@@ -351,6 +351,27 @@ msgstr "必要なコンポーネントが見つかりません。"
 msgid "label.icon.help"
 msgstr "このファイルはアイコンのハッシュ値を保存するためのものです。"
 
+msgid "label.material_change_data.empty_slot"
+msgstr "空"
+
+msgid "error.change_material_in_build.no_renderer"
+msgstr "レンダラーが見つかりません"
+
+msgid "error.change_material_in_build.no_renderer:description"
+msgstr "Change Material In Build コンポーネントのオブジェクトにレンダラーがありません。"
+
+msgid "error.change_material_in_build.no_renderer:hint"
+msgstr "レンダラーがあるオブジェクトにコンポーネントを置いてください。"
+
+msgid "error.change_material_in_build.index_out_of_range"
+msgstr "マテリアルのインデックスが範囲外です"
+
+msgid "error.change_material_in_build.index_out_of_range:description"
+msgstr "マテリアルのインデックス {0} は範囲外です（レンダラーのマテリアルは {1} 個）。"
+
+msgid "error.change_material_in_build.index_out_of_range:hint"
+msgstr "レンダラーにあるスロットを選ぶか、先にマテリアルを追加してください。"
+
 msgid "error.mmd_layer_fix_pass.layers_not_found"
 msgstr "MMD レイヤーが見つかりません"
 
@@ -359,6 +380,21 @@ msgstr "Modular Avatar の MMD 制御レイヤーとマージブレンドツリ�
 
 msgid "error.mmd_layer_fix_pass.layers_not_found:hint"
 msgstr "このアバターで Modular Avatar の MMD サポートが設定されているか確認してください。"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer"
+msgstr "MMD 制御レイヤーが見つかりません"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer:description"
+msgstr "Modular Avatar が MMD 制御レイヤーを作成しなかったため、パラメーターを書き込めませんでした。"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer:hint"
+msgstr "このアバターで Modular Avatar の MMD サポートが設定されているか確認してください。"
+
+msgid "error.mmd_layer_fix_pass.no_detection_clip"
+msgstr "MMD 検出用クリップが見つかりません"
+
+msgid "error.mmd_layer_fix_pass.no_detection_clip:description"
+msgstr "MMD 制御レイヤーにモーションクリップが無いため、パラメーターを書き込めませんでした。"
 
 msgid "error.param_only_object_pass.game_object_is_null"
 msgstr "ゲームオブジェクトが見つかりません"
@@ -401,6 +437,18 @@ msgstr "ビルド時に Modular Avatar の MMD 制御レイヤーとマージブ
 
 msgid "label.mmd_layer_fix.requirement"
 msgstr "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。"
+
+msgid "label.gpu_instancing.info"
+msgstr "アバターのビルド時に、使用しているすべてのマテリアルを GPU Instancing を有効にしたコピーに置き換えます。アニメーションで切り替えるマテリアルも対象で、すでに有効なマテリアルはそのまま使われます。"
+
+msgid "label.gpu_instancing.hint"
+msgstr "アバター内のどこかに 1 つあれば、アバター全体に適用されます。"
+
+msgid "label.mmd_layer_fix.parameters"
+msgstr "MMD パラメーター"
+
+msgid "label.mmd_layer_fix.parameters.info"
+msgstr "各パラメーターは、MMD ワールドにいない間は 1、MMD ワールドでは 0 になります。状態は float のカーブで書き込むため、設定した型に関わらず FX コントローラーには float として追加されます。"
 
 msgid "label.constraint.is_active"
 msgstr "有効"
@@ -527,6 +575,33 @@ msgstr "回転の軸を固定"
 
 msgid "label.constraint.freeze_scale_axes"
 msgstr "スケールの軸を固定"
+
+msgid "label.section.build"
+msgstr "ビルド"
+
+msgid "label.constraint.editor_only"
+msgstr "エディター専用"
+
+msgid "label.constraint.editor_only.info"
+msgstr "エディター専用: ビルド時に何も変換されず、このコンポーネントはビルド後に削除されます。オブジェクトはプレビューで動かした位置のまま残ります。"
+
+msgid "label.reference_field.no_avatar"
+msgstr "このオブジェクトをアバターの下に置いてください。"
+
+msgid "label.reference_field.edit_path"
+msgstr "パスを直接編集"
+
+msgid "label.list.remove"
+msgstr "削除"
+
+msgid "label.list.duplicate"
+msgstr "複製"
+
+msgid "label.list.move_up"
+msgstr "上へ移動"
+
+msgid "label.list.move_down"
+msgstr "下へ移動"
 
 msgid "label.phys_bone.section_transforms"
 msgstr "トランスフォーム"
@@ -945,6 +1020,9 @@ msgstr "ギズモの色"
 msgid "label.phys_bone.hint.is_animated"
 msgstr "このコンポーネントが影響するボーンのトランスフォームをアニメーションする場合のみ IsAnimated を有効にしてください。無効のままにしておく方がパフォーマンスに優れます。"
 
+msgid "label.inspector.section_states_only"
+msgstr "インスペクターのセクションの開閉状態だけが異なります。この状態はコンポーネントに保存されるため、コンポーネントの値が変わっていなくてもプレハブインスタンスが変更済みになります。"
+
 msgid "label.layer_index_control.layer_index"
 msgstr "レイヤーインデックス"
 
@@ -956,3 +1034,4 @@ msgstr "ビルド時に、この振る舞いが付いているアニメーショ
 
 msgid "label.layer_index_control.hint"
 msgstr "この振る舞いはレイヤーのステートマシンに追加してください。インデックス 0 が最上層で、レイヤー数を超えるインデックスは最も近い有効な値に制限されます。"
+

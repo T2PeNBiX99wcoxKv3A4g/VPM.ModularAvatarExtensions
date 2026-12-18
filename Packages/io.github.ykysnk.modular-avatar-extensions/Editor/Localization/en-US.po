@@ -12,9 +12,6 @@ msgstr "Language"
 msgid "label.language:tooltip"
 msgstr "Change your target language in the editor."
 
-msgid "label.inspector.section_states_only"
-msgstr "Only the open or closed state of the inspector sections differs. That state is stored on the component, so the prefab instance is marked as modified even though no value of the component changed."
-
 msgid "label.constraint_disabler.constraint"
 msgstr "Constraint"
 
@@ -158,6 +155,9 @@ msgstr "Activate"
 
 msgid "label.transform_lock.zero_button"
 msgstr "Zero"
+
+msgid "label.transform_follower.is_active"
+msgstr "Active"
 
 msgid "label.transform_follower.is_lock"
 msgstr "Lock"
@@ -351,6 +351,27 @@ msgstr "The required component was not found."
 msgid "label.icon.help"
 msgstr "This file stores the icon hash values."
 
+msgid "label.material_change_data.empty_slot"
+msgstr "Empty"
+
+msgid "error.change_material_in_build.no_renderer"
+msgstr "Renderer Not Found"
+
+msgid "error.change_material_in_build.no_renderer:description"
+msgstr "The change material in build component has no renderer on its object."
+
+msgid "error.change_material_in_build.no_renderer:hint"
+msgstr "Put the component on the object that has the renderer you want to change."
+
+msgid "error.change_material_in_build.index_out_of_range"
+msgstr "Material Index Out Of Range"
+
+msgid "error.change_material_in_build.index_out_of_range:description"
+msgstr "Material index {0} is out of range: the renderer has {1} material slots."
+
+msgid "error.change_material_in_build.index_out_of_range:hint"
+msgstr "Pick a slot the renderer has, or add the material to it first."
+
 msgid "error.mmd_layer_fix_pass.layers_not_found"
 msgstr "MMD Layers Not Found"
 
@@ -359,6 +380,21 @@ msgstr "The Modular Avatar MMD control layer and the merge blend tree layer are 
 
 msgid "error.mmd_layer_fix_pass.layers_not_found:hint"
 msgstr "Make sure Modular Avatar's MMD support is set up on this avatar."
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer"
+msgstr "MMD Control Layer Not Found"
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer:description"
+msgstr "The parameters cannot be written because Modular Avatar did not create its MMD control layer."
+
+msgid "error.mmd_layer_fix_pass.no_mmd_layer:hint"
+msgstr "Make sure Modular Avatar's MMD support is set up on this avatar."
+
+msgid "error.mmd_layer_fix_pass.no_detection_clip"
+msgstr "MMD Detection Clip Not Found"
+
+msgid "error.mmd_layer_fix_pass.no_detection_clip:description"
+msgstr "The MMD control layer has no motion clip, so the parameters cannot be written into it."
 
 msgid "error.param_only_object_pass.game_object_is_null"
 msgstr "Game Object Is Missing"
@@ -401,6 +437,18 @@ msgstr "During the build, the Modular Avatar MMD Control layer and the Merge Ble
 
 msgid "label.mmd_layer_fix.requirement"
 msgstr "Only applies when Modular Avatar creates the MMD layers for this avatar."
+
+msgid "label.gpu_instancing.info"
+msgstr "When the avatar is built, every material it uses is replaced by a copy with GPU instancing on. Materials an animation switches to are covered too, and materials that already have instancing are left as they are."
+
+msgid "label.gpu_instancing.hint"
+msgstr "One of these anywhere in the avatar applies to the whole avatar."
+
+msgid "label.mmd_layer_fix.parameters"
+msgstr "MMD Parameters"
+
+msgid "label.mmd_layer_fix.parameters.info"
+msgstr "Each parameter is 1 while the avatar is not in an MMD world and 0 in one. It is added to the FX controller as a float, whatever type it is set to, because the state is written as a float curve."
 
 msgid "label.constraint.is_active"
 msgstr "Is Active"
@@ -527,6 +575,33 @@ msgstr "Freeze Rotation Axes"
 
 msgid "label.constraint.freeze_scale_axes"
 msgstr "Freeze Scale Axes"
+
+msgid "label.section.build"
+msgstr "Build"
+
+msgid "label.constraint.editor_only"
+msgstr "Editor Only"
+
+msgid "label.constraint.editor_only.info"
+msgstr "Editor only: nothing is built from this constraint, and this component is removed when the avatar is built. The object keeps the transform the preview gave it."
+
+msgid "label.reference_field.no_avatar"
+msgstr "Place this object under an avatar to use this field."
+
+msgid "label.reference_field.edit_path"
+msgstr "Edit the path by hand"
+
+msgid "label.list.remove"
+msgstr "Remove"
+
+msgid "label.list.duplicate"
+msgstr "Duplicate"
+
+msgid "label.list.move_up"
+msgstr "Move Up"
+
+msgid "label.list.move_down"
+msgstr "Move Down"
 
 msgid "label.phys_bone.section_transforms"
 msgstr "Transforms"
@@ -945,6 +1020,9 @@ msgstr "Gizmo Color"
 msgid "label.phys_bone.hint.is_animated"
 msgstr "Only enable IsAnimated if you are animating the bone transforms affected by this component. Leaving this disabled is better for performance."
 
+msgid "label.inspector.section_states_only"
+msgstr "Only the open or closed state of the inspector sections differs. That state is stored on the component, so the prefab instance is marked as modified even though no value of the component changed."
+
 msgid "label.layer_index_control.layer_index"
 msgstr "Layer Index"
 
@@ -956,3 +1034,4 @@ msgstr "During the build, the animation layer this behaviour is attached to is m
 
 msgid "label.layer_index_control.hint"
 msgstr "Attach this behaviour to the layer's state machine. Index 0 is the top layer; indices outside the layer count are clamped to the nearest valid index."
+

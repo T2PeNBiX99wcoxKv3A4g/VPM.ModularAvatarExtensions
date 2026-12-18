@@ -1034,3 +1034,4 @@ msgstr "建置時，會將此行為所在的動畫圖層移至指定的圖層索
 
 msgid "label.layer_index_control.hint"
 msgstr "請將此行為附加到圖層的狀態機上。索引 0 為最上層；超出圖層數量的索引會限制在最近的可用索引。"
+

@@ -1034,3 +1034,4 @@ msgstr "构建时，会将此行为所在的动画图层移动到指定的图层
 
 msgid "label.layer_index_control.hint"
 msgstr "请将此行为添加到图层的状态机上。索引 0 为最顶层；超出图层数量的索引会被限制到最近的有效索引。"
+
