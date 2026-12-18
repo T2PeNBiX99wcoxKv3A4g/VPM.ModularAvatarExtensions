@@ -12,9 +12,6 @@
     "jp.lilxyzw.editortoolbox": {
       "version": "1.11.0"
     },
-    "dev.sakurayuki.uniasset": {
-      "version": "1.0.6"
-    },
     "jp.lilxyzw.liltoon": {
       "version": "2.3.2"
     },
@@ -75,10 +72,6 @@
       "version": "2.1.0",
       "dependencies": {}
     },
-    "dev.sakurayuki.uniasset": {
-      "version": "1.6.3",
-      "dependencies": {}
-    },
     "jp.lilxyzw.liltoon": {
       "version": "2.4.1",
       "dependencies": {}
@@ -116,7 +109,7 @@
       }
     },
     "io.github.ykysnk.yky-toolkit": {
-      "version": "1.5.0",
+      "version": "1.5.1",
       "dependencies": {
         "io.github.ykysnk.localization": ">=1.1.0",
         "io.github.ykysnk.utils": ">=1.11.1"
