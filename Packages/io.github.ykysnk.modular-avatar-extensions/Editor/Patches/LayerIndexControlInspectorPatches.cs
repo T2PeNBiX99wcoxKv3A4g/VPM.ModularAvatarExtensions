@@ -4,7 +4,6 @@ using HarmonyLib;
 using io.github.ykysnk.utils.Editor.Patches;
 using io.github.ykysnk.utils.NonUdon;
 using JetBrains.Annotations;
-using UnityEditor;
 using UnityEngine.UIElements;
 using InspectorEditor = UnityEditor.Editor;
 
@@ -29,6 +28,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Patches
                 ReflectionUtils.FindMethod(typeof(InspectorEditor), nameof(InspectorEditor.CreateInspectorGUI));
 
             public override MethodInfo? TargetMethod => Target;
+            public override string PostfixMethod => nameof(Postfix);
 
             private static void Postfix(InspectorEditor __instance, ref VisualElement? __result)
             {
