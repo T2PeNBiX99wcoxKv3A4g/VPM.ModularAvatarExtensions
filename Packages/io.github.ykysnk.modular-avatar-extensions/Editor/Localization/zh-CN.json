@@ -341,5 +341,14 @@
   "label.layer_index_control.layer_index": "图层索引",
   "label.layer_index_control.layer_index:tooltip": "构建时将此图层移动到的索引（0 为最顶层）。",
   "label.layer_index_control.info": "构建时，会将此行为所在的动画图层移动到指定的图层索引。",
-  "label.layer_index_control.hint": "请将此行为添加到图层的状态机上。索引 0 为最顶层；超出图层数量的索引会被限制到最近的有效索引。"
+  "label.layer_index_control.hint": "请将此行为添加到图层的状态机上。索引 0 为最顶层；超出图层数量的索引会被限制到最近的有效索引。",
+  "label.head_chop.section_target_bones": "目标骨骼",
+  "label.head_chop.global_scale_factor": "全局缩放系数",
+  "label.head_chop.bone.transform": "Transform",
+  "label.head_chop.bone.scale_factor": "缩放系数",
+  "label.head_chop.bone.apply_condition": "应用条件",
+  "label.head_chop.info": "构建 avatar 时会转换为 VRC Head Chop 组件。Transform 是引用，会跟随其指向的对象；此组件上的动画也会移到转换后的组件上。",
+  "enum.ApplyCondition.AlwaysApply": "始终应用",
+  "enum.ApplyCondition.VrOnly": "仅 VR",
+  "enum.ApplyCondition.NonVrOnly": "仅非 VR"
 }

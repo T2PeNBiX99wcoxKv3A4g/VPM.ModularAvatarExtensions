@@ -1691,5 +1691,50 @@ MonoBehaviour:
     tooltip:
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.head_chop.section_target_bones
+    translate: "\u76EE\u6A19\u9AA8\u9ABC"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.global_scale_factor
+    translate: "\u5168\u57DF\u7E2E\u653E\u4FC2\u6578"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.bone.transform
+    translate: "Transform"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.bone.scale_factor
+    translate: "\u7E2E\u653E\u4FC2\u6578"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.bone.apply_condition
+    translate: "\u5957\u7528\u689D\u4EF6"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.info
+    translate: "\u5EFA\u7F6E avatar \u6642\u6703\u8F49\u63DB\u70BA VRC Head Chop \u5143\u4EF6\u3002Transform \u662F\u53C3\u7167\uFF0C\u6703\u8DDF\u96A8\u5176\u6307\u5411\u7684\u7269\u4EF6\uFF1B\u6B64\u5143\u4EF6\u4E0A\u7684\u52D5\u756B\u4E5F\u6703\u79FB\u5230\u8F49\u63DB\u5F8C\u7684\u5143\u4EF6\u4E0A\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ApplyCondition.AlwaysApply
+    translate: "\u7E3D\u662F\u5957\u7528"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ApplyCondition.VrOnly
+    translate: "\u50C5 VR"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ApplyCondition.NonVrOnly
+    translate: "\u50C5\u975E VR"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 9f1781bb6f91d464494b3d9bbda771bd, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 575a2c5149fe3e1458709674ff36e8b9, type: 3}

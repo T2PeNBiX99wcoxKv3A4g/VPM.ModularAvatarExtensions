@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.head_chop.section_target_bones" name="targetBonesSection" expanded="true">
+        <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
+                     binding-path="targetBones" reorderable="true" reorder-mode="Animated"
+                     show-add-remove-footer="true" selection-type="Multiple"
+                     show-alternating-row-backgrounds="ContentOnly" show-border="true"
+                     name="targetBones" show-bound-collection-size="false"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
+    <ui:VisualElement class="maex-section">
+        <ui:Slider label="label.head_chop.global_scale_factor" binding-path="globalScaleFactor" low-value="0"
+                   high-value="1" show-input-field="true" name="globalScaleFactor"/>
+    </ui:VisualElement>
+    <ui:HelpBox class="maex-help" message-type="Info" text="label.head_chop.info"/>
+</ui:UXML>

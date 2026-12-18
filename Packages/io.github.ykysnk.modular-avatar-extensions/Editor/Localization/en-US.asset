@@ -1682,5 +1682,50 @@ MonoBehaviour:
     tooltip:
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.head_chop.section_target_bones
+    translate: "Target Bones"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.global_scale_factor
+    translate: "Global Scale Factor"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.bone.transform
+    translate: "Transform"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.bone.scale_factor
+    translate: "Scale Factor"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.bone.apply_condition
+    translate: "Apply Condition"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.head_chop.info
+    translate: "Converted into a VRC Head Chop component when the avatar is built. The transforms are references, so they follow the objects they name, and animations on this component move to the converted component."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ApplyCondition.AlwaysApply
+    translate: "Always Apply"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ApplyCondition.VrOnly
+    translate: "VR Only"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: enum.ApplyCondition.NonVrOnly
+    translate: "Non-VR Only"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

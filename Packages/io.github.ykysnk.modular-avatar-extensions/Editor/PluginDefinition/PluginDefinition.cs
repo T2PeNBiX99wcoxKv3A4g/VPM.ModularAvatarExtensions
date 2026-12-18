@@ -2,6 +2,7 @@ using io.github.ykysnk.ModularAvatarExtensions.Editor.Animation;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints;
 #if MAEX_VRCSDK3_BASE
 using io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics;
+using io.github.ykysnk.ModularAvatarExtensions.Editor.HeadChop;
 #endif
 using io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition;
 using io.github.ykysnk.ModularAvatarExtensions.Editor.ReactiveObjects;
@@ -76,10 +77,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
             seq.AfterPlugin(ModularAvatarQualifiedName);
             seq.WithRequiredExtension(typeof(ModularAvatarExtensionsContext), s =>
             {
-                // The animation curves that animate a wrapper are moved to the constraint it becomes, which needs the
+                // The animation curves that animate a wrapper are moved to the component it becomes, which needs the
                 // animation services of the build.
-                s.WithRequiredExtension(typeof(AnimatorServicesContext),
-                    s2 => s2.Run(ConstraintConvertPass.Instance));
+                s.WithRequiredExtension(typeof(AnimatorServicesContext), s2 =>
+                {
+#if MAEX_VRCSDK3_BASE
+                    s2.Run(HeadChopConvertPass.Instance);
+#endif
+                    s2.Run(ConstraintConvertPass.Instance);
+                });
                 s.Run(TurnInBuildDelayPass.Instance);
             });
 

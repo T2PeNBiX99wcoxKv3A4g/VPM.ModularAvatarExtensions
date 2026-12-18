@@ -341,5 +341,14 @@
   "label.layer_index_control.layer_index": "レイヤーインデックス",
   "label.layer_index_control.layer_index:tooltip": "ビルド時にこのレイヤーを移動するインデックス（0 が最上層）。",
   "label.layer_index_control.info": "ビルド時に、この振る舞いが付いているアニメーションレイヤーを指定したレイヤーインデックスへ移動します。",
-  "label.layer_index_control.hint": "この振る舞いはレイヤーのステートマシンに追加してください。インデックス 0 が最上層で、レイヤー数を超えるインデックスは最も近い有効な値に制限されます。"
+  "label.layer_index_control.hint": "この振る舞いはレイヤーのステートマシンに追加してください。インデックス 0 が最上層で、レイヤー数を超えるインデックスは最も近い有効な値に制限されます。",
+  "label.head_chop.section_target_bones": "対象ボーン",
+  "label.head_chop.global_scale_factor": "全体スケールファクター",
+  "label.head_chop.bone.transform": "トランスフォーム",
+  "label.head_chop.bone.scale_factor": "スケールファクター",
+  "label.head_chop.bone.apply_condition": "適用条件",
+  "label.head_chop.info": "ビルド時に VRC Head Chop コンポーネントに変換されます。トランスフォームは参照なので対象オブジェクトに追従し、このコンポーネントへのアニメーションも変換先のコンポーネントへ移動します。",
+  "enum.ApplyCondition.AlwaysApply": "常に適用",
+  "enum.ApplyCondition.VrOnly": "VR のみ",
+  "enum.ApplyCondition.NonVrOnly": "VR 以外のみ"
 }

@@ -1035,3 +1035,30 @@ msgstr "ビルド時に、この振る舞いが付いているアニメーショ
 msgid "label.layer_index_control.hint"
 msgstr "この振る舞いはレイヤーのステートマシンに追加してください。インデックス 0 が最上層で、レイヤー数を超えるインデックスは最も近い有効な値に制限されます。"
 
+msgid "label.head_chop.section_target_bones"
+msgstr "対象ボーン"
+
+msgid "label.head_chop.global_scale_factor"
+msgstr "全体スケールファクター"
+
+msgid "label.head_chop.bone.transform"
+msgstr "トランスフォーム"
+
+msgid "label.head_chop.bone.scale_factor"
+msgstr "スケールファクター"
+
+msgid "label.head_chop.bone.apply_condition"
+msgstr "適用条件"
+
+msgid "label.head_chop.info"
+msgstr "ビルド時に VRC Head Chop コンポーネントに変換されます。トランスフォームは参照なので対象オブジェクトに追従し、このコンポーネントへのアニメーションも変換先のコンポーネントへ移動します。"
+
+msgid "enum.ApplyCondition.AlwaysApply"
+msgstr "常に適用"
+
+msgid "enum.ApplyCondition.VrOnly"
+msgstr "VR のみ"
+
+msgid "enum.ApplyCondition.NonVrOnly"
+msgstr "VR 以外のみ"
+

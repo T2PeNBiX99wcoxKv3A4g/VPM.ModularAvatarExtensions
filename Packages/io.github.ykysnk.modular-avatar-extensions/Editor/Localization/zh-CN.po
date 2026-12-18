@@ -1035,3 +1035,30 @@ msgstr "构建时，会将此行为所在的动画图层移动到指定的图层
 msgid "label.layer_index_control.hint"
 msgstr "请将此行为添加到图层的状态机上。索引 0 为最顶层；超出图层数量的索引会被限制到最近的有效索引。"
 
+msgid "label.head_chop.section_target_bones"
+msgstr "目标骨骼"
+
+msgid "label.head_chop.global_scale_factor"
+msgstr "全局缩放系数"
+
+msgid "label.head_chop.bone.transform"
+msgstr "Transform"
+
+msgid "label.head_chop.bone.scale_factor"
+msgstr "缩放系数"
+
+msgid "label.head_chop.bone.apply_condition"
+msgstr "应用条件"
+
+msgid "label.head_chop.info"
+msgstr "构建 avatar 时会转换为 VRC Head Chop 组件。Transform 是引用，会跟随其指向的对象；此组件上的动画也会移到转换后的组件上。"
+
+msgid "enum.ApplyCondition.AlwaysApply"
+msgstr "始终应用"
+
+msgid "enum.ApplyCondition.VrOnly"
+msgstr "仅 VR"
+
+msgid "enum.ApplyCondition.NonVrOnly"
+msgstr "仅非 VR"
+

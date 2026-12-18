@@ -1035,3 +1035,30 @@ msgstr "During the build, the animation layer this behaviour is attached to is m
 msgid "label.layer_index_control.hint"
 msgstr "Attach this behaviour to the layer's state machine. Index 0 is the top layer; indices outside the layer count are clamped to the nearest valid index."
 
+msgid "label.head_chop.section_target_bones"
+msgstr "Target Bones"
+
+msgid "label.head_chop.global_scale_factor"
+msgstr "Global Scale Factor"
+
+msgid "label.head_chop.bone.transform"
+msgstr "Transform"
+
+msgid "label.head_chop.bone.scale_factor"
+msgstr "Scale Factor"
+
+msgid "label.head_chop.bone.apply_condition"
+msgstr "Apply Condition"
+
+msgid "label.head_chop.info"
+msgstr "Converted into a VRC Head Chop component when the avatar is built. The transforms are references, so they follow the objects they name, and animations on this component move to the converted component."
+
+msgid "enum.ApplyCondition.AlwaysApply"
+msgstr "Always Apply"
+
+msgid "enum.ApplyCondition.VrOnly"
+msgstr "VR Only"
+
+msgid "enum.ApplyCondition.NonVrOnly"
+msgstr "Non-VR Only"
+

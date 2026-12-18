@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-property">
+        <uie:PropertyField label="label.head_chop.bone.transform" name="transform"/>
+        <ui:Slider label="label.head_chop.bone.scale_factor" low-value="0" high-value="1"
+                   show-input-field="true" name="scaleFactor"/>
+        <uie:PropertyField label="label.head_chop.bone.apply_condition" name="applyCondition"/>
+    </ui:VisualElement>
+</ui:UXML>
