@@ -1,4 +1,5 @@
 #if MAEX_VRCSDK3_BASE
+using JetBrains.Annotations;
 using nadena.dev.modular_avatar.core;
 using UnityEngine;
 using VRC.Dynamics;
@@ -13,6 +14,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     /// </summary>
     [AddComponentMenu("Modular Avatar EX/MAEX Phys Bone Collider")]
     [DisallowMultipleComponent]
+    [PublicAPI]
     public class ModularAvatarExtensionsPhysBoneCollider : AvatarMaexComponent
     {
         public AvatarObjectReference rootTransform = new();
