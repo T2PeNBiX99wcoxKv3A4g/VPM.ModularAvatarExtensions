@@ -1,0 +1,40 @@
+using System.Reflection;
+using HarmonyLib;
+using io.github.ykysnk.utils.Editor.Patches;
+using JetBrains.Annotations;
+using UnityEditor;
+using UnityEngine.UIElements;
+using InspectorEditor = UnityEditor.Editor;
+
+namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Patches
+{
+    /// <summary>
+    ///     Lets the UI Toolkit inspector of a layer index control render inside Unity's Animator state machine
+    ///     inspector. That inspector calls <see cref="InspectorEditor.OnInspectorGUI" /> for every behaviour, so the UI Toolkit
+    ///     tree never gets a chance to run; asking the inspector for its UI Toolkit root instead gives the behaviour
+    ///     editor the same host as the other inspectors of this package.
+    /// </summary>
+    internal class LayerIndexControlInspectorPatches : Patch<LayerIndexControlInspectorPatches>
+    {
+        protected override void Execute(Harmony harmony)
+        {
+        }
+
+        [UsedImplicitly]
+        private class CreateInspectorGUI : PatchMethod<CreateInspectorGUI>
+        {
+            private static readonly MethodInfo? Target = typeof(InspectorEditor).GetMethod(
+                nameof(InspectorEditor.CreateInspectorGUI), BindingFlags.Instance | BindingFlags.Public);
+
+            public override MethodInfo? TargetMethod => Target;
+
+            private static void Postfix(InspectorEditor __instance, ref VisualElement? __result)
+            {
+                if (__result != null || __instance == null) return;
+
+                var view = LayerIndexControlStateMachineInspector.Create(__instance);
+                if (view != null) __result = view;
+            }
+        }
+    }
+}

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -28,6 +29,30 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 Move("Move Layer Index Down", index => index == int.MaxValue ? int.MaxValue : index + 1);
 
             return tree;
+        }
+
+        /// <summary>
+        ///     The body of the package inspector without the standalone window chrome, for hosting inside another
+        ///     inspector such as Unity's Animator state machine inspector.
+        /// </summary>
+        internal VisualElement? CreateEmbeddedInspectorGUI()
+        {
+            var tree = CreateInnerInspectorGUI();
+            if (tree == null) return null;
+
+            var root = new VisualElement
+            {
+                name = "maex-layer-index-control"
+            };
+            root.style.paddingLeft = 4f;
+            root.style.paddingRight = 4f;
+            root.AddToClassList("maex-inspector");
+            MaexStyles.Apply(root);
+            root.Add(tree);
+            MaexStyles.StyleHelpBoxes(root);
+            root.Bind(serializedObject);
+            root.UILocalize(false);
+            return root;
         }
 
         /// <summary>
