@@ -19,6 +19,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
     internal static class LayerIndexControlStateMachineInspector
     {
         private const string InspectorTypeName = "UnityEditor.Graphs.AnimationStateMachine.StateMachineInspector";
+        private const string BehaviourEditorTypeName =
+            "UnityEditor.Graphs.AnimationStateMachine.StateMachineBehaviourEditor";
         private const string InternalEditorUtilityTypeName = "UnityEditorInternal.InternalEditorUtility";
 
         internal static VisualElement? Create(InspectorEditor inspector)
@@ -75,7 +77,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             root.Add(addButton);
 
             Rebuild();
-            root.schedule.Execute(Refresh).Every(250);
+            root.schedule.Execute(() => Refresh()).Every(50);
             return root;
 
             void Rebuild()
@@ -101,6 +103,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     if (target != null)
                     {
                         var icon = EditorGUIUtility.ObjectContent(target, target.GetType()).image as Texture2D;
+                        var toggle = foldout.Q<Toggle>();
                         var input = icon != null
                             ? foldout.Q<VisualElement>(className: "unity-foldout__input")
                             : null;
@@ -119,8 +122,47 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                             input.Insert(1, image);
                         }
 
+                        var headerInput = toggle?.Q<VisualElement>(className: "unity-foldout__input");
+                        var headerLabel = headerInput?.Q<Label>(className: "unity-toggle__text");
+                        if (headerLabel != null) headerLabel.style.flexGrow = 1f;
+
                         var expandedTarget = target;
+                        var behaviour = target as StateMachineBehaviour;
                         foldout.RegisterValueChangedCallback(evt => SetExpanded(expandedTarget, evt.newValue));
+
+                        if (behaviour != null && headerInput != null)
+                        {
+                            var helpButton = new Button(() => ShowHelp(behaviour))
+                            {
+                                text = "?",
+                                tooltip = "Help",
+                                focusable = false
+                            };
+                            helpButton.AddToClassList("maex-animator-behaviour__button");
+                            helpButton.RegisterCallback<PointerDownEvent>(evt => evt.StopPropagation());
+                            helpButton.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
+                            headerInput.Add(helpButton);
+
+                            var menuButton = new Button(() => OpenMenu(behaviour))
+                            {
+                                text = "⋮",
+                                tooltip = "More",
+                                focusable = false
+                            };
+                            menuButton.AddToClassList("maex-animator-behaviour__button");
+                            menuButton.RegisterCallback<PointerDownEvent>(evt => evt.StopPropagation());
+                            menuButton.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
+                            headerInput.Add(menuButton);
+                        }
+
+                        if (behaviour != null && toggle != null)
+                        {
+                            var menuTarget = behaviour;
+                            toggle.AddManipulator(new ContextualMenuManipulator(evt =>
+                            {
+                                AddMenuItems(evt.menu, menuTarget);
+                            }));
+                        }
                     }
 
                     if (target is ModularAvatarExtensionsLayerIndexControl &&
@@ -138,18 +180,44 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 }
             }
 
-            void Refresh()
+            void Refresh(bool force = false)
             {
                 if (inspector == null) return;
                 if (!behavioursAccess.Property("effectiveBehaviours")
                         .TryGet<StateMachineBehaviour[]>(out var current) ||
                     current == null)
                     return;
-                if (!behavioursAccess.Method("IsEditorsValid", current).TryInvoke<bool>(out var valid) || valid)
+                if (!force &&
+                    (!behavioursAccess.Method("IsEditorsValid", current).TryInvoke<bool>(out var valid) || valid))
                     return;
 
                 behavioursAccess.Method("BuildEditorList", current).TryInvoke(out _);
                 Rebuild();
+            }
+
+            void RunBehaviourCommand(string method, StateMachineBehaviour behaviour)
+            {
+                var editorType = ReflectionUtils.FindType(BehaviourEditorTypeName);
+                if (editorType == null) return;
+
+                Reflect.For(editorType).Method(method, new MenuCommand(behaviour)).TryInvoke(out _);
+                Refresh(true);
+            }
+
+            void AddMenuItems(DropdownMenu menu, StateMachineBehaviour behaviour)
+            {
+                menu.AppendAction("Remove", _ => RunBehaviourCommand("Remove", behaviour));
+                menu.AppendAction("Move Up", _ => RunBehaviourCommand("MoveUp", behaviour));
+                menu.AppendAction("Move Down", _ => RunBehaviourCommand("MoveDown", behaviour));
+            }
+
+            void OpenMenu(StateMachineBehaviour behaviour)
+            {
+                var menu = new GenericMenu();
+                menu.AddItem(new GUIContent("Remove"), false, () => RunBehaviourCommand("Remove", behaviour));
+                menu.AddItem(new GUIContent("Move Up"), false, () => RunBehaviourCommand("MoveUp", behaviour));
+                menu.AddItem(new GUIContent("Move Down"), false, () => RunBehaviourCommand("MoveDown", behaviour));
+                menu.ShowAsContext();
             }
 
             bool IsExpanded(Object target)
@@ -164,6 +232,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 if (utilityType == null) return;
                 Reflect.For(utilityType).Method("SetIsInspectorExpanded", target, expanded).TryInvoke(out _);
             }
+        }
+
+        private static void ShowHelp(StateMachineBehaviour behaviour)
+        {
+            Reflect.For(typeof(UnityEditor.Help)).Method("ShowHelpForObject", behaviour).TryInvoke(out _);
         }
 
         private static void AddLegacyEditor(VisualElement parent, InspectorEditor editor)

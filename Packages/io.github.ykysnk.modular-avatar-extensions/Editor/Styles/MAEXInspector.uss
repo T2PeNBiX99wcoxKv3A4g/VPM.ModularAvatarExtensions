@@ -632,3 +632,22 @@
 .maex-animator-behaviour__content {
     padding-top: 2px;
 }
+
+.maex-animator-behaviour__button {
+    width: 18px;
+    min-width: 18px;
+    height: 16px;
+    min-height: 16px;
+    margin: 0 0 0 2px;
+    padding: 0;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: transparent;
+    color: var(--unity-colors-label-text);
+    -unity-text-align: middle-center;
+    font-size: 11px;
+}
+
+.maex-animator-behaviour__button:hover {
+    background-color: rgba(127, 127, 127, 0.2);
+}
