@@ -92,7 +92,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                     var target = editor.target;
                     var foldout = new Foldout
                     {
-                        text = target != null ? target.name : "(Missing)",
+                        text = target != null ? ObjectNames.GetInspectorTitle(target) : "(Missing)",
                         value = target == null || IsExpanded(target)
                     };
                     foldout.style.marginLeft = 0f;
@@ -100,6 +100,25 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                     if (target != null)
                     {
+                        var icon = EditorGUIUtility.ObjectContent(target, target.GetType()).image as Texture2D;
+                        var input = icon != null
+                            ? foldout.Q<VisualElement>(className: "unity-foldout__input")
+                            : null;
+                        if (icon != null && input != null)
+                        {
+                            var image = new Image
+                            {
+                                image = icon,
+                                scaleMode = ScaleMode.ScaleToFit
+                            };
+                            image.style.width = 14f;
+                            image.style.height = 14f;
+                            image.style.marginLeft = 2f;
+                            image.style.marginRight = 5f;
+                            image.style.alignSelf = Align.Center;
+                            input.Insert(1, image);
+                        }
+
                         var expandedTarget = target;
                         foldout.RegisterValueChangedCallback(evt => SetExpanded(expandedTarget, evt.newValue));
                     }
