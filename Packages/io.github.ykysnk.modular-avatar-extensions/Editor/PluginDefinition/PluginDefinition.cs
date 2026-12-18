@@ -68,7 +68,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.PluginDefinition
                 s =>
                 {
                     s.WithRequiredExtension(typeof(AnimatorServicesContext),
-                        s2 => { s2.Run(ParamOnlyObjectPass.Instance); });
+                        s2 => { s2.Run(ParamOnlyObjectPass.Instance).PreviewingWith(new ParamOnlyObjectPreview()); });
                 });
 #endif
 
