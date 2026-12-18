@@ -1,9 +1,11 @@
 using System;
 using System.Linq;
+using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.utils.NonUdon;
 using io.github.ykysnk.utils.NonUdon.Reflection;
 using UnityEditor;
 using UnityEditor.Animations;
+using UnityEditor.Presets;
 using UnityEngine;
 using UnityEngine.UIElements;
 using InspectorEditor = UnityEditor.Editor;
@@ -132,27 +134,38 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
                         if (behaviour != null && headerInput != null)
                         {
-                            var helpButton = new Button(() => ShowHelp(behaviour))
+                            if (HasHelp(behaviour))
                             {
-                                text = "?",
-                                tooltip = "Help",
-                                focusable = false
-                            };
-                            helpButton.AddToClassList("maex-animator-behaviour__button");
-                            helpButton.RegisterCallback<PointerDownEvent>(evt => evt.StopPropagation());
-                            helpButton.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
-                            headerInput.Add(helpButton);
+                                headerInput.Add(CreateHeaderButton("?", "Help", () => ShowHelp(behaviour)));
+                            }
 
-                            var menuButton = new Button(() => OpenMenu(behaviour))
+                            if (CanSelectPreset(target))
                             {
-                                text = "⋮",
-                                tooltip = "More",
-                                focusable = false
-                            };
-                            menuButton.AddToClassList("maex-animator-behaviour__button");
-                            menuButton.RegisterCallback<PointerDownEvent>(evt => evt.StopPropagation());
-                            menuButton.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
-                            headerInput.Add(menuButton);
+                                var presetButton = CreateHeaderButton(string.Empty, "Preset",
+                                    () => ShowPresetSelector(target));
+                                var presetIcon = EditorGUIUtility.IconContent("Preset.Context").image as Texture2D;
+                                if (presetIcon != null)
+                                {
+                                    var iconElement = new Image
+                                    {
+                                        image = presetIcon,
+                                        scaleMode = ScaleMode.ScaleToFit,
+                                        pickingMode = PickingMode.Ignore
+                                    };
+                                    iconElement.style.width = 14f;
+                                    iconElement.style.height = 14f;
+                                    iconElement.style.flexShrink = 0f;
+                                    presetButton.Add(iconElement);
+                                }
+                                else
+                                {
+                                    presetButton.text = "P";
+                                }
+
+                                headerInput.Add(presetButton);
+                            }
+
+                            headerInput.Add(CreateHeaderButton("\u22EE", "More", () => OpenMenu(behaviour)));
                         }
 
                         if (behaviour != null && toggle != null)
@@ -206,17 +219,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             void AddMenuItems(DropdownMenu menu, StateMachineBehaviour behaviour)
             {
-                menu.AppendAction("Remove", _ => RunBehaviourCommand("Remove", behaviour));
-                menu.AppendAction("Move Up", _ => RunBehaviourCommand("MoveUp", behaviour));
-                menu.AppendAction("Move Down", _ => RunBehaviourCommand("MoveDown", behaviour));
+                menu.AppendAction("label.list.remove".S(), _ => RunBehaviourCommand("Remove", behaviour));
+                menu.AppendAction("label.list.move_up".S(), _ => RunBehaviourCommand("MoveUp", behaviour));
+                menu.AppendAction("label.list.move_down".S(), _ => RunBehaviourCommand("MoveDown", behaviour));
             }
 
             void OpenMenu(StateMachineBehaviour behaviour)
             {
                 var menu = new GenericMenu();
-                menu.AddItem(new GUIContent("Remove"), false, () => RunBehaviourCommand("Remove", behaviour));
-                menu.AddItem(new GUIContent("Move Up"), false, () => RunBehaviourCommand("MoveUp", behaviour));
-                menu.AddItem(new GUIContent("Move Down"), false, () => RunBehaviourCommand("MoveDown", behaviour));
+                menu.AddItem(new GUIContent("label.list.remove".S()), false,
+                    () => RunBehaviourCommand("Remove", behaviour));
+                menu.AddItem(new GUIContent("label.list.move_up".S()), false,
+                    () => RunBehaviourCommand("MoveUp", behaviour));
+                menu.AddItem(new GUIContent("label.list.move_down".S()), false,
+                    () => RunBehaviourCommand("MoveDown", behaviour));
                 menu.ShowAsContext();
             }
 
@@ -234,9 +250,42 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
         }
 
+        private static Button CreateHeaderButton(string text, string tooltip, Action click)
+        {
+            var button = new Button(click)
+            {
+                text = text,
+                tooltip = tooltip,
+                focusable = false
+            };
+            button.AddToClassList("maex-animator-behaviour__button");
+            button.RegisterCallback<PointerDownEvent>(evt => evt.StopPropagation());
+            button.RegisterCallback<ClickEvent>(evt => evt.StopPropagation());
+            return button;
+        }
+
+        private static bool HasHelp(StateMachineBehaviour behaviour)
+        {
+            return Help.HasHelpForObject(behaviour) &&
+                   !string.IsNullOrEmpty(Help.GetHelpURLForObject(behaviour));
+        }
+
+        private static bool CanSelectPreset(Object target)
+        {
+            return target != null &&
+                   (target.hideFlags & HideFlags.NotEditable) == 0 &&
+                   new PresetType(target).IsValid();
+        }
+
+        private static void ShowPresetSelector(Object target)
+        {
+            if (!CanSelectPreset(target)) return;
+            PresetSelector.ShowSelector(new[] { target }, null, true);
+        }
+
         private static void ShowHelp(StateMachineBehaviour behaviour)
         {
-            Reflect.For(typeof(UnityEditor.Help)).Method("ShowHelpForObject", behaviour).TryInvoke(out _);
+            Help.ShowHelpForObject(behaviour);
         }
 
         private static void AddLegacyEditor(VisualElement parent, InspectorEditor editor)

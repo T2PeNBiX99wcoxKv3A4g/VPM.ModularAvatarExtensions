@@ -644,6 +644,8 @@
     border-radius: 3px;
     background-color: transparent;
     color: var(--unity-colors-label-text);
+    align-items: center;
+    justify-content: center;
     -unity-text-align: middle-center;
     font-size: 11px;
 }
