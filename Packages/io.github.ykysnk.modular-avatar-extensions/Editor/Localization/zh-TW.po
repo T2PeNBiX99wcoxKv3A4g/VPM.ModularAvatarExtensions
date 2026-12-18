@@ -1023,3 +1023,14 @@ msgstr "僅當你要對此元件影響的骨骼 Transform 製作動畫時才啟�
 msgid "label.inspector.section_states_only"
 msgstr "只有檢視器各區段的展開或摺疊狀態不同。該狀態儲存在元件上，因此即使元件沒有任何值發生變化，預製體實例也會被標記為已修改。"
 
+msgid "label.layer_index_control.layer_index"
+msgstr "圖層索引"
+
+msgid "label.layer_index_control.layer_index:tooltip"
+msgstr "建置時將此圖層移至的索引（0 為最上層）。"
+
+msgid "label.layer_index_control.info"
+msgstr "建置時，會將此行為所在的動畫圖層移至指定的圖層索引。"
+
+msgid "label.layer_index_control.hint"
+msgstr "請將此行為附加到圖層的狀態機上。索引 0 為最上層；超出圖層數量的索引會限制在最近的可用索引。"

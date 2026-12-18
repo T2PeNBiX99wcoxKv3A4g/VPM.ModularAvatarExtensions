@@ -337,5 +337,9 @@
   "label.contact.section_gizmos": "ギズモ",
   "label.contact.show_gizmos": "ギズモを表示",
   "label.contact.gizmo_color": "ギズモの色",
-  "label.phys_bone.hint.is_animated": "このコンポーネントが影響するボーンのトランスフォームをアニメーションする場合のみ IsAnimated を有効にしてください。無効のままにしておく方がパフォーマンスに優れます。"
+  "label.phys_bone.hint.is_animated": "このコンポーネントが影響するボーンのトランスフォームをアニメーションする場合のみ IsAnimated を有効にしてください。無効のままにしておく方がパフォーマンスに優れます。",
+  "label.layer_index_control.layer_index": "レイヤーインデックス",
+  "label.layer_index_control.layer_index:tooltip": "ビルド時にこのレイヤーを移動するインデックス（0 が最上層）。",
+  "label.layer_index_control.info": "ビルド時に、この振る舞いが付いているアニメーションレイヤーを指定したレイヤーインデックスへ移動します。",
+  "label.layer_index_control.hint": "この振る舞いはレイヤーのステートマシンに追加してください。インデックス 0 が最上層で、レイヤー数を超えるインデックスは最も近い有効な値に制限されます。"
 }

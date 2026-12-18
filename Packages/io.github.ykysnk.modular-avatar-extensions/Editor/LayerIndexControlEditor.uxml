@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-section">
+        <ui:Label text="label.section.settings" class="maex-section__title"/>
+        <ui:IntegerField label="label.layer_index_control.layer_index" binding-path="layerIndex" name="layerIndex"/>
+    </ui:VisualElement>
+    <ui:HelpBox class="maex-help" message-type="Info" text="label.layer_index_control.info"/>
+    <ui:Label text="label.layer_index_control.hint" class="maex-hint"/>
+</ui:UXML>

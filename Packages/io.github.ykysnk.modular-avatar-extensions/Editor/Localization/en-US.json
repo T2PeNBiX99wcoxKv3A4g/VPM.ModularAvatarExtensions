@@ -337,5 +337,9 @@
   "label.contact.section_gizmos": "Gizmos",
   "label.contact.show_gizmos": "Show Gizmos",
   "label.contact.gizmo_color": "Gizmo Color",
-  "label.phys_bone.hint.is_animated": "Only enable IsAnimated if you are animating the bone transforms affected by this component. Leaving this disabled is better for performance."
+  "label.phys_bone.hint.is_animated": "Only enable IsAnimated if you are animating the bone transforms affected by this component. Leaving this disabled is better for performance.",
+  "label.layer_index_control.layer_index": "Layer Index",
+  "label.layer_index_control.layer_index:tooltip": "The layer index to move this layer to during the build (0 is the top layer).",
+  "label.layer_index_control.info": "During the build, the animation layer this behaviour is attached to is moved to the chosen layer index.",
+  "label.layer_index_control.hint": "Attach this behaviour to the layer's state machine. Index 0 is the top layer; indices outside the layer count are clamped to the nearest valid index."
 }

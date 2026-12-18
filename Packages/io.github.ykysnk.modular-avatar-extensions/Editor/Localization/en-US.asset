@@ -1667,5 +1667,20 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.layer_index_control.layer_index
+    translate: "Layer Index"
+    tooltip: "The layer index to move this layer to during the build (0 is the top layer)."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.layer_index_control.info
+    translate: "During the build, the animation layer this behaviour is attached to is moved to the chosen layer index."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.layer_index_control.hint
+    translate: "Attach this behaviour to the layer's state machine. Index 0 is the top layer; indices outside the layer count are clamped to the nearest valid index."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

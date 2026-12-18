@@ -945,3 +945,14 @@ msgstr "ギズモの色"
 msgid "label.phys_bone.hint.is_animated"
 msgstr "このコンポーネントが影響するボーンのトランスフォームをアニメーションする場合のみ IsAnimated を有効にしてください。無効のままにしておく方がパフォーマンスに優れます。"
 
+msgid "label.layer_index_control.layer_index"
+msgstr "レイヤーインデックス"
+
+msgid "label.layer_index_control.layer_index:tooltip"
+msgstr "ビルド時にこのレイヤーを移動するインデックス（0 が最上層）。"
+
+msgid "label.layer_index_control.info"
+msgstr "ビルド時に、この振る舞いが付いているアニメーションレイヤーを指定したレイヤーインデックスへ移動します。"
+
+msgid "label.layer_index_control.hint"
+msgstr "この振る舞いはレイヤーのステートマシンに追加してください。インデックス 0 が最上層で、レイヤー数を超えるインデックスは最も近い有効な値に制限されます。"

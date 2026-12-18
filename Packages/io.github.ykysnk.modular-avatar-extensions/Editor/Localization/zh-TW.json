@@ -337,5 +337,9 @@
   "label.contact.show_gizmos": "顯示 Gizmos",
   "label.contact.gizmo_color": "Gizmo 顏色",
   "label.phys_bone.hint.is_animated": "僅當你要對此元件影響的骨骼 Transform 製作動畫時才啟用 IsAnimated。保持停用對效能更好。",
-  "label.inspector.section_states_only": "只有檢視器各區段的展開或摺疊狀態不同。該狀態儲存在元件上，因此即使元件沒有任何值發生變化，預製體實例也會被標記為已修改。"
+  "label.inspector.section_states_only": "只有檢視器各區段的展開或摺疊狀態不同。該狀態儲存在元件上，因此即使元件沒有任何值發生變化，預製體實例也會被標記為已修改。",
+  "label.layer_index_control.layer_index": "圖層索引",
+  "label.layer_index_control.layer_index:tooltip": "建置時將此圖層移至的索引（0 為最上層）。",
+  "label.layer_index_control.info": "建置時，會將此行為所在的動畫圖層移至指定的圖層索引。",
+  "label.layer_index_control.hint": "請將此行為附加到圖層的狀態機上。索引 0 為最上層；超出圖層數量的索引會限制在最近的可用索引。"
 }

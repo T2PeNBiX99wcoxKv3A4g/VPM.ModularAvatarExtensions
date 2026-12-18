@@ -1676,5 +1676,20 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.layer_index_control.layer_index
+    translate: "\u5716\u5c64\u7d22\u5f15"
+    tooltip: "\u5efa\u7f6e\u6642\u5c07\u6b64\u5716\u5c64\u79fb\u81f3\u7684\u7d22\u5f15\uff080 \u70ba\u6700\u4e0a\u5c64\uff09\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.layer_index_control.info
+    translate: "\u5efa\u7f6e\u6642\uff0c\u6703\u5c07\u6b64\u884c\u70ba\u6240\u5728\u7684\u52d5\u756b\u5716\u5c64\u79fb\u81f3\u6307\u5b9a\u7684\u5716\u5c64\u7d22\u5f15\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.layer_index_control.hint
+    translate: "\u8acb\u5c07\u6b64\u884c\u70ba\u9644\u52a0\u5230\u5716\u5c64\u7684\u72c0\u614b\u6a5f\u4e0a\u3002\u7d22\u5f15 0 \u70ba\u6700\u4e0a\u5c64\uff1b\u8d85\u51fa\u5716\u5c64\u6578\u91cf\u7684\u7d22\u5f15\u6703\u9650\u5236\u5728\u6700\u8fd1\u7684\u53ef\u7528\u7d22\u5f15\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 9f1781bb6f91d464494b3d9bbda771bd, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 575a2c5149fe3e1458709674ff36e8b9, type: 3}
