@@ -13,6 +13,7 @@
     "io.github.ykysnk.utils.non-udon",
     "io.github.ykysnk.utils",
     "io.github.ykysnk.localization.Editor",
+    "io.github.ykysnk.ui-toolkit-patches.Editor",
     "io.github.ykysnk.modular-avatar-extensions",
     "d4rkpl4y3r.d4rkavataroptimizer.Editor",
     "UniTask"

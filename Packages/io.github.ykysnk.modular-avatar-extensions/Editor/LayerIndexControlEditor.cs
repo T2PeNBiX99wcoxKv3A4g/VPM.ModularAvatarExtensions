@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
+using io.github.ykysnk.UIToolkitPatches.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -10,7 +11,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
     [CustomEditor(typeof(ModularAvatarExtensionsLayerIndexControl))]
     [CanEditMultipleObjects]
-    internal class LayerIndexControlEditor : MaexEditor
+    internal class LayerIndexControlEditor : MaexEditor, IEmbeddedInspector
     {
         [SerializeField] private VisualTreeAsset? uxml;
 
@@ -35,7 +36,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         ///     The body of the package inspector without the standalone window chrome, for hosting inside another
         ///     inspector such as Unity's Animator state machine inspector.
         /// </summary>
-        internal VisualElement? CreateEmbeddedInspectorGUI()
+        public VisualElement? CreateEmbeddedInspectorGUI()
         {
             var tree = CreateInnerInspectorGUI();
             if (tree == null) return null;

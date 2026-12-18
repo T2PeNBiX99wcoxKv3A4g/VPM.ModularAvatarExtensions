@@ -13,7 +13,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Patches
 
         public override void Load(Harmony harmony)
         {
-            Run(LayerIndexControlInspectorPatches.Instance);
 #if MAEX_D4RK_AVATAR_OPTIMIZER
             Run(D4RkAvatarOptimizerPatches.Instance);
 #endif
