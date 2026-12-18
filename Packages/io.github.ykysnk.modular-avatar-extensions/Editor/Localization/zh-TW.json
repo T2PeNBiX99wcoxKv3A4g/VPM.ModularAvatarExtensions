@@ -350,5 +350,8 @@
   "label.head_chop.info": "建置 avatar 時會轉換為 VRC Head Chop 元件。Transform 是參照，會跟隨其指向的物件；此元件上的動畫也會移到轉換後的元件上。",
   "enum.ApplyCondition.AlwaysApply": "總是套用",
   "enum.ApplyCondition.VrOnly": "僅 VR",
-  "enum.ApplyCondition.NonVrOnly": "僅非 VR"
+  "enum.ApplyCondition.NonVrOnly": "僅非 VR",
+  "label.layer_index_control.move_to_top": "移至最上層",
+  "label.layer_index_control.move_up": "上移",
+  "label.layer_index_control.move_down": "下移"
 }

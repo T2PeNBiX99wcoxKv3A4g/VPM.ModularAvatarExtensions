@@ -1,8 +1,13 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
-    <ui:VisualElement class="maex-section">
-        <ui:Label text="label.section.settings" class="maex-section__title"/>
-        <ui:IntegerField label="label.layer_index_control.layer_index" binding-path="layerIndex" name="layerIndex"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="maex-actions maex-actions--top">
+        <ui:Button class="maex-button--primary" text="label.layer_index_control.move_to_top" name="moveToTop"/>
+        <ui:Button text="label.layer_index_control.move_up" name="moveUp"/>
+        <ui:Button text="label.layer_index_control.move_down" name="moveDown"/>
     </ui:VisualElement>
-    <ui:HelpBox class="maex-help" message-type="Info" text="label.layer_index_control.info"/>
-    <ui:Label text="label.layer_index_control.hint" class="maex-hint"/>
+    <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
+            text="label.section.settings" name="settings" expanded="true">
+        <ui:IntegerField label="label.layer_index_control.layer_index" binding-path="layerIndex" name="layerIndex"/>
+        <ui:HelpBox class="maex-help" message-type="Info" text="label.layer_index_control.info"/>
+        <ui:Label text="label.layer_index_control.hint" class="maex-hint"/>
+    </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>
 </ui:UXML>

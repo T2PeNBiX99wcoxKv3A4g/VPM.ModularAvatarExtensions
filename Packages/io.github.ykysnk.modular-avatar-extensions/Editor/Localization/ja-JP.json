@@ -350,5 +350,8 @@
   "label.head_chop.info": "ビルド時に VRC Head Chop コンポーネントに変換されます。トランスフォームは参照なので対象オブジェクトに追従し、このコンポーネントへのアニメーションも変換先のコンポーネントへ移動します。",
   "enum.ApplyCondition.AlwaysApply": "常に適用",
   "enum.ApplyCondition.VrOnly": "VR のみ",
-  "enum.ApplyCondition.NonVrOnly": "VR 以外のみ"
+  "enum.ApplyCondition.NonVrOnly": "VR 以外のみ",
+  "label.layer_index_control.move_to_top": "最上層へ移動",
+  "label.layer_index_control.move_up": "上へ移動",
+  "label.layer_index_control.move_down": "下へ移動"
 }

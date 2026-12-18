@@ -1736,5 +1736,20 @@ MonoBehaviour:
     tooltip:
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.layer_index_control.move_to_top
+    translate: "\u79FB\u5230\u6700\u9876\u5C42"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.layer_index_control.move_up
+    translate: "\u4E0A\u79FB"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.layer_index_control.move_down
+    translate: "\u4E0B\u79FB"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 75236ba042c7e9f4f8edcf4863d21fc4, type: 3}
   poFile: {fileID: 9010515335742159986, guid: b0e889aa1fd0e3e459067195e9bbdc38, type: 3}

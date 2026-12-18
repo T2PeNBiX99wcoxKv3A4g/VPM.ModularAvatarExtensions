@@ -1062,3 +1062,12 @@ msgstr "VR のみ"
 msgid "enum.ApplyCondition.NonVrOnly"
 msgstr "VR 以外のみ"
 
+msgid "label.layer_index_control.move_to_top"
+msgstr "最上層へ移動"
+
+msgid "label.layer_index_control.move_up"
+msgstr "上へ移動"
+
+msgid "label.layer_index_control.move_down"
+msgstr "下へ移動"
+

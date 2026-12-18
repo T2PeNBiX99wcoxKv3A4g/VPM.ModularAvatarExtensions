@@ -1062,3 +1062,12 @@ msgstr "VR Only"
 msgid "enum.ApplyCondition.NonVrOnly"
 msgstr "Non-VR Only"
 
+msgid "label.layer_index_control.move_to_top"
+msgstr "Move to Top"
+
+msgid "label.layer_index_control.move_up"
+msgstr "Move Up"
+
+msgid "label.layer_index_control.move_down"
+msgstr "Move Down"
+

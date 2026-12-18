@@ -350,5 +350,8 @@
   "label.head_chop.info": "Converted into a VRC Head Chop component when the avatar is built. The transforms are references, so they follow the objects they name, and animations on this component move to the converted component.",
   "enum.ApplyCondition.AlwaysApply": "Always Apply",
   "enum.ApplyCondition.VrOnly": "VR Only",
-  "enum.ApplyCondition.NonVrOnly": "Non-VR Only"
+  "enum.ApplyCondition.NonVrOnly": "Non-VR Only",
+  "label.layer_index_control.move_to_top": "Move to Top",
+  "label.layer_index_control.move_up": "Move Up",
+  "label.layer_index_control.move_down": "Move Down"
 }
