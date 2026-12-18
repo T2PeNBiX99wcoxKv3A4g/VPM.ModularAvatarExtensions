@@ -46,10 +46,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             {
                 name = "maex-state-machine-inspector"
             };
-            root.style.paddingLeft = 4f;
-            root.style.paddingRight = 4f;
-            root.style.paddingTop = 4f;
-            root.style.paddingBottom = 6f;
+            root.AddToClassList("maex-animator-inspector");
+            MaexStyles.Apply(root);
 
             if (inspectorAccess.Method("ShouldShowTransitionEditor").TryInvoke<bool>(out var showTransition) &&
                 showTransition &&
@@ -95,8 +93,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                         text = target != null ? ObjectNames.GetInspectorTitle(target) : "(Missing)",
                         value = target == null || IsExpanded(target)
                     };
-                    foldout.style.marginLeft = 0f;
-                    foldout.style.marginRight = 0f;
+                    foldout.AddToClassList("maex-animator-behaviour");
+                    foldout.contentContainer.AddToClassList("maex-animator-behaviour__content");
+                    // The Foldout constructor creates its toggle before the first layout, so the header exists here.
+                    foldout.Q<UnityEngine.UIElements.Toggle>()?.AddToClassList("maex-animator-behaviour__header");
 
                     if (target != null)
                     {

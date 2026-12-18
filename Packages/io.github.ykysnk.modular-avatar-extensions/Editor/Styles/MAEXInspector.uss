@@ -603,3 +603,32 @@
 .maex-fold--nested > .maex-fold__content {
     padding-top: 2px;
 }
+
+/* State machine behaviours shown by the UI Toolkit view of Unity's Animator state machine inspector. */
+.maex-animator-inspector {
+    padding: 4px 2px 6px 2px;
+}
+
+.maex-animator-behaviour {
+    margin-bottom: 2px;
+}
+
+.maex-animator-behaviour__header {
+    background-color: rgba(0, 0, 0, 0.14);
+    border-width: 1px;
+    border-color: rgba(127, 127, 127, 0.28);
+    border-radius: 3px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 4px;
+    padding-right: 4px;
+    margin-bottom: 2px;
+}
+
+.maex-animator-behaviour__header:hover {
+    background-color: rgba(0, 0, 0, 0.22);
+}
+
+.maex-animator-behaviour__content {
+    padding-top: 2px;
+}

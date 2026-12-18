@@ -44,11 +44,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             {
                 name = "maex-layer-index-control"
             };
-            root.style.paddingLeft = 4f;
-            root.style.paddingRight = 4f;
             root.AddToClassList("maex-inspector");
             MaexStyles.Apply(root);
-            root.Add(tree);
+
+            var frame = new VisualElement
+            {
+                name = "maex-frame"
+            };
+            frame.AddToClassList("maex-frame");
+            frame.Add(tree);
+            root.Add(frame);
+
             MaexStyles.StyleHelpBoxes(root);
             root.Bind(serializedObject);
             root.UILocalize(false);
