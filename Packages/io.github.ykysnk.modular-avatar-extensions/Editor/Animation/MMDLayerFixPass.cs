@@ -185,18 +185,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Animation
             {
                 var name = parameter?.ParamName;
                 if (string.IsNullOrEmpty(name)) continue;
+                var parameterName = name!;
 
                 // The state is written with a float curve, so the parameter is a float whatever type the entry names:
                 // a curve cannot drive a bool or an int parameter. An existing one is turned into a float as well, so
                 // the parameter the avatar ends up with is the one the detection writes.
-                fx.SetParameter(name, new()
+                fx.SetParameter(parameterName, new()
                 {
-                    name = name,
+                    name = parameterName,
                     type = AnimatorControllerParameterType.Float,
                     defaultFloat = 0
                 });
 
-                var binding = EditorCurveBinding.FloatCurve("", typeof(Animator), name);
+                var binding = EditorCurveBinding.FloatCurve("", typeof(Animator), parameterName);
                 foreach (var motion in motions) motion.SetFloatCurve(binding, AnimationCurve.Constant(0, 1, 1));
             }
         }

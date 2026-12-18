@@ -92,9 +92,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
 
             var sources = wrapper.sources
                 .Where(source => source != null)
-                .Select(source => new ResolvedSource(source.source?.Get(wrapper)?.transform, source.weight,
-                    source.positionOffset, source.rotationOffset))
+                .Select(source => (Source: source, Transform: source.source?.Get(wrapper)?.transform))
                 .Where(source => source.Transform != null)
+                .Select(source => new ResolvedSource(source.Transform!, source.Source.weight,
+                    source.Source.positionOffset, source.Source.rotationOffset))
                 .ToArray();
 
             if (sources.Length != wrapper.sources.Count)

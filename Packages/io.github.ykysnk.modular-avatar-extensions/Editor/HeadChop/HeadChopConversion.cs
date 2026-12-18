@@ -29,11 +29,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.HeadChop
         /// <summary>Converts one component. Returns why it could not be converted, or null when it was.</summary>
         internal static string? Convert(VRCHeadChop? headChop)
         {
+            if (headChop == null) return "There is nothing to convert.";
+
             var error = Validate(headChop);
             if (error != null) return error;
 
-            if (!TryReadReferences(headChop!, out var bones, out error))
-                return $"'{headChop!.name}': {error}";
+            if (!TryReadReferences(headChop, out var bones, out error))
+                return $"'{headChop.name}': {error}";
 
             Undo.IncrementCurrentGroup();
             var group = Undo.GetCurrentGroup();

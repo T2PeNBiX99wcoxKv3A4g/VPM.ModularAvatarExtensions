@@ -104,7 +104,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
         }
 
         /// <summary>The property of the field when it holds an avatar object reference, otherwise null.</summary>
-        private static SerializedProperty Resolve(PropertyField field, SerializedObject serializedObject)
+        private static SerializedProperty? Resolve(PropertyField field, SerializedObject serializedObject)
         {
             var bindingPath = field.bindingPath;
             if (string.IsNullOrEmpty(bindingPath)) return null;

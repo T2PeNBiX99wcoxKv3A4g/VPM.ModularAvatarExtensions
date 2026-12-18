@@ -137,7 +137,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             Component wrapper) =>
             references == null
                 ? Enumerable.Empty<Transform>()
-                : references.Select(reference => Resolve(reference, wrapper)).Where(t => t != null)!;
+                : references.Select(reference => Resolve(reference, wrapper)).OfType<Transform>();
 
         /// <summary>
         ///     Copies every field the wrapper and the VRChat component have in common, by name: both sides use the names
