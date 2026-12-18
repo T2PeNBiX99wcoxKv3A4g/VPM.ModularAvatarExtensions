@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using io.github.ykysnk.Localization.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -30,6 +31,38 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         }
 
         /// <summary>
+        ///     Unity's Animator Controller inspector hosts state machine behaviours through the IMGUI path of the
+        ///     editor, so the UI Toolkit tree above never reaches it. The same controls are drawn here in IMGUI, using
+        ///     the package language and style.
+        /// </summary>
+        protected override void OnErrorHandleInspectorGUI()
+        {
+            EditorGUILayout.HelpBox("label.layer_index_control.info".S(), MessageType.Info);
+            EditorGUILayout.Space(2);
+
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                EditorGUILayout.LabelField("label.section.settings".S(), EditorStyles.boldLabel);
+
+                var property = serializedObject.FindProperty("layerIndex");
+                if (property != null)
+                    EditorGUILayout.PropertyField(property, "label.layer_index_control.layer_index".G());
+
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    if (GUILayout.Button("label.layer_index_control.move_to_top".G()))
+                        Move("Move Layer Index To Top", _ => 0);
+                    if (GUILayout.Button("label.layer_index_control.move_up".G()))
+                        Move("Move Layer Index Up", index => Mathf.Max(0, index - 1));
+                    if (GUILayout.Button("label.layer_index_control.move_down".G()))
+                        Move("Move Layer Index Down", index => index == int.MaxValue ? int.MaxValue : index + 1);
+                }
+            }
+
+            EditorGUILayout.HelpBox("label.layer_index_control.hint".S(), MessageType.None);
+        }
+
+        /// <summary>
         ///     Runs one step on every selected control as one undoable change, then refreshes the bound field so all
         ///     the rows show the new value.
         /// </summary>
@@ -45,6 +78,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             }
 
             serializedObject.Update();
+            Repaint();
         }
     }
 }
