@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.4.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.3.0..1.4.0) - 2026-12-18
+
+### ⛰️  Features
+
+- *(editor)* Add MAEX Head Chop wrapper and conversion - ([41dc5bb](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/41dc5bb017b6d99ac69e26a3aaa6ce3fc110e1ff))
+- *(editor)* Preview param-only object default visibility - ([5c96f45](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5c96f450171ac50c2c290974e5175305734f4789))
+- *(editor)* Add MAEX layer index control pass and inspector - ([574afb4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/574afb40e045cb85393bc74dc9b69cb90796e257))
+- *(editor)* Add shared data to the MAEX extension context - ([53517b4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/53517b4d392888dbe38c912e6ffca31d38c1dbf6))
+
+### 🐛 Bug Fixes
+
+- *(editor)* Resolve nullable compiler warnings - ([33a70e9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/33a70e9edf9dce8c503d28296682ad35f633560f))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.4.0 - ([a30bef3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a30bef397d0c526728fb487dda82256297e8ab4e))
+- Mark MAEX Phys Bone Collider as public API - ([6ca6046](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6ca60467966fae5f422096e0116ab0c0e9e634b7))
+- Sync localization files - ([e070640](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e07064031398bb646f059e0f8edfa7f45e7ff85d))
+- Update Unity MCP to 2.1.0 and bump dependencies - ([e63a301](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e63a301c351a41bf1af0b3450133c722ac18d854))
+- Update locked package versions - ([7637c8d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7637c8dd5aa26ce9f72bf8291aa2caa9d13fd37c))
+
+### Action
+
+- Update `CHANGELOG.md` - ([1544077](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1544077993ba28b4f09734a0d15702bf70c02315))
+
+
 ## [1.3.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.2.0..1.3.0) - 2026-12-04
 
 ### ⛰️  Features
