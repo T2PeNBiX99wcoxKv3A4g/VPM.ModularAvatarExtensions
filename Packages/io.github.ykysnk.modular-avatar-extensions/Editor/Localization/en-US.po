@@ -438,12 +438,6 @@ msgstr "During the build, the Modular Avatar MMD Control layer and the Merge Ble
 msgid "label.mmd_layer_fix.requirement"
 msgstr "Only applies when Modular Avatar creates the MMD layers for this avatar."
 
-msgid "label.gpu_instancing.info"
-msgstr "When the avatar is built, every material it uses is replaced by a copy with GPU instancing on. Materials an animation switches to are covered too, and materials that already have instancing are left as they are."
-
-msgid "label.gpu_instancing.hint"
-msgstr "One of these anywhere in the avatar applies to the whole avatar."
-
 msgid "label.mmd_layer_fix.parameters"
 msgstr "MMD Parameters"
 
@@ -1071,3 +1065,14 @@ msgstr "Move Up"
 msgid "label.layer_index_control.move_down"
 msgstr "Move Down"
 
+msgid "label.deprecated_component.title"
+msgstr "Deprecated component"
+
+msgid "label.change_material_in_build.deprecated"
+msgstr "This component is deprecated. Use Modular Avatar's MA Material Swap instead, which can also be controlled by toggles."
+
+msgid "label.change_material_in_build.replace_with_material_swap"
+msgstr "Replace with MA Material Swap"
+
+msgid "label.change_material_in_build.replace_with_material_swap:tooltip"
+msgstr "Replace this component with an equivalent MA Material Swap component."

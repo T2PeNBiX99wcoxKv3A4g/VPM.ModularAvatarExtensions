@@ -143,8 +143,6 @@
   "label.section.behaviour": "行为",
   "label.mmd_layer_fix.info": "构建时，Modular Avatar 的 MMD 控制层和合并混合树层会被移动到索引 2 和 3。缺失的层会用占位层填充，以保持索引稳定。",
   "label.mmd_layer_fix.requirement": "仅当 Modular Avatar 为此 avatar 创建 MMD 层时生效。",
-  "label.gpu_instancing.info": "构建 avatar 时，它使用的每个材质都会被替换为开启 GPU instancing 的副本。动画切换到的材质也会涵盖在内，已开启 instancing 的材质保持不变。",
-  "label.gpu_instancing.hint": "avatar 中任意位置有一个此组件，就会应用到整个 avatar。",
   "label.mmd_layer_fix.parameters": "MMD 参数",
   "label.mmd_layer_fix.parameters.info": "每个参数在 avatar 不处于 MMD 世界时为 1，处于 MMD 世界时为 0。无论设置为何种类型，都会以 float 形式加入 FX 控制器，因为该状态是作为 float 曲线写入的。",
   "label.constraint.is_active": "启用",
@@ -353,5 +351,9 @@
   "enum.ApplyCondition.NonVrOnly": "仅非 VR",
   "label.layer_index_control.move_to_top": "移到最顶层",
   "label.layer_index_control.move_up": "上移",
-  "label.layer_index_control.move_down": "下移"
+  "label.layer_index_control.move_down": "下移",
+  "label.deprecated_component.title": "已弃用的组件",
+  "label.change_material_in_build.deprecated": "此组件已弃用。请改用 Modular Avatar 的 MA Material Swap，它也可以通过 Toggle 控制。",
+  "label.change_material_in_build.replace_with_material_swap": "替换为 MA Material Swap",
+  "label.change_material_in_build.replace_with_material_swap:tooltip": "将此组件替换为等效的 MA Material Swap 组件。"
 }

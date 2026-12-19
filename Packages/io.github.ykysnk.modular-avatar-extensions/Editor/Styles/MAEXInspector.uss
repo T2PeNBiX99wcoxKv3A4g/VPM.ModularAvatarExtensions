@@ -603,3 +603,36 @@
 .maex-fold--nested > .maex-fold__content {
     padding-top: 2px;
 }
+
+/* Reusable deprecation notice shown at the top of a deprecated component inspector. */
+.maex-deprecation {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-width: 1px;
+    border-left-width: 3px;
+    border-color: rgba(224, 164, 0, 0.35);
+    border-left-color: rgba(224, 164, 0, 0.95);
+    border-radius: 4px;
+    background-color: rgba(224, 164, 0, 0.07);
+}
+
+.maex-deprecation__title {
+    margin-bottom: 3px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgba(240, 190, 80, 0.98);
+}
+
+.maex-deprecation__message {
+    margin-bottom: 6px;
+    white-space: normal;
+    color: rgba(225, 225, 225, 0.95);
+}
+
+.maex-deprecation__actions {
+    flex-direction: row;
+}
+
+.maex-deprecation__action {
+    margin-right: 6px;
+}

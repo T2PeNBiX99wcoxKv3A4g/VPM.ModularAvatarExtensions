@@ -438,12 +438,6 @@ msgstr "建置時，Modular Avatar 的 MMD 控制層和合併混合樹層會被�
 msgid "label.mmd_layer_fix.requirement"
 msgstr "僅當 Modular Avatar 為此 avatar 建立 MMD 層時生效。"
 
-msgid "label.gpu_instancing.info"
-msgstr "建置 avatar 時，它使用的每個材質都會被替換為開啟 GPU instancing 的副本。動畫切換到的材質也會涵蓋在內，已開啟 instancing 的材質保持不變。"
-
-msgid "label.gpu_instancing.hint"
-msgstr "avatar 中任意位置有一個此元件，就會套用到整個 avatar。"
-
 msgid "label.mmd_layer_fix.parameters"
 msgstr "MMD 參數"
 
@@ -1071,3 +1065,14 @@ msgstr "上移"
 msgid "label.layer_index_control.move_down"
 msgstr "下移"
 
+msgid "label.deprecated_component.title"
+msgstr "已棄用的元件"
+
+msgid "label.change_material_in_build.deprecated"
+msgstr "此元件已棄用。請改用 Modular Avatar 的 MA Material Swap，它也可以透過 Toggle 控制。"
+
+msgid "label.change_material_in_build.replace_with_material_swap"
+msgstr "取代為 MA Material Swap"
+
+msgid "label.change_material_in_build.replace_with_material_swap:tooltip"
+msgstr "將此元件取代為等效的 MA Material Swap 元件。"

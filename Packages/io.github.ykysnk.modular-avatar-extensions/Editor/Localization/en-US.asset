@@ -679,18 +679,6 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.gpu_instancing.info
-    translate: When the avatar is built, every material it uses is replaced by a
-      copy with GPU instancing on. Materials an animation switches to are covered
-      too, and materials that already have instancing are left as they are.
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
-  - key: label.gpu_instancing.hint
-    translate: One of these anywhere in the avatar applies to the whole avatar.
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
   - key: label.mmd_layer_fix.parameters
     translate: MMD Parameters
     tooltip: 
@@ -1741,6 +1729,21 @@ MonoBehaviour:
     translate: "Move Down"
     tooltip:
     useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.deprecated_component.title
+    translate: "Deprecated component"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.change_material_in_build.deprecated
+    translate: "This component is deprecated. Use Modular Avatar's MA Material Swap instead, which can also be controlled by toggles."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.change_material_in_build.replace_with_material_swap
+    translate: "Replace with MA Material Swap"
+    tooltip: "Replace this component with an equivalent MA Material Swap component."
+    useTooltip: 1
     tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

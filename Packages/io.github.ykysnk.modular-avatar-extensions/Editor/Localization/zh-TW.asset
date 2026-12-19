@@ -679,19 +679,6 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
-  - key: label.gpu_instancing.info
-    translate: "\u5EFA\u7F6E avatar \u6642\uFF0C\u5B83\u4F7F\u7528\u7684\u6BCF\u500B\u6750\u8CEA\u90FD\u6703\u88AB\u66FF\u63DB\u70BA\u958B\u555F
-      GPU instancing \u7684\u526F\u672C\u3002\u52D5\u756B\u5207\u63DB\u5230\u7684\u6750\u8CEA\u4E5F\u6703\u6DB5\u84CB\u5728\u5167\uFF0C\u5DF2\u958B\u555F
-      instancing \u7684\u6750\u8CEA\u4FDD\u6301\u4E0D\u8B8A\u3002"
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
-  - key: label.gpu_instancing.hint
-    translate: "avatar \u4E2D\u4EFB\u610F\u4F4D\u7F6E\u6709\u4E00\u500B\u6B64\u5143\u4EF6\uFF0C\u5C31\u6703\u5957\u7528\u5230\u6574\u500B
-      avatar\u3002"
-    tooltip: 
-    useTooltip: 0
-    tooltipSuffix: :tooltip
   - key: label.mmd_layer_fix.parameters
     translate: "MMD \u53C3\u6578"
     tooltip: 
@@ -1750,6 +1737,21 @@ MonoBehaviour:
     translate: "\u4E0B\u79FB"
     tooltip:
     useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.deprecated_component.title
+    translate: "\u5DF2\u68C4\u7528\u7684\u5143\u4EF6"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.change_material_in_build.deprecated
+    translate: "\u6B64\u5143\u4EF6\u5DF2\u68C4\u7528\u3002\u8ACB\u6539\u7528 Modular Avatar \u7684 MA Material Swap\uFF0C\u5B83\u4E5F\u53EF\u4EE5\u900F\u904E Toggle \u63A7\u5236\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.change_material_in_build.replace_with_material_swap
+    translate: "\u53D6\u4EE3\u70BA MA Material Swap"
+    tooltip: "\u5C07\u6B64\u5143\u4EF6\u53D6\u4EE3\u70BA\u7B49\u6548\u7684 MA Material Swap \u5143\u4EF6\u3002"
+    useTooltip: 1
     tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 9f1781bb6f91d464494b3d9bbda771bd, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 575a2c5149fe3e1458709674ff36e8b9, type: 3}

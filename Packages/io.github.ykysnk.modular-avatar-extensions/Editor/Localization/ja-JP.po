@@ -438,12 +438,6 @@ msgstr "ビルド時に Modular Avatar の MMD 制御レイヤーとマージブ
 msgid "label.mmd_layer_fix.requirement"
 msgstr "このアバターで Modular Avatar の MMD レイヤーが生成される場合にのみ効果があります。"
 
-msgid "label.gpu_instancing.info"
-msgstr "アバターのビルド時に、使用しているすべてのマテリアルを GPU Instancing を有効にしたコピーに置き換えます。アニメーションで切り替えるマテリアルも対象で、すでに有効なマテリアルはそのまま使われます。"
-
-msgid "label.gpu_instancing.hint"
-msgstr "アバター内のどこかに 1 つあれば、アバター全体に適用されます。"
-
 msgid "label.mmd_layer_fix.parameters"
 msgstr "MMD パラメーター"
 
@@ -1071,3 +1065,14 @@ msgstr "上へ移動"
 msgid "label.layer_index_control.move_down"
 msgstr "下へ移動"
 
+msgid "label.deprecated_component.title"
+msgstr "非推奨のコンポーネント"
+
+msgid "label.change_material_in_build.deprecated"
+msgstr "このコンポーネントは非推奨です。トグルで制御できる Modular Avatar の MA Material Swap を使用してください。"
+
+msgid "label.change_material_in_build.replace_with_material_swap"
+msgstr "MA Material Swap に置き換える"
+
+msgid "label.change_material_in_build.replace_with_material_swap:tooltip"
+msgstr "このコンポーネントを同等の MA Material Swap コンポーネントに置き換えます。"
