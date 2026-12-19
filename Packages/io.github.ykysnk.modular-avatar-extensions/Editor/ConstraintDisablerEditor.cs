@@ -17,6 +17,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
         protected override VisualElement CreateInnerInspectorGUI()
         {
+            var container = new VisualElement();
+
+            container.Add(new MaexDeprecationNotice("label.constraint_disabler.deprecated"));
+
             var tree = uxml!.CloneTree();
             var constraint = tree.Q<ValidatedObjectField>("constraint");
             constraint.AddValidator(value => value is
@@ -27,7 +31,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             tree.schedule.Execute(SetDisplay).Every(1000);
             SetDisplay();
-            return tree;
+            container.Add(tree);
+            return container;
 
             void SetDisplay()
             {

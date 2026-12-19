@@ -1793,5 +1793,10 @@ MonoBehaviour:
     tooltip:
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.constraint_disabler.deprecated
+    translate: "\u6B64\u7EC4\u4EF6\u5DF2\u5F03\u7528\u3002\u8BF7\u6539\u7528 MAEX Constraint\uFF1B\u5C06\u8BE5\u7EA6\u675F\u8F6C\u6362\u4E3A MAEX \u65F6\u4F1A\u81EA\u52A8\u79FB\u9664\u6B64\u7EC4\u4EF6\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 75236ba042c7e9f4f8edcf4863d21fc4, type: 3}
   poFile: {fileID: 9010515335742159986, guid: b0e889aa1fd0e3e459067195e9bbdc38, type: 3}

@@ -367,5 +367,6 @@
   "label.root_transform_path.replace_with_phys_bone_collider:tooltip": "将此组件替换为 MAEX Phys Bone Collider。如果对象上有 VRC Phys Bone Collider，其设置会迁移到包装器中。",
   "error.root_transform_path.replace.already_has_wrapper": "此对象上已经存在对应的 MAEX 动态组件。",
   "error.root_transform_path.replace.not_under_avatar": "VRChat 动态组件不在虚拟形象下。",
-  "error.root_transform_path.replace.cannot_convert": "无法转换 VRChat 动态组件。请确保该组件及其引用都位于虚拟形象内。"
+  "error.root_transform_path.replace.cannot_convert": "无法转换 VRChat 动态组件。请确保该组件及其引用都位于虚拟形象内。",
+  "label.constraint_disabler.deprecated": "此组件已弃用。请改用 MAEX Constraint；将该约束转换为 MAEX 时会自动移除此组件。"
 }

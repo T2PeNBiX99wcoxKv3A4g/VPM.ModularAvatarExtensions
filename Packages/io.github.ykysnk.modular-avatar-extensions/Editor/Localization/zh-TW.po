@@ -1112,3 +1112,6 @@ msgstr "VRChat 動態元件不在虛擬形象下。"
 
 msgid "error.root_transform_path.replace.cannot_convert"
 msgstr "無法轉換 VRChat 動態元件。請確認該元件及其參照都位於虛擬形象內。"
+
+msgid "label.constraint_disabler.deprecated"
+msgstr "此元件已棄用。請改用 MAEX Constraint；將該約束轉換為 MAEX 時會自動移除此元件。"

@@ -1112,3 +1112,6 @@ msgstr "The VRChat dynamics component is not under an avatar."
 
 msgid "error.root_transform_path.replace.cannot_convert"
 msgstr "The VRChat dynamics component cannot be converted. Make sure it and its references are inside the avatar."
+
+msgid "label.constraint_disabler.deprecated"
+msgstr "This component is deprecated. Use a MAEX Constraint instead; converting the constraint to MAEX automatically removes this component."

@@ -18,7 +18,7 @@ with it. Unity 2022.3 or newer. The VRChat SDK is required for the avatar build 
 | Category | What it does |
 | --- | --- |
 | Transform & Hierarchy | Editor helpers and build steps for transforms, names, positions, scale, layer indices and MMD layers |
-| Reactive Objects | Param-only, local, friends-only, preview-only, build on/off, editor-only and constraint disabler components |
+| Reactive Objects | Param-only, local, friends-only, preview-only, build on/off and editor-only components (and deprecated constraint disabler) |
 | Constraints | Parent, position, rotation, scale, aim and look-at constraint wrappers converted to VRChat or Unity constraints |
 | Dynamics | Phys Bone, Phys Bone Collider and Contact Sender/Receiver wrappers (and deprecated Root Transform Path components) |
 | Avatar & Rendering | Head Chop, Change Material In Build (deprecated, migrates to MA Material Swap) and d4rk Avatar Optimizer Exclude |

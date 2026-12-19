@@ -1112,3 +1112,6 @@ msgstr "VRChat ダイナミクスコンポーネントがアバターの下に�
 
 msgid "error.root_transform_path.replace.cannot_convert"
 msgstr "VRChat ダイナミクスコンポーネントを変換できません。コンポーネントとその参照がアバター内にあることを確認してください。"
+
+msgid "label.constraint_disabler.deprecated"
+msgstr "このコンポーネントは非推奨です。代わりに MAEX Constraint を使用してください。コンストレイントを MAEX に変換すると、このコンポーネントは自動的に削除されます。"

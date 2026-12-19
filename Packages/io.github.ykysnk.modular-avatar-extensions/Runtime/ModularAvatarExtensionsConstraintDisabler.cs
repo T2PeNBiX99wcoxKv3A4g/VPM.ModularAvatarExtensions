@@ -8,7 +8,7 @@ using VRC.Dynamics;
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
-    [AddComponentMenu("Modular Avatar EX/MAEX Constraint Disabler")]
+    [AddComponentMenu("")]
     public class ModularAvatarExtensionsConstraintDisabler : AvatarMaexComponent
     {
         public Component? constraint;

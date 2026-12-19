@@ -367,5 +367,6 @@
   "label.root_transform_path.replace_with_phys_bone_collider:tooltip": "Replace this component with MAEX Phys Bone Collider. If the object has a VRC Phys Bone Collider, its settings are moved to the wrapper.",
   "error.root_transform_path.replace.already_has_wrapper": "This object already has the matching MAEX dynamics component.",
   "error.root_transform_path.replace.not_under_avatar": "The VRChat dynamics component is not under an avatar.",
-  "error.root_transform_path.replace.cannot_convert": "The VRChat dynamics component cannot be converted. Make sure it and its references are inside the avatar."
+  "error.root_transform_path.replace.cannot_convert": "The VRChat dynamics component cannot be converted. Make sure it and its references are inside the avatar.",
+  "label.constraint_disabler.deprecated": "This component is deprecated. Use a MAEX Constraint instead; converting the constraint to MAEX automatically removes this component."
 }

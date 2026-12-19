@@ -367,5 +367,6 @@
   "label.root_transform_path.replace_with_phys_bone_collider:tooltip": "このコンポーネントを MAEX Phys Bone Collider に置き換えます。オブジェクトに VRC Phys Bone Collider がある場合、その設定はラッパーに移されます。",
   "error.root_transform_path.replace.already_has_wrapper": "このオブジェクトには対応する MAEX ダイナミクスコンポーネントがすでにあります。",
   "error.root_transform_path.replace.not_under_avatar": "VRChat ダイナミクスコンポーネントがアバターの下にありません。",
-  "error.root_transform_path.replace.cannot_convert": "VRChat ダイナミクスコンポーネントを変換できません。コンポーネントとその参照がアバター内にあることを確認してください。"
+  "error.root_transform_path.replace.cannot_convert": "VRChat ダイナミクスコンポーネントを変換できません。コンポーネントとその参照がアバター内にあることを確認してください。",
+  "label.constraint_disabler.deprecated": "このコンポーネントは非推奨です。代わりに MAEX Constraint を使用してください。コンストレイントを MAEX に変換すると、このコンポーネントは自動的に削除されます。"
 }
