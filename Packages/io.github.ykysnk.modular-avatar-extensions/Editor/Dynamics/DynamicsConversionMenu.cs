@@ -92,7 +92,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 // The user can undo or delete while this runs; every frame gives them the chance.
                 if (component == null) continue;
 
-                var error = DynamicsConversion.Convert(component);
+                var error = DynamicsConversion.Convert(component, false);
                 if (error == null) converted++;
                 else problems.Add(error);
 

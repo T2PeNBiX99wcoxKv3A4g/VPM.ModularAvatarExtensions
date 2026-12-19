@@ -1076,3 +1076,39 @@ msgstr "MA Material Swap に置き換える"
 
 msgid "label.change_material_in_build.replace_with_material_swap:tooltip"
 msgstr "このコンポーネントを同等の MA Material Swap コンポーネントに置き換えます。"
+
+msgid "label.root_transform_path.deprecated"
+msgstr "このコンポーネントは非推奨です。ルートトランスフォームをオブジェクト参照として保持する、対応する MAEX ダイナミクスラッパーを使用してください。"
+
+msgid "label.root_transform_path.replace_with_contact_sender"
+msgstr "MAEX Contact Sender に置き換える"
+
+msgid "label.root_transform_path.replace_with_contact_sender:tooltip"
+msgstr "このコンポーネントを MAEX Contact Sender に置き換えます。オブジェクトに VRC Contact Sender がある場合、その設定はラッパーに移されます。"
+
+msgid "label.root_transform_path.replace_with_contact_receiver"
+msgstr "MAEX Contact Receiver に置き換える"
+
+msgid "label.root_transform_path.replace_with_contact_receiver:tooltip"
+msgstr "このコンポーネントを MAEX Contact Receiver に置き換えます。オブジェクトに VRC Contact Receiver がある場合、その設定はラッパーに移されます。"
+
+msgid "label.root_transform_path.replace_with_phys_bone"
+msgstr "MAEX Phys Bone に置き換える"
+
+msgid "label.root_transform_path.replace_with_phys_bone:tooltip"
+msgstr "このコンポーネントを MAEX Phys Bone に置き換えます。オブジェクトに VRC Phys Bone がある場合、その設定はラッパーに移されます。"
+
+msgid "label.root_transform_path.replace_with_phys_bone_collider"
+msgstr "MAEX Phys Bone Collider に置き換える"
+
+msgid "label.root_transform_path.replace_with_phys_bone_collider:tooltip"
+msgstr "このコンポーネントを MAEX Phys Bone Collider に置き換えます。オブジェクトに VRC Phys Bone Collider がある場合、その設定はラッパーに移されます。"
+
+msgid "error.root_transform_path.replace.already_has_wrapper"
+msgstr "このオブジェクトには対応する MAEX ダイナミクスコンポーネントがすでにあります。"
+
+msgid "error.root_transform_path.replace.not_under_avatar"
+msgstr "VRChat ダイナミクスコンポーネントがアバターの下にありません。"
+
+msgid "error.root_transform_path.replace.cannot_convert"
+msgstr "VRChat ダイナミクスコンポーネントを変換できません。コンポーネントとその参照がアバター内にあることを確認してください。"

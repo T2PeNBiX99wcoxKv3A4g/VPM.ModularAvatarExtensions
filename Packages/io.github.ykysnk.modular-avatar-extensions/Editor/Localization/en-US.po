@@ -1076,3 +1076,39 @@ msgstr "Replace with MA Material Swap"
 
 msgid "label.change_material_in_build.replace_with_material_swap:tooltip"
 msgstr "Replace this component with an equivalent MA Material Swap component."
+
+msgid "label.root_transform_path.deprecated"
+msgstr "This component is deprecated. Use the matching MAEX dynamics wrapper instead, which keeps the root transform as an object reference."
+
+msgid "label.root_transform_path.replace_with_contact_sender"
+msgstr "Replace with MAEX Contact Sender"
+
+msgid "label.root_transform_path.replace_with_contact_sender:tooltip"
+msgstr "Replace this component with MAEX Contact Sender. If the object has a VRC Contact Sender, its settings are moved to the wrapper."
+
+msgid "label.root_transform_path.replace_with_contact_receiver"
+msgstr "Replace with MAEX Contact Receiver"
+
+msgid "label.root_transform_path.replace_with_contact_receiver:tooltip"
+msgstr "Replace this component with MAEX Contact Receiver. If the object has a VRC Contact Receiver, its settings are moved to the wrapper."
+
+msgid "label.root_transform_path.replace_with_phys_bone"
+msgstr "Replace with MAEX Phys Bone"
+
+msgid "label.root_transform_path.replace_with_phys_bone:tooltip"
+msgstr "Replace this component with MAEX Phys Bone. If the object has a VRC Phys Bone, its settings are moved to the wrapper."
+
+msgid "label.root_transform_path.replace_with_phys_bone_collider"
+msgstr "Replace with MAEX Phys Bone Collider"
+
+msgid "label.root_transform_path.replace_with_phys_bone_collider:tooltip"
+msgstr "Replace this component with MAEX Phys Bone Collider. If the object has a VRC Phys Bone Collider, its settings are moved to the wrapper."
+
+msgid "error.root_transform_path.replace.already_has_wrapper"
+msgstr "This object already has the matching MAEX dynamics component."
+
+msgid "error.root_transform_path.replace.not_under_avatar"
+msgstr "The VRChat dynamics component is not under an avatar."
+
+msgid "error.root_transform_path.replace.cannot_convert"
+msgstr "The VRChat dynamics component cannot be converted. Make sure it and its references are inside the avatar."

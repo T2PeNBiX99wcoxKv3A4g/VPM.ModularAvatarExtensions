@@ -1745,5 +1745,45 @@ MonoBehaviour:
     tooltip: "Replace this component with an equivalent MA Material Swap component."
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.root_transform_path.deprecated
+    translate: "This component is deprecated. Use the matching MAEX dynamics wrapper instead, which keeps the root transform as an object reference."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_contact_sender
+    translate: "Replace with MAEX Contact Sender"
+    tooltip: "Replace this component with MAEX Contact Sender. If the object has a VRC Contact Sender, its settings are moved to the wrapper."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_contact_receiver
+    translate: "Replace with MAEX Contact Receiver"
+    tooltip: "Replace this component with MAEX Contact Receiver. If the object has a VRC Contact Receiver, its settings are moved to the wrapper."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_phys_bone
+    translate: "Replace with MAEX Phys Bone"
+    tooltip: "Replace this component with MAEX Phys Bone. If the object has a VRC Phys Bone, its settings are moved to the wrapper."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_phys_bone_collider
+    translate: "Replace with MAEX Phys Bone Collider"
+    tooltip: "Replace this component with MAEX Phys Bone Collider. If the object has a VRC Phys Bone Collider, its settings are moved to the wrapper."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path.replace.already_has_wrapper
+    translate: "This object already has the matching MAEX dynamics component."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path.replace.not_under_avatar
+    translate: "The VRChat dynamics component is not under an avatar."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path.replace.cannot_convert
+    translate: "The VRChat dynamics component cannot be converted. Make sure it and its references are inside the avatar."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

@@ -355,5 +355,17 @@
   "label.deprecated_component.title": "已弃用的组件",
   "label.change_material_in_build.deprecated": "此组件已弃用。请改用 Modular Avatar 的 MA Material Swap，它也可以通过 Toggle 控制。",
   "label.change_material_in_build.replace_with_material_swap": "替换为 MA Material Swap",
-  "label.change_material_in_build.replace_with_material_swap:tooltip": "将此组件替换为等效的 MA Material Swap 组件。"
+  "label.change_material_in_build.replace_with_material_swap:tooltip": "将此组件替换为等效的 MA Material Swap 组件。",
+  "label.root_transform_path.deprecated": "此组件已弃用。请改用对应的 MAEX 动态组件包装器，它会将根变换保存为对象引用。",
+  "label.root_transform_path.replace_with_contact_sender": "替换为 MAEX Contact Sender",
+  "label.root_transform_path.replace_with_contact_sender:tooltip": "将此组件替换为 MAEX Contact Sender。如果对象上有 VRC Contact Sender，其设置会迁移到包装器中。",
+  "label.root_transform_path.replace_with_contact_receiver": "替换为 MAEX Contact Receiver",
+  "label.root_transform_path.replace_with_contact_receiver:tooltip": "将此组件替换为 MAEX Contact Receiver。如果对象上有 VRC Contact Receiver，其设置会迁移到包装器中。",
+  "label.root_transform_path.replace_with_phys_bone": "替换为 MAEX Phys Bone",
+  "label.root_transform_path.replace_with_phys_bone:tooltip": "将此组件替换为 MAEX Phys Bone。如果对象上有 VRC Phys Bone，其设置会迁移到包装器中。",
+  "label.root_transform_path.replace_with_phys_bone_collider": "替换为 MAEX Phys Bone Collider",
+  "label.root_transform_path.replace_with_phys_bone_collider:tooltip": "将此组件替换为 MAEX Phys Bone Collider。如果对象上有 VRC Phys Bone Collider，其设置会迁移到包装器中。",
+  "error.root_transform_path.replace.already_has_wrapper": "此对象上已经存在对应的 MAEX 动态组件。",
+  "error.root_transform_path.replace.not_under_avatar": "VRChat 动态组件不在虚拟形象下。",
+  "error.root_transform_path.replace.cannot_convert": "无法转换 VRChat 动态组件。请确保该组件及其引用都位于虚拟形象内。"
 }

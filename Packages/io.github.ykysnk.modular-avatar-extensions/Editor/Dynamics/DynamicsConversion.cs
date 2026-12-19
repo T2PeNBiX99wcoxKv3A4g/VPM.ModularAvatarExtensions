@@ -52,8 +52,17 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         }
 
         /// <summary>Converts one component. Returns why it could not be converted, or null when it was.</summary>
-        internal static string? Convert(Component? component)
+        internal static string? Convert(Component? component, bool manageUndoGroup = true) =>
+            Convert(component, manageUndoGroup, out _);
+
+        /// <summary>
+        ///     Converts one component and returns the wrapper that replaced it. When <paramref name="manageUndoGroup" />
+        ///     is false the caller is responsible for the undo group the conversion belongs to.
+        /// </summary>
+        internal static string? Convert(Component? component, bool manageUndoGroup,
+            out AvatarMaexComponent? wrapper)
         {
+            wrapper = null;
             var error = Validate(component);
             if (error != null) return error;
 
@@ -62,14 +71,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (!TryReadReferences(component!, out var root, out var ignored, out var colliders, out error))
                 return $"{component!.FullName()}: {error}";
 
-            Undo.IncrementCurrentGroup();
-            var group = Undo.GetCurrentGroup();
+            var group = 0;
+            if (manageUndoGroup)
+            {
+                Undo.IncrementCurrentGroup();
+                group = Undo.GetCurrentGroup();
+            }
 
-            var wrapper = (AvatarMaexComponent)Undo.AddComponent(component!.gameObject, wrapperType);
-            CopyReferences(wrapper, root, ignored, colliders);
-            CopyFields(component, wrapper);
+            var created = (AvatarMaexComponent)Undo.AddComponent(component!.gameObject, wrapperType);
+            CopyReferences(created, root, ignored, colliders);
+            CopyFields(component, created);
 
-            if (component is Behaviour behaviour) wrapper.enabled = behaviour.enabled;
+            if (component is Behaviour behaviour) created.enabled = behaviour.enabled;
 
             // The root transform path wrapper only exists because a VRChat component keeps raw transforms, and the
             // wrapper of this package holds those as references itself.
@@ -77,10 +90,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 Undo.DestroyObjectImmediate(path);
 
             Undo.DestroyObjectImmediate(component);
-            EditorUtility.SetDirty(wrapper);
+            EditorUtility.SetDirty(created);
 
-            Undo.CollapseUndoOperations(group);
+            if (manageUndoGroup) Undo.CollapseUndoOperations(group);
+            wrapper = created;
             return null;
+        }
+
+        /// <summary>Why the references of a component cannot be turned into object references, or null when they can.</summary>
+        internal static string? ValidateReferences(Component? component)
+        {
+            if (component == null) return "There is nothing to convert.";
+            return TryReadReferences(component, out _, out _, out _, out var error) ? null : error;
         }
 
         /// <summary>

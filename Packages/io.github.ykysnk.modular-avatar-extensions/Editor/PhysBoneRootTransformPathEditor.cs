@@ -6,8 +6,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
     [CustomEditor(typeof(ModularAvatarExtensionsPhysBoneRootTransformPath))]
     [CanEditMultipleObjects]
-    internal class PhysBoneRootTransformPathEditor : RootTransformPathEditorBase<VRCPhysBone>
+    internal class PhysBoneRootTransformPathEditor :
+        RootTransformPathEditorBase<VRCPhysBone, ModularAvatarExtensionsPhysBone>
     {
+        protected override string ReplaceButtonKey => "label.root_transform_path.replace_with_phys_bone";
     }
-#endif
 }
+#endif

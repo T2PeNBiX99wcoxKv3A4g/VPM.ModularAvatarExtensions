@@ -355,5 +355,17 @@
   "label.deprecated_component.title": "非推奨のコンポーネント",
   "label.change_material_in_build.deprecated": "このコンポーネントは非推奨です。トグルで制御できる Modular Avatar の MA Material Swap を使用してください。",
   "label.change_material_in_build.replace_with_material_swap": "MA Material Swap に置き換える",
-  "label.change_material_in_build.replace_with_material_swap:tooltip": "このコンポーネントを同等の MA Material Swap コンポーネントに置き換えます。"
+  "label.change_material_in_build.replace_with_material_swap:tooltip": "このコンポーネントを同等の MA Material Swap コンポーネントに置き換えます。",
+  "label.root_transform_path.deprecated": "このコンポーネントは非推奨です。ルートトランスフォームをオブジェクト参照として保持する、対応する MAEX ダイナミクスラッパーを使用してください。",
+  "label.root_transform_path.replace_with_contact_sender": "MAEX Contact Sender に置き換える",
+  "label.root_transform_path.replace_with_contact_sender:tooltip": "このコンポーネントを MAEX Contact Sender に置き換えます。オブジェクトに VRC Contact Sender がある場合、その設定はラッパーに移されます。",
+  "label.root_transform_path.replace_with_contact_receiver": "MAEX Contact Receiver に置き換える",
+  "label.root_transform_path.replace_with_contact_receiver:tooltip": "このコンポーネントを MAEX Contact Receiver に置き換えます。オブジェクトに VRC Contact Receiver がある場合、その設定はラッパーに移されます。",
+  "label.root_transform_path.replace_with_phys_bone": "MAEX Phys Bone に置き換える",
+  "label.root_transform_path.replace_with_phys_bone:tooltip": "このコンポーネントを MAEX Phys Bone に置き換えます。オブジェクトに VRC Phys Bone がある場合、その設定はラッパーに移されます。",
+  "label.root_transform_path.replace_with_phys_bone_collider": "MAEX Phys Bone Collider に置き換える",
+  "label.root_transform_path.replace_with_phys_bone_collider:tooltip": "このコンポーネントを MAEX Phys Bone Collider に置き換えます。オブジェクトに VRC Phys Bone Collider がある場合、その設定はラッパーに移されます。",
+  "error.root_transform_path.replace.already_has_wrapper": "このオブジェクトには対応する MAEX ダイナミクスコンポーネントがすでにあります。",
+  "error.root_transform_path.replace.not_under_avatar": "VRChat ダイナミクスコンポーネントがアバターの下にありません。",
+  "error.root_transform_path.replace.cannot_convert": "VRChat ダイナミクスコンポーネントを変換できません。コンポーネントとその参照がアバター内にあることを確認してください。"
 }

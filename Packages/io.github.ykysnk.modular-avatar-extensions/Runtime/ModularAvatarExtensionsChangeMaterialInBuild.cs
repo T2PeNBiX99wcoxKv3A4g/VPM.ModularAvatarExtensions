@@ -3,7 +3,7 @@ using UnityEngine;
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar EX/MAEX Change Material In Build")]
+    [AddComponentMenu("")]
     public class ModularAvatarExtensionsChangeMaterialInBuild : AvatarMaexComponent
     {
         [SerializeField] private new Renderer? renderer;

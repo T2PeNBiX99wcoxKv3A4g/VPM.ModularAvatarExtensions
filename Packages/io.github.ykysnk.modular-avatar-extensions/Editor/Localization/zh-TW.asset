@@ -1753,5 +1753,45 @@ MonoBehaviour:
     tooltip: "\u5C07\u6B64\u5143\u4EF6\u53D6\u4EE3\u70BA\u7B49\u6548\u7684 MA Material Swap \u5143\u4EF6\u3002"
     useTooltip: 1
     tooltipSuffix: :tooltip
+  - key: label.root_transform_path.deprecated
+    translate: "\u6B64\u5143\u4EF6\u5DF2\u68C4\u7528\u3002\u8ACB\u6539\u7528\u5C0D\u61C9\u7684 MAEX \u52D5\u614B\u5143\u4EF6\u5305\u88DD\u5668\uFF0C\u5B83\u6703\u5C07\u6839\u8B8A\u63DB\u5132\u5B58\u70BA\u7269\u4EF6\u53C3\u7167\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_contact_sender
+    translate: "\u53D6\u4EE3\u70BA MAEX Contact Sender"
+    tooltip: "\u5C07\u6B64\u5143\u4EF6\u53D6\u4EE3\u70BA MAEX Contact Sender\u3002\u5982\u679C\u7269\u4EF6\u4E0A\u6709 VRC Contact Sender\uFF0C\u5176\u8A2D\u5B9A\u6703\u9077\u79FB\u5230\u5305\u88DD\u5668\u4E2D\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_contact_receiver
+    translate: "\u53D6\u4EE3\u70BA MAEX Contact Receiver"
+    tooltip: "\u5C07\u6B64\u5143\u4EF6\u53D6\u4EE3\u70BA MAEX Contact Receiver\u3002\u5982\u679C\u7269\u4EF6\u4E0A\u6709 VRC Contact Receiver\uFF0C\u5176\u8A2D\u5B9A\u6703\u9077\u79FB\u5230\u5305\u88DD\u5668\u4E2D\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_phys_bone
+    translate: "\u53D6\u4EE3\u70BA MAEX Phys Bone"
+    tooltip: "\u5C07\u6B64\u5143\u4EF6\u53D6\u4EE3\u70BA MAEX Phys Bone\u3002\u5982\u679C\u7269\u4EF6\u4E0A\u6709 VRC Phys Bone\uFF0C\u5176\u8A2D\u5B9A\u6703\u9077\u79FB\u5230\u5305\u88DD\u5668\u4E2D\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: label.root_transform_path.replace_with_phys_bone_collider
+    translate: "\u53D6\u4EE3\u70BA MAEX Phys Bone Collider"
+    tooltip: "\u5C07\u6B64\u5143\u4EF6\u53D6\u4EE3\u70BA MAEX Phys Bone Collider\u3002\u5982\u679C\u7269\u4EF6\u4E0A\u6709 VRC Phys Bone Collider\uFF0C\u5176\u8A2D\u5B9A\u6703\u9077\u79FB\u5230\u5305\u88DD\u5668\u4E2D\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path.replace.already_has_wrapper
+    translate: "\u6B64\u7269\u4EF6\u4E0A\u5DF2\u7D93\u6709\u5C0D\u61C9\u7684 MAEX \u52D5\u614B\u5143\u4EF6\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path.replace.not_under_avatar
+    translate: "VRChat \u52D5\u614B\u5143\u4EF6\u4E0D\u5728\u865B\u64EC\u5F62\u8C61\u4E0B\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
+  - key: error.root_transform_path.replace.cannot_convert
+    translate: "\u7121\u6CD5\u8F49\u63DB VRChat \u52D5\u614B\u5143\u4EF6\u3002\u8ACB\u78BA\u8A8D\u8A72\u5143\u4EF6\u53CA\u5176\u53C3\u7167\u90FD\u4F4D\u65BC\u865B\u64EC\u5F62\u8C61\u5167\u3002"
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 9f1781bb6f91d464494b3d9bbda771bd, type: 3}
   poFile: {fileID: 9010515335742159986, guid: 575a2c5149fe3e1458709674ff36e8b9, type: 3}

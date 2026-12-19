@@ -20,7 +20,7 @@ with it. Unity 2022.3 or newer. The VRChat SDK is required for the avatar build 
 | Transform & Hierarchy | Editor helpers and build steps for transforms, names, positions, scale, layer indices and MMD layers |
 | Reactive Objects | Param-only, local, friends-only, preview-only, build on/off, editor-only and constraint disabler components |
 | Constraints | Parent, position, rotation, scale, aim and look-at constraint wrappers converted to VRChat or Unity constraints |
-| Dynamics | Phys Bone, Phys Bone Collider and Contact Sender/Receiver wrappers, plus root transform path overrides |
+| Dynamics | Phys Bone, Phys Bone Collider and Contact Sender/Receiver wrappers (and deprecated Root Transform Path components) |
 | Avatar & Rendering | Head Chop, Change Material In Build (deprecated, migrates to MA Material Swap) and d4rk Avatar Optimizer Exclude |
 | Icon Generator | Icon Generator, Icon Generator Of Reference, Icon Generator Target and shape-key extra data |
 
@@ -50,7 +50,7 @@ The documentation site covers the installation and each component category:
 - [Constraints](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/modular-avatar-extensions/Constraints.html) - constraint
   wrappers and their conversion
 - [Dynamics](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/modular-avatar-extensions/Dynamics.html) - Phys Bone, Contact
-  and root transform path components
+  wrappers and deprecated root transform path components
 - [Avatar and Rendering](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/modular-avatar-extensions/Avatar-and-Rendering.html) -
   Head Chop, deprecated material changes and optimizer exclusion
 - [Icon Generator](https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/modular-avatar-extensions/Icons.html) - icon generation

@@ -1076,3 +1076,39 @@ msgstr "取代為 MA Material Swap"
 
 msgid "label.change_material_in_build.replace_with_material_swap:tooltip"
 msgstr "將此元件取代為等效的 MA Material Swap 元件。"
+
+msgid "label.root_transform_path.deprecated"
+msgstr "此元件已棄用。請改用對應的 MAEX 動態元件包裝器，它會將根變換儲存為物件參照。"
+
+msgid "label.root_transform_path.replace_with_contact_sender"
+msgstr "取代為 MAEX Contact Sender"
+
+msgid "label.root_transform_path.replace_with_contact_sender:tooltip"
+msgstr "將此元件取代為 MAEX Contact Sender。如果物件上有 VRC Contact Sender，其設定會遷移到包裝器中。"
+
+msgid "label.root_transform_path.replace_with_contact_receiver"
+msgstr "取代為 MAEX Contact Receiver"
+
+msgid "label.root_transform_path.replace_with_contact_receiver:tooltip"
+msgstr "將此元件取代為 MAEX Contact Receiver。如果物件上有 VRC Contact Receiver，其設定會遷移到包裝器中。"
+
+msgid "label.root_transform_path.replace_with_phys_bone"
+msgstr "取代為 MAEX Phys Bone"
+
+msgid "label.root_transform_path.replace_with_phys_bone:tooltip"
+msgstr "將此元件取代為 MAEX Phys Bone。如果物件上有 VRC Phys Bone，其設定會遷移到包裝器中。"
+
+msgid "label.root_transform_path.replace_with_phys_bone_collider"
+msgstr "取代為 MAEX Phys Bone Collider"
+
+msgid "label.root_transform_path.replace_with_phys_bone_collider:tooltip"
+msgstr "將此元件取代為 MAEX Phys Bone Collider。如果物件上有 VRC Phys Bone Collider，其設定會遷移到包裝器中。"
+
+msgid "error.root_transform_path.replace.already_has_wrapper"
+msgstr "此物件上已經有對應的 MAEX 動態元件。"
+
+msgid "error.root_transform_path.replace.not_under_avatar"
+msgstr "VRChat 動態元件不在虛擬形象下。"
+
+msgid "error.root_transform_path.replace.cannot_convert"
+msgstr "無法轉換 VRChat 動態元件。請確認該元件及其參照都位於虛擬形象內。"
