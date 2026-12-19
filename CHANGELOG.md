@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.6.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.5.0..1.6.0) - 2026-12-19
+
+### ⛰️  Features
+
+- Deprecate Constraint Disabler and remove add menu - ([d999654](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d999654a8d3f375fdd7b8346c3d4afc5e3bdc08e))
+
+### 📚 Documentation
+
+- Clarify independent unofficial project in README - ([49215f5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/49215f5ab833ec678727aad0ea66043a457373f8))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.6.0 - ([18f84f2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/18f84f2be8690839bf3b85258d9d626855a536a5))
+- Sync VPM manifest and editor build settings - ([ae9c125](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ae9c125727fd2e6e3ab22f63e311442ca2d3a814))
+
+### Action
+
+- Update `CHANGELOG.md` - ([36b29f5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/36b29f508def3fc9a7b07bc5a156ce51419f2f92))
+
+
 ## [1.5.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.4.0..1.5.0) - 2026-12-19
 
 ### ⛰️  Features
