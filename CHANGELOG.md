@@ -1,5 +1,46 @@
 # Changelog
 
+## [1.5.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.4.0..1.5.0) - 2026-12-19
+
+### ⛰️  Features
+
+- *(editor)* Add preset and conditional help buttons to behaviour headers - ([5f650f4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5f650f48fe9f5ead18ca3876b5444f903b2bde95))
+- *(editor)* Force UI Toolkit layer index inspector in animator - ([6ae0cc1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6ae0cc11d6fdc74016d47f47bcb0da6b1861a5b7))
+- *(editor)* Improve layer index control UI and script icons - ([2b4efd9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2b4efd9a199cb726777c118d7671801deebab2ee))
+- Deprecate Root Transform Path components and add wrapper migration - ([28d46cc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/28d46cc5f923465604a22e008cbb47b462e24d20))
+
+### 🐛 Bug Fixes
+
+- *(editor)* Restore animator behaviour header actions and refresh - ([12ce8b5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/12ce8b59dd877aaa41e378e002e65cab7f33dd0b))
+- *(editor)* Show behavior titles and icons in Animator inspector - ([490d43c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/490d43cd84126e584327070d4c0b7bad47b72415))
+- *(editor)* Draw layer index UI in animator inspector - ([f5b2b64](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f5b2b64530505ea59532af12a8807b18c3b73c3f))
+- Specify postfix method for layer index control inspector patch - ([d7c197e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d7c197eaf05871adf6f28389fc0fff6c24f1e0b6))
+
+### 🚜 Refactor
+
+- *(editor)* Move UI Toolkit state machine inspector patch to package - ([2bdd6ec](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2bdd6ec6d34a34c10e9924ea495e105d95cd9816))
+- *(editor)* Use reflection helpers in inspector patch - ([8e678a8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/8e678a8f0595b09f1dd5670f7460b20b82fc277a))
+- Remove GPU Instancing and deprecate Change Material In Build - ([8479dbe](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/8479dbe817072a19b6bec43cabedac5812cf3c2c))
+
+### 📚 Documentation
+
+- Expand README and link documentation site - ([50dbf12](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/50dbf12cdb4a847587e0f185789043478fa44ae6))
+
+### 🎨 Styling
+
+- *(editor)* Restore panel backgrounds in layer index inspector - ([9a057d0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9a057d0b1b9eed047082281e259fcd0542cf9f8f))
+
+### ⚙️ Miscellaneous Tasks
+
+- Add UI Toolkit Patches dependency and bump to 1.5.0 - ([735c7f9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/735c7f91a65b36bce1023e1557f46573df35232a))
+- Add ykysnk UI Toolkit Patches package - ([1496aca](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1496aca466fe76081c6c1189cbfa1c78411ddda2))
+- Update yky-toolkit and remove UniAsset package - ([e4113a2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e4113a21eb0eeb4a94ad4768cca0b86be52a10b0))
+
+### Action
+
+- Update `CHANGELOG.md` - ([e650926](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e650926bce78d09987e2460edbe8cf580f24614c))
+
+
 ## [1.4.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.3.0..1.4.0) - 2026-12-18
 
 ### ⛰️  Features
