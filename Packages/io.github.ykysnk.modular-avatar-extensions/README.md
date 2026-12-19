@@ -1,5 +1,7 @@
 # Modular Avatar Extensions
 
+> **Disclaimer:** Modular Avatar Extensions (MAEX) is an independent, unofficial package built from scratch. The MAEX project and the Modular Avatar (MA) project are completely separate and unrelated; MAEX is not an official Modular Avatar package and is not affiliated with or endorsed by the Modular Avatar project or its authors.
+
 Editor and build-time extensions for Modular Avatar: transform helpers, reactive objects, constraint wrappers, Phys Bone and Contact
 wrappers, avatar/rendering helpers, and an icon generator.
 
