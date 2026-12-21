@@ -1,7 +1,6 @@
 using System;
-using System.Linq;
 using io.github.ykysnk.utils;
-using io.github.ykysnk.utils.NonUdon.Reflection;
+using io.github.ykysnk.utils.Editor;
 using UnityEditor;
 using UnityEngine;
 
@@ -38,26 +37,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (SessionState.GetBool("MAEXIconsDisabled", false))
                 return;
 
-            var annotationUtility = typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.AnnotationUtility");
-            if (annotationUtility == null) return;
-
-            if (!Reflect.For(annotationUtility).Method("GetAnnotations").TryInvoke<Array>(out var annotations) ||
-                annotations == null) return;
-
-            var hasTurnOffInBuild = annotations.Cast<object>().Any(annotation =>
-            {
-                var access = Reflect.For(annotation);
-                return access.Field("classID").Get<int>() == 114 &&
-                       access.Field("scriptClass").Get<string>() == nameof(ModularAvatarExtensionsTurnOffInBuild);
-            });
-
-            if (!hasTurnOffInBuild)
+            // Wait until Unity has created annotations for the runtime types; a successful read also proves the
+            // annotation API is available.
+            if (!GizmoUtilityWrap.TryGetGizmoIconEnabled(typeof(ModularAvatarExtensionsTurnOffInBuild), out _))
                 return;
 
             foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
             foreach (var ty in assembly.GetTypes())
-                if (typeof(AvatarMaexComponent).IsAssignableFrom(ty) && !ty.IsAbstract)
-                    GizmoUtility.SetIconEnabled(ty, false);
+            {
+                if (!typeof(AvatarMaexComponent).IsAssignableFrom(ty) || ty.IsAbstract) continue;
+                if (GizmoUtilityWrap.TryGetGizmoIconEnabled(ty, out var enabled) && !enabled) continue;
+                GizmoUtilityWrap.TrySetGizmoIconEnabled(ty, false);
+            }
 
             Utils.Log(nameof(DisableMaexGizmoIcons), "Disable MAEX gizmo icons");
             SessionState.SetBool("MAEXIconsDisabled", true);
