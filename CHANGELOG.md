@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.6.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.6.0..1.6.1) - 2026-12-21
+
+### 🚜 Refactor
+
+- Use VPM.Utils gizmo wrapper and skip hidden icons - ([5a92714](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5a92714d2c82181a027637ea868547d544c856ec))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump the package to 1.6.1 - ([ac29cb8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ac29cb832869d326ea74876fad9a9fbac58fccf6))
+- Update VPM manifest dependencies - ([9961f2e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9961f2e755ce5abb304138bed053aafb37a9e938))
+- Update package versions in manifests - ([dfb11a3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/dfb11a357e867ce9c0cf0b8a808404e46e745711))
+
+### Action
+
+- Update `CHANGELOG.md` - ([f6f4959](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f6f49591bdf840df271aa9e1fb0c1dd3a577c053))
+
+
 ## [1.6.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.5.0..1.6.0) - 2026-12-19
 
 ### ⛰️  Features
