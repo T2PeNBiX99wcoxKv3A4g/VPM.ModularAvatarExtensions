@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.6.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.6.1..1.6.2) - 2026-12-21
+
+### 🐛 Bug Fixes
+
+- Add documentation URL and bump package to 1.6.2 - ([e43e24c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e43e24c85040f6878013dd25ebfe9b83646f8216))
+
+### Action
+
+- Update `CHANGELOG.md` - ([49b7c32](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/49b7c320c5a0cb8e45bc1fdcd286f971e2493045))
+
+
 ## [1.6.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.6.0..1.6.1) - 2026-12-21
 
 ### 🚜 Refactor
