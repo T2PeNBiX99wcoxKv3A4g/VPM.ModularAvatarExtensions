@@ -1,8 +1,9 @@
 {
   "name": "io.github.ykysnk.modular-avatar-extensions",
   "displayName": "Modular Avatar Extensions",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "unity": "2022.3",
+  "documentationUrl": "https://t2penbix99wcoxkv3a4g.github.io/VPM-Docs/en-US/modular-avatar-extensions/",
   "description": "Extensions for ModularAvatar",
   "gitDependencies": {},
   "vpmDependencies": {
