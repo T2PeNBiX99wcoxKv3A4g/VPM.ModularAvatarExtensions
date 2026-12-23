@@ -1117,4 +1117,6 @@ msgid "label.constraint_disabler.deprecated"
 msgstr "このコンポーネントは非推奨です。代わりに MAEX Constraint を使用してください。コンストレイントを MAEX に変換すると、このコンポーネントは自動的に削除されます。"
 
 msgid "label.ui_toolkit_patches.imgui_warning"
-msgstr "このエディターコンテキストは UI Toolkit に対応していないため、IMGUI で表示しています。UI Toolkit 非対応の場所で UI Toolkit インスペクターを使用するには、UI Toolkit Patches をインストールしてください。"
+msgstr "このエディターコンテキストは UI Toolkit に対応していないため IMGUI で表示されています。UI Toolkit Patches をインストールすると、完全な UI Toolkit インスペクターを使用できます。"
+msgid "label.ui_toolkit_patches.install"
+msgstr "インストール"

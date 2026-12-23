@@ -25,13 +25,26 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             DrawFields(serializedObject);
         }
 
+        private const string UiToolkitPatchesWarningKey = "label.ui_toolkit_patches.imgui_warning";
+        private const string UiToolkitPatchesInstallKey = "label.ui_toolkit_patches.install";
+        private const string UiToolkitPatchesUrl = "https://t2penbix99wcoxkv3a4g.github.io/VPM/";
+
         /// <summary>
         ///     Warns that this IMGUI fallback is used because the current editor context cannot host the UI Toolkit
         ///     inspector. Installing UI Toolkit Patches adds UI Toolkit support to those contexts.
         /// </summary>
         protected static void DrawUiToolkitPatchesWarning()
         {
-            EditorGUILayout.HelpBox("label.ui_toolkit_patches.imgui_warning".S(), MessageType.Warning);
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                EditorGUILayout.LabelField(UiToolkitPatchesWarningKey.S(), EditorStyles.wordWrappedLabel);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    GUILayout.FlexibleSpace();
+                    if (GUILayout.Button(UiToolkitPatchesInstallKey.S(), GUILayout.Width(120f)))
+                        Application.OpenURL(UiToolkitPatchesUrl);
+                }
+            }
         }
 
         /// <summary>
