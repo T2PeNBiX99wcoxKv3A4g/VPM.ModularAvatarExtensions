@@ -369,6 +369,6 @@
   "error.root_transform_path.replace.not_under_avatar": "The VRChat dynamics component is not under an avatar.",
   "error.root_transform_path.replace.cannot_convert": "The VRChat dynamics component cannot be converted. Make sure it and its references are inside the avatar.",
   "label.constraint_disabler.deprecated": "This component is deprecated. Use a MAEX Constraint instead; converting the constraint to MAEX automatically removes this component.",
-  "label.ui_toolkit_patches.imgui_warning": "This editor context does not support UI Toolkit, so it is displayed in IMGUI. You can install UI Toolkit Patches to use the full UI Toolkit inspector.",
+  "label.ui_toolkit_patches.imgui_warning": "This editor context does not support UI Toolkit, so it is displayed in IMGUI. You can install \"UI Toolkit Patches\" to use the full UI Toolkit inspector.",
   "label.ui_toolkit_patches.install": "Install"
 }

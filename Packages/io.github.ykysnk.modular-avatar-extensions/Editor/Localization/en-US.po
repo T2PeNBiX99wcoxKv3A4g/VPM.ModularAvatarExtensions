@@ -1117,6 +1117,6 @@ msgid "label.constraint_disabler.deprecated"
 msgstr "This component is deprecated. Use a MAEX Constraint instead; converting the constraint to MAEX automatically removes this component."
 
 msgid "label.ui_toolkit_patches.imgui_warning"
-msgstr "This editor context does not support UI Toolkit, so it is displayed in IMGUI. You can install UI Toolkit Patches to use the full UI Toolkit inspector."
+msgstr "This editor context does not support UI Toolkit, so it is displayed in IMGUI. You can install \"UI Toolkit Patches\" to use the full UI Toolkit inspector."
 msgid "label.ui_toolkit_patches.install"
 msgstr "Install"

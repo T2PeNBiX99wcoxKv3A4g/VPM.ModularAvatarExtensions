@@ -1117,6 +1117,6 @@ msgid "label.constraint_disabler.deprecated"
 msgstr "此组件已弃用。请改用 MAEX Constraint；将该约束转换为 MAEX 时会自动移除此组件。"
 
 msgid "label.ui_toolkit_patches.imgui_warning"
-msgstr "当前编辑器上下文不支持 UI Toolkit，因此以 IMGUI 显示。安装 UI Toolkit Patches 后可使用完整的 UI Toolkit 检视器。"
+msgstr "当前编辑器上下文不支持 UI Toolkit，因此以 IMGUI 显示。安装 \"UI Toolkit Patches\" 后可使用完整的 UI Toolkit 检视器。"
 msgid "label.ui_toolkit_patches.install"
 msgstr "安装"
