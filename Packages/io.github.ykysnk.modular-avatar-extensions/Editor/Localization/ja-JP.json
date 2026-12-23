@@ -368,5 +368,6 @@
   "error.root_transform_path.replace.already_has_wrapper": "このオブジェクトには対応する MAEX ダイナミクスコンポーネントがすでにあります。",
   "error.root_transform_path.replace.not_under_avatar": "VRChat ダイナミクスコンポーネントがアバターの下にありません。",
   "error.root_transform_path.replace.cannot_convert": "VRChat ダイナミクスコンポーネントを変換できません。コンポーネントとその参照がアバター内にあることを確認してください。",
-  "label.constraint_disabler.deprecated": "このコンポーネントは非推奨です。代わりに MAEX Constraint を使用してください。コンストレイントを MAEX に変換すると、このコンポーネントは自動的に削除されます。"
+  "label.constraint_disabler.deprecated": "このコンポーネントは非推奨です。代わりに MAEX Constraint を使用してください。コンストレイントを MAEX に変換すると、このコンポーネントは自動的に削除されます。",
+  "label.ui_toolkit_patches.imgui_warning": "このエディターコンテキストは UI Toolkit に対応していないため、IMGUI で表示しています。UI Toolkit 非対応の場所で UI Toolkit インスペクターを使用するには、UI Toolkit Patches をインストールしてください。"
 }

@@ -1790,5 +1790,10 @@ MonoBehaviour:
     tooltip:
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.ui_toolkit_patches.imgui_warning
+    translate: "This inspector is running in IMGUI because this editor context does not support UI Toolkit. Install UI Toolkit Patches to use the full UI Toolkit inspector in places that do not support UI Toolkit."
+    tooltip:
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   jsonFile: {fileID: 4900000, guid: 5baea3ff6df98eb4a86242413faa9101, type: 3}
   poFile: {fileID: 9010515335742159986, guid: fd4f2a9b54aa66247948c4a77952e552, type: 3}

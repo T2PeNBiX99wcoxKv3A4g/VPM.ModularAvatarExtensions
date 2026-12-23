@@ -9,7 +9,6 @@
   "vpmDependencies": {
     "io.github.ykysnk.utils": ">=1.12.0",
     "io.github.ykysnk.localization": ">=1.1.0",
-    "io.github.ykysnk.ui-toolkit-patches": ">=0.1.0",
     "nadena.dev.modular-avatar": ">=1.17.0"
   },
   "author": {

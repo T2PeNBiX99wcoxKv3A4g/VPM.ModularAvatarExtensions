@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using io.github.ykysnk.Localization.Editor;
-using io.github.ykysnk.UIToolkitPatches.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -11,7 +10,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
     [CustomEditor(typeof(ModularAvatarExtensionsLayerIndexControl))]
     [CanEditMultipleObjects]
-    internal class LayerIndexControlEditor : MaexEditor, IEmbeddedInspector
+    internal class LayerIndexControlEditor : MaexEditor
     {
         [SerializeField] private VisualTreeAsset? uxml;
 
@@ -69,6 +68,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         /// </summary>
         protected override void OnErrorHandleInspectorGUI()
         {
+            DrawUiToolkitPatchesWarning();
             EditorGUILayout.HelpBox("label.layer_index_control.info".S(), MessageType.Info);
             EditorGUILayout.Space(2);
 

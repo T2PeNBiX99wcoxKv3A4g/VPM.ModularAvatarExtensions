@@ -368,5 +368,6 @@
   "error.root_transform_path.replace.already_has_wrapper": "此物件上已經有對應的 MAEX 動態元件。",
   "error.root_transform_path.replace.not_under_avatar": "VRChat 動態元件不在虛擬形象下。",
   "error.root_transform_path.replace.cannot_convert": "無法轉換 VRChat 動態元件。請確認該元件及其參照都位於虛擬形象內。",
-  "label.constraint_disabler.deprecated": "此元件已棄用。請改用 MAEX Constraint；將該約束轉換為 MAEX 時會自動移除此元件。"
+  "label.constraint_disabler.deprecated": "此元件已棄用。請改用 MAEX Constraint；將該約束轉換為 MAEX 時會自動移除此元件。",
+  "label.ui_toolkit_patches.imgui_warning": "目前編輯器內容不支援 UI Toolkit，因此正以 IMGUI 顯示。安裝 UI Toolkit Patches 可在不支援 UI Toolkit 的地方使用完整的 UI Toolkit 檢視器。"
 }

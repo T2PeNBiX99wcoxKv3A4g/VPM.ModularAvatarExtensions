@@ -20,8 +20,18 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         /// </summary>
         protected override void OnErrorHandleInspectorGUI()
         {
+            DrawUiToolkitPatchesWarning();
             DrawSectionStatesNote(serializedObject.targetObject);
             DrawFields(serializedObject);
+        }
+
+        /// <summary>
+        ///     Warns that this IMGUI fallback is used because the current editor context cannot host the UI Toolkit
+        ///     inspector. Installing UI Toolkit Patches adds UI Toolkit support to those contexts.
+        /// </summary>
+        protected static void DrawUiToolkitPatchesWarning()
+        {
+            EditorGUILayout.HelpBox("label.ui_toolkit_patches.imgui_warning".S(), MessageType.Warning);
         }
 
         /// <summary>

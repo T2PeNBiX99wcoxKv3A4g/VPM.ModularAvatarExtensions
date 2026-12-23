@@ -1115,3 +1115,6 @@ msgstr "無法轉換 VRChat 動態元件。請確認該元件及其參照都位�
 
 msgid "label.constraint_disabler.deprecated"
 msgstr "此元件已棄用。請改用 MAEX Constraint；將該約束轉換為 MAEX 時會自動移除此元件。"
+
+msgid "label.ui_toolkit_patches.imgui_warning"
+msgstr "目前編輯器內容不支援 UI Toolkit，因此正以 IMGUI 顯示。安裝 UI Toolkit Patches 可在不支援 UI Toolkit 的地方使用完整的 UI Toolkit 檢視器。"

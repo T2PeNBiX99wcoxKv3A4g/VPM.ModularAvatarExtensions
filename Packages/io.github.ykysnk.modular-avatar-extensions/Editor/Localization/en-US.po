@@ -1115,3 +1115,6 @@ msgstr "The VRChat dynamics component cannot be converted. Make sure it and its 
 
 msgid "label.constraint_disabler.deprecated"
 msgstr "This component is deprecated. Use a MAEX Constraint instead; converting the constraint to MAEX automatically removes this component."
+
+msgid "label.ui_toolkit_patches.imgui_warning"
+msgstr "This inspector is running in IMGUI because this editor context does not support UI Toolkit. Install UI Toolkit Patches to use the full UI Toolkit inspector in places that do not support UI Toolkit."
