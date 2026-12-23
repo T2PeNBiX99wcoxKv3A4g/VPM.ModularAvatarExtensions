@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.7.0..1.8.0) - 2026-12-23
+
+### 🎨 Styling
+
+- Add USS transitions across MAEX inspector UI - ([d415200](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d415200d9246d2e6f46c243debd5173cf85fa685))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.8.0 - ([84b1bd0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/84b1bd02e30f78e3bfec38e4e8b69439be47a31d))
+
+### Action
+
+- Update `CHANGELOG.md` - ([68e4001](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/68e400179251cdb91cea357d2e4bde689283054c))
+
+
 ## [1.7.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.6.2..1.7.0) - 2026-12-23
 
 ### ⛰️  Features
