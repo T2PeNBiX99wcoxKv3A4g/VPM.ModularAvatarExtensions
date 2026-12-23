@@ -73,6 +73,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>Every preview that is running, so several phys bones can be moved at the same time.</summary>
         internal static IEnumerable<PhysBonePreview> All => Running.Values;
 
+        /// <summary>The component the preview moves.</summary>
+        internal ModularAvatarExtensionsPhysBone? Wrapper => _wrapper;
+
+        /// <summary>Whether the chain currently has a point the mouse can take hold of.</summary>
+        internal bool HasGrabPoints => GrabPoints.Any();
+
         internal bool IsGrabbing => _grabBone >= 0;
 
         /// <summary>Whether the mouse can take hold of this chain, which is the component's own grabbing setting.</summary>
@@ -181,6 +187,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             if (Running.ContainsKey(wrapper.GetInstanceID())) Stop(wrapper);
             else Start(wrapper);
+        }
+
+        /// <summary>Captures the chain again from its current settings and rest pose, keeping a running preview running.</summary>
+        internal static void Restart(ModularAvatarExtensionsPhysBone wrapper)
+        {
+            if (wrapper == null || !Running.ContainsKey(wrapper.GetInstanceID())) return;
+
+            Stop(wrapper);
+            Start(wrapper);
         }
 
         internal static void Start(ModularAvatarExtensionsPhysBone wrapper)
