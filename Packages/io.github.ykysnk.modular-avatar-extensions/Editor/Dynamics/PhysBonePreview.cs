@@ -64,7 +64,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private int _grabBone = -1;
         private int[]? _grabPath;
-        private bool _grabTip;
         private Vector3 _grabTarget;
 
         /// <summary>The preview the grab tool works on: the only one running, or the first of several.</summary>
@@ -81,74 +80,65 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             _wrapper != null && _wrapper.allowGrabbing != VRCPhysBoneBase.AdvancedBool.False;
 
         /// <summary>
-        ///     The points the grab tool can pick: the bones themselves and the tip of a bone the chain ends at, so the
-        ///     end of a hair can be taken hold of where it actually ends. The root of the phys bone is not a handle:
-        ///     it is where the chain hangs from and cannot move.
+        ///     The points the grab tool can pick: the ends of simulated bones and the joints below them, so the tip of a
+        ///     hair can be taken hold of where it actually ends. The root's own position is not a handle: it is where the
+        ///     chain hangs from and cannot move, but its end still is when the chain ends right at the root.
         /// </summary>
         internal IEnumerable<Vector3> GrabPoints
         {
             get
             {
-                for (var i = 1; i < _bones.Count; i++)
+                foreach (var (index, tip) in GrabHandles())
                 {
-                    var bone = _bones[i];
-
-                    // A bone the solver does not move cannot be dragged either; the ones that do are the joints and
-                    // the ends of the chains.
-                    if (bone.Simulated == Simulated.None) continue;
-
-                    yield return bone.Position;
-
-                    if (bone.Child < 0) yield return bone.EndPoint;
+                    var bone = _bones[index];
+                    yield return tip ? bone.EndPoint : bone.Position;
                 }
             }
         }
 
-        /// <summary>Grabs the bone closest to <paramref name="point" />, so the bone itself follows the mouse.</summary>
+        /// <summary>
+        ///     Every point a grab can turn a simulated bone towards: the end of a simulated leaf, which includes the
+        ///     root of a chain that has no child, and the joint of any bone under one the solver moves.
+        /// </summary>
+        private IEnumerable<(int Index, bool Tip)> GrabHandles()
+        {
+            for (var i = 0; i < _bones.Count; i++)
+            {
+                var bone = _bones[i];
+
+                // A simulated bone turns around its begin point; when it has a child, that child's joint below is
+                // the same point and is offered as that bone's position instead.
+                if (bone.Simulated != Simulated.None && bone.Child < 0) yield return (i, true);
+
+                var parent = bone.Parent;
+                if (parent >= 0 && _bones[parent].Simulated != Simulated.None) yield return (i, false);
+            }
+        }
+
+        /// <summary>Grabs the closest handled point, so the bone that carries it follows the mouse.</summary>
         internal void BeginGrab(Vector3 point)
         {
-            // A phys bone cannot be grabbed when grabbing is turned off, and the root of the chain cannot be moved.
+            // A phys bone cannot be grabbed when grabbing is turned off, and the root of the chain cannot move.
             if (_wrapper == null || _wrapper.allowGrabbing == VRCPhysBoneBase.AdvancedBool.False) return;
 
             var best = float.MaxValue;
             var closest = -1;
             var tip = false;
 
-            for (var i = 1; i < _bones.Count; i++)
+            foreach (var (index, isTip) in GrabHandles())
             {
-                var bone = _bones[i];
-                if (bone.Simulated == Simulated.None) continue;
-
-                var distance = Vector3.Distance(bone.Position, point);
-                if (distance < best)
-                {
-                    best = distance;
-                    closest = i;
-                    tip = false;
-                }
-
-                if (bone.Child >= 0) continue;
-
-                distance = Vector3.Distance(bone.EndPoint, point);
+                var bone = _bones[index];
+                var distance = Vector3.Distance(isTip ? bone.EndPoint : bone.Position, point);
                 if (distance >= best) continue;
 
                 best = distance;
-                closest = i;
-                tip = true;
+                closest = index;
+                tip = isTip;
             }
 
             if (closest < 0) return;
 
-            // A joint is moved by the bone above it. When that bone is not one the solver moves, the end of the bone
-            // that was picked is the only handle there is.
-            if (!tip)
-            {
-                var parent = _bones[closest].Parent;
-                if (parent < 0 || _bones[parent].Simulated == Simulated.None) tip = true;
-            }
-
             _grabBone = closest;
-            _grabTip = tip;
             _grabTarget = point;
             _grabPath = PathTo(closest, tip);
         }
@@ -177,7 +167,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             _grabBone = -1;
             _grabPath = null;
-            _grabTip = false;
         }
 
         private PhysBonePreview(ModularAvatarExtensionsPhysBone wrapper) => _wrapper = wrapper;
