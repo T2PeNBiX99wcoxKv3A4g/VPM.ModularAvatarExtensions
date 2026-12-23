@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.7.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.6.2..1.7.0) - 2026-12-23
+
+### ⛰️  Features
+
+- Add install button to IMGUI UI Toolkit Patches prompt - ([e51c595](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e51c5955e78487eef862ff0a162aae284dbfb3a6))
+- Make UI Toolkit Patches optional and warn on IMGUI fallback - ([297d3c2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/297d3c2a05b675b3ba86310c29b2c765ac486cd8))
+
+### 🐛 Bug Fixes
+
+- Quote UI Toolkit Patches package name in warning - ([c67f2bc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c67f2bc3dd20751cb14d12319f41977a38404329))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.7.0 - ([ea8d245](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ea8d2457370698cb58b89cf89aa562410ee02570))
+- Update project dependency versions - ([f65a767](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/f65a767a2278658fb601568d381cd7da5146f6fa))
+
+### Action
+
+- Update `CHANGELOG.md` - ([470de1d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/470de1d0a9eae321481b317a19d05cc4c963a3c9))
+
+
 ## [1.6.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.6.1..1.6.2) - 2026-12-21
 
 ### 🐛 Bug Fixes
