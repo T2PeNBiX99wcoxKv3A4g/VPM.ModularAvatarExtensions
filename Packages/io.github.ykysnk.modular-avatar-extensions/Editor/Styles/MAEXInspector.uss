@@ -1,5 +1,22 @@
 /* Shared inspector styling for every Modular Avatar EX component editor. */
 
+Button,
+.unity-button {
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+Button:hover,
+.unity-button:hover {
+    scale: 1.015;
+}
+
+Button:active,
+.unity-button:active {
+    scale: 0.97;
+}
+
 .maex-inspector {
     padding: 6px 6px 8px 6px;
 }
@@ -48,6 +65,10 @@
     padding: 2px 2px 3px 2px;
     border-bottom-width: 1px;
     border-bottom-color: rgba(127, 127, 127, 0.2);
+    background-color: rgba(127, 127, 127, 0);
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-fold__header--hover {
@@ -59,12 +80,23 @@
     font-size: 8px;
     color: rgba(127, 127, 127, 0.9);
     -unity-text-align: middle-left;
+    transition-property: color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-fold__title {
     font-size: 10px;
     -unity-font-style: bold;
     color: rgba(127, 127, 127, 0.95);
+    transition-property: color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.maex-fold__header:hover .maex-fold__title,
+.maex-fold__header--hover .maex-fold__title {
+    color: rgba(170, 195, 215, 0.98);
 }
 
 .maex-fold__content {
@@ -139,10 +171,19 @@
     border-width: 0;
     border-radius: 3px;
     padding: 3px 10px;
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-button--primary:hover {
     background-color: rgba(0, 160, 233, 1);
+    scale: 1.02;
+}
+
+.maex-button--primary:active {
+    background-color: rgba(0, 122, 178, 1);
+    scale: 0.97;
 }
 
 .maex-help {
@@ -169,6 +210,9 @@
     border-left-color: rgba(127, 127, 127, 0.5);
     background-color: rgba(127, 127, 127, 0.05);
     white-space: normal;
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-help-box--info {
@@ -210,6 +254,9 @@
     border-width: 1px;
     border-color: rgba(127, 127, 127, 0.35);
     background-color: rgba(0, 0, 0, 0.2);
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-list-frame--drag-over {
@@ -260,6 +307,9 @@
     padding: 3px 5px 3px 18px;
     border-radius: 4px;
     background-color: rgba(127, 127, 127, 0.06);
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 /* Alternating rows would read as a different block; every row shares one chip colour. */
@@ -298,6 +348,9 @@
     bottom: 0;
     width: 10px;
     opacity: 0.35;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-list .unity-list-view__reorderable-item:hover .unity-list-view__reorderable-handle {
@@ -323,10 +376,19 @@
     border-width: 0;
     border-radius: 3px;
     background-color: rgba(127, 127, 127, 0.12);
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-list .unity-list-view__footer .unity-button:hover {
     background-color: rgba(0, 160, 233, 0.25);
+    scale: 1.08;
+}
+
+.maex-list .unity-list-view__footer .unity-button:active {
+    background-color: rgba(0, 160, 233, 0.36);
+    scale: 0.93;
 }
 
 /* Filled, borderless inputs: the inspector stops looking like a stack of dark outlines. */
@@ -342,6 +404,9 @@
     border-radius: 3px;
     background-color: rgba(0, 0, 0, 0.32);
     background-image: none;
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-inspector .unity-enum-field__arrow,
@@ -492,11 +557,20 @@
     background-color: transparent;
     border-width: 0;
     color: var(--unity-colors-label-text);
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-object-reference__button:hover {
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 3px;
+    scale: 1.1;
+}
+
+.maex-object-reference__button:active {
+    background-color: rgba(255, 255, 255, 0.16);
+    scale: 0.92;
 }
 /* A list has no label of its own in UI Toolkit, so the row above it names it, the way the VRChat inspector does. */
 .maex-list-label {
@@ -520,6 +594,17 @@
     padding: 0;
     font-size: 10px;
     -unity-text-align: middle-center;
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.maex-curve-toggle:hover {
+    scale: 1.06;
+}
+
+.maex-curve-toggle:active {
+    scale: 0.94;
 }
 
 .maex-curve-fields {
@@ -573,11 +658,20 @@
     background-color: transparent;
     border-width: 0;
     color: var(--unity-colors-label-text);
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
 }
 
 .maex-help-button:hover {
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 3px;
+    scale: 1.12;
+}
+
+.maex-help-button:active {
+    background-color: rgba(255, 255, 255, 0.16);
+    scale: 0.92;
 }
 
 /* A fold inside a section: it sits one step in and keeps the width of the section, so its fields do not run
@@ -635,4 +729,41 @@
 
 .maex-deprecation__action {
     margin-right: 6px;
+}
+
+/* Shared toggle and foldout transitions for the UXML-based sections and fields. */
+.unity-toggle__checkmark {
+    transition-property: background-color, border-color, opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.unity-toggle:hover .unity-toggle__checkmark {
+    border-color: rgba(0, 160, 233, 0.9);
+}
+
+.unity-toggle__text {
+    transition-property: color, opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.unity-foldout__text {
+    transition-property: color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.unity-foldout__toggle:hover .unity-foldout__text {
+    color: rgba(170, 205, 255, 0.98);
+}
+
+.unity-foldout__checkmark {
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.unity-foldout__toggle:hover .unity-foldout__checkmark {
+    opacity: 0.82;
 }
