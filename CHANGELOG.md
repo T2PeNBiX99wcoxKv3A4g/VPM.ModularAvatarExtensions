@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.9.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.0..1.9.1) - 2026-12-24
+
+### 🐛 Bug Fixes
+
+- Suspend constraints while a phys bone preview runs - ([89e47e5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/89e47e5ae9d1b7a8a95f4b701d334d66ac248a7b))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.1 - ([724a90e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/724a90e9c698bcae138f9cd40aabe6d07a8f2786))
+
+### Action
+
+- Update `CHANGELOG.md` - ([772c2cc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/772c2ccec679675d8d9fe9ed7bcab85fb8c34178))
+
+
 ## [1.9.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.8.0..1.9.0) - 2026-12-24
 
 ### ⛰️  Features
