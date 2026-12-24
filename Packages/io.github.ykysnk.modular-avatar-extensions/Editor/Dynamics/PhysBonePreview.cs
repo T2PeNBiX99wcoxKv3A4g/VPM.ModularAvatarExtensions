@@ -52,6 +52,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private readonly List<Bone> _bones = new();
         private readonly List<ColliderShape> _colliders = new();
+        private readonly List<ModularAvatarExtensionsConstraintBase> _suspendedConstraints = new();
         private readonly ModularAvatarExtensionsPhysBone _wrapper;
 
         private double _lastTime;
@@ -324,6 +325,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private void Remove()
         {
+            RestoreSuspendedConstraints();
             if (_wrapper != null) Running.Remove(_wrapper.GetInstanceID());
             if (Running.Count == 0) Unhook();
             StateChanged?.Invoke();
@@ -379,7 +381,44 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
 
             CaptureColliders();
+            SuspendConstraints();
             return true;
+        }
+
+        /// <summary>
+        ///     A constraint of this package on a bone keeps solving in edit mode, so it would overwrite the preview
+        ///     each update and bake the preview pose into its offsets. Suspend the ones that drive a bone of the chain
+        ///     until the preview stops, then put them back exactly as they were.
+        /// </summary>
+        private void SuspendConstraints()
+        {
+            _suspendedConstraints.Clear();
+            if (_bones.Count == 0 || _bones[0].Transform == null) return;
+
+            var root = _bones[0].Transform.root;
+            var bones = new HashSet<Transform>();
+            foreach (var bone in _bones)
+                if (bone.Transform != null)
+                    bones.Add(bone.Transform);
+
+            foreach (var constraint in root.GetComponentsInChildren<ModularAvatarExtensionsConstraintBase>(true))
+            {
+                if (constraint == null || !constraint.isActiveAndEnabled) continue;
+
+                var target = constraint.targetTransform?.Get(constraint)?.transform ?? constraint.transform;
+                if (!bones.Contains(target)) continue;
+
+                constraint.enabled = false;
+                _suspendedConstraints.Add(constraint);
+            }
+        }
+
+        private void RestoreSuspendedConstraints()
+        {
+            foreach (var constraint in _suspendedConstraints)
+                if (constraint != null) constraint.enabled = true;
+
+            _suspendedConstraints.Clear();
         }
 
         /// <summary>
@@ -1223,6 +1262,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 bone.Transform.SetLocalPositionAndRotation(bone.OriginalLocalPosition, bone.OriginalLocalRotation);
                 bone.Transform.localScale = bone.OriginalLocalScale;
             }
+
+            RestoreSuspendedConstraints();
         }
 
         private static float Ratio(int index, int span) => span > 0 ? Mathf.Clamp01(index / (float)span) : 0f;
