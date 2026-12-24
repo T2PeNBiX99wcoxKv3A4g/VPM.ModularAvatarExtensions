@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.9.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.8.0..1.9.0) - 2026-12-24
+
+### ⛰️  Features
+
+- Add draggable phys bone endpoint offset handle - ([9444064](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/94440647cbc7a1c3ae3daf0cc97d1fb39b025212))
+
+### 🐛 Bug Fixes
+
+- Keep all endpoint position inputs visible - ([a244741](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a2447411009be4a66ef333984aa4b8054fa66a2d))
+- Make phys bone endpoint handles opt-in move handles - ([b28c170](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b28c170eedca22c704aaefbe63fab122b91c9f2a))
+- Handle root endpoint bones in phys bone preview grab - ([1e6a954](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1e6a9543c9b6366f551ad057c4642f14ea08c5e5))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.0 - ([efdd4ce](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/efdd4cecca48c783265e04c6c6dbbf0e6bb1c9d0))
+
+### Action
+
+- Update `CHANGELOG.md` - ([ab37fd3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ab37fd34c9ba1b71047a18f6e86adaeaa59b9db3))
+
+
 ## [1.8.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.7.0..1.8.0) - 2026-12-23
 
 ### 🎨 Styling
