@@ -583,6 +583,12 @@ Button:active,
     align-items: center;
 }
 
+/* A vector field sharing its row with a button keeps all three inputs visible; Unity's composite input container
+   does not shrink by default, so it would overflow the field after the first input. */
+.maex-curve-row > .unity-vector3-field > .unity-composite-field__input {
+    flex-shrink: 1;
+}
+
 .maex-curve-toggle {
     width: 18px;
     min-width: 18px;
