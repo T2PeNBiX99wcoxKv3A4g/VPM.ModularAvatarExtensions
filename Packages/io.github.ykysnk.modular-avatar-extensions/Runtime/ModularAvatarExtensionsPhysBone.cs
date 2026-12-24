@@ -27,6 +27,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public VRCPhysBoneBase.Version version = VRCPhysBoneBase.Version.Version_1_1;
         public VRCPhysBoneBase.IntegrationType integrationType = VRCPhysBoneBase.IntegrationType.Simplified;
         public Vector3 endpointPosition;
+
+        /// <summary>
+        ///     Whether the scene view shows move handles for <see cref="endpointPosition" /> on this component. Off by
+        ///     default so the handles only appear when they are wanted.
+        /// </summary>
+        public bool showEndpointPositionHandle;
+
         public VRCPhysBoneBase.MultiChildType multiChildType = VRCPhysBoneBase.MultiChildType.Ignore;
 
         public float pull = 0.2f;

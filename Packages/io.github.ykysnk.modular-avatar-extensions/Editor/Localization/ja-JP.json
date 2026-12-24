@@ -232,6 +232,8 @@
   "label.phys_bone.snap_to_hand": "手にスナップ",
   "label.phys_bone.section_options": "オプション",
   "label.phys_bone.endpoint_position": "終点の位置",
+  "label.phys_bone.endpoint_position_handle": "ハンドル",
+  "label.phys_bone.endpoint_position_handle:tooltip": "シーンビューに終点位置の移動ハンドルを表示します。",
   "label.phys_bone.multi_child_type": "複数の子の扱い",
   "label.phys_bone.parameter": "パラメーター",
   "label.phys_bone.is_animated": "アニメーション対象",

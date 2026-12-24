@@ -232,6 +232,8 @@
   "label.phys_bone.snap_to_hand": "Snap To Hand",
   "label.phys_bone.section_options": "Options",
   "label.phys_bone.endpoint_position": "Endpoint Position",
+  "label.phys_bone.endpoint_position_handle": "Handle",
+  "label.phys_bone.endpoint_position_handle:tooltip": "Show move handles for Endpoint Position in the scene view.",
   "label.phys_bone.multi_child_type": "Multi-Child Type",
   "label.phys_bone.parameter": "Parameter",
   "label.phys_bone.is_animated": "Is Animated",

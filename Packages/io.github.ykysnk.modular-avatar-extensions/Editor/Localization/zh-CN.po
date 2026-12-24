@@ -705,6 +705,12 @@ msgstr "选项"
 msgid "label.phys_bone.endpoint_position"
 msgstr "端点位置"
 
+msgid "label.phys_bone.endpoint_position_handle"
+msgstr "手柄"
+
+msgid "label.phys_bone.endpoint_position_handle:tooltip"
+msgstr "在场景视图中显示端点位置的移动手柄。"
+
 msgid "label.phys_bone.multi_child_type"
 msgstr "多子级类型"
 

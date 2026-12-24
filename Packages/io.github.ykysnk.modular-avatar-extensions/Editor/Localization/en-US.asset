@@ -1129,6 +1129,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.endpoint_position_handle
+    translate: "Handle"
+    tooltip: "Show move handles for Endpoint Position in the scene view."
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.phys_bone.multi_child_type
     translate: Multi-Child Type
     tooltip: 

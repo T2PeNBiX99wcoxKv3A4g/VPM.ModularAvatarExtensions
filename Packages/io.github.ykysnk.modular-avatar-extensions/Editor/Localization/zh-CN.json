@@ -232,6 +232,8 @@
   "label.phys_bone.snap_to_hand": "吸附到手",
   "label.phys_bone.section_options": "选项",
   "label.phys_bone.endpoint_position": "端点位置",
+  "label.phys_bone.endpoint_position_handle": "手柄",
+  "label.phys_bone.endpoint_position_handle:tooltip": "在场景视图中显示端点位置的移动手柄。",
   "label.phys_bone.multi_child_type": "多子级类型",
   "label.phys_bone.parameter": "参数",
   "label.phys_bone.is_animated": "已动画化",

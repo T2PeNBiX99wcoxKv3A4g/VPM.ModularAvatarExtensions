@@ -212,6 +212,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             preview._lastTime = EditorApplication.timeSinceStartup;
             Hook();
             StateChanged?.Invoke();
+
+            // Grab points are drawn from the captured bones, so the scene view has to repaint as soon as the preview
+            // starts instead of waiting for the first step that happens to move a bone.
+            SceneView.RepaintAll();
         }
 
         /// <summary>Puts every bone back where it was before the preview started.</summary>

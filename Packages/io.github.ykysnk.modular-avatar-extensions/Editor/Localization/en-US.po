@@ -705,6 +705,12 @@ msgstr "Options"
 msgid "label.phys_bone.endpoint_position"
 msgstr "Endpoint Position"
 
+msgid "label.phys_bone.endpoint_position_handle"
+msgstr "Handle"
+
+msgid "label.phys_bone.endpoint_position_handle:tooltip"
+msgstr "Show move handles for Endpoint Position in the scene view."
+
 msgid "label.phys_bone.multi_child_type"
 msgstr "Multi-Child Type"
 

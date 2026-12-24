@@ -1130,6 +1130,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.endpoint_position_handle
+    translate: "\u624B\u67C4"
+    tooltip: "\u5728\u573A\u666F\u89C6\u56FE\u4E2D\u663E\u793A\u7AEF\u70B9\u4F4D\u7F6E\u7684\u79FB\u52A8\u624B\u67C4\u3002"
+    useTooltip: 1
+    tooltipSuffix: :tooltip
   - key: label.phys_bone.multi_child_type
     translate: "\u591A\u5B50\u7EA7\u7C7B\u578B"
     tooltip: 

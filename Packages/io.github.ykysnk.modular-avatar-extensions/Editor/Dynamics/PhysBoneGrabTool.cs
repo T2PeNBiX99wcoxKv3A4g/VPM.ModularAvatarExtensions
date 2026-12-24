@@ -24,9 +24,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         /// <summary>The points a bone can be picked at, and the ones of a component that cannot be grabbed.</summary>
         private static readonly Color GrabbableColor = new(0.15f, 0.95f, 1f, 0.95f);
 
-        /// <summary>The endpoint offset handles, shown where a chain has no simulated point to grab yet.</summary>
-        private static readonly Color EndpointColor = new(1f, 0.72f, 0.16f, 0.95f);
-
         private static readonly Color FixedColor = new(0.62f, 0.62f, 0.66f, 0.55f);
         private static readonly Color OutlineColor = new(0f, 0f, 0f, 0.75f);
 
@@ -34,23 +31,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         private static Plane _plane;
         private static PhysBonePreview? _held;
 
-        private static bool _editingEndpoint;
-        private static ModularAvatarExtensionsPhysBone? _endpointWrapper;
-        private static Transform? _endpointBone;
-        private static Plane _endpointPlane;
-        private static Vector3 _endpointGrabOffset;
-        private static bool _endpointChanged;
-        private static bool _endpointRecorded;
+        private static readonly List<ModularAvatarExtensionsPhysBone> EndpointChanges = new();
+        private static readonly HashSet<int> EndpointUndoRecorded = new();
 
         private static void ResetDragState()
         {
             _dragging = false;
             _held = null;
-            _editingEndpoint = false;
-            _endpointWrapper = null;
-            _endpointBone = null;
-            _endpointChanged = false;
-            _endpointRecorded = false;
+            EndpointChanges.Clear();
+            EndpointUndoRecorded.Clear();
         }
 
         static PhysBoneGrabTool() => SceneView.duringSceneGui += OnSceneGui;
@@ -69,30 +58,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var endpointHandles = CollectEndpointHandles(previews);
 
             if (previews.Length > 0) DrawPoints(normal, previews);
-            if (endpointHandles.Count > 0) DrawEndpointHandles(normal, endpointHandles);
+            if (endpointHandles.Count > 0) ProcessEndpointHandles(endpointHandles);
+
+            if (GUIUtility.hotControl == 0) FlushEndpointChanges();
 
             if (current.alt) return;
 
             var ray = HandleUtility.GUIPointToWorldRay(current.mousePosition);
-
-            if (_editingEndpoint)
-            {
-                switch (current.type)
-                {
-                    case EventType.MouseDrag:
-                        DragEndpoint(ray);
-                        current.Use();
-                        break;
-                    case EventType.MouseUp:
-                        EndEndpointDrag();
-                        current.Use();
-                        break;
-                    default:
-                        return;
-                }
-
-                return;
-            }
 
             if (_dragging)
             {
@@ -115,18 +87,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 }
             }
 
+            // Another scene view handle, such as the endpoint move tool, owns the mouse while it is active.
+            if (GUIUtility.hotControl != 0 || previews.Length == 0) return;
+
             switch (current.type)
             {
                 case EventType.MouseDown when current.button == 0:
-                    if (TryPickEndpoint(endpointHandles, current.mousePosition, out var endpoint))
-                    {
-                        BeginEndpointDrag(endpoint, ray, normal);
-                        current.Use();
-                        return;
-                    }
-
-                    if (previews.Length == 0 ||
-                        !TryPick(previews, current.mousePosition, out var preview, out var point)) return;
+                    if (!TryPick(previews, current.mousePosition, out var preview, out var point)) return;
 
                     preview!.BeginGrab(point);
                     _held = preview;
@@ -183,8 +150,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         /// <summary>
         ///     The endpoint offset handles of the selected components, plus the running previews that only have a single
-        ///     root point and therefore no simulated bone to grab yet. Dragging one sets the endpoint position so the
-        ///     second point can be pulled out of a chain that has no end bone.
+        ///     root point and therefore no simulated bone to grab yet. Components only get them when their inspector
+        ///     button has enabled the handle, so the default is no handle at all.
         /// </summary>
         private static List<EndpointHandle> CollectEndpointHandles(IEnumerable<PhysBonePreview> previews)
         {
@@ -196,7 +163,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 if (preview.HasGrabPoints) continue;
 
                 var wrapper = preview.Wrapper;
-                if (wrapper == null || !wrapper.isActiveAndEnabled) continue;
+                if (wrapper == null || !wrapper.isActiveAndEnabled || !wrapper.showEndpointPositionHandle) continue;
                 if (!seen.Add(wrapper.GetInstanceID())) continue;
 
                 AddEndpointHandles(wrapper, handles);
@@ -208,7 +175,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
                 foreach (var wrapper in selected.GetComponents<ModularAvatarExtensionsPhysBone>())
                 {
-                    if (wrapper == null || !wrapper.isActiveAndEnabled) continue;
+                    if (wrapper == null || !wrapper.isActiveAndEnabled || !wrapper.showEndpointPositionHandle) continue;
                     if (PhysBonePreview.IsRunning(wrapper)) continue;
                     if (!seen.Add(wrapper.GetInstanceID())) continue;
 
@@ -246,95 +213,60 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
         }
 
-        private static void DrawEndpointHandles(Vector3 normal, IEnumerable<EndpointHandle> handles)
+        /// <summary>
+        ///     Draws the standard move tool handles at each endpoint and turns a drag into a local endpoint offset. The
+        ///     axes keep the drag on one direction, the way moving a transform does, instead of following the mouse
+        ///     over a free plane.
+        /// </summary>
+        private static void ProcessEndpointHandles(IEnumerable<EndpointHandle> handles)
         {
-            var previous = Handles.color;
-            Handles.color = EndpointColor;
-
             foreach (var handle in handles)
             {
-                var radius = HandleUtility.GetHandleSize(handle.Position) * 0.085f;
+                var wrapper = handle.Wrapper;
+                var bone = handle.Bone;
+                if (wrapper == null || bone == null) continue;
 
-                Handles.DrawSolidDisc(handle.Position, normal, radius);
-                Handles.color = OutlineColor;
-                Handles.DrawWireDisc(handle.Position, normal, radius);
-                Handles.color = EndpointColor;
+                var rotation = Tools.pivotRotation == PivotRotation.Local ? bone.rotation : Quaternion.identity;
+
+                EditorGUI.BeginChangeCheck();
+                var position = Handles.PositionHandle(handle.Position, rotation);
+                if (!EditorGUI.EndChangeCheck()) continue;
+
+                var local = bone.InverseTransformPoint(position);
+                if (local.sqrMagnitude < 1e-8f) local = Vector3.zero;
+                if (wrapper.endpointPosition == local) continue;
+
+                if (EndpointUndoRecorded.Add(wrapper.GetInstanceID()))
+                    Undo.RecordObject(wrapper, "Adjust Phys Bone Endpoint Position");
+
+                wrapper.endpointPosition = local;
+                if (!EndpointChanges.Contains(wrapper)) EndpointChanges.Add(wrapper);
+                if (PrefabUtility.IsPartOfPrefabInstance(wrapper))
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(wrapper);
+                EditorUtility.SetDirty(wrapper);
+                SceneView.RepaintAll();
             }
-
-            Handles.color = previous;
         }
 
-        private static bool TryPickEndpoint(IEnumerable<EndpointHandle> handles, Vector2 mousePosition,
-            out EndpointHandle picked)
+        /// <summary>
+        ///     Once the move handle is released, a preview that was waiting for a second point captures the new endpoint
+        ///     and becomes a normal one. The other edits only need the scene view to redraw the bone gizmo.
+        /// </summary>
+        private static void FlushEndpointChanges()
         {
-            picked = default;
-            var best = PickRadius;
+            if (EndpointChanges.Count == 0) return;
 
-            foreach (var handle in handles)
+            var changed = EndpointChanges.ToArray();
+            EndpointChanges.Clear();
+            EndpointUndoRecorded.Clear();
+
+            foreach (var wrapper in changed)
             {
-                var distance = Vector2.Distance(HandleUtility.WorldToGUIPoint(handle.Position), mousePosition);
-                if (distance >= best) continue;
+                if (wrapper == null) continue;
 
-                best = distance;
-                picked = handle;
+                if (PhysBonePreview.IsRunning(wrapper)) PhysBonePreview.Restart(wrapper);
+                else SceneView.RepaintAll();
             }
-
-            return picked.Wrapper != null;
-        }
-
-        private static void BeginEndpointDrag(EndpointHandle handle, Ray ray, Vector3 normal)
-        {
-            _endpointWrapper = handle.Wrapper;
-            _endpointBone = handle.Bone;
-            _endpointPlane = new Plane(-normal, handle.Position);
-            _endpointGrabOffset = _endpointPlane.Raycast(ray, out var distance)
-                ? handle.Position - ray.GetPoint(distance)
-                : Vector3.zero;
-            _endpointChanged = false;
-            _endpointRecorded = false;
-            _editingEndpoint = true;
-        }
-
-        private static void DragEndpoint(Ray ray)
-        {
-            if (_endpointWrapper == null || _endpointBone == null) return;
-            if (!_endpointPlane.Raycast(ray, out var distance)) return;
-
-            var target = ray.GetPoint(distance) + _endpointGrabOffset;
-            var local = _endpointBone.InverseTransformPoint(target);
-            if (local.sqrMagnitude < 1e-8f) local = Vector3.zero;
-            if (_endpointWrapper.endpointPosition == local) return;
-
-            if (!_endpointRecorded)
-            {
-                Undo.RecordObject(_endpointWrapper, "Adjust Phys Bone Endpoint Position");
-                _endpointRecorded = true;
-            }
-
-            _endpointWrapper.endpointPosition = local;
-            _endpointChanged = true;
-            if (PrefabUtility.IsPartOfPrefabInstance(_endpointWrapper))
-                PrefabUtility.RecordPrefabInstancePropertyModifications(_endpointWrapper);
-            EditorUtility.SetDirty(_endpointWrapper);
-            SceneView.RepaintAll();
-        }
-
-        private static void EndEndpointDrag()
-        {
-            var wrapper = _endpointWrapper;
-            var changed = _endpointChanged;
-
-            _editingEndpoint = false;
-            _endpointWrapper = null;
-            _endpointBone = null;
-            _endpointChanged = false;
-            _endpointRecorded = false;
-
-            if (wrapper == null || !changed) return;
-
-            // A preview that was waiting for a second point captures the new endpoint and turns into a normal one.
-            if (PhysBonePreview.IsRunning(wrapper)) PhysBonePreview.Restart(wrapper);
-            else SceneView.RepaintAll();
         }
 
         private static bool TryPick(IEnumerable<PhysBonePreview> previews, Vector2 mousePosition,

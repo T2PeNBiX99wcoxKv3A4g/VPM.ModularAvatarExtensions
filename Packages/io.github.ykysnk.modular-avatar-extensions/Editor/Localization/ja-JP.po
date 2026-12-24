@@ -705,6 +705,12 @@ msgstr "オプション"
 msgid "label.phys_bone.endpoint_position"
 msgstr "終点の位置"
 
+msgid "label.phys_bone.endpoint_position_handle"
+msgstr "ハンドル"
+
+msgid "label.phys_bone.endpoint_position_handle:tooltip"
+msgstr "シーンビューに終点位置の移動ハンドルを表示します。"
+
 msgid "label.phys_bone.multi_child_type"
 msgstr "複数の子の扱い"
 

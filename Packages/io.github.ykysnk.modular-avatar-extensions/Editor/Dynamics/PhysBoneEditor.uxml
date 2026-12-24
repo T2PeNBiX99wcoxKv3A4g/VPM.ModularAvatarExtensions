@@ -21,8 +21,13 @@
                      name="ignoreTransforms" show-bound-collection-size="false"/>
         <ui:Toggle label="label.phys_bone.ignore_other_phys_bones" binding-path="ignoreOtherPhysBones"
                    name="ignoreOtherPhysBones"/>
-        <uie:Vector3Field label="label.phys_bone.endpoint_position" binding-path="endpointPosition"
-                          name="endpointPosition"/>
+        <ui:VisualElement class="maex-curve-row" name="endpointPositionRow">
+            <uie:Vector3Field label="label.phys_bone.endpoint_position" binding-path="endpointPosition"
+                              name="endpointPosition"/>
+            <ui:Button class="maex-field-toggle" text="label.phys_bone.endpoint_position_handle"
+                       tooltip="label.phys_bone.endpoint_position_handle:tooltip"
+                       name="endpointPositionHandle"/>
+        </ui:VisualElement>
         <uie:PropertyField label="label.phys_bone.multi_child_type" binding-path="multiChildType"
                            name="multiChildType"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>

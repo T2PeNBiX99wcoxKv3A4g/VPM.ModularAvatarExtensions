@@ -25,6 +25,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var tree = uxml!.CloneTree();
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
             BindPreview(tree);
+            BindEndpointHandle(tree);
             BindCurves(tree);
             BindHelp(tree);
             BindVersion(tree);
@@ -81,6 +82,39 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
             PhysBonePreview.StateChanged += Refresh;
             tree.RegisterCallback<DetachFromPanelEvent>(_ => PhysBonePreview.StateChanged -= Refresh);
+            Refresh();
+        }
+
+        /// <summary>
+        ///     Toggles the scene view move handles for the endpoint offset. They stay off by default, so an inspector
+        ///     without the button pressed shows no handle over the bone chain.
+        /// </summary>
+        private void BindEndpointHandle(VisualElement tree)
+        {
+            var field = tree.Q<Vector3Field>("endpointPosition");
+            var button = tree.Q<Button>("endpointPositionHandle");
+            var property = serializedObject.FindProperty("showEndpointPositionHandle");
+            if (field == null || button == null || property == null) return;
+
+            field.style.flexGrow = 1;
+            field.style.flexShrink = 1;
+            field.style.minWidth = 0;
+
+            void Refresh() => button.EnableInClassList("maex-field-toggle--active", property.boolValue);
+
+            button.clicked += () =>
+            {
+                property.boolValue = !property.boolValue;
+                serializedObject.ApplyModifiedProperties();
+                Refresh();
+                SceneView.RepaintAll();
+            };
+
+            tree.TrackPropertyValue(property, _ =>
+            {
+                Refresh();
+                SceneView.RepaintAll();
+            });
             Refresh();
         }
 

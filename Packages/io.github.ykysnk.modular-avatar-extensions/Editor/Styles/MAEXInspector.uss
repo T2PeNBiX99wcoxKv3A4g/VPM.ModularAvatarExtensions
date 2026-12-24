@@ -607,6 +607,46 @@ Button:active,
     scale: 0.94;
 }
 
+/* A field with a button next to it that toggles a scene view helper, like the endpoint position move handles. */
+.maex-field-toggle {
+    width: 54px;
+    min-width: 54px;
+    height: 18px;
+    margin-left: 2px;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 4px;
+    font-size: 10px;
+    -unity-text-align: middle-center;
+    background-color: rgba(127, 127, 127, 0.12);
+    border-width: 0;
+    border-radius: 3px;
+    color: var(--unity-colors-label-text);
+    transition-property: background-color, border-color, color, opacity, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.maex-field-toggle:hover {
+    background-color: rgba(0, 160, 233, 0.25);
+    scale: 1.04;
+}
+
+.maex-field-toggle:active {
+    background-color: rgba(0, 160, 233, 0.36);
+    scale: 0.95;
+}
+
+.maex-field-toggle--active {
+    background-color: rgba(255, 183, 41, 0.28);
+    color: rgb(255, 214, 140);
+}
+
+.maex-field-toggle--active:hover {
+    background-color: rgba(255, 183, 41, 0.38);
+}
+
 .maex-curve-fields {
     margin-left: 0;
     margin-right: 0;
