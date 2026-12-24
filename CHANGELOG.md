@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.9.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.1..1.9.2) - 2026-12-24
+
+### 🐛 Bug Fixes
+
+- Let object fields take drops inside reference lists - ([5b0eede](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/5b0eede5d85f3cf847434e519376a5e0534a805a))
+
+### 🎨 Styling
+
+- Simplify icon generator reference list header - ([2fee815](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2fee8155826088db6ce834237f733ed33f5d3a80))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.2 - ([33cd13f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/33cd13f6d190ce80abd966c585c5d500b7e27deb))
+- Update vpm manifest dependency versions - ([da58334](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/da583349170c65dd32fb1107b583d5c86df21388))
+
+### Action
+
+- Update `CHANGELOG.md` - ([1edeaab](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1edeaab73147c154e9f4c12308d3f5078e9d55d7))
+
+
 ## [1.9.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.0..1.9.1) - 2026-12-24
 
 ### 🐛 Bug Fixes
