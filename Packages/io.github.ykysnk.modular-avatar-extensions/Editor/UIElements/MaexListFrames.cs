@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
@@ -228,7 +229,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 _array = array;
                 _nested = nested;
 
-                // Trickle down, so the drop is taken before the list's own reorder dragger looks at it.
+                // Trickle down, so the drop is taken before the list's own reorder dragger looks at it. A drop over an
+                // object field belongs to that field: it replaces the object shown in the row, not adds another row.
                 host.RegisterCallback<DragEnterEvent>(OnDragEnter, TrickleDown.TrickleDown);
                 host.RegisterCallback<DragUpdatedEvent>(OnDragUpdated, TrickleDown.TrickleDown);
                 host.RegisterCallback<DragPerformEvent>(OnDragPerform, TrickleDown.TrickleDown);
@@ -236,14 +238,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                 host.RegisterCallback<DragExitedEvent>(_ => SetDragOver(false), TrickleDown.TrickleDown);
             }
 
-            private void OnDragEnter(DragEnterEvent evt) => MarkDragOver(evt);
+            private void OnDragEnter(DragEnterEvent evt) => MarkDragOver(evt, evt.mousePosition);
 
-            private void OnDragUpdated(DragUpdatedEvent evt) => MarkDragOver(evt);
+            private void OnDragUpdated(DragUpdatedEvent evt) => MarkDragOver(evt, evt.mousePosition);
 
-            private void MarkDragOver(EventBase evt)
+            private void MarkDragOver(EventBase evt, Vector2 mousePosition)
             {
                 if (_serializedObject == null) return;
-                if (Collect(_serializedObject, _array, _nested, DragAndDrop.objectReferences).Count == 0) return;
+                if (IsOverObjectField(mousePosition) ||
+                    Collect(_serializedObject, _array, _nested, DragAndDrop.objectReferences).Count == 0)
+                {
+                    SetDragOver(false);
+                    return;
+                }
 
                 DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
                 SetDragOver(true);
@@ -252,6 +259,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
 
             private void OnDragPerform(DragPerformEvent evt)
             {
+                if (IsOverObjectField(evt.mousePosition))
+                {
+                    SetDragOver(false);
+                    return;
+                }
+
                 var gameObjects = Collect(_serializedObject, _array, _nested, DragAndDrop.objectReferences);
                 if (gameObjects.Count == 0) return;
 
@@ -268,6 +281,31 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements
                     _list.Rebuild();
                     _list.ScrollToItem(_array.arraySize - 1);
                 });
+            }
+
+            /// <summary>
+            ///     Whether the pointer is over an enabled object field of this list. The field replaces what it holds, so
+            ///     the list frame has to leave the drop to it instead of adding another entry.
+            /// </summary>
+            private bool IsOverObjectField(Vector2 mousePosition)
+            {
+                var target = _host.panel?.Pick(mousePosition);
+                for (var element = target; element != null && element != _host; element = element.parent)
+                {
+                    switch (element)
+                    {
+                        case ObjectField field when field.enabledInHierarchy:
+                            return true;
+                        case AvatarObjectReferenceField reference:
+                            var objectField = reference.Q<ObjectField>();
+                            if (objectField != null && objectField.enabledInHierarchy &&
+                                objectField.worldBound.Contains(mousePosition))
+                                return true;
+                            break;
+                    }
+                }
+
+                return false;
             }
 
             private void SetDragOver(bool dragging) =>
