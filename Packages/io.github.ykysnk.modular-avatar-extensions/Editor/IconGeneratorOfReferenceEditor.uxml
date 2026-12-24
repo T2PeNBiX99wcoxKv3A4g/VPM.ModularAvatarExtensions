@@ -1,10 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:HelpBox name="errorMenuItem" message-type="Error" text="label.icon_generator.menu_item_not_found"/>
     <ui:HelpBox message-type="Info" text="label.icon_generator.non_first" name="nonFirstInfo"/>
+    <ui:Label class="maex-list-label" text="label.icon_generator.avatar_object_references"/>
     <ui:ListView class="maex-list" binding-path="avatarObjectReferences" virtualization-method="DynamicHeight"
-                 name="avatarObjectReferences" show-border="true" reorderable="true" show-foldout-header="true"
+                 name="avatarObjectReferences" show-border="true" reorderable="true"
                  show-add-remove-footer="true" show-alternating-row-backgrounds="ContentOnly" selection-type="Multiple"
-                 header-title="label.icon_generator.avatar_object_references" reorder-mode="Animated"/>
+                 show-bound-collection-size="false" reorder-mode="Animated"/>
     <ui:VisualElement class="maex-section">
         <ui:Label text="label.section.settings" class="maex-section__title"/>
         <ui:VisualElement class="maex-row">
