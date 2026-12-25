@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using nadena.dev.ndmf;
+using UnityEditor;
 
 namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 {
@@ -14,8 +15,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         {
             var avatar = ctx.AvatarRootObject;
             var baseType = typeof(RootTransformPathBase<>);
-            var assembly = baseType.Assembly;
-            var types = assembly.GetTypes()
+            var types = TypeCache.GetTypesDerivedFrom(baseType)
                 .Where(t => t.IsClass && t is { IsAbstract: false, IsInterface: false })
                 .Where(t => t.BaseType is { IsGenericType: true } && t.BaseType.GetGenericTypeDefinition() == baseType)
                 .ToList();

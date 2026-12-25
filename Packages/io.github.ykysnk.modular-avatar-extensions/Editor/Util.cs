@@ -1,6 +1,8 @@
 using System;
+using System.Reflection;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor;
+using io.github.ykysnk.utils.NonUdon;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,6 +14,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         internal const string SystemName = "Modular Avatar EX";
         internal const int ToolsMenuItemPriority = 101;
         internal const int GameObjectMenuPriority = -999;
+
+        private static readonly Func<MemberInfo, Type, Attribute?> GetCustomAttributeDelegate =
+            ReflectionWrapper.GetDelegate<Func<MemberInfo, Type, Attribute?>>(typeof(Attribute),
+                nameof(Attribute.GetCustomAttribute), typeof(MemberInfo), typeof(Type));
+
+        internal static T? GetCustomAttribute<T>(MemberInfo? member) where T : Attribute =>
+            member == null ? null : GetCustomAttributeDelegate(member, typeof(T)) as T;
 
         static Util() => EditorApplication.update += TryRun;
 
@@ -42,10 +51,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (!GizmoUtilityWrap.TryGetGizmoIconEnabled(typeof(ModularAvatarExtensionsTurnOffInBuild), out _))
                 return;
 
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-            foreach (var ty in assembly.GetTypes())
+            foreach (var ty in TypeCache.GetTypesDerivedFrom<AvatarMaexComponent>())
             {
-                if (!typeof(AvatarMaexComponent).IsAssignableFrom(ty) || ty.IsAbstract) continue;
+                if (ty.IsAbstract) continue;
                 if (GizmoUtilityWrap.TryGetGizmoIconEnabled(ty, out var enabled) && !enabled) continue;
                 GizmoUtilityWrap.TrySetGizmoIconEnabled(ty, false);
             }

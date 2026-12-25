@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Reflection;
 using io.github.ykysnk.Localization.Editor;
 using io.github.ykysnk.ModularAvatarExtensions.ExtraData;
 using UnityEditor;
@@ -21,11 +20,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
 
             var referenceExtraDatasAdd = container.Q<DropdownField>("referenceExtraDatasAdd");
             var type = typeof(IExtraData);
-            var types = type.Assembly.GetTypes().Where(t =>
+            var types = TypeCache.GetTypesDerivedFrom(type).Where(t =>
                 t is { IsClass: true, IsAbstract: false, IsInterface: false } && type.IsAssignableFrom(t));
             var nameWithTypes = types.ToDictionary(x =>
             {
-                var attribute = x.GetCustomAttribute<AddComponentMenu>();
+                var attribute = Util.GetCustomAttribute<AddComponentMenu>(x);
                 return attribute == null ? x.FullName : attribute.componentMenu.Split('/').Last();
             });
             referenceExtraDatasAdd.choices = nameWithTypes.Keys.ToList();

@@ -3,8 +3,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using io.github.ykysnk.utils.Extensions;
+using io.github.ykysnk.utils.NonUdon;
+using io.github.ykysnk.utils.NonUdon.Reflection;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
 using UnityEngine;
@@ -195,14 +196,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             var sourceType = source.GetType();
 
             for (var type = target.GetType(); type != null && type != typeof(Behaviour); type = type.BaseType)
-                foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public |
-                                                     BindingFlags.DeclaredOnly))
+                foreach (var field in ReflectionUtils.GetDeclaredFields(type))
                 {
-                    var from = sourceType.GetField(field.Name,
-                        BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
-                    if (from == null || from.FieldType != field.FieldType) continue;
+                    if (!field.IsPublic || field.IsStatic) continue;
 
-                    field.SetValue(target, Clone(from.GetValue(source)));
+                    var from = ReflectionUtils.FindField(sourceType, field.Name);
+                    if (from == null || !from.IsPublic || from.IsStatic || from.FieldType != field.FieldType) continue;
+                    if (!Reflect.For(source).Field(field.Name).TryGet<object>(out var value)) continue;
+
+                    var targetField = Reflect.For(target).Field(field.Name);
+                    if (targetField.Exists) targetField.Set(Clone(value));
                 }
         }
 
@@ -228,7 +231,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 return arrayCopy;
             }
 
-            var copy = (IList)System.Activator.CreateInstance(value.GetType())!;
+            if (!ReflectionUtils.TryInstantiate<IList>(value.GetType(), null, out var copy) || copy == null)
+                return value;
             foreach (var item in list) copy.Add(item);
             return copy;
         }
