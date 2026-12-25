@@ -1,8 +1,8 @@
 using System;
-using System.Reflection;
 using io.github.ykysnk.utils;
 using io.github.ykysnk.utils.Editor;
 using io.github.ykysnk.utils.NonUdon;
+using io.github.ykysnk.utils.NonUdon.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,12 +15,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
         internal const int ToolsMenuItemPriority = 101;
         internal const int GameObjectMenuPriority = -999;
 
-        private static readonly Func<MemberInfo, Type, Attribute?> GetCustomAttributeDelegate =
-            ReflectionWrapper.GetDelegate<Func<MemberInfo, Type, Attribute?>>(typeof(Attribute),
-                nameof(Attribute.GetCustomAttribute), typeof(MemberInfo), typeof(Type));
+        internal static T? GetCustomAttribute<T>(Type? type) where T : Attribute
+        {
+            if (type == null) return null;
+            if (!Reflect.For((object)type).Method("GetCustomAttributes", typeof(T), false).TryInvoke(out var attributes) ||
+                attributes is not object[] found || found.Length == 0)
+                return null;
 
-        internal static T? GetCustomAttribute<T>(MemberInfo? member) where T : Attribute =>
-            member == null ? null : GetCustomAttributeDelegate(member, typeof(T)) as T;
+            return found[0] as T;
+        }
 
         static Util() => EditorApplication.update += TryRun;
 
