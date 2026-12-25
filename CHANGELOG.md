@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.9.3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.2..1.9.3) - 2026-12-25
+
+### 🚜 Refactor
+
+- Read type attributes through Reflect - ([1a6e4f4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1a6e4f443e4e54911a539880a1cf0c48c1301fb8))
+- Require utils 1.16 and route reflection through utils - ([9fa46fe](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/9fa46fe6872b64039b7d6dc4d4a7d10ab0c1cb9b))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.3 - ([6d1498f](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6d1498fe74a61e680b24a7b9c09a8ef440168ec6))
+
+### Action
+
+- Update `CHANGELOG.md` - ([6561fb0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6561fb0a4a3703ac6ec61e3f035a66eb7122c90b))
+
+
 ## [1.9.2](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.1..1.9.2) - 2026-12-24
 
 ### 🐛 Bug Fixes
