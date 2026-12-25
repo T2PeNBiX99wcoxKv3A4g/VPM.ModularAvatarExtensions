@@ -40,11 +40,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (component == null) return "There is nothing to convert.";
 
-            var wrapperType = WrapperType(component);
-            if (wrapperType == null) return $"{component.GetType().Name} is not a component this package wraps.";
-
-            if (component.gameObject.GetComponent(wrapperType) != null)
-                return $"{component.FullName()} already has a {wrapperType.Name}.";
+            if (!CanConvert(component)) return $"{component.GetType().Name} is not a component this package wraps.";
 
             if (RuntimeUtil.FindAvatarInParents(component.transform) == null)
                 return $"{component.FullName()} is not under an avatar.";

@@ -127,19 +127,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var target = reference?.Get(wrapper);
                 if (target == null) continue;
 
-                var real = target.GetComponent<VRCPhysBoneColliderBase>();
-                if (real != null)
-                {
+                foreach (var real in target.GetComponents<VRCPhysBoneColliderBase>())
                     DrawCollider(real.GetRootTransform(), real.shapeType, real.position, real.rotation, real.radius,
                         real.height, ColliderColor, 1f);
-                    continue;
-                }
 
-                var mine = target.GetComponent<ModularAvatarExtensionsPhysBoneCollider>();
-                if (mine == null) continue;
-
-                DrawCollider(DynamicsChain.Root(mine.rootTransform, mine) ?? mine.transform, mine.shapeType,
-                    mine.position, mine.rotation, mine.radius, mine.height, mine.gizmoColor, 1f);
+                foreach (var mine in target.GetComponents<ModularAvatarExtensionsPhysBoneCollider>())
+                    DrawCollider(DynamicsChain.Root(mine.rootTransform, mine) ?? mine.transform, mine.shapeType,
+                        mine.position, mine.rotation, mine.radius, mine.height, mine.gizmoColor, 1f);
             }
 
             Handles.matrix = previousMatrix;

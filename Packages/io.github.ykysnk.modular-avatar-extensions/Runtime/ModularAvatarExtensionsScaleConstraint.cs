@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
-    [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Scale Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsScaleConstraint : ModularAvatarExtensionsConstraintBase
@@ -23,12 +22,15 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
+            var atRest = LocalScaleToSolveSpace(scaleAtRest);
             var value = TryAverageScale(ResolveSources(), out var average)
                 ? Vector3.Scale(average, scaleOffset)
-                : scaleAtRest;
+                : atRest;
 
-            ApplyScale(Vector3.LerpUnclamped(scaleAtRest, value, weight), affectsScale, scaleDecimals);
+            ApplyScale(Vector3.LerpUnclamped(atRest, value, weight), affectsScale, scaleDecimals);
         }
+
+        protected override void RebakeAtRest() => scaleAtRest = Target.localScale;
 
         protected override void RebakeOffsets()
         {

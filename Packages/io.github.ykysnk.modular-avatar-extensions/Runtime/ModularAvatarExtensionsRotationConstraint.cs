@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
-    [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Rotation Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsRotationConstraint : ModularAvatarExtensionsConstraintBase
@@ -33,6 +32,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             ApplyRotation(value, rotationAtRest, affectsRotation,
                 rotationDecimals);
         }
+
+        protected override void RebakeAtRest() => rotationAtRest = Target.localEulerAngles;
 
         protected override void RebakeOffsets()
         {

@@ -56,25 +56,37 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private static void ConvertPhysBone(ModularAvatarExtensionsPhysBone wrapper)
         {
-            if (wrapper.GetComponent<VRCPhysBone>() != null)
-            {
-                LogNonFatal("A phys bone is already on this object",
-                    $"{wrapper.name}: the wrapper was skipped because the object already has a phys bone.");
-                Object.DestroyImmediate(wrapper);
-                return;
-            }
-
             var target = wrapper.gameObject.AddComponent<VRCPhysBone>();
             CopyFields(wrapper, target);
 
             target.rootTransform = Resolve(wrapper.rootTransform, wrapper) ?? wrapper.transform;
             target.ignoreTransforms = ResolveAll(wrapper.ignoreTransforms, wrapper).ToList();
-            target.colliders = wrapper.colliders
-                .Select(reference => Resolve(reference, wrapper)?.GetComponent<VRCPhysBoneColliderBase>())
-                .Where(collider => collider != null)
-                .ToList();
 
-            if (wrapper.colliders.Count != target.colliders.Count)
+            var colliders = new List<VRCPhysBoneColliderBase>();
+            var missingColliders = 0;
+            foreach (var reference in wrapper.colliders)
+            {
+                var referenced = Resolve(reference, wrapper);
+                if (referenced == null)
+                {
+                    missingColliders++;
+                    continue;
+                }
+
+                var found = referenced.GetComponents<VRCPhysBoneColliderBase>();
+                if (found.Length == 0)
+                {
+                    missingColliders++;
+                    continue;
+                }
+
+                foreach (var collider in found)
+                    if (!colliders.Contains(collider))
+                        colliders.Add(collider);
+            }
+            target.colliders = colliders;
+
+            if (missingColliders > 0)
                 LogSimple("A collider is missing",
                     $"{wrapper.name}: a collider has no target or holds no phys bone collider, so it was skipped.");
 
@@ -83,14 +95,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private static void ConvertCollider(ModularAvatarExtensionsPhysBoneCollider wrapper)
         {
-            if (wrapper.GetComponent<VRCPhysBoneCollider>() != null)
-            {
-                LogNonFatal("A phys bone collider is already on this object",
-                    $"{wrapper.name}: the wrapper was skipped because the object already has a phys bone collider.");
-                Object.DestroyImmediate(wrapper);
-                return;
-            }
-
             var target = wrapper.gameObject.AddComponent<VRCPhysBoneCollider>();
             CopyFields(wrapper, target);
             target.rootTransform = Resolve(wrapper.rootTransform, wrapper) ?? wrapper.transform;
@@ -99,14 +103,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
 
         private static void ConvertContact(ModularAvatarExtensionsContactBase wrapper)
         {
-            if (wrapper.GetComponent<ContactBase>() != null)
-            {
-                LogNonFatal("A contact is already on this object",
-                    $"{wrapper.name}: the wrapper was skipped because the object already has a contact.");
-                Object.DestroyImmediate(wrapper);
-                return;
-            }
-
             switch (wrapper)
             {
                 case ModularAvatarExtensionsContactSender:

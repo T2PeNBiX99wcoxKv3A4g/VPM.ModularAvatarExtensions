@@ -14,7 +14,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     ///     object while the avatar is edited and resolves to a real transform when the avatar is built.
     /// </summary>
     [AddComponentMenu("Modular Avatar EX/MAEX Head Chop")]
-    [DisallowMultipleComponent]
     [PublicAPI]
     public class ModularAvatarExtensionsHeadChop : AvatarMaexComponent
     {

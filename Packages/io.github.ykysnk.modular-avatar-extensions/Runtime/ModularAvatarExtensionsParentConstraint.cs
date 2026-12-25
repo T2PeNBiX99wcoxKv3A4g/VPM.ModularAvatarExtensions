@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
-    [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Parent Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsParentConstraint : ModularAvatarExtensionsConstraintBase
@@ -35,8 +34,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             var sources = ResolveSources();
 
             if (TryAveragePosition(sources, SourcePoint, out var position))
-                ApplyPosition(Vector3.LerpUnclamped(positionAtRest, position, weight), affectsPosition,
-                    positionDecimals);
+                ApplyPosition(Vector3.LerpUnclamped(LocalPositionToSolveSpace(positionAtRest), position, weight),
+                    affectsPosition, positionDecimals);
 
             if (TryAverageRotation(
                     sources, source => SourceRotation(source) * Quaternion.Euler(source.Source.rotationOffset),
@@ -56,9 +55,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             return SourcePosition(source) + rotation * source.Source.positionOffset;
         }
 
+        protected override void RebakeAtRest()
+        {
+            var target = Target;
+            positionAtRest = target.localPosition;
+            rotationAtRest = target.localEulerAngles;
+        }
+
         /// <summary>
         ///     Bakes the offsets so the constraint keeps the position and rotation the object has right now. Every
-        ///     source takes the same delta in its own space, so the average lands back on the object.
+        ///     source takes the delta in its own space, so the average lands back on the object.
         /// </summary>
         protected override void RebakeOffsets()
         {
@@ -72,17 +78,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                     source.Source.positionOffset += Quaternion.Inverse(SourceRotation(source)) * delta;
             }
 
-            if (TryAverageRotation(
-                    sources, source => SourceRotation(source) * Quaternion.Euler(source.Source.rotationOffset),
-                    out var rotation))
+            foreach (var source in sources)
             {
-                var delta = TargetRotation * Quaternion.Inverse(rotation);
-                foreach (var source in sources)
-                {
-                    var sourceRotation = SourceRotation(source);
-                    var local = Quaternion.Inverse(sourceRotation) * delta * sourceRotation;
-                    source.Source.rotationOffset += local.eulerAngles.DeltaAngle();
-                }
+                var sourceRotation = SourceRotation(source);
+                source.Source.rotationOffset =
+                    (Quaternion.Inverse(sourceRotation) * TargetRotation).eulerAngles.DeltaAngle();
             }
         }
 

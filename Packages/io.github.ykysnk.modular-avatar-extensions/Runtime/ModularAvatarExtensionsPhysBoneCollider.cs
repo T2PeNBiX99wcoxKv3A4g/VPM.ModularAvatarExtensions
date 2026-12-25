@@ -13,7 +13,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     ///     phys bone uses.
     /// </summary>
     [AddComponentMenu("Modular Avatar EX/MAEX Phys Bone Collider")]
-    [DisallowMultipleComponent]
     [PublicAPI]
     public class ModularAvatarExtensionsPhysBoneCollider : AvatarMaexComponent
     {

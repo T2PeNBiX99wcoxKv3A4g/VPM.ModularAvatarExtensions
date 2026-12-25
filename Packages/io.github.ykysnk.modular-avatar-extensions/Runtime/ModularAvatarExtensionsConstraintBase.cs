@@ -146,13 +146,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (_wasFrozen)
             {
                 _wasFrozen = false;
-                if (rebakeOffsetsWhenUnfrozen) ActivateConstraint();
+                if (rebakeOffsetsWhenUnfrozen) RebakeOffsets();
             }
 
             // Unlocked, the offsets belong to the object: a move made in the editor is kept by baking it into them,
             // the way the Unity and the VRChat constraint do it. Locked, the offsets stay and the solve wins. Offsets
             // are only ever baked while editing; in play mode they are fixed and the solve keeps the object.
-            if (!locked && !Application.isPlaying && _hasSolved && WasMovedSinceLastSolve()) ActivateConstraint();
+            if (!locked && !Application.isPlaying && _hasSolved && WasMovedSinceLastSolve()) RebakeOffsets();
 
             Solve();
 
@@ -174,13 +174,58 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected abstract void Solve();
 
+        /// <summary>Recomputes the rest values so the constraint blends from the transform the object has right now.</summary>
+        protected virtual void RebakeAtRest()
+        {
+        }
+
         /// <summary>Recomputes the offsets so the constraint keeps the transform it was left at.</summary>
         protected virtual void RebakeOffsets()
         {
         }
 
-        /// <summary>Bakes the offsets so the constraint keeps the transform the object has right now.</summary>
-        public virtual void ActivateConstraint() => RebakeOffsets();
+        /// <summary>
+        ///     Locks and activates the constraint, then bakes the rest values and the offsets so it keeps the transform
+        ///     the object has right now. This is what the Activate button does, the same way the VRChat constraint does.
+        /// </summary>
+        public virtual void ActivateConstraint()
+        {
+            isActive = true;
+            locked = true;
+            RebakeAtRest();
+            RebakeOffsets();
+        }
+
+        /// <summary>
+        ///     Position of a point in the driven object's local (parent) space, in the space the constraint solves in.
+        ///     The rest values belong to the driven object's parent space, which is where the VRChat constraint keeps
+        ///     them; solving in world space has to bring them across the parent transform first.
+        /// </summary>
+        protected Vector3 LocalPositionToSolveSpace(Vector3 localPosition)
+        {
+            var driven = Target;
+            return solveInLocalSpace || driven.parent == null
+                ? localPosition
+                : driven.parent.TransformPoint(localPosition);
+        }
+
+        /// <summary>Direction or offset in the driven object's parent space, in the space the constraint solves in.</summary>
+        protected Vector3 LocalVectorToSolveSpace(Vector3 localVector)
+        {
+            var driven = Target;
+            return solveInLocalSpace || driven.parent == null
+                ? localVector
+                : driven.parent.TransformVector(localVector);
+        }
+
+        /// <summary>Scale in the driven object's local space, in the space the constraint solves in.</summary>
+        protected Vector3 LocalScaleToSolveSpace(Vector3 localScale)
+        {
+            var driven = Target;
+            return solveInLocalSpace || driven.parent == null
+                ? localScale
+                : Vector3.Scale(driven.parent.lossyScale, localScale);
+        }
 
         /// <summary>Resets the offsets to the values that leave what the sources give unchanged.</summary>
         public virtual void ZeroConstraint()

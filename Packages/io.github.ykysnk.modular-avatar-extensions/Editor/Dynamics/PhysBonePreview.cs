@@ -543,7 +543,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             if (_wrapper == null) return;
 
-            var added = new HashSet<Transform>();
+            var added = new HashSet<int>();
 
             // The colliders the component names always collide, whatever its own collision setting says: that setting
             // only decides which other colliders of the avatar are taken as well.
@@ -552,15 +552,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 var target = reference?.Get(_wrapper);
                 if (target == null) continue;
 
-                var real = target.GetComponent<VRCPhysBoneColliderBase>();
-                if (real != null)
-                {
+                foreach (var real in target.GetComponents<VRCPhysBoneColliderBase>())
                     AddCollider(real, added);
-                    continue;
-                }
 
-                var wrapper = target.GetComponent<ModularAvatarExtensionsPhysBoneCollider>();
-                if (wrapper != null) AddCollider(wrapper, added);
+                foreach (var wrapper in target.GetComponents<ModularAvatarExtensionsPhysBoneCollider>())
+                    AddCollider(wrapper, added);
             }
 
             // A collider set to global counts as well, as long as collisions with the avatar itself are allowed. The
@@ -588,20 +584,20 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             _ => false
         };
 
-        private void AddCollider(VRCPhysBoneColliderBase collider, HashSet<Transform> added)
+        private void AddCollider(VRCPhysBoneColliderBase collider, HashSet<int> added)
         {
-            var root = collider.rootTransform != null ? collider.rootTransform : collider.transform;
-            if (!added.Add(root)) return;
+            if (!added.Add(collider.GetInstanceID())) return;
 
+            var root = collider.rootTransform != null ? collider.rootTransform : collider.transform;
             AddShape(root, collider.shapeType, collider.position, collider.rotation, collider.radius, collider.height,
                 collider.insideBounds, collider.bonesAsSpheres);
         }
 
-        private void AddCollider(ModularAvatarExtensionsPhysBoneCollider collider, HashSet<Transform> added)
+        private void AddCollider(ModularAvatarExtensionsPhysBoneCollider collider, HashSet<int> added)
         {
-            var root = DynamicsChain.Root(collider.rootTransform, collider) ?? collider.transform;
-            if (!added.Add(root)) return;
+            if (!added.Add(collider.GetInstanceID())) return;
 
+            var root = DynamicsChain.Root(collider.rootTransform, collider) ?? collider.transform;
             AddShape(root, collider.shapeType, collider.position, collider.rotation, collider.radius, collider.height,
                 collider.insideBounds, collider.bonesAsSpheres);
         }

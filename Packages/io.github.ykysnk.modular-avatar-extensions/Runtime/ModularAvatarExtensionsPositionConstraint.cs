@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
-    [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Position Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsPositionConstraint : ModularAvatarExtensionsConstraintBase
@@ -23,16 +22,27 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void Solve()
         {
             var sources = ResolveSources();
-            var value = TryAveragePosition(sources, out var average) ? average : positionAtRest;
+            var atRest = LocalPositionToSolveSpace(positionAtRest);
+            var value = TryAveragePosition(sources, out var average)
+                ? average + LocalVectorToSolveSpace(positionOffset)
+                : atRest;
 
-            ApplyPosition(Vector3.LerpUnclamped(positionAtRest, value + positionOffset, weight), affectsPosition,
+            ApplyPosition(Vector3.LerpUnclamped(atRest, value, weight), affectsPosition,
                 positionDecimals);
         }
+
+        protected override void RebakeAtRest() => positionAtRest = Target.localPosition;
 
         protected override void RebakeOffsets()
         {
             if (!TryAveragePosition(ResolveSources(), out var average)) return;
-            positionOffset = TargetPosition - average;
+
+            // The offset is in the driven object's parent space, the same space VRChat keeps it in.
+            var target = Target;
+            var averageLocal = solveInLocalSpace || target.parent == null
+                ? average
+                : target.parent.InverseTransformPoint(average);
+            positionOffset = target.localPosition - averageLocal;
         }
 
         public override void ZeroConstraint() => positionOffset = Vector3.zero;

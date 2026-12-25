@@ -6,7 +6,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 {
     /// <summary>A contact receiver that is built into a <see cref="VRC.SDK3.Dynamics.Contact.Components.VRCContactReceiver" />.</summary>
     [AddComponentMenu("Modular Avatar EX/MAEX Contact Receiver")]
-    [DisallowMultipleComponent]
     public class ModularAvatarExtensionsContactReceiver : ModularAvatarExtensionsContactBase
     {
         public bool allowSelf = true;

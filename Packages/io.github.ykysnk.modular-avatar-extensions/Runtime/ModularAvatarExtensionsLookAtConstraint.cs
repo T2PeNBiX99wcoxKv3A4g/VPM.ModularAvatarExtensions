@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace io.github.ykysnk.ModularAvatarExtensions
 {
-    [DisallowMultipleComponent]
     [AddComponentMenu("Modular Avatar EX/Constraint/MAEX Look At Constraint")]
     [ExecuteInEditMode]
     public class ModularAvatarExtensionsLookAtConstraint : ModularAvatarExtensionsConstraintBase
@@ -52,7 +51,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             return true;
         }
 
-        public override void ActivateConstraint()
+        protected override void RebakeAtRest() => rotationAtRest = Target.localEulerAngles;
+
+        protected override void RebakeOffsets()
         {
             if (!TryBaseRotation(out var value)) return;
             rotationOffset = (Quaternion.Inverse(value) * TargetRotation).eulerAngles.DeltaAngle();

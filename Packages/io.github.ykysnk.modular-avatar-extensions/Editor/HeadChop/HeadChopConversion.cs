@@ -18,8 +18,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.HeadChop
         internal static string? Validate(VRCHeadChop? headChop)
         {
             if (headChop == null) return "There is nothing to convert.";
-            if (headChop.gameObject.GetComponent<ModularAvatarExtensionsHeadChop>() != null)
-                return $"'{headChop.name}' already has a {nameof(ModularAvatarExtensionsHeadChop)}.";
             if (nadena.dev.ndmf.runtime.RuntimeUtil.FindAvatarInParents(headChop.transform) == null)
                 return $"'{headChop.name}' is not under an avatar.";
 

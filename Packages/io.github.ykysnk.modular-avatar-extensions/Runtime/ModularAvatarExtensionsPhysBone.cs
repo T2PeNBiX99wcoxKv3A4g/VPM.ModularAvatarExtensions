@@ -17,7 +17,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
     ///     </para>
     /// </summary>
     [AddComponentMenu("Modular Avatar EX/MAEX Phys Bone")]
-    [DisallowMultipleComponent]
     public class ModularAvatarExtensionsPhysBone : AvatarMaexComponent
     {
         public AvatarObjectReference rootTransform = new();
