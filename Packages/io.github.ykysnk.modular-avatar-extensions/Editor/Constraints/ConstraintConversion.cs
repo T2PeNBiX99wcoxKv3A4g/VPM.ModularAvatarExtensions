@@ -50,11 +50,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
         {
             if (constraint == null) return "There is nothing to convert.";
 
-            var wrapperType = WrapperType(constraint);
-            if (wrapperType == null) return $"{constraint.GetType().Name} is not a constraint this package wraps.";
-
-            if (constraint.gameObject.GetComponent(wrapperType) != null)
-                return $"{constraint.FullName()} already has a {wrapperType.Name}.";
+            if (!CanConvert(constraint)) return $"{constraint.GetType().Name} is not a constraint this package wraps.";
 
             if (RuntimeUtil.FindAvatarInParents(constraint.transform) == null)
                 return $"{constraint.FullName()} is not under an avatar.";

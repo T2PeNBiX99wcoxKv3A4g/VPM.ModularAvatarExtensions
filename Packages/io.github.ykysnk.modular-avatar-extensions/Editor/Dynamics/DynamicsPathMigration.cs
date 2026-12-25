@@ -19,7 +19,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     internal static class DynamicsPathMigration
     {
         internal const string DeprecatedMessageKey = "label.root_transform_path.deprecated";
-        internal const string AlreadyHasWrapperKey = "error.root_transform_path.replace.already_has_wrapper";
         internal const string NotUnderAvatarKey = "error.root_transform_path.replace.not_under_avatar";
         internal const string CannotConvertKey = "error.root_transform_path.replace.cannot_convert";
 
@@ -32,9 +31,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             if (path == null) return CannotConvertKey;
 
             var target = FindTarget(path);
-            var targetObject = target != null ? target.gameObject : path.gameObject;
-            if (targetObject.GetComponent<TWrapper>() != null) return AlreadyHasWrapperKey;
-
             if (target == null) return null;
             if (RuntimeUtil.FindAvatarInParents(target.transform) == null) return NotUnderAvatarKey;
             if (DynamicsConversion.Validate(target) != null ||

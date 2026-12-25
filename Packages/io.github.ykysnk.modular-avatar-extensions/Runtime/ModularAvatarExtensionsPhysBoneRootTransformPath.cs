@@ -44,7 +44,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                     select t.Get(this)
                     into obj
                     where obj
-                    select obj.GetComponent<VRCPhysBoneColliderBase>()).ToList();
+                    from collider in obj.GetComponents<VRCPhysBoneColliderBase>()
+                    select collider).ToList();
             else if (component.colliders is { Count: > 0 })
                 component.colliders = new();
         }

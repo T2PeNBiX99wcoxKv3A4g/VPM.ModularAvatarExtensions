@@ -30,8 +30,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             // first pass has finished and again whenever the language changes.
             replaceButton.schedule.Execute(() => UpdateReplaceButton(replaceButton));
             ReplaceButtonKey.Register((_, _) => UpdateReplaceButton(replaceButton), replaceButton);
-            DynamicsPathMigration.AlreadyHasWrapperKey.Register((_, _) => UpdateReplaceButton(replaceButton),
-                replaceButton);
             DynamicsPathMigration.NotUnderAvatarKey.Register((_, _) => UpdateReplaceButton(replaceButton),
                 replaceButton);
             DynamicsPathMigration.CannotConvertKey.Register((_, _) => UpdateReplaceButton(replaceButton),
