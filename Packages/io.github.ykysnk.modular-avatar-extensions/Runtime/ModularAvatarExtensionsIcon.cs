@@ -35,7 +35,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         }
 
 #if UNITY_EDITOR
-        public void Save() => EditorUtility.SetDirty(this);
+        public void Save()
+        {
+            EditorUtility.SetDirty(this);
+            AssetDatabase.SaveAssetIfDirty(this);
+        }
 #else
         public void Save() => throw new("Do not call this method in runtime.");
 #endif

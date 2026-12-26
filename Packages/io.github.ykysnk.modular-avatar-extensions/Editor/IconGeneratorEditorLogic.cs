@@ -343,7 +343,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
                 var newIconPath = $"{folder}/{newIconName}";
                 Progress.Report(progressId, 0, $"Generating: {newIconName}");
                 var bytes = SaveMeshAsPng(meshDatas, shapeKeyValues, generator.scaleWidth, generator.scaleHeight);
-                if (bytes != null) await File.WriteAllBytesAsync($"{newIconPath}.png", bytes);
+                if (bytes == null) throw new InvalidOperationException($"Failed to render icon '{newIconName}'.");
+                await File.WriteAllBytesAsync($"{newIconPath}.png", bytes);
 
                 if (stopwatch.ElapsedMilliseconds > 30)
                 {
