@@ -30,10 +30,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
     {
         private const float MinCheckInterval = 2f;
         private const float MaxCheckInterval = 10f;
+        private const double TickIntervalSeconds = 0.1;
         private const string PresetGuidKey = "ModularAvatarExtensionsIconGeneratorPresetGUID";
 
         private static readonly Dictionary<AvatarMaexComponent, GeneratorState> States = new();
         private static bool _tickerRunning;
+        private static double _nextTickAt;
 
         static IconGeneratorEditorLogic()
         {
@@ -81,6 +83,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             if (States.Count == 0)
             {
                 _tickerRunning = false;
+                _nextTickAt = 0;
                 EditorApplication.update -= Tick;
                 return;
             }
@@ -88,9 +91,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor
             // Compiling or importing makes every answer of this tick stale, and the work would only be repeated.
             if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
                 EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                _nextTickAt = 0;
                 return;
+            }
 
             var now = EditorApplication.timeSinceStartup;
+            // Icon checks only need coarse time resolution (their intervals are seconds); walking all tracked
+            // generators every editor frame costs milliseconds per frame for no benefit.
+            if (now < _nextTickAt) return;
+            _nextTickAt = now + TickIntervalSeconds;
             foreach (var pair in States.ToArray())
             {
                 var component = pair.Key;
