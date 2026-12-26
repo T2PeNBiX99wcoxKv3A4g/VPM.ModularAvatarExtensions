@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.9.4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.3..1.9.4) - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- Audit constraint preview and multi-component build handling - ([1f509ef](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1f509ef40a6908c495eb99117990df8d2cba0de7))
+- Remove remaining single-component conversion checks - ([ea632e8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ea632e8f5d9b8ac639b0dc7bf68288f9ad90f989))
+- Correct constraint preview and allow multiple components - ([32b33a7](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/32b33a77bb1e6149571ce463e89dfd4d910d5da6))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.4 - ([2a8a8c6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2a8a8c6f3aff0b388abf75ec4a3771b559e2ec05))
+- Update project manifest dependencies - ([d9535b9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/d9535b9d998a3079d29c5a64524b6f175854edad))
+
+### Action
+
+- Update `CHANGELOG.md` - ([79c77d8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/79c77d887b1093cc762a5f045a52756c024a4b8a))
+
+
 ## [1.9.3](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.2..1.9.3) - 2026-12-25
 
 ### 🚜 Refactor
