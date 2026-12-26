@@ -22,12 +22,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions
 
         protected override void Solve()
         {
-            var atRest = LocalScaleToSolveSpace(scaleAtRest);
-            var value = TryAverageScale(ResolveSources(), out var average)
-                ? Vector3.Scale(average, scaleOffset)
-                : atRest;
+            var sources = ResolveSources();
+            if (sources.Count == 0) return;
 
-            ApplyScale(Vector3.LerpUnclamped(atRest, value, weight), affectsScale, scaleDecimals);
+            var atRest = LocalScaleToSolveSpace(scaleAtRest);
+            if (!TryAverageScale(sources, out var average)) return;
+
+            ApplyScale(Vector3.LerpUnclamped(atRest, Vector3.Scale(average, scaleOffset), weight), affectsScale,
+                scaleDecimals);
         }
 
         protected override void RebakeAtRest() => scaleAtRest = Target.localScale;
@@ -38,6 +40,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             scaleOffset = TargetScale.Divide(average);
         }
 
-        public override void ZeroConstraint() => scaleOffset = Vector3.one;
+        protected override void ResetOffsets() => scaleOffset = Vector3.one;
     }
 }

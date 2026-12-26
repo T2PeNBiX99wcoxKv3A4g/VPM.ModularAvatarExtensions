@@ -82,7 +82,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             rotationOffset = (Quaternion.Inverse(value) * TargetRotation).eulerAngles.DeltaAngle();
         }
 
-        public override void ZeroConstraint() => rotationOffset = Vector3.zero;
+        protected override void ResetOffsets() => rotationOffset = Vector3.zero;
 
         /// <summary>Up axis taken from the up object's own rotation rather than from its position.</summary>
         private Vector3 ObjectRotationUp()

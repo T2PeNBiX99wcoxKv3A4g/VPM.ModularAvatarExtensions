@@ -59,7 +59,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             rotationOffset = (Quaternion.Inverse(value) * TargetRotation).eulerAngles.DeltaAngle();
         }
 
-        public override void ZeroConstraint()
+        protected override void ResetOffsets()
         {
             rotationOffset = Vector3.zero;
             roll = 0f;

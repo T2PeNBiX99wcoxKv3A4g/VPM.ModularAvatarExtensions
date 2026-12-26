@@ -22,13 +22,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected override void Solve()
         {
             var sources = ResolveSources();
-            var atRest = LocalPositionToSolveSpace(positionAtRest);
-            var value = TryAveragePosition(sources, out var average)
-                ? average + LocalVectorToSolveSpace(positionOffset)
-                : atRest;
+            if (sources.Count == 0) return;
 
-            ApplyPosition(Vector3.LerpUnclamped(atRest, value, weight), affectsPosition,
-                positionDecimals);
+            var atRest = LocalPositionToSolveSpace(positionAtRest);
+            if (!TryAveragePosition(sources, out var average)) return;
+
+            ApplyPosition(Vector3.LerpUnclamped(atRest, average + LocalVectorToSolveSpace(positionOffset), weight),
+                affectsPosition, positionDecimals);
         }
 
         protected override void RebakeAtRest() => positionAtRest = Target.localPosition;
@@ -45,6 +45,6 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             positionOffset = target.localPosition - averageLocal;
         }
 
-        public override void ZeroConstraint() => positionOffset = Vector3.zero;
+        protected override void ResetOffsets() => positionOffset = Vector3.zero;
     }
 }

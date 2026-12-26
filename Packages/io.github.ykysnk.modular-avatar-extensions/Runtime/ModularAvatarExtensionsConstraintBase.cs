@@ -88,6 +88,9 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         private Quaternion _solvedRotation;
         private Vector3 _solvedScale;
         private bool _wasFrozen;
+        private Vector3 _frozenPosition;
+        private Quaternion _frozenRotation;
+        private Vector3 _frozenScale;
 
         /// <summary>
         ///     Transform the constraint drives. Empty <see cref="targetTransform" /> means the object this component sits
@@ -132,13 +135,26 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// </summary>
         protected virtual void Update()
         {
-            if (!isActive || !gameObject.IsSceneObject()) return;
+            if (!isActive || !gameObject.IsSceneObject())
+            {
+                _wasFrozen = false;
+                return;
+            }
 
             // Frozen, the constraint ignores its sources and keeps the world pose, which is what the VRChat one does.
             if (freezeToWorld)
             {
+                if (!_wasFrozen)
+                {
+                    var frozen = Target;
+                    _frozenPosition = frozen.position;
+                    _frozenRotation = frozen.rotation;
+                    _frozenScale = frozen.lossyScale;
+                }
+
                 _wasFrozen = true;
                 _hasSolved = false;
+                HoldFrozenPose();
                 return;
             }
 
@@ -155,7 +171,32 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             if (!locked && !Application.isPlaying && _hasSolved && WasMovedSinceLastSolve()) RebakeOffsets();
 
             Solve();
+            RecordSolved();
+        }
 
+        /// <summary>Keeps the driven object at the world pose it had when the constraint froze.</summary>
+        private void HoldFrozenPose()
+        {
+            var driven = Target;
+
+            if ((driven.position - _frozenPosition).sqrMagnitude > PositionEpsilonSqr)
+                driven.position = _frozenPosition;
+
+            if (!IsSameRotation(driven.rotation, _frozenRotation))
+            {
+                var desired = _frozenRotation;
+                var stored = driven.rotation;
+                if (Quaternion.Dot(stored, desired) < 0f)
+                    desired = new(-desired.x, -desired.y, -desired.z, -desired.w);
+                driven.rotation = desired;
+            }
+
+            if ((driven.lossyScale - _frozenScale).sqrMagnitude > PositionEpsilonSqr)
+                driven.SetLossyScale(_frozenScale);
+        }
+
+        private void RecordSolved()
+        {
             var target = Target;
             _solvedPosition = solveInLocalSpace ? target.localPosition : target.position;
             _solvedRotation = solveInLocalSpace ? target.localRotation : target.rotation;
@@ -227,8 +268,22 @@ namespace io.github.ykysnk.ModularAvatarExtensions
                 : Vector3.Scale(driven.parent.lossyScale, localScale);
         }
 
-        /// <summary>Resets the offsets to the values that leave what the sources give unchanged.</summary>
+        /// <summary>
+        ///     Activates and locks the constraint, clears its offsets and bakes the rest values from the pose the cleared
+        ///     constraint settles on. This is what the Zero button does, the same way the VRChat constraint does.
+        /// </summary>
         public virtual void ZeroConstraint()
+        {
+            isActive = true;
+            locked = true;
+            ResetOffsets();
+            Solve();
+            RebakeAtRest();
+            RecordSolved();
+        }
+
+        /// <summary>Clears the offsets, leaving the raw values the sources give.</summary>
+        protected virtual void ResetOffsets()
         {
         }
 
@@ -391,17 +446,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected void ApplyPosition(Vector3 value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = solveInLocalSpace ? driven.localPosition : driven.position;
+            var local = solveInLocalSpace || driven.parent == null
+                ? value
+                : driven.parent.InverseTransformPoint(value);
+            var current = driven.localPosition;
             var target = current;
 
-            if (affects.x) target.x = value.x.Round(decimals);
-            if (affects.y) target.y = value.y.Round(decimals);
-            if (affects.z) target.z = value.z.Round(decimals);
+            if (affects.x) target.x = local.x.Round(decimals);
+            if (affects.y) target.y = local.y.Round(decimals);
+            if (affects.z) target.z = local.z.Round(decimals);
 
             if ((target - current).sqrMagnitude <= PositionEpsilonSqr) return;
 
-            if (solveInLocalSpace) driven.localPosition = target;
-            else driven.position = target;
+            driven.localPosition = target;
         }
 
         /// <summary>
@@ -418,7 +475,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             // different set of angles there, and the axes the mask does not name have to stay where they are.
             var parent = driven.parent;
             var local = solveInLocalSpace || parent == null ? value : Quaternion.Inverse(parent.rotation) * value;
-            var blended = Quaternion.SlerpUnclamped(Quaternion.Euler(atRest), local, weight);
+            var blended = BlendRotation(Quaternion.Euler(atRest), local, weight);
 
             var current = driven.localEulerAngles;
             var target = current;
@@ -447,6 +504,28 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             }
 
             driven.localRotation = desired;
+        }
+
+        /// <summary>
+        ///     Blends from the rest rotation to the constrained one with the constraint weight. The VRChat constraint uses a
+        ///     normalized lerp inside the 0..1 range and a slerp outside it, so the preview blends the same way.
+        /// </summary>
+        private static Quaternion BlendRotation(Quaternion from, Quaternion to, float weight)
+        {
+            if (weight < 0f || weight > 1f) return Quaternion.SlerpUnclamped(from, to, weight);
+
+            if (Quaternion.Dot(from, to) < 0f)
+                to = new(-to.x, -to.y, -to.z, -to.w);
+
+            var blended = new Vector4(
+                from.x + (to.x - from.x) * weight,
+                from.y + (to.y - from.y) * weight,
+                from.z + (to.z - from.z) * weight,
+                from.w + (to.w - from.w) * weight);
+            var magnitude = blended.magnitude;
+            return magnitude < 1e-6f
+                ? from
+                : new(blended.x / magnitude, blended.y / magnitude, blended.z / magnitude, blended.w / magnitude);
         }
 
         /// <summary>Whether the two quaternions hold the same rotation, whichever side of the double cover they are on.</summary>
@@ -486,17 +565,19 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         protected void ApplyScale(Vector3 value, BooleanVector3 affects, int decimals)
         {
             var driven = Target;
-            var current = solveInLocalSpace ? driven.localScale : driven.lossyScale;
+            var local = solveInLocalSpace || driven.parent == null
+                ? value
+                : driven.GetLocalScaleFromLossyScale(value);
+            var current = driven.localScale;
             var target = current;
 
-            if (affects.x) target.x = value.x.Round(decimals);
-            if (affects.y) target.y = value.y.Round(decimals);
-            if (affects.z) target.z = value.z.Round(decimals);
+            if (affects.x) target.x = local.x.Round(decimals);
+            if (affects.y) target.y = local.y.Round(decimals);
+            if (affects.z) target.z = local.z.Round(decimals);
 
             if ((target - current).sqrMagnitude <= PositionEpsilonSqr) return;
 
-            if (solveInLocalSpace) driven.localScale = target;
-            else driven.SetLossyScale(target);
+            driven.localScale = target;
         }
 
         /// <summary>World up direction towards an object, or <paramref name="fallback" /> when there is no usable one.</summary>

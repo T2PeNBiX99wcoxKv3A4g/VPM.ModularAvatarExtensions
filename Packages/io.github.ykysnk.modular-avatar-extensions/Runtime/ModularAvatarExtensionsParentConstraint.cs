@@ -86,7 +86,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
             }
         }
 
-        public override void ZeroConstraint()
+        protected override void ResetOffsets()
         {
             foreach (var source in sources)
             {

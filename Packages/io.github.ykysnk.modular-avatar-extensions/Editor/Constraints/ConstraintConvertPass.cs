@@ -220,7 +220,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
             {
                 case ModularAvatarExtensionsPositionConstraint position:
                 {
-                    var target = wrapper.gameObject.AddComponent<PositionConstraint>();
+                    var target = TryAddUnityConstraint<PositionConstraint>(wrapper);
+                    if (target == null) break;
                     CopyCommon(target, wrapper, sources);
                     target.translationAtRest = position.positionAtRest;
                     target.translationOffset = position.positionOffset;
@@ -229,7 +230,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 }
                 case ModularAvatarExtensionsRotationConstraint rotation:
                 {
-                    var target = wrapper.gameObject.AddComponent<RotationConstraint>();
+                    var target = TryAddUnityConstraint<RotationConstraint>(wrapper);
+                    if (target == null) break;
                     CopyCommon(target, wrapper, sources);
                     target.rotationAtRest = rotation.rotationAtRest;
                     target.rotationOffset = rotation.rotationOffset;
@@ -238,7 +240,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 }
                 case ModularAvatarExtensionsScaleConstraint scale:
                 {
-                    var target = wrapper.gameObject.AddComponent<ScaleConstraint>();
+                    var target = TryAddUnityConstraint<ScaleConstraint>(wrapper);
+                    if (target == null) break;
                     CopyCommon(target, wrapper, sources);
                     target.scaleAtRest = scale.scaleAtRest;
                     target.scaleOffset = scale.scaleOffset;
@@ -247,7 +250,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 }
                 case ModularAvatarExtensionsParentConstraint parent:
                 {
-                    var target = wrapper.gameObject.AddComponent<ParentConstraint>();
+                    var target = TryAddUnityConstraint<ParentConstraint>(wrapper);
+                    if (target == null) break;
                     CopyCommon(target, wrapper, sources);
                     target.translationAtRest = parent.positionAtRest;
                     target.rotationAtRest = parent.rotationAtRest;
@@ -259,7 +263,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 }
                 case ModularAvatarExtensionsLookAtConstraint lookAt:
                 {
-                    var target = wrapper.gameObject.AddComponent<LookAtConstraint>();
+                    var target = TryAddUnityConstraint<LookAtConstraint>(wrapper);
+                    if (target == null) break;
                     CopyCommon(target, wrapper, sources);
                     target.rotationAtRest = lookAt.rotationAtRest;
                     target.rotationOffset = lookAt.rotationOffset;
@@ -271,7 +276,8 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                 }
                 case ModularAvatarExtensionsAimConstraint aim:
                 {
-                    var target = wrapper.gameObject.AddComponent<AimConstraint>();
+                    var target = TryAddUnityConstraint<AimConstraint>(wrapper);
+                    if (target == null) break;
                     CopyCommon(target, wrapper, sources);
                     target.rotationAtRest = aim.rotationAtRest;
                     target.rotationOffset = aim.rotationOffset;
@@ -285,6 +291,23 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Constraints
                     break;
                 }
             }
+        }
+
+        /// <summary>
+        ///     Adds the Unity constraint a wrapper becomes. Unity keeps one constraint of each type per object, unlike
+        ///     VRChat, so a second wrapper of the same type cannot be represented and is reported instead of failing.
+        /// </summary>
+        private static T? TryAddUnityConstraint<T>(ModularAvatarExtensionsConstraintBase wrapper) where T : Behaviour
+        {
+            if (wrapper.gameObject.GetComponent<T>() != null)
+            {
+                LogSimple("A constraint could not be converted",
+                    $"{wrapper.name}: Unity allows only one {typeof(T).Name} on an object, so this wrapper was skipped.",
+                    severity: ErrorSeverity.NonFatal);
+                return null;
+            }
+
+            return wrapper.gameObject.AddComponent<T>();
         }
 
         private static void CopyCommon(Behaviour target, ModularAvatarExtensionsConstraintBase wrapper,

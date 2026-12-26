@@ -1,4 +1,5 @@
 #if MAEX_VRCSDK3_BASE
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using VRC.Dynamics;
@@ -121,6 +122,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
         {
             var previousMatrix = Handles.matrix;
             Handles.matrix = Matrix4x4.identity;
+            var drawn = new HashSet<int>();
 
             foreach (var reference in wrapper.colliders)
             {
@@ -128,12 +130,14 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 if (target == null) continue;
 
                 foreach (var real in target.GetComponents<VRCPhysBoneColliderBase>())
-                    DrawCollider(real.GetRootTransform(), real.shapeType, real.position, real.rotation, real.radius,
-                        real.height, ColliderColor, 1f);
+                    if (drawn.Add(real.GetInstanceID()))
+                        DrawCollider(real.GetRootTransform(), real.shapeType, real.position, real.rotation,
+                            real.radius, real.height, ColliderColor, 1f);
 
                 foreach (var mine in target.GetComponents<ModularAvatarExtensionsPhysBoneCollider>())
-                    DrawCollider(DynamicsChain.Root(mine.rootTransform, mine) ?? mine.transform, mine.shapeType,
-                        mine.position, mine.rotation, mine.radius, mine.height, mine.gizmoColor, 1f);
+                    if (drawn.Add(mine.GetInstanceID()))
+                        DrawCollider(DynamicsChain.Root(mine.rootTransform, mine) ?? mine.transform, mine.shapeType,
+                            mine.position, mine.rotation, mine.radius, mine.height, mine.gizmoColor, 1f);
             }
 
             Handles.matrix = previousMatrix;
