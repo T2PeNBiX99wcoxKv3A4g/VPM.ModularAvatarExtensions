@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.9.6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.5..1.9.6) - 2026-12-26
+
+### ⚡ Performance
+
+- Throttle icon generator editor tick to 10 Hz - ([888a962](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/888a9625196f20720d5e9be3411aa3bfd066f4b8))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.6 - ([9552329](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/95523297e250e46d72d8d79237d8719f2ec66012))
+- Commit local project dependency and settings changes - ([1721ba9](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/1721ba9f46d7c9372e73cf65a85d0d05d927e0a3))
+
+### Action
+
+- Update `CHANGELOG.md` - ([3d1aa47](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/3d1aa47108faec0800cf0062010c5a7b7757c2fb))
+
+
 ## [1.9.5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.4..1.9.5) - 2026-12-26
 
 ### ⚡ Performance
