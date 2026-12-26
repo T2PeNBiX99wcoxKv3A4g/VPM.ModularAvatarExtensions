@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.9.5](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.4..1.9.5) - 2026-12-26
+
+### ⚡ Performance
+
+- Make icon cleanup async and remove empty icon assets - ([fe70952](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fe7095216ff41ae5e40fd4acfa0e70ff3ec3105d))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.9.5 - ([a319467](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/a319467e5fb768ca375f8de4951975282f9998f8))
+- Update project manifest dependencies - ([adbfc67](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/adbfc6744a5f3029d462dfbb4910e64616541b15))
+
+### Action
+
+- Update `CHANGELOG.md` - ([2ca6674](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2ca6674ac17a28c9c0c127aa68248cea9cb262a9))
+
+
 ## [1.9.4](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.3..1.9.4) - 2026-12-26
 
 ### 🐛 Bug Fixes
