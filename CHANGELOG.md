@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.10.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.6..1.10.0) - 2026-12-29
+
+### ⛰️  Features
+
+- Warn when phys bone has no child transforms or endpoint - ([ed833f8](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/ed833f86a5794732e4f5356ed0511ec54ee64220))
+
+### ⚙️ Miscellaneous Tasks
+
+- Sync project scripting defines - ([b67edab](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/b67edab824372bc26814a999728f46caeeb87977))
+- Bump package version to 1.10.0 - ([8357a6b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/8357a6b0574c9a5d47f0db2f4dd9f545e2bae7c6))
+
+### Action
+
+- Update `CHANGELOG.md` - ([001701b](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/001701bbd938d3190a2a2245283172af141016b1))
+
+
 ## [1.9.6](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.5..1.9.6) - 2026-12-26
 
 ### ⚡ Performance
