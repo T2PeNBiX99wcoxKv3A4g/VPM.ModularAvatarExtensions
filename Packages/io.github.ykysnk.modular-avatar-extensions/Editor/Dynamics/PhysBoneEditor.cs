@@ -26,6 +26,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             MaexSectionState.Bind(tree, targets.OfType<AvatarMaexComponent>());
             BindPreview(tree);
             BindEndpointHandle(tree);
+            BindNoBonesWarning(tree);
             BindCurves(tree);
             BindHelp(tree);
             BindVersion(tree);
@@ -116,6 +117,50 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 SceneView.RepaintAll();
             });
             Refresh();
+        }
+
+        /// <summary>
+        ///     VRChat's phys bone has nothing to simulate when its root has no child transforms and no endpoint position,
+        ///     so it neither moves nor draws any gizmos. The warning follows the root reference, the endpoint position and
+        ///     hierarchy changes, since any of them can give the chain a bone or take it away.
+        /// </summary>
+        private void BindNoBonesWarning(VisualElement tree)
+        {
+            var warning = tree.Q<HelpBox>("noBonesWarning");
+            var rootProperty = serializedObject.FindProperty("rootTransform");
+            var endpointProperty = serializedObject.FindProperty("endpointPosition");
+            if (warning == null || rootProperty == null || endpointProperty == null) return;
+
+            var wrappers = targets.OfType<ModularAvatarExtensionsPhysBone>().ToArray();
+
+            void Refresh() => MaexVisibility.Show(warning, wrappers.Any(HasNoBones));
+
+            var referencePath = rootProperty.FindPropertyRelative("referencePath");
+            var targetObject = rootProperty.FindPropertyRelative("targetObject");
+            if (referencePath != null) tree.TrackPropertyValue(referencePath, _ => Refresh());
+            if (targetObject != null) tree.TrackPropertyValue(targetObject, _ => Refresh());
+            tree.TrackPropertyValue(endpointProperty, _ => Refresh());
+            foreach (var axis in new[] { "x", "y", "z" })
+            {
+                var axisProperty = endpointProperty.FindPropertyRelative(axis);
+                if (axisProperty != null) tree.TrackPropertyValue(axisProperty, _ => Refresh());
+            }
+
+            tree.RegisterCallback<AttachToPanelEvent>(_ => EditorApplication.hierarchyChanged += Refresh);
+            tree.RegisterCallback<DetachFromPanelEvent>(_ => EditorApplication.hierarchyChanged -= Refresh);
+            Refresh();
+        }
+
+        /// <summary>
+        ///     Whether the computed bone chain has no length: no child transform below the root it builds from and no
+        ///     endpoint offset. The root falls back to this component's transform, as the conversion does at build.
+        /// </summary>
+        private static bool HasNoBones(ModularAvatarExtensionsPhysBone wrapper)
+        {
+            if (wrapper.endpointPosition != Vector3.zero) return false;
+
+            var root = DynamicsChain.Root(wrapper.rootTransform, wrapper) ?? wrapper.transform;
+            return root != null && root.childCount == 0;
         }
 
         /// <summary>

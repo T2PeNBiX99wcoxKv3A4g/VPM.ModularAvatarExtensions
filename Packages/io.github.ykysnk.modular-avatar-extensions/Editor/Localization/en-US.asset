@@ -1655,6 +1655,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.hint.no_bones
+    translate: This Phys Bone has no child transforms under its Root Transform and no Endpoint Position, so it will not work. Add a child transform or set an Endpoint Position.
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.inspector.section_states_only
     translate: Only the open or closed state of the inspector sections differs. That state is stored on the component, so the prefab instance is marked as modified even though no value of the component changed.
     tooltip: 

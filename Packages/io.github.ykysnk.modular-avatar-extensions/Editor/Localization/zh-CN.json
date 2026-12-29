@@ -337,6 +337,7 @@
   "label.contact.show_gizmos": "显示 Gizmos",
   "label.contact.gizmo_color": "Gizmo 颜色",
   "label.phys_bone.hint.is_animated": "仅当你要对此组件影响的骨骼 Transform 制作动画时才启用 IsAnimated。保持禁用对性能更好。",
+  "label.phys_bone.hint.no_bones": "此 Phys Bone 的根 Transform 下没有子 Transform，且未设置端点位置，因此不会生效。请添加子 Transform 或设置端点位置。",
   "label.inspector.section_states_only": "只有检查器各分区的展开或折叠状态不同。该状态保存在组件上，因此即使组件没有任何值发生变化，预制体实例也会被标记为已修改。",
   "label.layer_index_control.layer_index": "图层索引",
   "label.layer_index_control.layer_index:tooltip": "构建时将此图层移动到的索引（0 为最顶层）。",

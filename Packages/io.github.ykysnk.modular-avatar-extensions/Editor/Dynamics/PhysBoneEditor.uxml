@@ -13,6 +13,8 @@
     <io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection
             text="label.phys_bone.section_transforms" name="transforms" expanded="true">
         <uie:PropertyField label="label.phys_bone.root_transform" binding-path="rootTransform" name="rootTransform"/>
+        <ui:HelpBox class="maex-help" message-type="Warning" name="noBonesWarning"
+                    text="label.phys_bone.hint.no_bones"/>
         <ui:Label text="label.phys_bone.ignore_transforms" class="maex-list-label"/>
         <ui:ListView class="maex-list maex-list--rows" virtualization-method="DynamicHeight"
                      binding-path="ignoreTransforms" reorderable="true" reorder-mode="Animated"

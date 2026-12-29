@@ -1654,6 +1654,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.hint.no_bones
+    translate: この Phys Bone のルートトランスフォームには子トランスフォームがなく、終点の位置も設定されていないため動作しません。子トランスフォームを追加するか、終点の位置を設定してください。
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.inspector.section_states_only
     translate: インスペクターのセクションの開閉状態だけが異なります。この状態はコンポーネントに保存されるため、コンポーネントの値が変わっていなくてもプレハブインスタンスが変更済みになります。
     tooltip: 

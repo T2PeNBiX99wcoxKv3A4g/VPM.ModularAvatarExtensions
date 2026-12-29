@@ -1020,6 +1020,9 @@ msgstr "Gizmo 颜色"
 msgid "label.phys_bone.hint.is_animated"
 msgstr "仅当你要对此组件影响的骨骼 Transform 制作动画时才启用 IsAnimated。保持禁用对性能更好。"
 
+msgid "label.phys_bone.hint.no_bones"
+msgstr "此 Phys Bone 的根 Transform 下没有子 Transform，且未设置端点位置，因此不会生效。请添加子 Transform 或设置端点位置。"
+
 msgid "label.inspector.section_states_only"
 msgstr "只有检查器各分区的展开或折叠状态不同。该状态保存在组件上，因此即使组件没有任何值发生变化，预制体实例也会被标记为已修改。"
 

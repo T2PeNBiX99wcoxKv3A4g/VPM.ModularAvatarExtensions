@@ -337,6 +337,7 @@
   "label.contact.show_gizmos": "Show Gizmos",
   "label.contact.gizmo_color": "Gizmo Color",
   "label.phys_bone.hint.is_animated": "Only enable IsAnimated if you are animating the bone transforms affected by this component. Leaving this disabled is better for performance.",
+  "label.phys_bone.hint.no_bones": "This Phys Bone has no child transforms under its Root Transform and no Endpoint Position, so it will not work. Add a child transform or set an Endpoint Position.",
   "label.inspector.section_states_only": "Only the open or closed state of the inspector sections differs. That state is stored on the component, so the prefab instance is marked as modified even though no value of the component changed.",
   "label.layer_index_control.layer_index": "Layer Index",
   "label.layer_index_control.layer_index:tooltip": "The layer index to move this layer to during the build (0 is the top layer).",
