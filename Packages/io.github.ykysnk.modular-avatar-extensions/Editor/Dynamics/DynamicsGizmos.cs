@@ -199,7 +199,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     break;
                 }
 
-                case VRCPhysBoneBase.LimitType.Polar:
+                case VRCPhysBoneBase.LimitType.Hinge:
                 {
                     var radius = length * 0.4f;
 
@@ -212,7 +212,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     break;
                 }
 
-                case VRCPhysBoneBase.LimitType.Hinge:
+                case VRCPhysBoneBase.LimitType.Polar:
                 {
                     var radius = length * 0.4f;
                     var rotation = parent * rest;
