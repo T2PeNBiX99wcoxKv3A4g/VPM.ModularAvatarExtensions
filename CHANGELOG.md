@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.11.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.10.1..1.11.0) - 2026-12-30
+
+### ⛰️  Features
+
+- Add limit gizmo color setting to phys bones - ([2ddbc9c](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/2ddbc9c44b7bb8939b20dbf11a9fb69bf8ba96fc))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.11.0 - ([fdce25a](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/fdce25a7ddec4e9ac8e206ccac6f477e0ec5526f))
+
+### Action
+
+- Update `CHANGELOG.md` - ([7b6c250](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7b6c250e68d37021f8f65e697bb15baec30f1e5d))
+
+
 ## [1.10.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.10.0..1.10.1) - 2026-12-30
 
 ### 🐛 Bug Fixes
