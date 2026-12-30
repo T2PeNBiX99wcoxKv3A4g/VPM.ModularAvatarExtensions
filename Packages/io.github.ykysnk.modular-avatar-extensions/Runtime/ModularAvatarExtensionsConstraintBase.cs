@@ -98,6 +98,16 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         /// </summary>
         protected Transform Target => targetTransform?.Get(this)?.transform ?? transform;
 
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            var target = targetTransform?.Get(this)?.transform;
+            if (target == null || target == transform) return;
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawSphere(target.position, 0.025f);
+        }
+#endif
+
         /// <summary>Position of the driven object in the space the constraint solves in.</summary>
         protected Vector3 TargetPosition
         {
