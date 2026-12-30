@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.12.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.11.0..1.12.0) - 2026-12-30
+
+### ⛰️  Features
+
+- Draw clearer constraint gizmos - ([6258d16](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/6258d16fa62952a81323674b34c7f265ccfdf6f9))
+- Add target gizmo to constraint wrappers - ([e0dab19](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/e0dab19aaefddb030d2af07ee7daccb4d9cb00f7))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.12.0 - ([c01e55e](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/c01e55ea30ad886cf959a9d2faa6ee76dd89071f))
+
+### Action
+
+- Update `CHANGELOG.md` - ([59013a0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/59013a0760c98c85b783458250e4827bc89b3a90))
+
+
 ## [1.11.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.10.1..1.11.0) - 2026-12-30
 
 ### ⛰️  Features
