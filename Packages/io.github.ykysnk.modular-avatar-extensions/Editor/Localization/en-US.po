@@ -870,6 +870,9 @@ msgstr "Bone Opacity"
 msgid "label.phys_bone.limit_opacity"
 msgstr "Limit Opacity"
 
+msgid "label.phys_bone.limit_color"
+msgstr "Limit Color"
+
 msgid "label.phys_bone.version"
 msgstr "Version"
 

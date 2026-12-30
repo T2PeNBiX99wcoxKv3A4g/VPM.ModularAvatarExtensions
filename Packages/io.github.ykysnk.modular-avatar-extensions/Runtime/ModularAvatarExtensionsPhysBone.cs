@@ -107,6 +107,7 @@ namespace io.github.ykysnk.ModularAvatarExtensions
         public float boneOpacity = 0.5f;
         public float limitOpacity = 0.5f;
         public Color gizmoColor = Color.white;
+        public Color limitColor = new(0.2f, 1f, 1f, 1f);
     }
 }
 #endif

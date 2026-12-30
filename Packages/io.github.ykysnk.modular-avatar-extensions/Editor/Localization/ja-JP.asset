@@ -1403,6 +1403,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_color
+    translate: "\u5236\u9650\u306E\u8272"
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.phys_bone.version
     translate: "\u30D0\u30FC\u30B8\u30E7\u30F3"
     tooltip: 

@@ -870,6 +870,9 @@ msgstr "ボーンの不透明度"
 msgid "label.phys_bone.limit_opacity"
 msgstr "制限の不透明度"
 
+msgid "label.phys_bone.limit_color"
+msgstr "制限の色"
+
 msgid "label.phys_bone.version"
 msgstr "バージョン"
 

@@ -870,6 +870,9 @@ msgstr "骨骼不透明度"
 msgid "label.phys_bone.limit_opacity"
 msgstr "限制不透明度"
 
+msgid "label.phys_bone.limit_color"
+msgstr "限制颜色"
+
 msgid "label.phys_bone.version"
 msgstr "版本"
 

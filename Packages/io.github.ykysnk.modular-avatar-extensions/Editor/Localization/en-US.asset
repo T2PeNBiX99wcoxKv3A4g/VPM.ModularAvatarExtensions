@@ -1403,6 +1403,11 @@ MonoBehaviour:
     tooltip: 
     useTooltip: 0
     tooltipSuffix: :tooltip
+  - key: label.phys_bone.limit_color
+    translate: Limit Color
+    tooltip: 
+    useTooltip: 0
+    tooltipSuffix: :tooltip
   - key: label.phys_bone.version
     translate: Version
     tooltip: 

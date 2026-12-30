@@ -131,6 +131,7 @@
         <uie:ColorField label="label.phys_bone.gizmo_color" binding-path="gizmoColor" name="gizmoColor"/>
         <ui:Slider label="label.phys_bone.bone_opacity" binding-path="boneOpacity" low-value="0" high-value="1"
                    show-input-field="true" name="boneOpacity"/>
+        <uie:ColorField label="label.phys_bone.limit_color" binding-path="limitColor" name="limitColor"/>
         <ui:Slider label="label.phys_bone.limit_opacity" binding-path="limitOpacity" low-value="0" high-value="1"
                    show-input-field="true" name="limitOpacity"/>
     </io.github.ykysnk.ModularAvatarExtensions.Editor.UIElements.MaexSection>

@@ -287,6 +287,7 @@
   "label.phys_bone.section_gizmos": "Gizmos",
   "label.phys_bone.bone_opacity": "Bone Opacity",
   "label.phys_bone.limit_opacity": "Limit Opacity",
+  "label.phys_bone.limit_color": "Limit Color",
   "label.phys_bone.version": "Version",
   "label.phys_bone.gizmo_color": "Gizmo Color",
   "label.phys_bone.help": "Open the VRChat documentation",

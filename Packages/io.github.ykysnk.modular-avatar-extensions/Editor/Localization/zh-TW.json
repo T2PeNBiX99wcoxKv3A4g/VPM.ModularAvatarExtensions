@@ -287,6 +287,7 @@
   "label.phys_bone.section_gizmos": "Gizmos",
   "label.phys_bone.bone_opacity": "骨骼不透明度",
   "label.phys_bone.limit_opacity": "限制不透明度",
+  "label.phys_bone.limit_color": "限制顏色",
   "label.phys_bone.version": "版本",
   "label.phys_bone.gizmo_color": "Gizmo 顏色",
   "label.phys_bone.help": "開啟 VRChat 文件",
