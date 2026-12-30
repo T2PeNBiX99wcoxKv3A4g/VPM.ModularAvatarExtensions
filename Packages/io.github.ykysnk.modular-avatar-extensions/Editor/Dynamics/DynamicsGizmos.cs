@@ -12,10 +12,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
     /// </summary>
     internal static class DynamicsGizmos
     {
-        // The phys bone is drawn in the colour the component carries, white by default, which is the VRChat colour. A
-        // collider is drawn in its own colour, green until it is changed, which is the colour VRChat draws it in. A
-        // contact is drawn in the colour of the wrapper, which starts yellow for a sender and blue for a receiver.
+        // The phys bone chain is drawn in the colour the component carries, white by default, and its limits in the
+        // VRChat cyan. A collider is drawn in its own colour, green until it is changed, which is the colour VRChat
+        // draws it in. A contact is drawn in the colour of the wrapper, which starts yellow for a sender and blue for
+        // a receiver.
         private static readonly Color ColliderColor = new(0f, 1f, 0f, 1f);
+        private static readonly Color LimitColor = new(0.2f, 1f, 1f, 1f);
 
         /// <summary>
         ///     Draws the phys bone the way the VRChat component draws itself: a circle at every bone, sized by the radius
@@ -165,8 +167,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                 Evaluate(wrapper.limitRotationYCurve, ratio) * wrapper.limitRotation.y,
                 Evaluate(wrapper.limitRotationZCurve, ratio) * wrapper.limitRotation.z);
 
-            var local = bone.InverseTransformDirection(direction);
-            var frame = Quaternion.FromToRotation(Vector3.up, local) * Quaternion.Euler(limitRotation);
+            var limits = Quaternion.AngleAxis(limitRotation.z, Vector3.forward) *
+                         Quaternion.AngleAxis(limitRotation.y, Vector3.up) *
+                         Quaternion.AngleAxis(limitRotation.x, Vector3.right);
+            var local = bone.InverseTransformVector(direction * length);
+            var localDirection = local.sqrMagnitude > 1e-12f ? local.normalized : Vector3.up;
+            var frame = Quaternion.FromToRotation(Vector3.up, localDirection) * limits;
             var axisX = frame * Vector3.right;
             var axisY = frame * Vector3.up;
 
@@ -186,8 +192,10 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var radius = length * 0.5f;
                     var rotation = parent * rest * Quaternion.FromToRotation(Vector3.up, axisY);
 
-                    Handles.color = WithAlpha(wrapper.gizmoColor, alpha);
+                    Handles.color = WithAlpha(LimitColor, alpha);
                     DrawWireAngleCone(bone.position, rotation, radius, maxAngleX, 4);
+                    Handles.color = WithAlpha(LimitColor, alpha * 0.125f);
+                    DrawSolidAngleCone(bone.position, rotation, radius, maxAngleX);
                     break;
                 }
 
@@ -196,10 +204,11 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var radius = length * 0.4f;
 
                     Handles.matrix = Matrix4x4.TRS(bone.position, parent * rest, Vector3.one);
-                    Handles.color = WithAlpha(wrapper.gizmoColor, alpha);
+                    Handles.color = WithAlpha(LimitColor, alpha);
                     Handles.DrawWireDisc(Vector3.zero, axisX, radius);
-                    Handles.DrawWireArc(Vector3.zero, axisX, axisY, maxAngleX, radius);
-                    Handles.DrawWireArc(Vector3.zero, axisX, axisY, -maxAngleX, radius);
+                    Handles.color = WithAlpha(LimitColor, alpha * 0.25f);
+                    Handles.DrawSolidArc(Vector3.zero, axisX, axisY, maxAngleX, radius);
+                    Handles.DrawSolidArc(Vector3.zero, axisX, axisY, -maxAngleX, radius);
                     break;
                 }
 
@@ -210,10 +219,12 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
                     var hinge = Vector3.Cross(axisX, axisY);
 
                     Handles.matrix = Matrix4x4.TRS(bone.position, rotation, Vector3.one);
-                    Handles.color = WithAlpha(wrapper.gizmoColor, alpha);
+                    Handles.color = WithAlpha(LimitColor, alpha);
                     Handles.DrawWireDisc(Vector3.zero, axisX, radius);
-                    Handles.DrawWireArc(Vector3.zero, axisX,
+                    Handles.color = WithAlpha(LimitColor, alpha * 0.25f);
+                    Handles.DrawSolidArc(Vector3.zero, axisX,
                         Quaternion.AngleAxis(-maxAngleX, axisX) * axisY, maxAngleX * 2f, radius);
+                    Handles.color = WithAlpha(LimitColor, alpha);
 
                     Handles.DrawWireArc(Vector3.zero, axisX,
                         Quaternion.AngleAxis(-maxAngleX, axisX) * Quaternion.AngleAxis(90f - maxAngleZ, hinge) *
@@ -304,6 +315,13 @@ namespace io.github.ykysnk.ModularAvatarExtensions.Editor.Dynamics
             }
 
             Handles.DrawWireDisc(tip + rotation * new Vector3(0f, rim.y, 0f), rotation * Vector3.up, rim.x);
+        }
+
+        private static void DrawSolidAngleCone(Vector3 tip, Quaternion rotation, float radius, float angle)
+        {
+            var axis = rotation * Vector3.up;
+            var from = rotation * Quaternion.AngleAxis(angle, Vector3.forward) * Vector3.up;
+            Handles.DrawSolidArc(tip, axis, from, 360f, radius);
         }
 
         /// <summary>The three circles that read as a wire sphere, for a bone whose radius starts at nothing.</summary>
