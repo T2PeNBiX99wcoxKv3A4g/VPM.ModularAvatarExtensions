@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.10.1](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.10.0..1.10.1) - 2026-12-30
+
+### 🐛 Bug Fixes
+
+- Correct phys bone limit gizmo types - ([7ea0b3d](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/7ea0b3dff69375c8d1e770c7fae2bfdcdd9d67c3))
+- Match VRChat phys bone limit gizmo rendering - ([631c5cc](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/631c5ccdd9eac8f05bc782fa0803d77842d0b821))
+
+### ⚙️ Miscellaneous Tasks
+
+- Bump package version to 1.10.1 - ([040ecba](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/040ecba9298e87e580f6a43de07f2069f47be314))
+
+### Action
+
+- Update `CHANGELOG.md` - ([3205793](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/commit/320579315c75414435c359bca2382fb7d28001c5))
+
+
 ## [1.10.0](https://github.com/T2PeNBiX99wcoxKv3A4g/VPM.ModularAvatarExtensions/compare/1.9.6..1.10.0) - 2026-12-29
 
 ### ⛰️  Features
